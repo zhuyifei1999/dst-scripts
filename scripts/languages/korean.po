@@ -18546,6 +18546,11 @@ msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD"
 msgid "Drat, I just got that song out of my head!"
 msgstr "쳇, 이제 막 저 노래를 머릿속에서 지운 참인데!"
 
+#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_ADVENT"
+msgid "It's like drinking hot cocoa by the fire, in song form."
+msgstr ""
+
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_BALATRO"
 msgid "Irresistible! It's like it touches my mind!"
@@ -37961,6 +37966,11 @@ msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD"
 msgid "I could listen to this forever!"
 msgstr "평생 들어도 질리지 않겠어!"
 
+#. STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_ADVENT"
+msgid "Now it really feels like Winter's Feast!"
+msgstr ""
+
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_BALATRO"
 msgid "That's right, Woby! It's a real doozy!"
@@ -57201,6 +57211,11 @@ msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD"
 msgid "Is this that newfangled ragtime music the youth are raving about?"
 msgstr "이게 젊은이들이 열광한다는 그 최신 래그타임 음악인가?"
 
+#. STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_ADVENT"
+msgid "Is it Winter's Feast again, already?"
+msgstr ""
+
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_BALATRO"
 msgid "I've heard it before and I'll hear it again."
@@ -75525,6 +75540,11 @@ msgstr "애프터셰이브가 있었으면."
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD"
 msgid "Now where have I heard that before?"
 msgstr "저걸 어디서 들었더라?"
+
+#. STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_ADVENT"
+msgid "Oh Maman... I'm sorry I can't spend the holiday with you."
+msgstr ""
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_BALATRO"
@@ -94575,6 +94595,11 @@ msgstr "작지만 칼날은 칼날이지."
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD"
 msgid "T'would be a kindness to keep it from reaching the ears of my ally."
 msgstr "아군의 귀에 닿지 않게 하는 것이 친절한 행동이겠군."
+
+#. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_ADVENT"
+msgid "One cannot celebrate without rousing music!"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_BALATRO"
@@ -113701,6 +113726,11 @@ msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD"
 msgid "Destroy it!"
 msgstr "저걸 파괴해!"
 
+#. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_ADVENT"
+msgid "Bah. Sentimental nonsense."
+msgstr ""
+
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_BALATRO"
 msgid "The jovial sound invades my mind. Keep it off."
@@ -132755,6 +132785,11 @@ msgstr "아빠가 이런 걸 쓰는 걸 본 적이 있다."
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD"
 msgid "It's a real earworm!"
 msgstr "귀에 쏙쏙 박히네!"
+
+#. STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_ADVENT"
+msgid "Winter's Feast is finally here!"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_BALATRO"
@@ -151840,6 +151875,11 @@ msgstr "면도에 쓰이지."
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD"
 msgid "I wondered if I'd ever hear that song again."
 msgstr "저 노래를 다시 들을 수 있을지 궁금했는데."
+
+#. STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_ADVENT"
+msgid "My heart... feels so warm... perhaps I'm ill?"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_BALATRO"
@@ -170931,6 +170971,11 @@ msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD"
 msgid "I could see it getting a tad repetitive."
 msgstr "계속 들으면 조금 질릴 것 같군."
 
+#. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_ADVENT"
+msgid "An appropriately seasonal choice."
+msgstr ""
+
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_BALATRO"
 msgid "The music was better back in my day... but let's hear it again."
@@ -189980,6 +190025,11 @@ msgstr "용도가 뭘까?"
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD"
 msgid "Hey Max, it's your favorite!"
 msgstr "이봐, 맥스. 당신이 가장 좋아하는 거야!"
+
+#. STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_ADVENT"
+msgid "The holidays aren't so bad around here."
+msgstr ""
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_BALATRO"
@@ -209116,6 +209166,11 @@ msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD"
 msgid "Just plain unsettlin'."
 msgstr "왠지 불길한데."
 
+#. STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_ADVENT"
+msgid "Happy Winter's Feast, Charlie..."
+msgstr ""
+
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_BALATRO"
 msgid "That's just plain fun!"
@@ -228206,6 +228261,11 @@ msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD"
 msgid "This give Wolfgang bad feelings."
 msgstr "이걸 보니 볼프강 불안하다."
 
+#. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_ADVENT"
+msgid "Is giving Wolfgang the happy feelings."
+msgstr ""
+
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_BALATRO"
 msgid "Song make Wolfgang shoulders bounce."
@@ -247235,6 +247295,11 @@ msgstr "진정한 나무꾼은 면도하지 않는다고."
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD"
 msgid "Classic."
 msgstr "명작이군."
+
+#. STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_ADVENT"
+msgid "Makes me wanna find a big pine to chop down!"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_BALATRO"
@@ -266310,6 +266375,11 @@ msgstr "날카로워"
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD"
 msgid "Forever song"
 msgstr "영원히 노래해"
+
+#. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_ADVENT"
+msgid "Happy time!"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_BALATRO"
@@ -285516,6 +285586,11 @@ msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD"
 msgid "Encore!"
 msgstr "앙코르!"
 
+#. STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_ADVENT"
+msgid "It fills my ears with holiday cheer!"
+msgstr ""
+
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_BALATRO"
 msgid "A game is always good for the soul!"
@@ -304686,6 +304761,11 @@ msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD"
 msgid "Again."
 msgstr "또야."
 
+#. STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_ADVENT"
+msgid "It present time now?"
+msgstr ""
+
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_BALATRO"
 msgid "Again!"
@@ -323855,6 +323935,11 @@ msgstr "박리하라!"
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD"
 msgid "I FEEL NOTHING"
 msgstr "아무 느낌이 없음"
+
+#. STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_ADVENT"
+msgid "YOUR PATHETIC ATTEMPTS TO INFECT ME WITH HOLIDAY CHEER WILL NOT SUCCEED"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_BALATRO"
@@ -348501,6 +348586,11 @@ msgctxt "STRINGS.NAMES.RECORD"
 msgid "Record"
 msgstr "음반"
 
+#. STRINGS.NAMES.RECORD_ADVENT
+msgctxt "STRINGS.NAMES.RECORD_ADVENT"
+msgid "Winter's Feast"
+msgstr "겨울 축제"
+
 #. STRINGS.NAMES.RECORD_CREEPYFOREST
 msgctxt "STRINGS.NAMES.RECORD_CREEPYFOREST"
 msgid "Creepy Forest"
@@ -370336,6 +370426,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_voidcloth_spooky"
 msgid "An evil piece loved down to the evil threads."
 msgstr "사악한 실 한 올까지 아끼게 될 사악한 옷."
 
+#. STRINGS.SKIN_DESCRIPTIONS.armor_wood_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_wood_advent"
+msgid "Protection from grievous bodily harm is the best gift of all!"
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.armor_wood_fangedcollar
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_wood_fangedcollar"
 msgid "The fangs are purely decorative. They're not even real!"
@@ -370405,6 +370500,11 @@ msgstr "나무 베기가 이렇게 낭만적이었던 적은 없었다."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.axe_victorian"
 msgid "An elegantly engraved silver axe."
 msgstr "우아하게 새겨진 은도끼."
+
+#. STRINGS.SKIN_DESCRIPTIONS.backpack_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.backpack_advent"
+msgid "A merry pack to carry."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.backpack_babybeef
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.backpack_babybeef"
@@ -373906,6 +374006,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.bookstation_house"
 msgid "Plenty of rooms for your books."
 msgstr "책을 놓을 공간이 충분하다."
 
+#. STRINGS.SKIN_DESCRIPTIONS.boomerang_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.boomerang_advent"
+msgid "It's flung where you can see."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.boomerang_bananarang
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.boomerang_bananarang"
 msgid "An appealing weapon to those who'd rather not part with their snacks."
@@ -373920,6 +374025,11 @@ msgstr "치명적인 위력과 재미를 모두 갖추고 있다."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.boomerang_tiger"
 msgid "Grab this tiger boomerang by the tail."
 msgstr "이 호랑이 부메랑은 꼬리부터 잡는 것이다."
+
+#. STRINGS.SKIN_DESCRIPTIONS.brush_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.brush_advent"
+msgid "Keep your fuzzy friend feeling their festive best."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.bugnet_frog
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.bugnet_frog"
@@ -374031,6 +374141,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.bushhat_swamp"
 msgid "Mushy unappealing berries create the perfect, overlooked disguise."
 msgstr "물컹하고 못생긴 베리가 아무도 못 알아채는 완벽한 위장이 되어 준다."
 
+#. STRINGS.SKIN_DESCRIPTIONS.campfire_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.campfire_advent"
+msgid "Complete with peppermint bark kindling."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.campfire_cabin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.campfire_cabin"
 msgid "Wilderness survival starts with a well-built fire."
@@ -374070,6 +374185,16 @@ msgstr "모두가 당신을 두려워한다. 그래야 마땅하다."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.cane_victorian"
 msgid "A cane to accompany you on your afternoon stroll."
 msgstr "오후의 산책을 위한 지팡이."
+
+#. STRINGS.SKIN_DESCRIPTIONS.cartographydesk_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.cartographydesk_advent"
+msgid "Get wrapped up in mapping out holiday plans."
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.catcoonhat_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.catcoonhat_advent"
+msgid "Give your head that warm and fuzzy holiday feeling."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.catcoonhat_clown
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.catcoonhat_clown"
@@ -374360,6 +374485,11 @@ msgstr "이 조명 아래에서는 냥냥쿤도 장미 향이 날 것 같다."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.decor_lamp_western"
 msgid "Enjoy good company and conversation in the warm glow of this lamp."
 msgstr "이 램프는 따스한 불빛 아래에서 좋은 말동무와 대화를 나누기 딱 좋다."
+
+#. STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_advent"
+msgid "Winter's Feast never sounded so sweet."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_cawnival
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_cawnival"
@@ -375105,6 +375235,11 @@ msgstr "모자를 쓴 동안 /tiphat을 입력하면 모자를 까딱 한다."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.emote_yawn"
 msgid "Type /yawn to let everyone know you're ready for an adorable nap!"
 msgstr "/yawn을 입력하면 낮잠 잘 때라는 것을 모두에게 알릴 수 있다!"
+
+#. STRINGS.SKIN_DESCRIPTIONS.endtable_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.endtable_advent"
+msgid "This table is the centerpiece of any Winter's Feast party."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.endtable_carpet
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.endtable_carpet"
@@ -376366,6 +376501,16 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.fencegate_victorianbronze_item"
 msgid "n/a"
 msgstr "n/a"
 
+#. STRINGS.SKIN_DESCRIPTIONS.firepit_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.firepit_advent"
+msgid "A hearthwarming holiday tradition."
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.firepit_baker
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.firepit_baker"
+msgid "The comforting warmth of the fire makes you feel right at home."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.firepit_chess
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.firepit_chess"
 msgid "Worth the sacrifice."
@@ -376646,6 +376791,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.goggleshat_fedora"
 msgid "The best thing about being a detective is looking the part!"
 msgstr "탐정이라는 직업의 가장 큰 장점은 멋져 보인다는 것이다!"
 
+#. STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_advent"
+msgid "Fancy and festive!"
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_garden
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_garden"
 msgid "It would be a shame to get dirt on this beautifully crafted garden hoe."
@@ -376655,6 +376805,11 @@ msgstr "이 아름답게 제작된 정원용 괭이에 흙이 묻으면 참으�
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_invisible"
 msgid "Convey an incredibly convincing impression of an expensive garden hoe."
 msgstr "값비싼 정원용 괭이에서 풍기는 믿을 수 없게 설득력 있는 인상을 전달하세요."
+
+#. STRINGS.SKIN_DESCRIPTIONS.goldenaxe_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenaxe_advent"
+msgid "Fancy and festive!"
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.goldenaxe_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenaxe_invisible"
@@ -376666,6 +376821,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenaxe_northern"
 msgid "A resplendent golden axe, its design reminiscent of days of yore."
 msgstr "눈부시게 빛나는 금도끼. 옛 시절이 떠오르는 디자인이다."
 
+#. STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_advent"
+msgid "Fancy and festive!"
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_invisible"
 msgid "Convey an incredibly convincing impression of an expensive pickaxe."
@@ -376676,10 +376836,20 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_northern"
 msgid "A resplendent golden pickaxe, its design reminiscent of days of yore."
 msgstr "눈부시게 빛나는 금 곡괭이. 옛 시절이 떠오르는 디자인이다."
 
+#. STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_advent"
+msgid "Fancy and festive!"
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_invisible"
 msgid "Convey an incredibly convincing impression of an expensive pitchfork."
 msgstr "비싼 갈퀴를 들고 있다는 놀라울 정도로 그럴듯한 느낌을 준다."
+
+#. STRINGS.SKIN_DESCRIPTIONS.goldenshovel_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenshovel_advent"
+msgid "Fancy and festive!"
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.goldenshovel_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenshovel_invisible"
@@ -378025,6 +378195,11 @@ msgstr "n/a"
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.hutch_swamp"
 msgid "Feel like confronting the void? Just look into his eyes!"
 msgstr "공허와 마주하고 싶은 기분이라면, 그의 눈을 바라보기만 하면 된다!"
+
+#. STRINGS.SKIN_DESCRIPTIONS.icebox_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.icebox_advent"
+msgid "Don't skimp on the icing!"
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.icebox_coffin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.icebox_coffin"
@@ -380285,6 +380460,21 @@ msgstr "n/a"
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.minerhat_western"
 msgid "There's gold in them caves!"
 msgstr "동굴 안의 금을 찾아라!"
+
+#. STRINGS.SKIN_DESCRIPTIONS.minisign_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_advent"
+msgid "This is your sign to start decorating for the holidays."
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.minisign_advent_drawn
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_advent_drawn"
+msgid "n/a"
+msgstr "n/a"
+
+#. STRINGS.SKIN_DESCRIPTIONS.minisign_advent_item
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_advent_item"
+msgid "n/a"
+msgstr "n/a"
 
 #. STRINGS.SKIN_DESCRIPTIONS.minisign_cawnival
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_cawnival"
@@ -383431,6 +383621,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.piggyback_shadow"
 msgid "Little piggies gave their hides so you could carry more things."
 msgstr "당신이 물건을 더 많이 들 수 있도록 꼬마 돼지들이 가죽을 내주었다."
 
+#. STRINGS.SKIN_DESCRIPTIONS.pighouse_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.pighouse_advent"
+msgid "A tastefully decorated cookie abode."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.pighouse_cabin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pighouse_cabin"
 msgid "That pig will be snug as a bug in a rug."
@@ -384310,6 +384505,21 @@ msgstr "생존과 풍요로운 삶은 종이 한 장 차이고, 그 차이는 �
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.portable_spicer_survivor_item"
 msgid "The line between surviving and thriving lies in the richness of the flavors you savor."
 msgstr "생존과 풍요로운 삶은 종이 한 장 차이고, 그 차이는 음미하는 맛의 풍부함에서 비롯한다."
+
+#. STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent"
+msgid "Cultivate a little extra Winter's Feast cheer."
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent2
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent2"
+msgid "n/a"
+msgstr "n/a"
+
+#. STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent3
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent3"
+msgid "n/a"
+msgstr "n/a"
 
 #. STRINGS.SKIN_DESCRIPTIONS.pottedfern_cotl
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_cotl"
@@ -385741,6 +385951,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.razor_straight"
 msgid "Get ready for another close shave."
 msgstr "밀착 면도를 다시 한 번 준비하세요."
 
+#. STRINGS.SKIN_DESCRIPTIONS.record_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.record_advent"
+msgid "The holidays always roll back around in record time."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.record_creepyforest
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.record_creepyforest"
 msgid "Lost in the woods? We have a song for that!"
@@ -386136,6 +386351,16 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.saddle_basic_yotbalt"
 msgid "The best seat in the house for beefalo-related festivities."
 msgstr "비팔로 관련 축제를 열기에 최고로 좋은 자리입니다."
 
+#. STRINGS.SKIN_DESCRIPTIONS.saddle_race_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.saddle_race_advent"
+msgid "Dash away, dash away all!"
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.saddle_war_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.saddle_war_advent"
+msgid "Enforce your Winter's Feast itinerary with an iron fist."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.saltbox_kitchen
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.saltbox_kitchen"
 msgid "A sweet design for salty storage."
@@ -386178,7 +386403,7 @@ msgstr "복잡한 석조물을 마음껏 조각하세요."
 
 #. STRINGS.SKIN_DESCRIPTIONS.sculptingtable_swamp
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.sculptingtable_swamp"
-msgid "A stone sculting swampy spin-off."
+msgid "A stone sculpting swampy spin-off."
 msgstr "늪 테마의 석조 스핀오프."
 
 #. STRINGS.SKIN_DESCRIPTIONS.seafaring_prototyper_lighthouse
@@ -386510,6 +386735,11 @@ msgstr "예, 세프!"
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.spicepack_survivor"
 msgid "The preferred carryall of the vagabond chef."
 msgstr "방랑 요리사가 좋아하는 캐리올."
+
+#. STRINGS.SKIN_DESCRIPTIONS.stagehand_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.stagehand_advent"
+msgid "This \"table\" is the centerpiece of any Winter's Feast party."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.stagehand_carpet
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.stagehand_carpet"
@@ -386910,6 +387140,11 @@ msgstr "화형 당한 특정 여인들의 상징."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.tophat_wizard"
 msgid "Every self-respecting wizard requires a tall pointy hat."
 msgstr "자기를 존중하는 마법사라면 누구나 뾰족한 모자가 필요하다."
+
+#. STRINGS.SKIN_DESCRIPTIONS.torch_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.torch_advent"
+msgid "May your night be merry and bright."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.torch_barber
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.torch_barber"
@@ -387490,6 +387725,11 @@ msgstr "책장에 무엇이 있는지 보면 그 사람의 됨됨이를 알 수 
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.wall_wood_ornateitem"
 msgid "n/a"
 msgstr "n/a"
+
+#. STRINGS.SKIN_DESCRIPTIONS.walrushat_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.walrushat_advent"
+msgid "Wishing you a very berry holiday!"
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.walrushat_blue
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.walrushat_blue"
@@ -389526,6 +389766,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.winonabattery_low_spike"
 msgid "A brutish display of power."
 msgstr "야만적인 힘의 과시."
 
+#. STRINGS.SKIN_DESCRIPTIONS.winterhat_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.winterhat_advent"
+msgid "Don't worry, it's a faux fir."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.winterhat_bearger
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.winterhat_bearger"
 msgid "Hats off to a ferocious forest foe."
@@ -391061,6 +391306,11 @@ msgctxt "STRINGS.SKIN_NAMES.armor_voidcloth_spooky"
 msgid "Void Rags"
 msgstr "공허의 누더기"
 
+#. STRINGS.SKIN_NAMES.armor_wood_advent
+msgctxt "STRINGS.SKIN_NAMES.armor_wood_advent"
+msgid "Gift-Wrapped Wood Armor"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.armor_wood_fangedcollar
 msgctxt "STRINGS.SKIN_NAMES.armor_wood_fangedcollar"
 msgid "Jagged Wood Armor"
@@ -391130,6 +391380,11 @@ msgstr "꽃피는 도끼"
 msgctxt "STRINGS.SKIN_NAMES.axe_victorian"
 msgid "Fanciful Axe"
 msgstr "고급스러운 도끼"
+
+#. STRINGS.SKIN_NAMES.backpack_advent
+msgctxt "STRINGS.SKIN_NAMES.backpack_advent"
+msgid "Yule Lug"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.backpack_babybeef
 msgctxt "STRINGS.SKIN_NAMES.backpack_babybeef"
@@ -394631,6 +394886,11 @@ msgctxt "STRINGS.SKIN_NAMES.bookstation_house"
 msgid "Bookhouse"
 msgstr "책집"
 
+#. STRINGS.SKIN_NAMES.boomerang_advent
+msgctxt "STRINGS.SKIN_NAMES.boomerang_advent"
+msgid "Missiletoe"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.boomerang_bananarang
 msgctxt "STRINGS.SKIN_NAMES.boomerang_bananarang"
 msgid "Bananarang"
@@ -394645,6 +394905,11 @@ msgstr "절단의 초승달"
 msgctxt "STRINGS.SKIN_NAMES.boomerang_tiger"
 msgid "Tiger Boomerang"
 msgstr "호랑이 부메랑"
+
+#. STRINGS.SKIN_NAMES.brush_advent
+msgctxt "STRINGS.SKIN_NAMES.brush_advent"
+msgid "Festive Brush"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.bugnet_frog
 msgctxt "STRINGS.SKIN_NAMES.bugnet_frog"
@@ -394756,6 +395021,11 @@ msgctxt "STRINGS.SKIN_NAMES.bushhat_swamp"
 msgid "Mossberry Hat"
 msgstr "이끼베리 모자"
 
+#. STRINGS.SKIN_NAMES.campfire_advent
+msgctxt "STRINGS.SKIN_NAMES.campfire_advent"
+msgid "Candy Cane Campfire"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.campfire_cabin
 msgctxt "STRINGS.SKIN_NAMES.campfire_cabin"
 msgid "Survivalist Campfire"
@@ -394795,6 +395065,16 @@ msgstr "부패한 지팡이"
 msgctxt "STRINGS.SKIN_NAMES.cane_victorian"
 msgid "Goatshead Cane"
 msgstr "염소머리 지팡이"
+
+#. STRINGS.SKIN_NAMES.cartographydesk_advent
+msgctxt "STRINGS.SKIN_NAMES.cartographydesk_advent"
+msgid "Gift-Mapping Station"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.catcoonhat_advent
+msgctxt "STRINGS.SKIN_NAMES.catcoonhat_advent"
+msgid "Festive Fluff Cat Cap"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.catcoonhat_clown
 msgctxt "STRINGS.SKIN_NAMES.catcoonhat_clown"
@@ -395085,6 +395365,11 @@ msgstr "키트블룸 램프"
 msgctxt "STRINGS.SKIN_NAMES.decor_lamp_western"
 msgid "Parlor Lamp"
 msgstr "응접실 램프"
+
+#. STRINGS.SKIN_NAMES.decor_phonograph_advent
+msgctxt "STRINGS.SKIN_NAMES.decor_phonograph_advent"
+msgid "Gingerbread Gramophone"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.decor_phonograph_cawnival
 msgctxt "STRINGS.SKIN_NAMES.decor_phonograph_cawnival"
@@ -395830,6 +396115,11 @@ msgstr "모자 까딱 감정 표현"
 msgctxt "STRINGS.SKIN_NAMES.emote_yawn"
 msgid "Yawn Emote"
 msgstr "하품 표현"
+
+#. STRINGS.SKIN_NAMES.endtable_advent
+msgctxt "STRINGS.SKIN_NAMES.endtable_advent"
+msgid "Holiday Punch Table"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.endtable_carpet
 msgctxt "STRINGS.SKIN_NAMES.endtable_carpet"
@@ -397091,6 +397381,16 @@ msgctxt "STRINGS.SKIN_NAMES.fencegate_victorianbronze_item"
 msgid "Antique Bronze Gate"
 msgstr "앤티크 청동 문"
 
+#. STRINGS.SKIN_NAMES.firepit_advent
+msgctxt "STRINGS.SKIN_NAMES.firepit_advent"
+msgid "Festive Fireplace"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.firepit_baker
+msgctxt "STRINGS.SKIN_NAMES.firepit_baker"
+msgid "Homestyle Hearth"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.firepit_chess
 msgctxt "STRINGS.SKIN_NAMES.firepit_chess"
 msgid "Pawnfire"
@@ -397371,6 +397671,11 @@ msgctxt "STRINGS.SKIN_NAMES.goggleshat_fedora"
 msgid "Gumshoe Goggles"
 msgstr "탐정 고글"
 
+#. STRINGS.SKIN_NAMES.golden_farmhoe_advent
+msgctxt "STRINGS.SKIN_NAMES.golden_farmhoe_advent"
+msgid "Pepperminted Garden Hoe"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.golden_farmhoe_garden
 msgctxt "STRINGS.SKIN_NAMES.golden_farmhoe_garden"
 msgid "Beespoke Garden Hoe"
@@ -397380,6 +397685,11 @@ msgstr "벌 정원용 괭이"
 msgctxt "STRINGS.SKIN_NAMES.golden_farmhoe_invisible"
 msgid "Pantomimed Splendid Garden Hoe"
 msgstr "무언의 화려한 정원 괭이"
+
+#. STRINGS.SKIN_NAMES.goldenaxe_advent
+msgctxt "STRINGS.SKIN_NAMES.goldenaxe_advent"
+msgid "Pepperminted Axe"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.goldenaxe_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenaxe_invisible"
@@ -397391,6 +397701,11 @@ msgctxt "STRINGS.SKIN_NAMES.goldenaxe_northern"
 msgid "Ornate Nordic Axe"
 msgstr "화려한 북유럽풍 도끼"
 
+#. STRINGS.SKIN_NAMES.goldenpickaxe_advent
+msgctxt "STRINGS.SKIN_NAMES.goldenpickaxe_advent"
+msgid "Pepperminted Pickaxe"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.goldenpickaxe_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenpickaxe_invisible"
 msgid "Pantomimed Opulent Pickaxe"
@@ -397401,10 +397716,20 @@ msgctxt "STRINGS.SKIN_NAMES.goldenpickaxe_northern"
 msgid "Ornate Nordic Pickaxe"
 msgstr "화려한 북유럽풍 곡괭이"
 
+#. STRINGS.SKIN_NAMES.goldenpitchfork_advent
+msgctxt "STRINGS.SKIN_NAMES.goldenpitchfork_advent"
+msgid "Pepperminted Pitchfork"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.goldenpitchfork_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenpitchfork_invisible"
 msgid "Pantomimed Snazzy Pitchfork"
 msgstr "무언의 금 갈퀴"
+
+#. STRINGS.SKIN_NAMES.goldenshovel_advent
+msgctxt "STRINGS.SKIN_NAMES.goldenshovel_advent"
+msgid "Pepperminted Shovel"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.goldenshovel_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenshovel_invisible"
@@ -398750,6 +399075,11 @@ msgstr "베타 브루트 어항"
 msgctxt "STRINGS.SKIN_NAMES.hutch_swamp"
 msgid "Hollow Gaze Hutch"
 msgstr "공허한 시선 허치"
+
+#. STRINGS.SKIN_NAMES.icebox_advent
+msgctxt "STRINGS.SKIN_NAMES.icebox_advent"
+msgid "Frosted Ice Box"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.icebox_coffin
 msgctxt "STRINGS.SKIN_NAMES.icebox_coffin"
@@ -401010,6 +401340,21 @@ msgstr "프릴모자 머리등"
 msgctxt "STRINGS.SKIN_NAMES.minerhat_western"
 msgid "Ol' Miner Headlamp"
 msgstr "낡은 광부 머리등"
+
+#. STRINGS.SKIN_NAMES.minisign_advent
+msgctxt "STRINGS.SKIN_NAMES.minisign_advent"
+msgid "Festive Mini Sign"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.minisign_advent_drawn
+msgctxt "STRINGS.SKIN_NAMES.minisign_advent_drawn"
+msgid "Festive Mini Sign"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.minisign_advent_item
+msgctxt "STRINGS.SKIN_NAMES.minisign_advent_item"
+msgid "Festive Mini Sign"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.minisign_cawnival
 msgctxt "STRINGS.SKIN_NAMES.minisign_cawnival"
@@ -404156,6 +404501,11 @@ msgctxt "STRINGS.SKIN_NAMES.piggyback_shadow"
 msgid "Sanguine Pack"
 msgstr "핏빛 배낭"
 
+#. STRINGS.SKIN_NAMES.pighouse_advent
+msgctxt "STRINGS.SKIN_NAMES.pighouse_advent"
+msgid "Giant Gingerbread Pig House"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.pighouse_cabin
 msgctxt "STRINGS.SKIN_NAMES.pighouse_cabin"
 msgid "Thatched Cottage"
@@ -405035,6 +405385,21 @@ msgstr "석재 양념통"
 msgctxt "STRINGS.SKIN_NAMES.portable_spicer_survivor_item"
 msgid "Stoneware Seasoning Station"
 msgstr "석재 양념통"
+
+#. STRINGS.SKIN_NAMES.pottedfern_advent
+msgctxt "STRINGS.SKIN_NAMES.pottedfern_advent"
+msgid "Potted Mini Tree"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.pottedfern_advent2
+msgctxt "STRINGS.SKIN_NAMES.pottedfern_advent2"
+msgid "Potted Mini Tree"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.pottedfern_advent3
+msgctxt "STRINGS.SKIN_NAMES.pottedfern_advent3"
+msgid "Potted Mini Tree"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.pottedfern_cotl
 msgctxt "STRINGS.SKIN_NAMES.pottedfern_cotl"
@@ -406466,6 +406831,11 @@ msgctxt "STRINGS.SKIN_NAMES.razor_straight"
 msgid "Straight Razor"
 msgstr "스트레이트 면도기"
 
+#. STRINGS.SKIN_NAMES.record_advent
+msgctxt "STRINGS.SKIN_NAMES.record_advent"
+msgid "Winter's Feast"
+msgstr "겨울 축제"
+
 #. STRINGS.SKIN_NAMES.record_creepyforest
 msgctxt "STRINGS.SKIN_NAMES.record_creepyforest"
 msgid "Creepy Forest"
@@ -406861,6 +407231,16 @@ msgctxt "STRINGS.SKIN_NAMES.saddle_basic_yotbalt"
 msgid "Festive Saddle"
 msgstr "축제 안장"
 
+#. STRINGS.SKIN_NAMES.saddle_race_advent
+msgctxt "STRINGS.SKIN_NAMES.saddle_race_advent"
+msgid "Dasher Saddle"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.saddle_war_advent
+msgctxt "STRINGS.SKIN_NAMES.saddle_war_advent"
+msgid "Holiday Throne Saddle"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.saltbox_kitchen
 msgctxt "STRINGS.SKIN_NAMES.saltbox_kitchen"
 msgid "Charming Salt Tin"
@@ -407235,6 +407615,11 @@ msgstr "고급 요리사 파우치"
 msgctxt "STRINGS.SKIN_NAMES.spicepack_survivor"
 msgid "Kitchen Scraps Sack"
 msgstr "주방 찌꺼기 자루"
+
+#. STRINGS.SKIN_NAMES.stagehand_advent
+msgctxt "STRINGS.SKIN_NAMES.stagehand_advent"
+msgid "Holiday Punch Stagehand"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.stagehand_carpet
 msgctxt "STRINGS.SKIN_NAMES.stagehand_carpet"
@@ -407635,6 +408020,11 @@ msgstr "불 붙은 마녀의 모자"
 msgctxt "STRINGS.SKIN_NAMES.tophat_wizard"
 msgid "Dark Wizard's Hat"
 msgstr "어둠의 마법사 모자"
+
+#. STRINGS.SKIN_NAMES.torch_advent
+msgctxt "STRINGS.SKIN_NAMES.torch_advent"
+msgid "Candy Cane Torch"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.torch_barber
 msgctxt "STRINGS.SKIN_NAMES.torch_barber"
@@ -408215,6 +408605,11 @@ msgstr "호두나무 서가"
 msgctxt "STRINGS.SKIN_NAMES.wall_wood_ornateitem"
 msgid "Walnut Bookstack"
 msgstr "호두나무 서가"
+
+#. STRINGS.SKIN_NAMES.walrushat_advent
+msgctxt "STRINGS.SKIN_NAMES.walrushat_advent"
+msgid "Holly Berry Tammie"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.walrushat_blue
 msgctxt "STRINGS.SKIN_NAMES.walrushat_blue"
@@ -410250,6 +410645,11 @@ msgstr "뾰족한 발전기"
 msgctxt "STRINGS.SKIN_NAMES.winonabattery_low_spike"
 msgid "Jagged Generator"
 msgstr "뾰족한 발전기"
+
+#. STRINGS.SKIN_NAMES.winterhat_advent
+msgctxt "STRINGS.SKIN_NAMES.winterhat_advent"
+msgid "Festive Fir Hat"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.winterhat_bearger
 msgctxt "STRINGS.SKIN_NAMES.winterhat_bearger"
@@ -413491,6 +413891,11 @@ msgctxt "STRINGS.SKIN_TAG_CATEGORIES.CLOTHINGTYPE.CLOTHING_LEGS"
 msgid "Legs"
 msgstr "다리"
 
+#. STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENT
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENT"
+msgid "Advent Collection"
+msgstr ""
+
 #. STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENTURE
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENTURE"
 msgid "Adventurer's Collection"
@@ -414171,6 +414576,11 @@ msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.BOOMERANG"
 msgid "Boomerang"
 msgstr "부메랑"
 
+#. STRINGS.SKIN_TAG_CATEGORIES.ITEM.BRUSH
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.BRUSH"
+msgid "Brush"
+msgstr ""
+
 #. STRINGS.SKIN_TAG_CATEGORIES.ITEM.BUGNET
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.BUGNET"
 msgid "Bug Net"
@@ -414200,6 +414610,11 @@ msgstr "모닥불"
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.CANE"
 msgid "Cane"
 msgstr "지팡이"
+
+#. STRINGS.SKIN_TAG_CATEGORIES.ITEM.CARTOGRAPHYDESK
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.CARTOGRAPHYDESK"
+msgid "Cartographer's Desk"
+msgstr "지도 제작자의 책상"
 
 #. STRINGS.SKIN_TAG_CATEGORIES.ITEM.CATCOONHAT
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.CATCOONHAT"
@@ -414800,6 +415215,16 @@ msgstr "툴레사이트 몽둥이"
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_BASIC"
 msgid "Saddle"
 msgstr "안장"
+
+#. STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_RACE
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_RACE"
+msgid "Glossamer Saddle"
+msgstr "날개 달린 안장"
+
+#. STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_WAR
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_WAR"
+msgid "War Saddle"
+msgstr "전투 안장"
 
 #. STRINGS.SKIN_TAG_CATEGORIES.ITEM.SALTBOX
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.SALTBOX"
@@ -424916,6 +425341,11 @@ msgctxt "STRINGS.UI.CONTROLSSCREEN.CONTROL_SELECT"
 msgid " -- Select new input -- "
 msgstr " -- 새 입력 선택 -- "
 
+#. STRINGS.UI.CONTROLSSCREEN.CONTROL_SELECT_NEEDS_MOUSE
+msgctxt "STRINGS.UI.CONTROLSSCREEN.CONTROL_SELECT_NEEDS_MOUSE"
+msgid "Please use mouse mode to bind."
+msgstr ""
+
 #. STRINGS.UI.CONTROLSSCREEN.DEFAULT_CONTROL_TEXT
 msgctxt "STRINGS.UI.CONTROLSSCREEN.DEFAULT_CONTROL_TEXT"
 msgid "Default: %s"
@@ -425833,13 +426263,13 @@ msgstr "DualSense™ 무선 컨트롤러"
 
 #. STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.13
 msgctxt "STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.13"
-msgid "Joy-Con™ (L)"
-msgstr "Joy-Con™ (L)"
+msgid "Joy-Con (L)"
+msgstr "Joy-Con (L)"
 
 #. STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.14
 msgctxt "STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.14"
-msgid "Joy-Con™ (R)"
-msgstr "Joy-Con™ (R)"
+msgid "Joy-Con (R)"
+msgstr "Joy-Con (R)"
 
 #. STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.2
 msgctxt "STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.2"
@@ -430721,6 +431151,26 @@ msgctxt "STRINGS.UI.EULADIALOG.DECLINE_CONFIRMATION_TITLE"
 msgid "Decline the EULA?"
 msgstr "최종 사용자 라이선스 계약을 거부하시겠습니까?"
 
+#. STRINGS.UI.EULADIALOG.PLAYER_2_NOT_NOW
+msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_NOT_NOW"
+msgid "Not Now"
+msgstr "나중에"
+
+#. STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_BODY
+msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_BODY"
+msgid "Player 2 must accept the End User License Agreement to play online."
+msgstr ""
+
+#. STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_TITLE
+msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_TITLE"
+msgid "Agreement Required"
+msgstr ""
+
+#. STRINGS.UI.EULADIALOG.PLAYER_2_REVIEW
+msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_REVIEW"
+msgid "Review"
+msgstr ""
+
 #. STRINGS.UI.EULADIALOG.TITLE
 msgctxt "STRINGS.UI.EULADIALOG.TITLE"
 msgid "End User License Agreement"
@@ -433001,6 +433451,116 @@ msgctxt "STRINGS.UI.MAINSCREEN.FRESHBUILD"
 msgid "Fresh Build!"
 msgstr "새로운 빌드!"
 
+#. STRINGS.UI.MAINSCREEN.GAMESHARE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE"
+msgid "Start GameShare"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_BODY"
+msgid "This feature is unavailable while GameShare is active."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_TITLE"
+msgid "GameShare Active"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_LOCAL_PLAY_LIMITED_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOCAL_PLAY_LIMITED_TITLE"
+msgid "Local Play Limited"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_LOGIN_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOGIN_BODY"
+msgid "Logging in will end your GameShare session. Do you want to continue?"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_BODY"
+msgid "Logging out will end your GameShare session. Do you want to continue?"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_TITLE"
+msgid "GameShare Active"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_GAMECHAT
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_GAMECHAT"
+msgid "GameChat"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_NEARBY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_NEARBY"
+msgid "Nearby"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_BODY"
+msgid "How would you like to start GameShare?"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_TITLE"
+msgid "Start GameShare"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_OFFLINE_ONLY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_OFFLINE_ONLY"
+msgid "GameShare is limited to Offline Play only."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_ONLINE_UNAVAILABLE_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_ONLINE_UNAVAILABLE_TITLE"
+msgid "Online Play Unavailable"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_STOP
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_STOP"
+msgid "Stop GameShare"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_BODY"
+msgid "The game browser is unavailable while GameShare is active. Please use \"Host Game\" to start a game (or end GameShare to browse games)."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_TITLE"
+msgid "Game Browser Disabled"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_DIRECT_JOIN_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_DIRECT_JOIN_BODY"
+msgid "You cannot join this game while GameShare is active."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_INVITE_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_INVITE_BODY"
+msgid "You cannot join an invited game while GameShare is active."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_SPLITSCREEN_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_SPLITSCREEN_BODY"
+msgid "GameShare cannot be started while a second player is present.\n\nPlease remove the second player and try again."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_TITLE"
+msgid "GameShare Unavailable"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_UGC_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_UGC_BODY"
+msgid "GameShare is disabled due to parental control settings for your account."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_WARNING_LOCAL_LAN
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_WARNING_LOCAL_LAN"
+msgid "This server will be limited to you and your GameShare guest. Players will not be able to receive or use Collection Items in this world."
+msgstr ""
+
 #. STRINGS.UI.MAINSCREEN.GAMEWIZARD
 msgctxt "STRINGS.UI.MAINSCREEN.GAMEWIZARD"
 msgid "Game Wizard"
@@ -433616,6 +434176,11 @@ msgctxt "STRINGS.UI.MAINSCREEN.SURE"
 msgid "Are you sure?"
 msgstr "정말 이대로 진행하시겠습니까?"
 
+#. STRINGS.UI.MAINSCREEN.SWITCH2_UPGRADE
+msgctxt "STRINGS.UI.MAINSCREEN.SWITCH2_UPGRADE"
+msgid "Nintendo Switch 2 Edition"
+msgstr ""
+
 #. STRINGS.UI.MAINSCREEN.TESTING
 msgctxt "STRINGS.UI.MAINSCREEN.TESTING"
 msgid "This is the testing branch!"
@@ -433661,6 +434226,11 @@ msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_FESTIVALEVENT.QUAGMIRE"
 msgid "Prepare offerings for the Altar of Gnaw in this limited-time event!"
 msgstr "기간 한정 이벤트에서 물뜯이의 제단에 바칠 제물을 준비하세요!"
 
+#. STRINGS.UI.MAINSCREEN.TOOLTIP_GAMESHARE
+msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_GAMESHARE"
+msgid "Invite a guest to play together via GameShare"
+msgstr ""
+
 #. STRINGS.UI.MAINSCREEN.TOOLTIP_HOST
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_HOST"
 msgid "Start your own server"
@@ -433700,6 +434270,11 @@ msgstr "빨리 참가하여 게임을 시작함"
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_QUIT"
 msgid "Scram!"
 msgstr "그만!"
+
+#. STRINGS.UI.MAINSCREEN.TOOLTIP_SWITCH2_UPGRADE
+msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_SWITCH2_UPGRADE"
+msgid "The Nintendo Switch 2 Edition upgrade pack is available in Nintendo eShop"
+msgstr ""
 
 #. STRINGS.UI.MAINSCREEN.TOOLTIP_WIZARD
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_WIZARD"
@@ -435736,6 +436311,11 @@ msgctxt "STRINGS.UI.OPTIONS.ADVANCED"
 msgid "Advanced"
 msgstr "고급"
 
+#. STRINGS.UI.OPTIONS.ALTER_BINDINGS
+msgctxt "STRINGS.UI.OPTIONS.ALTER_BINDINGS"
+msgid "Customize"
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.AMBIENT
 msgctxt "STRINGS.UI.OPTIONS.AMBIENT"
 msgid "Ambient Volume:"
@@ -436051,6 +436631,46 @@ msgctxt "STRINGS.UI.OPTIONS.FX"
 msgid "Sound FX Volume:"
 msgstr "음향 효과 볼륨:"
 
+#. STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_BODY
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_BODY"
+msgid "Applying this change will end your GameShare session. Do you want to continue?"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_TITLE
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_TITLE"
+msgid "GameShare Active"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA"
+msgid "Delete GameShare Data"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_BODY
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_BODY"
+msgid "All GameShare guests share one set of saved progress on this console. Deleting it clears that progress so the next guest starts fresh."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_CONFIRM
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_CONFIRM"
+msgid "Delete"
+msgstr "삭제"
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_DONE_BODY
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_DONE_BODY"
+msgid "GameShare data has been deleted."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_FAILED_BODY
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_FAILED_BODY"
+msgid "GameShare data could not be deleted. Please try again."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_TITLE
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_TITLE"
+msgid "Delete GameShare Data"
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.GRAPHICS
 msgctxt "STRINGS.UI.OPTIONS.GRAPHICS"
 msgid "Graphics"
@@ -436161,6 +436781,16 @@ msgctxt "STRINGS.UI.OPTIONS.LANG_TITLE"
 msgid "Language Options"
 msgstr "언어 옵션"
 
+#. STRINGS.UI.OPTIONS.LAYOUT_VIEW_GAMEPAD
+msgctxt "STRINGS.UI.OPTIONS.LAYOUT_VIEW_GAMEPAD"
+msgid "Controller Controls"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.LAYOUT_VIEW_MOUSE
+msgctxt "STRINGS.UI.OPTIONS.LAYOUT_VIEW_MOUSE"
+msgid "Mouse Controls"
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.LOADING_TIPS
 msgctxt "STRINGS.UI.OPTIONS.LOADING_TIPS"
 msgid "Loading Tips"
@@ -436215,6 +436845,91 @@ msgstr "Steam 창작마당 컬렉션"
 msgctxt "STRINGS.UI.OPTIONS.MORE"
 msgid "More"
 msgstr "더 보기"
+
+#. STRINGS.UI.OPTIONS.MOUSE_AUTO_SWAP_BUTTONS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_AUTO_SWAP_BUTTONS"
+msgid "Auto Swap Mouse Buttons:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_CAMERA_STICK
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CAMERA_STICK"
+msgid "Rotate Camera / Zoom"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_CONTROLS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS"
+msgid "Mouse Controls:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_CONTROLS_ALWAYS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS_ALWAYS"
+msgid "Always"
+msgstr "항상"
+
+#. STRINGS.UI.OPTIONS.MOUSE_CONTROLS_AUTO
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS_AUTO"
+msgid "Auto"
+msgstr "자동"
+
+#. STRINGS.UI.OPTIONS.MOUSE_CONTROLS_NEVER
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS_NEVER"
+msgid "Never"
+msgstr "안 함"
+
+#. STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_DISABLED
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_DISABLED"
+msgid "To enable customization set the Mouse Controls setting to Auto or Always in the Controller section."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_TITLE
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_TITLE"
+msgid "Joy-Con 2 Mouse Customization"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_PREVIEW_TITLE
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_PREVIEW_TITLE"
+msgid "Joy-Con 2 Mouse Preview"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_PRIMARY_CLICK
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_PRIMARY_CLICK"
+msgid "Primary Click"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SECONDARY_CLICK
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SECONDARY_CLICK"
+msgid "Secondary Click"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SHOULDER_PAIRED
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SHOULDER_PAIRED"
+msgid "This action's button swaps controller based on which Joy-Con 2 is being used as the mouse."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS"
+msgid "Stick Roles:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS_SWAPPED
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS_SWAPPED"
+msgid "Swapped"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY"
+msgid "Mouse/Controller Delay:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_MS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_MS"
+msgid "%d ms"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_NONE
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_NONE"
+msgid "None"
+msgstr "없음"
 
 #. STRINGS.UI.OPTIONS.MOVEMENTPREDICTION
 msgctxt "STRINGS.UI.OPTIONS.MOVEMENTPREDICTION"
@@ -436291,6 +437006,26 @@ msgctxt "STRINGS.UI.OPTIONS.POIDISPLAY"
 msgid "Point of Interest Icons:"
 msgstr "관심 지점 아이콘:"
 
+#. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_CONSOLE
+msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_CONSOLE"
+msgid "Prefer In-Game Keyboard:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_EVERYWHERE
+msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_EVERYWHERE"
+msgid "Everywhere"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_NEVER
+msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_NEVER"
+msgid "Never"
+msgstr "안 함"
+
+#. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_SPLITSCREEN
+msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_SPLITSCREEN"
+msgid "SplitScreen"
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.PROMOTIONS
 msgctxt "STRINGS.UI.OPTIONS.PROMOTIONS"
 msgid "Promotions:"
@@ -436310,6 +437045,21 @@ msgstr "코드 사용하기"
 msgctxt "STRINGS.UI.OPTIONS.REFRESHRATE"
 msgid "Refresh Rate:"
 msgstr "새로 고침 빈도:"
+
+#. STRINGS.UI.OPTIONS.RENDERQUALITY
+msgctxt "STRINGS.UI.OPTIONS.RENDERQUALITY"
+msgid "Render Quality:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.RENDERQUALITY_PERFORMANCE
+msgctxt "STRINGS.UI.OPTIONS.RENDERQUALITY_PERFORMANCE"
+msgid "Performance"
+msgstr "성능"
+
+#. STRINGS.UI.OPTIONS.RENDERQUALITY_QUALITY
+msgctxt "STRINGS.UI.OPTIONS.RENDERQUALITY_QUALITY"
+msgid "Quality"
+msgstr ""
 
 #. STRINGS.UI.OPTIONS.RESET_LAYOUT
 msgctxt "STRINGS.UI.OPTIONS.RESET_LAYOUT"
@@ -436531,6 +437281,16 @@ msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.10"
 msgid "Move the camera farther from your character."
 msgstr "카메라를 캐릭터로부터 더 멀리 이동합니다."
 
+#. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.100
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.100"
+msgid "While placing a structure, hold to turn grid snapping on if it is off, or off if it is on."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.101
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.101"
+msgid "While placing a structure, cycle how finely placement snaps to the grid."
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.11
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.11"
 msgid "Rotate the camera to the left."
@@ -436551,10 +437311,20 @@ msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.14"
 msgid "Open and Close the minimap"
 msgstr "미니맵을 열거나 닫습니다."
 
+#. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.2
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.2"
+msgid "Attack whatever you are pointing at."
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.3
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.3"
 msgid "Inspect the current target."
 msgstr "현재 대상을 조사합니다."
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.39
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.39"
+msgid "Hold, then attack or click to force an attack, including on targets you wouldn't normally attack."
+msgstr ""
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.45
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.45"
@@ -436806,6 +437576,26 @@ msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MORE"
 msgid "View additional options"
 msgstr "추가 옵션 보기"
 
+#. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_AUTO_SWAP_BUTTONS
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_AUTO_SWAP_BUTTONS"
+msgid "Move your buttons to the matching ones on the other Joy-Con 2 when you hold the Joy-Con 2 (L) as your mouse."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_CONTROLS
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_CONTROLS"
+msgid "When a Joy-Con 2 acts as a mouse. Auto follows the Joy-Con 2 on and off the surface, Always keeps mouse controls on while a Joy-Con 2 mouse is connected, and Never keeps the Joy-Con 2 controllers in regular controller mode."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWAP_STICKS
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWAP_STICKS"
+msgid "Swap which Joy-Con 2 stick walks your character and which controls the camera."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWITCH_DELAY
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWITCH_DELAY"
+msgid "How long a Joy-Con 2 may be lifted off the surface before Auto switches back from mouse controls to the controller. A longer delay lets you pick the mouse up and reposition it without the controls changing. Only used by the Auto setting."
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.TOOLTIPS.MOVEMENTPREDICTION
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOVEMENTPREDICTION"
 msgid "Allows the game to predict your movements to compensate for any possible lag."
@@ -436831,6 +437621,16 @@ msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.POIDISPLAY"
 msgid "Hide all the Point of Interest Icons."
 msgstr "관심 지점 아이콘을 전부 숨긴다."
 
+#. STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE"
+msgid "Choose when to use the In-Game Keyboard."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE_OUNCE
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE_OUNCE"
+msgid "Choose when to use the In-Game Keyboard. During GameShare, the host may not use the In-Game Keyboard and the guest may use the In-Game Keyboard, regardless of this setting."
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.TOOLTIPS.PROMOTIONS
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.PROMOTIONS"
 msgid "Display store promotions in the main menus."
@@ -436840,6 +437640,11 @@ msgstr "메인 메뉴에 상점 프로모션을 표시합니다."
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.REFRESHRATE"
 msgid "Customize how many times per second the game screen refreshes. (Fullscreen only)"
 msgstr "초당 게임 화면 새로 고침 횟수를 사용자 지정하세요. (전체화면만)"
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.RENDERQUALITY
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.RENDERQUALITY"
+msgid "Performance lowers the world's render resolution when the GPU is under load to keep the framerate smooth (the interface stays sharp); Quality always renders at full resolution."
+msgstr ""
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.RESOLUTION
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.RESOLUTION"
@@ -437966,6 +438771,11 @@ msgctxt "STRINGS.UI.PREMIUM_ONLINE.CANCEL"
 msgid "Cancel"
 msgstr "취소"
 
+#. STRINGS.UI.PREMIUM_ONLINE.INVITE_REQUIRED_BODY
+msgctxt "STRINGS.UI.PREMIUM_ONLINE.INVITE_REQUIRED_BODY"
+msgid "Joining a friend's game requires an active\n%s membership."
+msgstr ""
+
 #. STRINGS.UI.PREMIUM_ONLINE.MEMBERSHIP_REQUIRED_BODY
 msgctxt "STRINGS.UI.PREMIUM_ONLINE.MEMBERSHIP_REQUIRED_BODY"
 msgid "Online play requires an active\n%s membership.\n\nIf you do not wish to play Online, please choose an offline mode from the Connection setting."
@@ -438023,7 +438833,7 @@ msgstr "함께 게임 하기"
 
 #. STRINGS.UI.PRESENCE.SESSION_NOT_FOUND_BODY
 msgctxt "STRINGS.UI.PRESENCE.SESSION_NOT_FOUND_BODY"
-msgid "The session you are trying to join is no longer available"
+msgid "The session you are trying to join is no longer available."
 msgstr "참가하려는 세션을 더 이상 이용할 수 없습니다."
 
 #. STRINGS.UI.PRESENCE.SESSION_NOT_FOUND_TITLE
@@ -438320,6 +439130,16 @@ msgstr "날짜와 시간이 잘못된 것 같습니다. 혹시 다른 게임으�
 msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.SHOP_EPOCH_WRONG_TITLE"
 msgid "Incorrect System Time"
 msgstr "잘못된 시스템 시간"
+
+#. STRINGS.UI.PURCHASEPACKSCREEN.STORE_EMPTY
+msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.STORE_EMPTY"
+msgid "There are no chests available in the store right now."
+msgstr ""
+
+#. STRINGS.UI.PURCHASEPACKSCREEN.STORE_UNAVAILABLE
+msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.STORE_UNAVAILABLE"
+msgid "The store is currently unavailable. Please try again later."
+msgstr ""
 
 #. STRINGS.UI.PURCHASEPACKSCREEN.TITLE
 msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.TITLE"
@@ -440296,6 +441116,16 @@ msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL"
 msgid "Local Only"
 msgstr "로컬 전용"
 
+#. STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_LAN
+msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_LAN"
+msgid "LAN"
+msgstr "LAN"
+
+#. STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_WIRELESS
+msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_WIRELESS"
+msgid "Local Wireless"
+msgstr ""
+
 #. STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.PUBLIC
 msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.PUBLIC"
 msgid "Public"
@@ -440844,6 +441674,11 @@ msgstr "늦은 "
 #. STRINGS.UI.SERVERLISTINGSCREEN.LATE_SEASON_2
 msgctxt "STRINGS.UI.SERVERLISTINGSCREEN.LATE_SEASON_2"
 msgid ""
+msgstr ""
+
+#. STRINGS.UI.SERVERLISTINGSCREEN.LOCAL_WIRELESS
+msgctxt "STRINGS.UI.SERVERLISTINGSCREEN.LOCAL_WIRELESS"
+msgid "Local Wireless"
 msgstr ""
 
 #. STRINGS.UI.SERVERLISTINGSCREEN.LOGOUT
@@ -441776,6 +442611,46 @@ msgctxt "STRINGS.UI.SNOWMAN_DECORATING_POPUP.SET"
 msgid "Done!"
 msgstr "됐다!"
 
+#. STRINGS.UI.SOFTWARE_KEYBOARD.BACKSPACE
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.BACKSPACE"
+msgid "Backspace"
+msgstr "백스페이스"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.CANCEL
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.CANCEL"
+msgid "Cancel"
+msgstr "취소"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.LEFT
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.LEFT"
+msgid "Left"
+msgstr "왼쪽"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.OK
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.OK"
+msgid "OK"
+msgstr "확인"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.RIGHT
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.RIGHT"
+msgid "Right"
+msgstr "오른쪽"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.SELECT
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.SELECT"
+msgid "Select"
+msgstr "선택"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.SHIFT
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.SHIFT"
+msgid "Shift"
+msgstr "시프트"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.SPACE
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.SPACE"
+msgid "Space"
+msgstr "스페이스"
+
 #. STRINGS.UI.SPECIAL_EVENT_NAMES.CROW_CARNIVAL
 msgctxt "STRINGS.UI.SPECIAL_EVENT_NAMES.CROW_CARNIVAL"
 msgid "Midsummer Cawnival"
@@ -441851,6 +442726,16 @@ msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_CONTROLLER_DISCONNECTED"
 msgid "CONTROLLER 2 DISCONNECTED"
 msgstr "컨트롤러 2 연결 끊어짐"
 
+#. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_POSTFIX
+msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_POSTFIX"
+msgid "TO SIGN THE AGREEMENT"
+msgstr ""
+
+#. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_PREFIX
+msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_PREFIX"
+msgid "PRESS"
+msgstr "누르세요:"
+
 #. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_PRESS_START_POSTFIX
 msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_PRESS_START_POSTFIX"
 msgid "TO JOIN"
@@ -441858,6 +442743,16 @@ msgstr "참가"
 
 #. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_PRESS_START_PREFIX
 msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_PRESS_START_PREFIX"
+msgid "PRESS"
+msgstr "누르세요:"
+
+#. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_POSTFIX
+msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_POSTFIX"
+msgid "TO SIGN IN"
+msgstr ""
+
+#. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_PREFIX
+msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_PREFIX"
 msgid "PRESS"
 msgstr "누르세요:"
 

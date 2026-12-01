@@ -18546,6 +18546,11 @@ msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD"
 msgid "Drat, I just got that song out of my head!"
 msgstr "Mist, den Ohrwurm bin ich gerade erst losgeworden!"
 
+#. STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_ADVENT"
+msgid "It's like drinking hot cocoa by the fire, in song form."
+msgstr ""
+
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_BALATRO"
 msgid "Irresistible! It's like it touches my mind!"
@@ -37961,6 +37966,11 @@ msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD"
 msgid "I could listen to this forever!"
 msgstr "Das könnte ich ewig anhören!"
 
+#. STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_ADVENT"
+msgid "Now it really feels like Winter's Feast!"
+msgstr ""
+
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_BALATRO"
 msgid "That's right, Woby! It's a real doozy!"
@@ -57201,6 +57211,11 @@ msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD"
 msgid "Is this that newfangled ragtime music the youth are raving about?"
 msgstr "Ist das diese neumodische Ragtime-Musik wovon die Jugend immer schwärmt?"
 
+#. STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_ADVENT"
+msgid "Is it Winter's Feast again, already?"
+msgstr ""
+
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_BALATRO"
 msgid "I've heard it before and I'll hear it again."
@@ -75525,6 +75540,11 @@ msgstr "Hätte ich doch nur eine!"
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD"
 msgid "Now where have I heard that before?"
 msgstr "Wo habe ich das denn schon mal gehört?"
+
+#. STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_ADVENT"
+msgid "Oh Maman... I'm sorry I can't spend the holiday with you."
+msgstr ""
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_BALATRO"
@@ -94575,6 +94595,11 @@ msgstr "Zwar eine kleine Klinge, aber trotzdem eine Klinge."
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD"
 msgid "T'would be a kindness to keep it from reaching the ears of my ally."
 msgstr "Es wäre große Freundlichkeit, dies von den Ohren meiner Verbündeten fernzuhalten."
+
+#. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_ADVENT"
+msgid "One cannot celebrate without rousing music!"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_BALATRO"
@@ -113701,6 +113726,11 @@ msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD"
 msgid "Destroy it!"
 msgstr "Zerstöre es!"
 
+#. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_ADVENT"
+msgid "Bah. Sentimental nonsense."
+msgstr ""
+
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_BALATRO"
 msgid "The jovial sound invades my mind. Keep it off."
@@ -132755,6 +132785,11 @@ msgstr "Ich habe mal gesehen, wie mein Papa so einen benutzt hat."
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD"
 msgid "It's a real earworm!"
 msgstr "Das ist ein echter Ohrwurm!"
+
+#. STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_ADVENT"
+msgid "Winter's Feast is finally here!"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_BALATRO"
@@ -151840,6 +151875,11 @@ msgstr "Der dient nur zum Rasieren."
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD"
 msgid "I wondered if I'd ever hear that song again."
 msgstr "Ich habe mich schon gefragt, ob ich das Lied je wieder höre."
+
+#. STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_ADVENT"
+msgid "My heart... feels so warm... perhaps I'm ill?"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_BALATRO"
@@ -170931,6 +170971,11 @@ msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD"
 msgid "I could see it getting a tad repetitive."
 msgstr "Das könnte ein wenig repetitiv werden."
 
+#. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_ADVENT"
+msgid "An appropriately seasonal choice."
+msgstr ""
+
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_BALATRO"
 msgid "The music was better back in my day... but let's hear it again."
@@ -189980,6 +190025,11 @@ msgstr "Wofür ist das überhaupt?"
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD"
 msgid "Hey Max, it's your favorite!"
 msgstr "Hey, Max, das ist dein Lieblingslied!"
+
+#. STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_ADVENT"
+msgid "The holidays aren't so bad around here."
+msgstr ""
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_BALATRO"
@@ -209116,6 +209166,11 @@ msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD"
 msgid "Just plain unsettlin'."
 msgstr "Einfach nur beunruhigend."
 
+#. STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_ADVENT"
+msgid "Happy Winter's Feast, Charlie..."
+msgstr ""
+
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_BALATRO"
 msgid "That's just plain fun!"
@@ -228206,6 +228261,11 @@ msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD"
 msgid "This give Wolfgang bad feelings."
 msgstr "Das gibt Wolfgang schlechtes Gefühl."
 
+#. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_ADVENT"
+msgid "Is giving Wolfgang the happy feelings."
+msgstr ""
+
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_BALATRO"
 msgid "Song make Wolfgang shoulders bounce."
@@ -247235,6 +247295,11 @@ msgstr "Ein wahrer Holzfäller rasiert sich nie."
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD"
 msgid "Classic."
 msgstr "Klassisch."
+
+#. STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_ADVENT"
+msgid "Makes me wanna find a big pine to chop down!"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_BALATRO"
@@ -266310,6 +266375,11 @@ msgstr "Scharf."
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD"
 msgid "Forever song"
 msgstr "Immerlied"
+
+#. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_ADVENT"
+msgid "Happy time!"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_BALATRO"
@@ -285516,6 +285586,11 @@ msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD"
 msgid "Encore!"
 msgstr "Zugabe!"
 
+#. STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_ADVENT"
+msgid "It fills my ears with holiday cheer!"
+msgstr ""
+
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_BALATRO"
 msgid "A game is always good for the soul!"
@@ -304686,6 +304761,11 @@ msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD"
 msgid "Again."
 msgstr "Schon wieder."
 
+#. STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_ADVENT"
+msgid "It present time now?"
+msgstr ""
+
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_BALATRO"
 msgid "Again!"
@@ -323855,6 +323935,11 @@ msgstr "ZUM ABBLÄTTERN"
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD"
 msgid "I FEEL NOTHING"
 msgstr "ICH EMPFINDE NICHTS"
+
+#. STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_ADVENT
+msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_ADVENT"
+msgid "YOUR PATHETIC ATTEMPTS TO INFECT ME WITH HOLIDAY CHEER WILL NOT SUCCEED"
+msgstr ""
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_BALATRO"
@@ -348501,6 +348586,11 @@ msgctxt "STRINGS.NAMES.RECORD"
 msgid "Record"
 msgstr "Schallplatte"
 
+#. STRINGS.NAMES.RECORD_ADVENT
+msgctxt "STRINGS.NAMES.RECORD_ADVENT"
+msgid "Winter's Feast"
+msgstr "Winterfest"
+
 #. STRINGS.NAMES.RECORD_CREEPYFOREST
 msgctxt "STRINGS.NAMES.RECORD_CREEPYFOREST"
 msgid "Creepy Forest"
@@ -370336,6 +370426,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_voidcloth_spooky"
 msgid "An evil piece loved down to the evil threads."
 msgstr "Ein böses Stück, das bis zur letzten bösen Faser geliebt wurde."
 
+#. STRINGS.SKIN_DESCRIPTIONS.armor_wood_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_wood_advent"
+msgid "Protection from grievous bodily harm is the best gift of all!"
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.armor_wood_fangedcollar
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_wood_fangedcollar"
 msgid "The fangs are purely decorative. They're not even real!"
@@ -370405,6 +370500,11 @@ msgstr "Das Fällen von Bäumen war noch nie so romantisch."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.axe_victorian"
 msgid "An elegantly engraved silver axe."
 msgstr "Eine elegant gravierte Silberaxt."
+
+#. STRINGS.SKIN_DESCRIPTIONS.backpack_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.backpack_advent"
+msgid "A merry pack to carry."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.backpack_babybeef
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.backpack_babybeef"
@@ -373906,6 +374006,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.bookstation_house"
 msgid "Plenty of rooms for your books."
 msgstr "Viel Platz für deine Bücher."
 
+#. STRINGS.SKIN_DESCRIPTIONS.boomerang_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.boomerang_advent"
+msgid "It's flung where you can see."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.boomerang_bananarang
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.boomerang_bananarang"
 msgid "An appealing weapon to those who'd rather not part with their snacks."
@@ -373920,6 +374025,11 @@ msgstr "Tödlichkeit und Spaß vereint."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.boomerang_tiger"
 msgid "Grab this tiger boomerang by the tail."
 msgstr "Greif diesen Tiger-Bumerang am Schwanz."
+
+#. STRINGS.SKIN_DESCRIPTIONS.brush_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.brush_advent"
+msgid "Keep your fuzzy friend feeling their festive best."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.bugnet_frog
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.bugnet_frog"
@@ -374031,6 +374141,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.bushhat_swamp"
 msgid "Mushy unappealing berries create the perfect, overlooked disguise."
 msgstr "Matschige, unansehnliche Beeren sind die perfekte, oft übersehene Tarnung."
 
+#. STRINGS.SKIN_DESCRIPTIONS.campfire_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.campfire_advent"
+msgid "Complete with peppermint bark kindling."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.campfire_cabin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.campfire_cabin"
 msgid "Wilderness survival starts with a well-built fire."
@@ -374070,6 +374185,16 @@ msgstr "Lass sie vor dir erzittern. Zu Recht."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.cane_victorian"
 msgid "A cane to accompany you on your afternoon stroll."
 msgstr "Ein Stoc für den Nachmittagsspaziergang."
+
+#. STRINGS.SKIN_DESCRIPTIONS.cartographydesk_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.cartographydesk_advent"
+msgid "Get wrapped up in mapping out holiday plans."
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.catcoonhat_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.catcoonhat_advent"
+msgid "Give your head that warm and fuzzy holiday feeling."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.catcoonhat_clown
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.catcoonhat_clown"
@@ -374360,6 +374485,11 @@ msgstr "In diesem Licht kommen die Catcoons gut weg."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.decor_lamp_western"
 msgid "Enjoy good company and conversation in the warm glow of this lamp."
 msgstr "Genießen gute Gesellschaft und Gespräche im warmen Schein dieser Lampe."
+
+#. STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_advent"
+msgid "Winter's Feast never sounded so sweet."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_cawnival
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_cawnival"
@@ -375105,6 +375235,11 @@ msgstr "Gib im Chat /tiphat ein, während du einen Hut trägst, um ihn anzutippe
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.emote_yawn"
 msgid "Type /yawn to let everyone know you're ready for an adorable nap!"
 msgstr "Einfach /Gähnen eingeben und jeder weiß, dass du bereit für ein Nickerchen bist!"
+
+#. STRINGS.SKIN_DESCRIPTIONS.endtable_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.endtable_advent"
+msgid "This table is the centerpiece of any Winter's Feast party."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.endtable_carpet
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.endtable_carpet"
@@ -376366,6 +376501,16 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.fencegate_victorianbronze_item"
 msgid "n/a"
 msgstr "n/a"
 
+#. STRINGS.SKIN_DESCRIPTIONS.firepit_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.firepit_advent"
+msgid "A hearthwarming holiday tradition."
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.firepit_baker
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.firepit_baker"
+msgid "The comforting warmth of the fire makes you feel right at home."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.firepit_chess
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.firepit_chess"
 msgid "Worth the sacrifice."
@@ -376646,6 +376791,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.goggleshat_fedora"
 msgid "The best thing about being a detective is looking the part!"
 msgstr "Das Beste daran, Detektiv zu sein, ist das richtige Aussehen!"
 
+#. STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_advent"
+msgid "Fancy and festive!"
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_garden
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_garden"
 msgid "It would be a shame to get dirt on this beautifully crafted garden hoe."
@@ -376655,6 +376805,11 @@ msgstr "Es wäre Schade, wenn diese wunderschön gearbeitete Gartenhacke schmutz
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_invisible"
 msgid "Convey an incredibly convincing impression of an expensive garden hoe."
 msgstr "Vermittelt einen unglaublich überzeugenden Eindruck von einer teuren Gartenhacke."
+
+#. STRINGS.SKIN_DESCRIPTIONS.goldenaxe_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenaxe_advent"
+msgid "Fancy and festive!"
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.goldenaxe_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenaxe_invisible"
@@ -376666,6 +376821,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenaxe_northern"
 msgid "A resplendent golden axe, its design reminiscent of days of yore."
 msgstr "Herrliche goldene Axt, gestaltet wie in alten Zeiten."
 
+#. STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_advent"
+msgid "Fancy and festive!"
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_invisible"
 msgid "Convey an incredibly convincing impression of an expensive pickaxe."
@@ -376676,10 +376836,20 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_northern"
 msgid "A resplendent golden pickaxe, its design reminiscent of days of yore."
 msgstr "Herrliche goldene Picke, gestaltet wie in alten Zeiten."
 
+#. STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_advent"
+msgid "Fancy and festive!"
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_invisible"
 msgid "Convey an incredibly convincing impression of an expensive pitchfork."
 msgstr "Vermittelt einen unglaublich überzeugenden Eindruck von einer teuren Forke."
+
+#. STRINGS.SKIN_DESCRIPTIONS.goldenshovel_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenshovel_advent"
+msgid "Fancy and festive!"
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.goldenshovel_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenshovel_invisible"
@@ -378025,6 +378195,11 @@ msgstr "n/a"
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.hutch_swamp"
 msgid "Feel like confronting the void? Just look into his eyes!"
 msgstr "Hast du Lust, dich der Leere zu stellen? Dann schau ihm einfach in die Augen!"
+
+#. STRINGS.SKIN_DESCRIPTIONS.icebox_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.icebox_advent"
+msgid "Don't skimp on the icing!"
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.icebox_coffin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.icebox_coffin"
@@ -380285,6 +380460,21 @@ msgstr "n/a"
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.minerhat_western"
 msgid "There's gold in them caves!"
 msgstr "Da ist Gold in den Höhlen dort!"
+
+#. STRINGS.SKIN_DESCRIPTIONS.minisign_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_advent"
+msgid "This is your sign to start decorating for the holidays."
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.minisign_advent_drawn
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_advent_drawn"
+msgid "n/a"
+msgstr "n/a"
+
+#. STRINGS.SKIN_DESCRIPTIONS.minisign_advent_item
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_advent_item"
+msgid "n/a"
+msgstr "n/a"
 
 #. STRINGS.SKIN_DESCRIPTIONS.minisign_cawnival
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_cawnival"
@@ -383431,6 +383621,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.piggyback_shadow"
 msgid "Little piggies gave their hides so you could carry more things."
 msgstr "Die kleinen Schweinchen haben ihre Häute geopfert, damit du mehr Sachen tragen kannst."
 
+#. STRINGS.SKIN_DESCRIPTIONS.pighouse_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.pighouse_advent"
+msgid "A tastefully decorated cookie abode."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.pighouse_cabin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pighouse_cabin"
 msgid "That pig will be snug as a bug in a rug."
@@ -384310,6 +384505,21 @@ msgstr "Die Grenze zwischen Überleben und Gedeihen liegt im Reichtum der Aromen
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.portable_spicer_survivor_item"
 msgid "The line between surviving and thriving lies in the richness of the flavors you savor."
 msgstr "Die Grenze zwischen Überleben und Gedeihen liegt im Reichtum der Aromen, die man genießt."
+
+#. STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent"
+msgid "Cultivate a little extra Winter's Feast cheer."
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent2
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent2"
+msgid "n/a"
+msgstr "n/a"
+
+#. STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent3
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent3"
+msgid "n/a"
+msgstr "n/a"
 
 #. STRINGS.SKIN_DESCRIPTIONS.pottedfern_cotl
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_cotl"
@@ -385741,6 +385951,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.razor_straight"
 msgid "Get ready for another close shave."
 msgstr "Mach dich bereit für einen Tanz auf der Klinge."
 
+#. STRINGS.SKIN_DESCRIPTIONS.record_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.record_advent"
+msgid "The holidays always roll back around in record time."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.record_creepyforest
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.record_creepyforest"
 msgid "Lost in the woods? We have a song for that!"
@@ -386136,6 +386351,16 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.saddle_basic_yotbalt"
 msgid "The best seat in the house for beefalo-related festivities."
 msgstr "Der beste Platz im Haus für Festivitäten rund um Beefalos."
 
+#. STRINGS.SKIN_DESCRIPTIONS.saddle_race_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.saddle_race_advent"
+msgid "Dash away, dash away all!"
+msgstr ""
+
+#. STRINGS.SKIN_DESCRIPTIONS.saddle_war_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.saddle_war_advent"
+msgid "Enforce your Winter's Feast itinerary with an iron fist."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.saltbox_kitchen
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.saltbox_kitchen"
 msgid "A sweet design for salty storage."
@@ -386178,7 +386403,7 @@ msgstr "Forme nach Herzenslust komplizierte Steinmetzarbeiten."
 
 #. STRINGS.SKIN_DESCRIPTIONS.sculptingtable_swamp
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.sculptingtable_swamp"
-msgid "A stone sculting swampy spin-off."
+msgid "A stone sculpting swampy spin-off."
 msgstr "Ein sumpfiger Ableger zum Skulptieren von Steinen."
 
 #. STRINGS.SKIN_DESCRIPTIONS.seafaring_prototyper_lighthouse
@@ -386510,6 +386735,11 @@ msgstr "Jawohl, Chef!"
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.spicepack_survivor"
 msgid "The preferred carryall of the vagabond chef."
 msgstr "Die bevorzugte Reisetasche des Vagabunden-Kochs."
+
+#. STRINGS.SKIN_DESCRIPTIONS.stagehand_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.stagehand_advent"
+msgid "This \"table\" is the centerpiece of any Winter's Feast party."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.stagehand_carpet
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.stagehand_carpet"
@@ -386910,6 +387140,11 @@ msgstr "Ein Symbol für die auf dem Scheiterhaufen verbrannten Schwestern."
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.tophat_wizard"
 msgid "Every self-respecting wizard requires a tall pointy hat."
 msgstr "Jeder respektable Zauberer benötigt einen großen Spitzhut."
+
+#. STRINGS.SKIN_DESCRIPTIONS.torch_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.torch_advent"
+msgid "May your night be merry and bright."
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.torch_barber
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.torch_barber"
@@ -387490,6 +387725,11 @@ msgstr "Der Inhalt jemandes Bücherregals spricht Bände über seinen Charakter.
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.wall_wood_ornateitem"
 msgid "n/a"
 msgstr "n/a"
+
+#. STRINGS.SKIN_DESCRIPTIONS.walrushat_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.walrushat_advent"
+msgid "Wishing you a very berry holiday!"
+msgstr ""
 
 #. STRINGS.SKIN_DESCRIPTIONS.walrushat_blue
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.walrushat_blue"
@@ -389526,6 +389766,11 @@ msgctxt "STRINGS.SKIN_DESCRIPTIONS.winonabattery_low_spike"
 msgid "A brutish display of power."
 msgstr "Eine brutale Machtdemonstration."
 
+#. STRINGS.SKIN_DESCRIPTIONS.winterhat_advent
+msgctxt "STRINGS.SKIN_DESCRIPTIONS.winterhat_advent"
+msgid "Don't worry, it's a faux fir."
+msgstr ""
+
 #. STRINGS.SKIN_DESCRIPTIONS.winterhat_bearger
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.winterhat_bearger"
 msgid "Hats off to a ferocious forest foe."
@@ -391061,6 +391306,11 @@ msgctxt "STRINGS.SKIN_NAMES.armor_voidcloth_spooky"
 msgid "Void Rags"
 msgstr "Leerenlumpen"
 
+#. STRINGS.SKIN_NAMES.armor_wood_advent
+msgctxt "STRINGS.SKIN_NAMES.armor_wood_advent"
+msgid "Gift-Wrapped Wood Armor"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.armor_wood_fangedcollar
 msgctxt "STRINGS.SKIN_NAMES.armor_wood_fangedcollar"
 msgid "Jagged Wood Armor"
@@ -391130,6 +391380,11 @@ msgstr "Blühende Axt"
 msgctxt "STRINGS.SKIN_NAMES.axe_victorian"
 msgid "Fanciful Axe"
 msgstr "Phantasievolle Axt"
+
+#. STRINGS.SKIN_NAMES.backpack_advent
+msgctxt "STRINGS.SKIN_NAMES.backpack_advent"
+msgid "Yule Lug"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.backpack_babybeef
 msgctxt "STRINGS.SKIN_NAMES.backpack_babybeef"
@@ -394631,6 +394886,11 @@ msgctxt "STRINGS.SKIN_NAMES.bookstation_house"
 msgid "Bookhouse"
 msgstr "Bücherhaus"
 
+#. STRINGS.SKIN_NAMES.boomerang_advent
+msgctxt "STRINGS.SKIN_NAMES.boomerang_advent"
+msgid "Missiletoe"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.boomerang_bananarang
 msgctxt "STRINGS.SKIN_NAMES.boomerang_bananarang"
 msgid "Bananarang"
@@ -394645,6 +394905,11 @@ msgstr "Versehrende Mondsichel"
 msgctxt "STRINGS.SKIN_NAMES.boomerang_tiger"
 msgid "Tiger Boomerang"
 msgstr "Tiger-Bumerang"
+
+#. STRINGS.SKIN_NAMES.brush_advent
+msgctxt "STRINGS.SKIN_NAMES.brush_advent"
+msgid "Festive Brush"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.bugnet_frog
 msgctxt "STRINGS.SKIN_NAMES.bugnet_frog"
@@ -394756,6 +395021,11 @@ msgctxt "STRINGS.SKIN_NAMES.bushhat_swamp"
 msgid "Mossberry Hat"
 msgstr "Moosbeerenhut"
 
+#. STRINGS.SKIN_NAMES.campfire_advent
+msgctxt "STRINGS.SKIN_NAMES.campfire_advent"
+msgid "Candy Cane Campfire"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.campfire_cabin
 msgctxt "STRINGS.SKIN_NAMES.campfire_cabin"
 msgid "Survivalist Campfire"
@@ -394795,6 +395065,16 @@ msgstr "Verdorbener Stock"
 msgctxt "STRINGS.SKIN_NAMES.cane_victorian"
 msgid "Goatshead Cane"
 msgstr "Ziegenkopf-Stock"
+
+#. STRINGS.SKIN_NAMES.cartographydesk_advent
+msgctxt "STRINGS.SKIN_NAMES.cartographydesk_advent"
+msgid "Gift-Mapping Station"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.catcoonhat_advent
+msgctxt "STRINGS.SKIN_NAMES.catcoonhat_advent"
+msgid "Festive Fluff Cat Cap"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.catcoonhat_clown
 msgctxt "STRINGS.SKIN_NAMES.catcoonhat_clown"
@@ -395085,6 +395365,11 @@ msgstr "Kitblüte-Lampe"
 msgctxt "STRINGS.SKIN_NAMES.decor_lamp_western"
 msgid "Parlor Lamp"
 msgstr "Salon-Lampe"
+
+#. STRINGS.SKIN_NAMES.decor_phonograph_advent
+msgctxt "STRINGS.SKIN_NAMES.decor_phonograph_advent"
+msgid "Gingerbread Gramophone"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.decor_phonograph_cawnival
 msgctxt "STRINGS.SKIN_NAMES.decor_phonograph_cawnival"
@@ -395830,6 +396115,11 @@ msgstr "Hut-antippen-Emote"
 msgctxt "STRINGS.SKIN_NAMES.emote_yawn"
 msgid "Yawn Emote"
 msgstr "Gähnen"
+
+#. STRINGS.SKIN_NAMES.endtable_advent
+msgctxt "STRINGS.SKIN_NAMES.endtable_advent"
+msgid "Holiday Punch Table"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.endtable_carpet
 msgctxt "STRINGS.SKIN_NAMES.endtable_carpet"
@@ -397091,6 +397381,16 @@ msgctxt "STRINGS.SKIN_NAMES.fencegate_victorianbronze_item"
 msgid "Antique Bronze Gate"
 msgstr "Antikes Bronzetor"
 
+#. STRINGS.SKIN_NAMES.firepit_advent
+msgctxt "STRINGS.SKIN_NAMES.firepit_advent"
+msgid "Festive Fireplace"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.firepit_baker
+msgctxt "STRINGS.SKIN_NAMES.firepit_baker"
+msgid "Homestyle Hearth"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.firepit_chess
 msgctxt "STRINGS.SKIN_NAMES.firepit_chess"
 msgid "Pawnfire"
@@ -397371,6 +397671,11 @@ msgctxt "STRINGS.SKIN_NAMES.goggleshat_fedora"
 msgid "Gumshoe Goggles"
 msgstr "Gummischuh-Brille"
 
+#. STRINGS.SKIN_NAMES.golden_farmhoe_advent
+msgctxt "STRINGS.SKIN_NAMES.golden_farmhoe_advent"
+msgid "Pepperminted Garden Hoe"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.golden_farmhoe_garden
 msgctxt "STRINGS.SKIN_NAMES.golden_farmhoe_garden"
 msgid "Beespoke Garden Hoe"
@@ -397380,6 +397685,11 @@ msgstr "Bienzaubernde Gartenhacke"
 msgctxt "STRINGS.SKIN_NAMES.golden_farmhoe_invisible"
 msgid "Pantomimed Splendid Garden Hoe"
 msgstr "Prächtige Pantomimen-Gartenhacke"
+
+#. STRINGS.SKIN_NAMES.goldenaxe_advent
+msgctxt "STRINGS.SKIN_NAMES.goldenaxe_advent"
+msgid "Pepperminted Axe"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.goldenaxe_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenaxe_invisible"
@@ -397391,6 +397701,11 @@ msgctxt "STRINGS.SKIN_NAMES.goldenaxe_northern"
 msgid "Ornate Nordic Axe"
 msgstr "Verzierte nordische Axt"
 
+#. STRINGS.SKIN_NAMES.goldenpickaxe_advent
+msgctxt "STRINGS.SKIN_NAMES.goldenpickaxe_advent"
+msgid "Pepperminted Pickaxe"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.goldenpickaxe_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenpickaxe_invisible"
 msgid "Pantomimed Opulent Pickaxe"
@@ -397401,10 +397716,20 @@ msgctxt "STRINGS.SKIN_NAMES.goldenpickaxe_northern"
 msgid "Ornate Nordic Pickaxe"
 msgstr "Verzierte nordische Picke"
 
+#. STRINGS.SKIN_NAMES.goldenpitchfork_advent
+msgctxt "STRINGS.SKIN_NAMES.goldenpitchfork_advent"
+msgid "Pepperminted Pitchfork"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.goldenpitchfork_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenpitchfork_invisible"
 msgid "Pantomimed Snazzy Pitchfork"
 msgstr "Todschicke Pantomimen-Forke"
+
+#. STRINGS.SKIN_NAMES.goldenshovel_advent
+msgctxt "STRINGS.SKIN_NAMES.goldenshovel_advent"
+msgid "Pepperminted Shovel"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.goldenshovel_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenshovel_invisible"
@@ -398750,6 +399075,11 @@ msgstr "Betta-Rohling-Sternenhimmel"
 msgctxt "STRINGS.SKIN_NAMES.hutch_swamp"
 msgid "Hollow Gaze Hutch"
 msgstr "Hohlblick-Hutch"
+
+#. STRINGS.SKIN_NAMES.icebox_advent
+msgctxt "STRINGS.SKIN_NAMES.icebox_advent"
+msgid "Frosted Ice Box"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.icebox_coffin
 msgctxt "STRINGS.SKIN_NAMES.icebox_coffin"
@@ -401010,6 +401340,21 @@ msgstr "Elegante Stirnlampe"
 msgctxt "STRINGS.SKIN_NAMES.minerhat_western"
 msgid "Ol' Miner Headlamp"
 msgstr "Alte Kopflampe"
+
+#. STRINGS.SKIN_NAMES.minisign_advent
+msgctxt "STRINGS.SKIN_NAMES.minisign_advent"
+msgid "Festive Mini Sign"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.minisign_advent_drawn
+msgctxt "STRINGS.SKIN_NAMES.minisign_advent_drawn"
+msgid "Festive Mini Sign"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.minisign_advent_item
+msgctxt "STRINGS.SKIN_NAMES.minisign_advent_item"
+msgid "Festive Mini Sign"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.minisign_cawnival
 msgctxt "STRINGS.SKIN_NAMES.minisign_cawnival"
@@ -404156,6 +404501,11 @@ msgctxt "STRINGS.SKIN_NAMES.piggyback_shadow"
 msgid "Sanguine Pack"
 msgstr "Blutrotes Paket"
 
+#. STRINGS.SKIN_NAMES.pighouse_advent
+msgctxt "STRINGS.SKIN_NAMES.pighouse_advent"
+msgid "Giant Gingerbread Pig House"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.pighouse_cabin
 msgctxt "STRINGS.SKIN_NAMES.pighouse_cabin"
 msgid "Thatched Cottage"
@@ -405035,6 +405385,21 @@ msgstr "Steinwaren-Würzstation"
 msgctxt "STRINGS.SKIN_NAMES.portable_spicer_survivor_item"
 msgid "Stoneware Seasoning Station"
 msgstr "Steinwaren-Würzstation"
+
+#. STRINGS.SKIN_NAMES.pottedfern_advent
+msgctxt "STRINGS.SKIN_NAMES.pottedfern_advent"
+msgid "Potted Mini Tree"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.pottedfern_advent2
+msgctxt "STRINGS.SKIN_NAMES.pottedfern_advent2"
+msgid "Potted Mini Tree"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.pottedfern_advent3
+msgctxt "STRINGS.SKIN_NAMES.pottedfern_advent3"
+msgid "Potted Mini Tree"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.pottedfern_cotl
 msgctxt "STRINGS.SKIN_NAMES.pottedfern_cotl"
@@ -406466,6 +406831,11 @@ msgctxt "STRINGS.SKIN_NAMES.razor_straight"
 msgid "Straight Razor"
 msgstr "Rasiermesser"
 
+#. STRINGS.SKIN_NAMES.record_advent
+msgctxt "STRINGS.SKIN_NAMES.record_advent"
+msgid "Winter's Feast"
+msgstr "Winterfest"
+
 #. STRINGS.SKIN_NAMES.record_creepyforest
 msgctxt "STRINGS.SKIN_NAMES.record_creepyforest"
 msgid "Creepy Forest"
@@ -406861,6 +407231,16 @@ msgctxt "STRINGS.SKIN_NAMES.saddle_basic_yotbalt"
 msgid "Festive Saddle"
 msgstr "Festlicher Sattel"
 
+#. STRINGS.SKIN_NAMES.saddle_race_advent
+msgctxt "STRINGS.SKIN_NAMES.saddle_race_advent"
+msgid "Dasher Saddle"
+msgstr ""
+
+#. STRINGS.SKIN_NAMES.saddle_war_advent
+msgctxt "STRINGS.SKIN_NAMES.saddle_war_advent"
+msgid "Holiday Throne Saddle"
+msgstr ""
+
 #. STRINGS.SKIN_NAMES.saltbox_kitchen
 msgctxt "STRINGS.SKIN_NAMES.saltbox_kitchen"
 msgid "Charming Salt Tin"
@@ -407235,6 +407615,11 @@ msgstr "Feiner Kochbeutel"
 msgctxt "STRINGS.SKIN_NAMES.spicepack_survivor"
 msgid "Kitchen Scraps Sack"
 msgstr "Küchenabfallsack"
+
+#. STRINGS.SKIN_NAMES.stagehand_advent
+msgctxt "STRINGS.SKIN_NAMES.stagehand_advent"
+msgid "Holiday Punch Stagehand"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.stagehand_carpet
 msgctxt "STRINGS.SKIN_NAMES.stagehand_carpet"
@@ -407635,6 +408020,11 @@ msgstr "Feuriger Hexenhut"
 msgctxt "STRINGS.SKIN_NAMES.tophat_wizard"
 msgid "Dark Wizard's Hat"
 msgstr "Hut des dunklen Zauberers"
+
+#. STRINGS.SKIN_NAMES.torch_advent
+msgctxt "STRINGS.SKIN_NAMES.torch_advent"
+msgid "Candy Cane Torch"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.torch_barber
 msgctxt "STRINGS.SKIN_NAMES.torch_barber"
@@ -408215,6 +408605,11 @@ msgstr "Walnuss-Bücherstapel"
 msgctxt "STRINGS.SKIN_NAMES.wall_wood_ornateitem"
 msgid "Walnut Bookstack"
 msgstr "Walnuss-Bücherstapel"
+
+#. STRINGS.SKIN_NAMES.walrushat_advent
+msgctxt "STRINGS.SKIN_NAMES.walrushat_advent"
+msgid "Holly Berry Tammie"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.walrushat_blue
 msgctxt "STRINGS.SKIN_NAMES.walrushat_blue"
@@ -410250,6 +410645,11 @@ msgstr "Gezackter Generator"
 msgctxt "STRINGS.SKIN_NAMES.winonabattery_low_spike"
 msgid "Jagged Generator"
 msgstr "Gezackter Generator"
+
+#. STRINGS.SKIN_NAMES.winterhat_advent
+msgctxt "STRINGS.SKIN_NAMES.winterhat_advent"
+msgid "Festive Fir Hat"
+msgstr ""
 
 #. STRINGS.SKIN_NAMES.winterhat_bearger
 msgctxt "STRINGS.SKIN_NAMES.winterhat_bearger"
@@ -413491,6 +413891,11 @@ msgctxt "STRINGS.SKIN_TAG_CATEGORIES.CLOTHINGTYPE.CLOTHING_LEGS"
 msgid "Legs"
 msgstr "Beine"
 
+#. STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENT
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENT"
+msgid "Advent Collection"
+msgstr ""
+
 #. STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENTURE
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENTURE"
 msgid "Adventurer's Collection"
@@ -414171,6 +414576,11 @@ msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.BOOMERANG"
 msgid "Boomerang"
 msgstr "Bumerang"
 
+#. STRINGS.SKIN_TAG_CATEGORIES.ITEM.BRUSH
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.BRUSH"
+msgid "Brush"
+msgstr "Streifen"
+
 #. STRINGS.SKIN_TAG_CATEGORIES.ITEM.BUGNET
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.BUGNET"
 msgid "Bug Net"
@@ -414200,6 +414610,11 @@ msgstr "Lagerfeuer"
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.CANE"
 msgid "Cane"
 msgstr "Gehstock"
+
+#. STRINGS.SKIN_TAG_CATEGORIES.ITEM.CARTOGRAPHYDESK
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.CARTOGRAPHYDESK"
+msgid "Cartographer's Desk"
+msgstr "Kartografentisch"
 
 #. STRINGS.SKIN_TAG_CATEGORIES.ITEM.CATCOONHAT
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.CATCOONHAT"
@@ -414800,6 +415215,16 @@ msgstr "Thulecite-Keule"
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_BASIC"
 msgid "Saddle"
 msgstr "Satteln"
+
+#. STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_RACE
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_RACE"
+msgid "Glossamer Saddle"
+msgstr "Glossamer-Sattel"
+
+#. STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_WAR
+msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.SADDLE_WAR"
+msgid "War Saddle"
+msgstr "Gefechtssattel"
 
 #. STRINGS.SKIN_TAG_CATEGORIES.ITEM.SALTBOX
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.SALTBOX"
@@ -424916,6 +425341,11 @@ msgctxt "STRINGS.UI.CONTROLSSCREEN.CONTROL_SELECT"
 msgid " -- Select new input -- "
 msgstr " -- Neue Eingabemethode wählen -- "
 
+#. STRINGS.UI.CONTROLSSCREEN.CONTROL_SELECT_NEEDS_MOUSE
+msgctxt "STRINGS.UI.CONTROLSSCREEN.CONTROL_SELECT_NEEDS_MOUSE"
+msgid "Please use mouse mode to bind."
+msgstr ""
+
 #. STRINGS.UI.CONTROLSSCREEN.DEFAULT_CONTROL_TEXT
 msgctxt "STRINGS.UI.CONTROLSSCREEN.DEFAULT_CONTROL_TEXT"
 msgid "Default: %s"
@@ -425833,13 +426263,13 @@ msgstr "DualSense™ Wireless-Controller"
 
 #. STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.13
 msgctxt "STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.13"
-msgid "Joy-Con™ (L)"
-msgstr "Joy-Con™ (L)"
+msgid "Joy-Con (L)"
+msgstr "Joy-Con (L)"
 
 #. STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.14
 msgctxt "STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.14"
-msgid "Joy-Con™ (R)"
-msgstr "Joy-Con™ (R)"
+msgid "Joy-Con (R)"
+msgstr "Joy-Con (R)"
 
 #. STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.2
 msgctxt "STRINGS.UI.CONTROLSSCREEN.INPUT_NAMES.2"
@@ -430721,6 +431151,26 @@ msgctxt "STRINGS.UI.EULADIALOG.DECLINE_CONFIRMATION_TITLE"
 msgid "Decline the EULA?"
 msgstr "EULA ablehnen?"
 
+#. STRINGS.UI.EULADIALOG.PLAYER_2_NOT_NOW
+msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_NOT_NOW"
+msgid "Not Now"
+msgstr "Jetzt nicht"
+
+#. STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_BODY
+msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_BODY"
+msgid "Player 2 must accept the End User License Agreement to play online."
+msgstr ""
+
+#. STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_TITLE
+msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_TITLE"
+msgid "Agreement Required"
+msgstr ""
+
+#. STRINGS.UI.EULADIALOG.PLAYER_2_REVIEW
+msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_REVIEW"
+msgid "Review"
+msgstr ""
+
 #. STRINGS.UI.EULADIALOG.TITLE
 msgctxt "STRINGS.UI.EULADIALOG.TITLE"
 msgid "End User License Agreement"
@@ -433001,6 +433451,116 @@ msgctxt "STRINGS.UI.MAINSCREEN.FRESHBUILD"
 msgid "Fresh Build!"
 msgstr "Aktuelle Version!"
 
+#. STRINGS.UI.MAINSCREEN.GAMESHARE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE"
+msgid "Start GameShare"
+msgstr "GameShare starten"
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_BODY"
+msgid "This feature is unavailable while GameShare is active."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_TITLE"
+msgid "GameShare Active"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_LOCAL_PLAY_LIMITED_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOCAL_PLAY_LIMITED_TITLE"
+msgid "Local Play Limited"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_LOGIN_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOGIN_BODY"
+msgid "Logging in will end your GameShare session. Do you want to continue?"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_BODY"
+msgid "Logging out will end your GameShare session. Do you want to continue?"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_TITLE"
+msgid "GameShare Active"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_GAMECHAT
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_GAMECHAT"
+msgid "GameChat"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_NEARBY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_NEARBY"
+msgid "Nearby"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_BODY"
+msgid "How would you like to start GameShare?"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_TITLE"
+msgid "Start GameShare"
+msgstr "GameShare starten"
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_OFFLINE_ONLY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_OFFLINE_ONLY"
+msgid "GameShare is limited to Offline Play only."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_ONLINE_UNAVAILABLE_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_ONLINE_UNAVAILABLE_TITLE"
+msgid "Online Play Unavailable"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_STOP
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_STOP"
+msgid "Stop GameShare"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_BODY"
+msgid "The game browser is unavailable while GameShare is active. Please use \"Host Game\" to start a game (or end GameShare to browse games)."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_TITLE"
+msgid "Game Browser Disabled"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_DIRECT_JOIN_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_DIRECT_JOIN_BODY"
+msgid "You cannot join this game while GameShare is active."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_INVITE_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_INVITE_BODY"
+msgid "You cannot join an invited game while GameShare is active."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_SPLITSCREEN_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_SPLITSCREEN_BODY"
+msgid "GameShare cannot be started while a second player is present.\n\nPlease remove the second player and try again."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_TITLE
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_TITLE"
+msgid "GameShare Unavailable"
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_UGC_BODY
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_UGC_BODY"
+msgid "GameShare is disabled due to parental control settings for your account."
+msgstr ""
+
+#. STRINGS.UI.MAINSCREEN.GAMESHARE_WARNING_LOCAL_LAN
+msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_WARNING_LOCAL_LAN"
+msgid "This server will be limited to you and your GameShare guest. Players will not be able to receive or use Collection Items in this world."
+msgstr ""
+
 #. STRINGS.UI.MAINSCREEN.GAMEWIZARD
 msgctxt "STRINGS.UI.MAINSCREEN.GAMEWIZARD"
 msgid "Game Wizard"
@@ -433616,6 +434176,11 @@ msgctxt "STRINGS.UI.MAINSCREEN.SURE"
 msgid "Are you sure?"
 msgstr "Bist du sicher?"
 
+#. STRINGS.UI.MAINSCREEN.SWITCH2_UPGRADE
+msgctxt "STRINGS.UI.MAINSCREEN.SWITCH2_UPGRADE"
+msgid "Nintendo Switch 2 Edition"
+msgstr ""
+
 #. STRINGS.UI.MAINSCREEN.TESTING
 msgctxt "STRINGS.UI.MAINSCREEN.TESTING"
 msgid "This is the testing branch!"
@@ -433661,6 +434226,11 @@ msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_FESTIVALEVENT.QUAGMIRE"
 msgid "Prepare offerings for the Altar of Gnaw in this limited-time event!"
 msgstr "Bereite Opfergaben für den Altar von Mampf in diesem zeitlich begrenzten Spiel vor!"
 
+#. STRINGS.UI.MAINSCREEN.TOOLTIP_GAMESHARE
+msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_GAMESHARE"
+msgid "Invite a guest to play together via GameShare"
+msgstr ""
+
 #. STRINGS.UI.MAINSCREEN.TOOLTIP_HOST
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_HOST"
 msgid "Start your own server"
@@ -433700,6 +434270,11 @@ msgstr "Reinspringen und mit dem Spiel beginnen"
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_QUIT"
 msgid "Scram!"
 msgstr "Wenn du keinen Bock mehr hast"
+
+#. STRINGS.UI.MAINSCREEN.TOOLTIP_SWITCH2_UPGRADE
+msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_SWITCH2_UPGRADE"
+msgid "The Nintendo Switch 2 Edition upgrade pack is available in Nintendo eShop"
+msgstr ""
 
 #. STRINGS.UI.MAINSCREEN.TOOLTIP_WIZARD
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_WIZARD"
@@ -435736,6 +436311,11 @@ msgctxt "STRINGS.UI.OPTIONS.ADVANCED"
 msgid "Advanced"
 msgstr "Erweitert"
 
+#. STRINGS.UI.OPTIONS.ALTER_BINDINGS
+msgctxt "STRINGS.UI.OPTIONS.ALTER_BINDINGS"
+msgid "Customize"
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.AMBIENT
 msgctxt "STRINGS.UI.OPTIONS.AMBIENT"
 msgid "Ambient Volume:"
@@ -436051,6 +436631,46 @@ msgctxt "STRINGS.UI.OPTIONS.FX"
 msgid "Sound FX Volume:"
 msgstr "Effektlautstärke:"
 
+#. STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_BODY
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_BODY"
+msgid "Applying this change will end your GameShare session. Do you want to continue?"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_TITLE
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_TITLE"
+msgid "GameShare Active"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA"
+msgid "Delete GameShare Data"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_BODY
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_BODY"
+msgid "All GameShare guests share one set of saved progress on this console. Deleting it clears that progress so the next guest starts fresh."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_CONFIRM
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_CONFIRM"
+msgid "Delete"
+msgstr "Entfernen"
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_DONE_BODY
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_DONE_BODY"
+msgid "GameShare data has been deleted."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_FAILED_BODY
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_FAILED_BODY"
+msgid "GameShare data could not be deleted. Please try again."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_TITLE
+msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_TITLE"
+msgid "Delete GameShare Data"
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.GRAPHICS
 msgctxt "STRINGS.UI.OPTIONS.GRAPHICS"
 msgid "Graphics"
@@ -436161,6 +436781,16 @@ msgctxt "STRINGS.UI.OPTIONS.LANG_TITLE"
 msgid "Language Options"
 msgstr "Sprachoptionen"
 
+#. STRINGS.UI.OPTIONS.LAYOUT_VIEW_GAMEPAD
+msgctxt "STRINGS.UI.OPTIONS.LAYOUT_VIEW_GAMEPAD"
+msgid "Controller Controls"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.LAYOUT_VIEW_MOUSE
+msgctxt "STRINGS.UI.OPTIONS.LAYOUT_VIEW_MOUSE"
+msgid "Mouse Controls"
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.LOADING_TIPS
 msgctxt "STRINGS.UI.OPTIONS.LOADING_TIPS"
 msgid "Loading Tips"
@@ -436215,6 +436845,91 @@ msgstr "Steam Workshop-Sammlungen"
 msgctxt "STRINGS.UI.OPTIONS.MORE"
 msgid "More"
 msgstr "Mehr"
+
+#. STRINGS.UI.OPTIONS.MOUSE_AUTO_SWAP_BUTTONS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_AUTO_SWAP_BUTTONS"
+msgid "Auto Swap Mouse Buttons:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_CAMERA_STICK
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CAMERA_STICK"
+msgid "Rotate Camera / Zoom"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_CONTROLS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS"
+msgid "Mouse Controls:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_CONTROLS_ALWAYS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS_ALWAYS"
+msgid "Always"
+msgstr "Immer"
+
+#. STRINGS.UI.OPTIONS.MOUSE_CONTROLS_AUTO
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS_AUTO"
+msgid "Auto"
+msgstr "Auto"
+
+#. STRINGS.UI.OPTIONS.MOUSE_CONTROLS_NEVER
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS_NEVER"
+msgid "Never"
+msgstr "Niemals"
+
+#. STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_DISABLED
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_DISABLED"
+msgid "To enable customization set the Mouse Controls setting to Auto or Always in the Controller section."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_TITLE
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_TITLE"
+msgid "Joy-Con 2 Mouse Customization"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_PREVIEW_TITLE
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_PREVIEW_TITLE"
+msgid "Joy-Con 2 Mouse Preview"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_PRIMARY_CLICK
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_PRIMARY_CLICK"
+msgid "Primary Click"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SECONDARY_CLICK
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SECONDARY_CLICK"
+msgid "Secondary Click"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SHOULDER_PAIRED
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SHOULDER_PAIRED"
+msgid "This action's button swaps controller based on which Joy-Con 2 is being used as the mouse."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS"
+msgid "Stick Roles:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS_SWAPPED
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS_SWAPPED"
+msgid "Swapped"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY"
+msgid "Mouse/Controller Delay:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_MS
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_MS"
+msgid "%d ms"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_NONE
+msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_NONE"
+msgid "None"
+msgstr "Nichts"
 
 #. STRINGS.UI.OPTIONS.MOVEMENTPREDICTION
 msgctxt "STRINGS.UI.OPTIONS.MOVEMENTPREDICTION"
@@ -436291,6 +437006,26 @@ msgctxt "STRINGS.UI.OPTIONS.POIDISPLAY"
 msgid "Point of Interest Icons:"
 msgstr "Symbole von Sehenswürdigkeiten:"
 
+#. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_CONSOLE
+msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_CONSOLE"
+msgid "Prefer In-Game Keyboard:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_EVERYWHERE
+msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_EVERYWHERE"
+msgid "Everywhere"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_NEVER
+msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_NEVER"
+msgid "Never"
+msgstr "Niemals"
+
+#. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_SPLITSCREEN
+msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_SPLITSCREEN"
+msgid "SplitScreen"
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.PROMOTIONS
 msgctxt "STRINGS.UI.OPTIONS.PROMOTIONS"
 msgid "Promotions:"
@@ -436310,6 +437045,21 @@ msgstr "Einen Code einlösen"
 msgctxt "STRINGS.UI.OPTIONS.REFRESHRATE"
 msgid "Refresh Rate:"
 msgstr "Wiederholrate:"
+
+#. STRINGS.UI.OPTIONS.RENDERQUALITY
+msgctxt "STRINGS.UI.OPTIONS.RENDERQUALITY"
+msgid "Render Quality:"
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.RENDERQUALITY_PERFORMANCE
+msgctxt "STRINGS.UI.OPTIONS.RENDERQUALITY_PERFORMANCE"
+msgid "Performance"
+msgstr "Leistung"
+
+#. STRINGS.UI.OPTIONS.RENDERQUALITY_QUALITY
+msgctxt "STRINGS.UI.OPTIONS.RENDERQUALITY_QUALITY"
+msgid "Quality"
+msgstr ""
 
 #. STRINGS.UI.OPTIONS.RESET_LAYOUT
 msgctxt "STRINGS.UI.OPTIONS.RESET_LAYOUT"
@@ -436531,6 +437281,16 @@ msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.10"
 msgid "Move the camera farther from your character."
 msgstr "Bewege die Kamera weiter von deinem Charakter weg."
 
+#. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.100
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.100"
+msgid "While placing a structure, hold to turn grid snapping on if it is off, or off if it is on."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.101
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.101"
+msgid "While placing a structure, cycle how finely placement snaps to the grid."
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.11
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.11"
 msgid "Rotate the camera to the left."
@@ -436551,10 +437311,20 @@ msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.14"
 msgid "Open and Close the minimap"
 msgstr "Öffne und schließe die Minikarte."
 
+#. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.2
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.2"
+msgid "Attack whatever you are pointing at."
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.3
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.3"
 msgid "Inspect the current target."
 msgstr "Untersuche das derzeitige Ziel."
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.39
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.39"
+msgid "Hold, then attack or click to force an attack, including on targets you wouldn't normally attack."
+msgstr ""
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.45
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.45"
@@ -436806,6 +437576,26 @@ msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MORE"
 msgid "View additional options"
 msgstr "Weitere Optionen anzeigen"
 
+#. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_AUTO_SWAP_BUTTONS
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_AUTO_SWAP_BUTTONS"
+msgid "Move your buttons to the matching ones on the other Joy-Con 2 when you hold the Joy-Con 2 (L) as your mouse."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_CONTROLS
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_CONTROLS"
+msgid "When a Joy-Con 2 acts as a mouse. Auto follows the Joy-Con 2 on and off the surface, Always keeps mouse controls on while a Joy-Con 2 mouse is connected, and Never keeps the Joy-Con 2 controllers in regular controller mode."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWAP_STICKS
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWAP_STICKS"
+msgid "Swap which Joy-Con 2 stick walks your character and which controls the camera."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWITCH_DELAY
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWITCH_DELAY"
+msgid "How long a Joy-Con 2 may be lifted off the surface before Auto switches back from mouse controls to the controller. A longer delay lets you pick the mouse up and reposition it without the controls changing. Only used by the Auto setting."
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.TOOLTIPS.MOVEMENTPREDICTION
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOVEMENTPREDICTION"
 msgid "Allows the game to predict your movements to compensate for any possible lag."
@@ -436831,6 +437621,16 @@ msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.POIDISPLAY"
 msgid "Hide all the Point of Interest Icons."
 msgstr "Verbirg alle Symbole von Sehenswürdigkeiten."
 
+#. STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE"
+msgid "Choose when to use the In-Game Keyboard."
+msgstr ""
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE_OUNCE
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE_OUNCE"
+msgid "Choose when to use the In-Game Keyboard. During GameShare, the host may not use the In-Game Keyboard and the guest may use the In-Game Keyboard, regardless of this setting."
+msgstr ""
+
 #. STRINGS.UI.OPTIONS.TOOLTIPS.PROMOTIONS
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.PROMOTIONS"
 msgid "Display store promotions in the main menus."
@@ -436840,6 +437640,11 @@ msgstr "Zeige Store-Angebote im Hautpmenü an."
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.REFRESHRATE"
 msgid "Customize how many times per second the game screen refreshes. (Fullscreen only)"
 msgstr "Lege fest, wie oft pro Sekunde der Spielbildschirm aktualisiert wird. (Nur im Vollbildmodus)"
+
+#. STRINGS.UI.OPTIONS.TOOLTIPS.RENDERQUALITY
+msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.RENDERQUALITY"
+msgid "Performance lowers the world's render resolution when the GPU is under load to keep the framerate smooth (the interface stays sharp); Quality always renders at full resolution."
+msgstr ""
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.RESOLUTION
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.RESOLUTION"
@@ -437966,6 +438771,11 @@ msgctxt "STRINGS.UI.PREMIUM_ONLINE.CANCEL"
 msgid "Cancel"
 msgstr "Abbrechen"
 
+#. STRINGS.UI.PREMIUM_ONLINE.INVITE_REQUIRED_BODY
+msgctxt "STRINGS.UI.PREMIUM_ONLINE.INVITE_REQUIRED_BODY"
+msgid "Joining a friend's game requires an active\n%s membership."
+msgstr ""
+
 #. STRINGS.UI.PREMIUM_ONLINE.MEMBERSHIP_REQUIRED_BODY
 msgctxt "STRINGS.UI.PREMIUM_ONLINE.MEMBERSHIP_REQUIRED_BODY"
 msgid "Online play requires an active\n%s membership.\n\nIf you do not wish to play Online, please choose an offline mode from the Connection setting."
@@ -438023,7 +438833,7 @@ msgstr "Zusammen spielen"
 
 #. STRINGS.UI.PRESENCE.SESSION_NOT_FOUND_BODY
 msgctxt "STRINGS.UI.PRESENCE.SESSION_NOT_FOUND_BODY"
-msgid "The session you are trying to join is no longer available"
+msgid "The session you are trying to join is no longer available."
 msgstr "Die Session, der du beitreten möchtest, ist nicht mehr verfügbar"
 
 #. STRINGS.UI.PRESENCE.SESSION_NOT_FOUND_TITLE
@@ -438320,6 +439130,16 @@ msgstr "Es scheint, dass Datum und Uhrzeit auf Deinem System falsch eingestellt 
 msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.SHOP_EPOCH_WRONG_TITLE"
 msgid "Incorrect System Time"
 msgstr "Falsche Systemzeit"
+
+#. STRINGS.UI.PURCHASEPACKSCREEN.STORE_EMPTY
+msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.STORE_EMPTY"
+msgid "There are no chests available in the store right now."
+msgstr ""
+
+#. STRINGS.UI.PURCHASEPACKSCREEN.STORE_UNAVAILABLE
+msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.STORE_UNAVAILABLE"
+msgid "The store is currently unavailable. Please try again later."
+msgstr ""
 
 #. STRINGS.UI.PURCHASEPACKSCREEN.TITLE
 msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.TITLE"
@@ -440296,6 +441116,16 @@ msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL"
 msgid "Local Only"
 msgstr "Nur lokal"
 
+#. STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_LAN
+msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_LAN"
+msgid "LAN"
+msgstr "LAN"
+
+#. STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_WIRELESS
+msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_WIRELESS"
+msgid "Local Wireless"
+msgstr ""
+
 #. STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.PUBLIC
 msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.PUBLIC"
 msgid "Public"
@@ -440844,6 +441674,11 @@ msgstr "Später "
 #. STRINGS.UI.SERVERLISTINGSCREEN.LATE_SEASON_2
 msgctxt "STRINGS.UI.SERVERLISTINGSCREEN.LATE_SEASON_2"
 msgid ""
+msgstr ""
+
+#. STRINGS.UI.SERVERLISTINGSCREEN.LOCAL_WIRELESS
+msgctxt "STRINGS.UI.SERVERLISTINGSCREEN.LOCAL_WIRELESS"
+msgid "Local Wireless"
 msgstr ""
 
 #. STRINGS.UI.SERVERLISTINGSCREEN.LOGOUT
@@ -441776,6 +442611,46 @@ msgctxt "STRINGS.UI.SNOWMAN_DECORATING_POPUP.SET"
 msgid "Done!"
 msgstr "Fertig!"
 
+#. STRINGS.UI.SOFTWARE_KEYBOARD.BACKSPACE
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.BACKSPACE"
+msgid "Backspace"
+msgstr "Rücktaste"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.CANCEL
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.CANCEL"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.LEFT
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.LEFT"
+msgid "Left"
+msgstr "Links"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.OK
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.OK"
+msgid "OK"
+msgstr "OK"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.RIGHT
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.RIGHT"
+msgid "Right"
+msgstr "Rechts"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.SELECT
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.SELECT"
+msgid "Select"
+msgstr "Auswählen"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.SHIFT
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.SHIFT"
+msgid "Shift"
+msgstr "Umschalt"
+
+#. STRINGS.UI.SOFTWARE_KEYBOARD.SPACE
+msgctxt "STRINGS.UI.SOFTWARE_KEYBOARD.SPACE"
+msgid "Space"
+msgstr "Leertaste"
+
 #. STRINGS.UI.SPECIAL_EVENT_NAMES.CROW_CARNIVAL
 msgctxt "STRINGS.UI.SPECIAL_EVENT_NAMES.CROW_CARNIVAL"
 msgid "Midsummer Cawnival"
@@ -441851,6 +442726,16 @@ msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_CONTROLLER_DISCONNECTED"
 msgid "CONTROLLER 2 DISCONNECTED"
 msgstr "CONTROLLER 2 VERBINDUNG GETRENNT"
 
+#. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_POSTFIX
+msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_POSTFIX"
+msgid "TO SIGN THE AGREEMENT"
+msgstr ""
+
+#. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_PREFIX
+msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_PREFIX"
+msgid "PRESS"
+msgstr "DRÜCKE"
+
 #. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_PRESS_START_POSTFIX
 msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_PRESS_START_POSTFIX"
 msgid "TO JOIN"
@@ -441858,6 +442743,16 @@ msgstr "UM BEIZUTRETEN"
 
 #. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_PRESS_START_PREFIX
 msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_PRESS_START_PREFIX"
+msgid "PRESS"
+msgstr "DRÜCKE"
+
+#. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_POSTFIX
+msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_POSTFIX"
+msgid "TO SIGN IN"
+msgstr ""
+
+#. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_PREFIX
+msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_PREFIX"
 msgid "PRESS"
 msgstr "DRÜCKE"
 
