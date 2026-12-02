@@ -12839,7 +12839,7 @@ msgstr "Mancano ancora dei pezzi."
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.FRANKEN_PIG"
 msgid "Has he done something different with his hair?"
-msgstr ""
+msgstr "Ha cambiato acconciatura?"
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.FRESHFRUITCREPES"
@@ -13614,7 +13614,7 @@ msgstr "Una decorazione spettrale da appendere a un albero."
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "The others have been hounding me to put this on the tree."
-msgstr ""
+msgstr "Ho fiuto per le decorazioni."
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -13644,17 +13644,17 @@ msgstr "Ultimamente tutti vanno matti per le decorazioni per gli alberi."
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "Frankly, the stitching could use some work."
-msgstr ""
+msgstr "Francamente, le cuciture potrebbero essere migliorate."
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "I always get so wrapped up in decorating!"
-msgstr ""
+msgstr "Sono legato a questa decorazione."
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "I count this decoration among my favorites."
-msgstr ""
+msgstr "Ha un portamento aristocratico."
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.HAMBAT"
@@ -14659,7 +14659,7 @@ msgstr "Un misterioso polpettone di foglie."
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.LEAFPILE"
 msgid "I should sweep that up."
-msgstr ""
+msgstr "Dovrei dargli una spazzata."
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.LEAFYMEATBURGER"
@@ -15104,7 +15104,7 @@ msgstr "È una maschera da fabbro."
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.MASK_CHARLIE_BOSSHAT
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.MASK_CHARLIE_BOSSHAT"
 msgid "I think it's her... face."
-msgstr ""
+msgstr "Credo sia... la sua faccia."
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.MASK_DOLLBROKENHAT
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.MASK_DOLLBROKENHAT"
@@ -16174,7 +16174,7 @@ msgstr "È fantastico!"
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.MUMMY_MERM"
 msgid "Mummy!!"
-msgstr ""
+msgstr "Una mummia!"
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.MUSHGNOME"
@@ -17719,7 +17719,7 @@ msgstr "Forse dovrei mangiarla tutta. In nome della scienza, ovviamente."
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.PUMPKIN_BOMB"
 msgid "Well, that's one way to accelerate decomposition!"
-msgstr ""
+msgstr "Bel modo per accelerare la decomposizione!"
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.PUMPKIN_COOKED"
@@ -18549,7 +18549,7 @@ msgstr "Dannazione, ero appena riuscito a levarmi quella musica dalla testa!"
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_ADVENT"
 msgid "It's like drinking hot cocoa by the fire, in song form."
-msgstr ""
+msgstr "È la versione musicale di bere una cioccolata calda davanti al fuoco."
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.RECORD_BALATRO"
@@ -21634,7 +21634,7 @@ msgstr "Non sembra finito! Potrebbe essere pericoloso."
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.VAMPIRE_BUNNY"
 msgid "That bunnyman is looking a little batty."
-msgstr ""
+msgstr "Quell'uomo-coniglio sembra un po' anemico."
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -23199,12 +23199,12 @@ msgstr "Ho bisogno di una pigna."
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "A simple, yet effective cleaning apparatus!"
-msgstr ""
+msgstr "Un apparecchio per le pulizie semplice ma efficace!"
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.WITCHBROOM.LIVING"
 msgid "I always knew magic was a dirty business!"
-msgstr ""
+msgstr "Sapevo che la magia era un affare sporco!"
 
 #. STRINGS.CHARACTERS.GENERIC.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.WOBSTER_DEN"
@@ -32299,7 +32299,7 @@ msgstr "Manca ancora qualcosa."
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.FRANKEN_PIG"
 msgid "Actually, he should really be called Frankenswine's monster."
-msgstr ""
+msgstr "Tecnicamente, è il mostro di Porkenstein."
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.FRESHFRUITCREPES"
@@ -33074,7 +33074,7 @@ msgstr "Che pauuuuuura!"
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "I think it's kinda cute!"
-msgstr ""
+msgstr "A me sembra adorabile!"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -33104,17 +33104,17 @@ msgstr "A questa decorazione serve un albero su cui posarsi."
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "It looks just like him!"
-msgstr ""
+msgstr "Gli somiglia davvero!"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "It sure looks great on the tree!"
-msgstr ""
+msgstr "Sta benissimo sull'albero!"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "Should I hang it upside-down?"
-msgstr ""
+msgstr "Va appesa a testa in giù?"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.HAMBAT"
@@ -34119,7 +34119,7 @@ msgstr "Credo che le verdure si possano mangiare anche così."
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.LEAFPILE"
 msgid "I love the sound of crunching leaves!"
-msgstr ""
+msgstr "Adoro il fruscio delle foglie!"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.LEAFYMEATBURGER"
@@ -35629,7 +35629,7 @@ msgstr "Due utensili in uno!"
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.MUMMY_MERM"
 msgid "A bog monster AND a mummy?! This is the best day ever!"
-msgstr ""
+msgstr "È sia un mostro di palude CHE una mummia?! È il miglior giorno di sempre!"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.MUSHGNOME"
@@ -37139,7 +37139,7 @@ msgstr "Mmmm, tagliamene una fetta bella grossa!"
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.PUMPKIN_BOMB"
 msgid "This is gonna blow chunks!"
-msgstr ""
+msgstr "Scoppio dalla voglia di provarla!"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.PUMPKIN_COOKED"
@@ -37969,7 +37969,7 @@ msgstr "Potrei ascoltarlo per sempre!"
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_ADVENT"
 msgid "Now it really feels like Winter's Feast!"
-msgstr ""
+msgstr "Adesso le festività invernali si sentono eccome!"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.RECORD_BALATRO"
@@ -41039,7 +41039,7 @@ msgstr "Che mistero!"
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.VAMPIRE_BUNNY"
 msgid "I wonder if they drink blood or carrot juice?"
-msgstr ""
+msgstr "Berrà sangue o succo di carota?"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -42584,12 +42584,12 @@ msgstr "Pronta per l'albero."
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "A Pinetree Pioneer always does his duty!"
-msgstr ""
+msgstr "Un Pioniere dei pini fa sempre il suo dovere!"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.WITCHBROOM.LIVING"
 msgid "You sense it too, eh Woby?"
-msgstr ""
+msgstr "Lo senti anche tu, vero, Woby?"
 
 #. STRINGS.CHARACTERS.WALTER.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WALTER.DESCRIBE.WOBSTER_DEN"
@@ -51529,7 +51529,7 @@ msgstr "Manca di qualcosa."
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.FRANKEN_PIG"
 msgid "That's one way to defy death, I suppose."
-msgstr ""
+msgstr "Immagino sia un modo per sfidare la morte."
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.FRESHFRUITCREPES"
@@ -52304,7 +52304,7 @@ msgstr "Che modo funesto di festeggiare."
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "I'm not sure I want to be reminded of that."
-msgstr ""
+msgstr "Non sono sicura di volerne un souvenir."
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -52334,17 +52334,17 @@ msgstr "Ce ne sono già talmente tanti in giro che inizia a essere ridondante."
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "I suppose I can spare a moment to admire the decorations."
-msgstr ""
+msgstr "Suppongo di potermi concedere un momento per ammirare le decorazioni."
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "It's actually quite charming at this size."
-msgstr ""
+msgstr "È piuttosto adorabile di questa misura."
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "I prefer the decoration to the original."
-msgstr ""
+msgstr "Preferisco la decorazione all'originale."
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.HAMBAT"
@@ -53334,7 +53334,7 @@ msgstr "Il polpettone è stato elegantemente immerso nella gelatina."
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.LEAFPILE"
 msgid "What a mess."
-msgstr ""
+msgstr "Che disastro."
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.LEAFYMEATBURGER"
@@ -54844,7 +54844,7 @@ msgstr "Mi farà risparmiare tempo prezioso!"
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.MUMMY_MERM"
 msgid "That merm is looking rather worse for wear."
-msgstr ""
+msgstr "Quel mermo sembra piuttosto malconcio."
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.MUSHGNOME"
@@ -56389,7 +56389,7 @@ msgstr "Perché sprecare tempo a tagliarla a fette quando posso semplicemente ma
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.PUMPKIN_BOMB"
 msgid "This pumpkin's days are numbered."
-msgstr ""
+msgstr "Questa zucca ha i giorni contati."
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.PUMPKIN_COOKED"
@@ -57214,7 +57214,7 @@ msgstr "È questo il nuovo ragtime che piace tanto ai giovani?"
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_ADVENT"
 msgid "Is it Winter's Feast again, already?"
-msgstr ""
+msgstr "Sono già tornate le festività invernali?"
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.RECORD_BALATRO"
@@ -60279,7 +60279,7 @@ msgstr "Il ricordo di una linea temporale decaduta."
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Why do I get the impression it's imagining me as a ripe carrot?"
-msgstr ""
+msgstr "Perché ho la sensazione che mi stia immaginando come una carota matura?"
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -61819,12 +61819,12 @@ msgstr "A quanto pare, accetta solo pigne."
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "Time to clean!"
-msgstr ""
+msgstr "È ora di pulire!"
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.WITCHBROOM.LIVING"
 msgid "There's something about this broom..."
-msgstr ""
+msgstr "Questa scopa non mi convince..."
 
 #. STRINGS.CHARACTERS.WANDA.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WANDA.DESCRIBE.WOBSTER_DEN"
@@ -70644,7 +70644,7 @@ msgstr "Manca ancora qualche pezzo."
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.FRANKEN_PIG"
 msgid "I thought I smelled spoiled meat..."
-msgstr ""
+msgstr "Mi pareva di aver sentito odore di carne andata a male..."
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.FRESHFRUITCREPES"
@@ -71419,7 +71419,7 @@ msgstr "Ho paura che mi dia fastidio allo stomaco."
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "Just looking at it gives me the shivers."
-msgstr ""
+msgstr "Mi vengono i brividi solo a guardarla."
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -71449,17 +71449,17 @@ msgstr "Preferisco evitare di mangiare il corvo."
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "I believe I just lost my appetite."
-msgstr ""
+msgstr "Temo di aver appena perduto l'appetito."
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "Perhaps it's not the most tasteful decoration."
-msgstr ""
+msgstr "Non la definirei una decorazione di buon gusto."
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "How frightening!"
-msgstr ""
+msgstr "Che spavento!"
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.HAMBAT"
@@ -72364,7 +72364,7 @@ msgstr "Una ricetta basica, migliorata dall'uso di una carne strana!"
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.LEAFPILE"
 msgid "It is that time of year!"
-msgstr ""
+msgstr "È quel periodo dell'anno?!"
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.LEAFYMEATBURGER"
@@ -72809,7 +72809,7 @@ msgstr "È ora di recitare?"
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.MASK_CHARLIE_BOSSHAT
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.MASK_CHARLIE_BOSSHAT"
 msgid "A face of horror."
-msgstr ""
+msgstr "Un volto dell'orrore."
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.MASK_DOLLBROKENHAT
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.MASK_DOLLBROKENHAT"
@@ -73874,7 +73874,7 @@ msgstr "Oh, capisco! È una specie di cucchiaio-forchetta!"
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.MUMMY_MERM"
 msgid "The fishmonger looks unwell."
-msgstr ""
+msgstr "Il pescivendolo non sembra passarsela bene."
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.MUSHGNOME"
@@ -75384,7 +75384,7 @@ msgstr "Semplice e classica."
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.PUMPKIN_BOMB"
 msgid "This brings new meaning to a food fight!"
-msgstr ""
+msgstr "Anche il cibo è sul piede di battaglia."
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.PUMPKIN_COOKED"
@@ -75544,7 +75544,7 @@ msgstr "Dove l'ho già sentita?"
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_ADVENT"
 msgid "Oh Maman... I'm sorry I can't spend the holiday with you."
-msgstr ""
+msgstr "Oh, maman... Mi dispiace di non poter passare le feste con te."
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.RECORD_BALATRO"
@@ -78609,7 +78609,7 @@ msgstr "Sembra non finito."
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Does it hunger for my blood?"
-msgstr ""
+msgstr "Ha sete del mio sangue?"
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -80149,12 +80149,12 @@ msgstr "Potremmo cominciare con una bella pigna."
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "A tidy kitchen makes for a happy chef!"
-msgstr ""
+msgstr "Una cucina in ordine rende felice lo chef!"
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.WITCHBROOM.LIVING"
 msgid "A broom with spirit!"
-msgstr ""
+msgstr "Una scopa piena di spirito!"
 
 #. STRINGS.CHARACTERS.WARLY.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WARLY.DESCRIBE.WOBSTER_DEN"
@@ -88949,7 +88949,7 @@ msgstr "Tutto ciò che rimane di una terribile bestia."
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.FRANKEN_PIG"
 msgid "The dead walk among us!"
-msgstr ""
+msgstr "I morti camminano tra noi!"
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.FRESHFRUITCREPES"
@@ -89724,7 +89724,7 @@ msgstr "Destinato ad essere appeso da un parente di Yggdrasil"
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "I shall hang it high, for all to see!"
-msgstr ""
+msgstr "La appenderò in alto, che tutti possano vederla!"
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -89754,17 +89754,17 @@ msgstr "Huginn? O Muninn?"
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "To ward off evil spirits."
-msgstr ""
+msgstr "Per tenere lontani gli spiriti malvagi."
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "I shall affix thee to a sturdy branch."
-msgstr ""
+msgstr "Ti affiggerò a un ramo solido."
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "A fearsome sight!"
-msgstr ""
+msgstr "Uno spettacolo spaventoso!"
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.HAMBAT"
@@ -90754,7 +90754,7 @@ msgstr "Ha un odore sospettosamente non di carne."
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.LEAFPILE"
 msgid "Even a warrior's heart doth soften at autumn's beauty."
-msgstr ""
+msgstr "Persino il cuore di una guerriera è sensibile alla bellezza dell'autunno."
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.LEAFYMEATBURGER"
@@ -92264,7 +92264,7 @@ msgstr "Uno strumento del guerriero!"
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.MUMMY_MERM"
 msgid "The fish beast must be grievously injured to be bandaged so!"
-msgstr ""
+msgstr "Quel pesce bestia dev'essere gravemente ferito per essere bendato a quel modo!"
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.MUSHGNOME"
@@ -93774,7 +93774,7 @@ msgstr "È sicuramente un delizioso pasticcio di carne travestito!"
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.PUMPKIN_BOMB"
 msgid "A gourd of glorious destruction!"
-msgstr ""
+msgstr "Una zucca di gloriosa distruzione!"
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.PUMPKIN_COOKED"
@@ -94599,7 +94599,7 @@ msgstr "Sarebbe cortese impedire che raggiunga le orecchie del mio alleato."
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_ADVENT"
 msgid "One cannot celebrate without rousing music!"
-msgstr ""
+msgstr "Non si può celebrare senza la musica adatta!"
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.RECORD_BALATRO"
@@ -97664,7 +97664,7 @@ msgstr "Una misteriosa reliquia, contenente una grande potenza."
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.VAMPIRE_BUNNY"
 msgid "I can see the bloodlust in thine eyes, fiend! Let us fight!"
-msgstr ""
+msgstr "Vedo la sete di sangue nel tuo sguardo, mostro! Combattiamo!"
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -99204,12 +99204,12 @@ msgstr "Aspetta un albero grandioso!"
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "A mighty weapon to vanquish to filth of this world!"
-msgstr ""
+msgstr "Una possente arma per ripulire la sporcizia di questo mondo!"
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.WITCHBROOM.LIVING"
 msgid "Mayhap I shall ride it into battle!"
-msgstr ""
+msgstr "Potrei cavalcarla in battaglia!"
 
 #. STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WATHGRITHR.DESCRIBE.WOBSTER_DEN"
@@ -108079,7 +108079,7 @@ msgstr "Gli antipodi di una bestia demoniaca."
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.FRANKEN_PIG"
 msgid "It looks even less intelligent than usual."
-msgstr ""
+msgstr "Sembra ancora meno sveglio del solito."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.FRESHFRUITCREPES"
@@ -108854,7 +108854,7 @@ msgstr "Oh felicità. C'è davvero bisogno delle decorazioni?"
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "Must I be reminded of them?"
-msgstr ""
+msgstr "Dovete proprio ricordarmeli?"
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -108884,17 +108884,17 @@ msgstr "Perché sento \"Mai più\"?"
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "Some subpar workmanship went into this one. Such atrocious stitching!"
-msgstr ""
+msgstr "Che lavorazione scadente! Queste cuciture fanno pena."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "The truly frightening thing is that I'm actually participating in this frivolity."
-msgstr ""
+msgstr "La cosa veramente spaventosa è il mio prendere parte a queste frivolezze."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "I suppose I should find someplace to hang it. Preferably out of sight."
-msgstr ""
+msgstr "Suppongo di doverla appendere. Preferibilmente lontano dalla vista."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.HAMBAT"
@@ -109884,7 +109884,7 @@ msgstr "Eccezionalmente mediocre."
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.LEAFPILE"
 msgid "Someone should sweep up around here."
-msgstr ""
+msgstr "Qualcuno dovrebbe venire a dare una pulita."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.LEAFYMEATBURGER"
@@ -111394,7 +111394,7 @@ msgstr "La mia dualità."
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.MUMMY_MERM"
 msgid "How quaint. Is this meant to scare me?"
-msgstr ""
+msgstr "Pittoresca. Dovrebbe forse spaventarmi?"
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.MUSHGNOME"
@@ -112904,7 +112904,7 @@ msgstr "Beh... magari solo una fetta."
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.PUMPKIN_BOMB"
 msgid "I'd better not find one on my doorstep."
-msgstr ""
+msgstr "Sarà meglio che non ne trovi una sull'uscio di casa."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.PUMPKIN_COOKED"
@@ -113729,7 +113729,7 @@ msgstr "Distruggetelo!"
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_ADVENT"
 msgid "Bah. Sentimental nonsense."
-msgstr ""
+msgstr "Bah. Che sciocchezze strappalacrime."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.RECORD_BALATRO"
@@ -116794,7 +116794,7 @@ msgstr "In cosa sei impegnato al momento, Charlie?"
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.VAMPIRE_BUNNY"
 msgid "He's not pulling off that cape as well as he thinks."
-msgstr ""
+msgstr "Quel mantello gli dona meno di quel che pensa."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -118339,12 +118339,12 @@ msgstr "Molto rivoltantemente festivo."
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "I have better things to do than sweep."
-msgstr ""
+msgstr "Ho di meglio da fare che mettermi a spazzare."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.WITCHBROOM.LIVING"
 msgid "A little magic makes all the difference."
-msgstr ""
+msgstr "Basta un pizzico di magia per fare la differenza."
 
 #. STRINGS.CHARACTERS.WAXWELL.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WAXWELL.DESCRIBE.WOBSTER_DEN"
@@ -127139,7 +127139,7 @@ msgstr "Ha bisogno di più ossa!"
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.FRANKEN_PIG"
 msgid "Mismatched parts brought to life with lightning! Hey wait a minute..."
-msgstr ""
+msgstr "Parti diverse che prendono vita con un fulmine! Ehi, un momento..."
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.FRESHFRUITCREPES"
@@ -127914,7 +127914,7 @@ msgstr "Oooh. Inquietante. Dovremmo addobbare!"
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "Better a little one in a tree than a big one on our head."
-msgstr ""
+msgstr "Meglio uno piccolino sull'albero che uno grande sulla nostra testa."
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -127944,17 +127944,17 @@ msgstr "Se lo mettessimo su un albero, avrebbe un aspetto quasi vero."
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "We wanna put it on the tree!"
-msgstr ""
+msgstr "Vogliamo metterla sull'albero!"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "It's gonna look real scary on the tree!"
-msgstr ""
+msgstr "Farà paurissima sull'albero!"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "We're gonna hang it up really high!"
-msgstr ""
+msgstr "La appenderemo in bella vista!"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.HAMBAT"
@@ -128944,7 +128944,7 @@ msgstr "Non è come quello che faceva la mamma."
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.LEAFPILE"
 msgid "We can help sweep up!"
-msgstr ""
+msgstr "Possiamo aiutare a spazzare!"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.LEAFYMEATBURGER"
@@ -130454,7 +130454,7 @@ msgstr "Doppio dovere."
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.MUMMY_MERM"
 msgid "They must be covered in booboos!"
-msgstr ""
+msgstr "Dev'essersi fatta tanta bua!"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.MUSHGNOME"
@@ -131964,7 +131964,7 @@ msgstr "Ne vorremmo una grossa fetta, grazie!"
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.PUMPKIN_BOMB"
 msgid "What should we explode?"
-msgstr ""
+msgstr "Cosa dovremmo far scoppiare?"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.PUMPKIN_COOKED"
@@ -132789,7 +132789,7 @@ msgstr "È un vero e proprio tormentone!"
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_ADVENT"
 msgid "Winter's Feast is finally here!"
-msgstr ""
+msgstr "Finalmente sono arrivate le festività invernali!"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.RECORD_BALATRO"
@@ -135854,7 +135854,7 @@ msgstr "Che articolo scadente."
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Y-you wouldn't like our blood!"
-msgstr ""
+msgstr "N-non ti piacerebbe il nostro sangue!"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -137394,12 +137394,12 @@ msgstr "È solo una noiosa fioriera senza l'albero."
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "Aw, we have to do chores?"
-msgstr ""
+msgstr "Ooh, dobbiamo sbrigare le faccende?"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.WITCHBROOM.LIVING"
 msgid "Is it a magic broom?"
-msgstr ""
+msgstr "È una scopa magica?"
 
 #. STRINGS.CHARACTERS.WEBBER.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WEBBER.DESCRIBE.WOBSTER_DEN"
@@ -146229,7 +146229,7 @@ msgstr "Dobbiamo trovare più pezzi."
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.FRANKEN_PIG"
 msgid "Who is the true monster, you or your creator?"
-msgstr ""
+msgstr "Chi è il vero mostro: tu o chi ti ha creato?"
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.FRESHFRUITCREPES"
@@ -147004,7 +147004,7 @@ msgstr "Mi ricorda Abigail. Lo appenderò da qualche parte."
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "A grim souvenir from the dark tunnels below."
-msgstr ""
+msgstr "Un macabro ricordo proveniente dalle buie gallerie sotterranee."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -147034,17 +147034,17 @@ msgstr "I corvi sugli alberi significano anime intrappolate tra i mondi."
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "I like watching it dangle helplessly."
-msgstr ""
+msgstr "Mi piace guardarla penzolare impotente."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "Hang it from the highest tree."
-msgstr ""
+msgstr "Appendiamola all'albero più alto."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "I will find a barren branch to leave it on."
-msgstr ""
+msgstr "Troverò un ramo spoglio dove lasciarla."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.HAMBAT"
@@ -148034,7 +148034,7 @@ msgstr "Non somiglia per niente ai polpettoni che ho assaggiato."
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.LEAFPILE"
 msgid "We are all just leaves on a tree waiting to fall."
-msgstr ""
+msgstr "Siamo tutti foglie in attesa di cadere."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.LEAFYMEATBURGER"
@@ -148479,7 +148479,7 @@ msgstr "Diventare qualcun altro, anche solo per un momento..."
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.MASK_CHARLIE_BOSSHAT
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.MASK_CHARLIE_BOSSHAT"
 msgid "And that's how she'll be remembered."
-msgstr ""
+msgstr "È così che verrà ricordata."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.MASK_DOLLBROKENHAT
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.MASK_DOLLBROKENHAT"
@@ -149544,7 +149544,7 @@ msgstr "Un elemento con molteplici usi."
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.MUMMY_MERM"
 msgid "The undead are cursed to wander for all eternity..."
-msgstr ""
+msgstr "I non morti sono condannati a vagare per tutta l'eternità..."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.MUSHGNOME"
@@ -151054,7 +151054,7 @@ msgstr "È abbastanza dolce da farmi dimenticare l'amarezza che pervade il mio c
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.PUMPKIN_BOMB"
 msgid "Better to explode than simply rot away, I suppose."
-msgstr ""
+msgstr "Suppongo che esplodere sia meglio che marcire."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.PUMPKIN_COOKED"
@@ -151879,7 +151879,7 @@ msgstr "Mi chiedevo se avrei mai risentito quella melodia."
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_ADVENT"
 msgid "My heart... feels so warm... perhaps I'm ill?"
-msgstr ""
+msgstr "Sento un calore nel petto... Sono forse malata?"
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.RECORD_BALATRO"
@@ -154944,7 +154944,7 @@ msgstr "Non è completo, come la vita."
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.VAMPIRE_BUNNY"
 msgid "I'm afraid you would find my blood quite cold and bitter."
-msgstr ""
+msgstr "Temo che troveresti il mio sangue freddo e amaro."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -156484,12 +156484,12 @@ msgstr "Possiamo piantare un albero delle festività invernali."
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "If only grief could be swept away."
-msgstr ""
+msgstr "Se solo il dolore potesse essere spazzato via..."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.WITCHBROOM.LIVING"
 msgid "It seems even a broom can be haunted."
-msgstr ""
+msgstr "Sembra che anche una scopa possa essere infestata."
 
 #. STRINGS.CHARACTERS.WENDY.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WENDY.DESCRIBE.WOBSTER_DEN"
@@ -165324,7 +165324,7 @@ msgstr "Ci sono pezzi dello scheletro ancora da assemblare."
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.FRANKEN_PIG"
 msgid "Clearly the work of a mind that is equal parts brilliant and depraved."
-msgstr ""
+msgstr "È chiaramente opera di una mente tanto brillante quanto perversa."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.FRESHFRUITCREPES"
@@ -166099,7 +166099,7 @@ msgstr "Un poltergeist ornamentale da appendere da qualche parte."
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "A fine bit of ornamentation for the tree."
-msgstr ""
+msgstr "Un bell'ornamento per l'albero."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -166129,17 +166129,17 @@ msgstr "Un corvo come questo farebbe la sua bella figura su un albero."
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "This porcine ornament should be affixed to a tree."
-msgstr ""
+msgstr "Questa decorazione suina va appesa a un albero."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "Our young merm friend seemed rather keen on hanging this one herself."
-msgstr ""
+msgstr "La nostra amica merma sembrava intenzionata ad appenderla personalmente."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "It will go nicely with the seasonal decor."
-msgstr ""
+msgstr "Si abbinerà bene alle decorazioni di questa stagione."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.HAMBAT"
@@ -167129,7 +167129,7 @@ msgstr "Un sapore davvero insolito!"
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.LEAFPILE"
 msgid "Trees shed leaves to conserve energy for the winter season."
-msgstr ""
+msgstr "Gli alberi fanno cadere le foglie per conservare le energie durante l'inverno."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.LEAFYMEATBURGER"
@@ -168639,7 +168639,7 @@ msgstr "Molto funzionale, funziona come ascia e come piccone."
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.MUMMY_MERM"
 msgid "I didn't realize merms practiced mummification rituals."
-msgstr ""
+msgstr "Non mi ero resa conto che i mermi praticassero dei rituali di mummificazione."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.MUSHGNOME"
@@ -170149,7 +170149,7 @@ msgstr "Magari solo un assaggino."
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.PUMPKIN_BOMB"
 msgid "I daresay this year's pranks will be quite the sensation."
-msgstr ""
+msgstr "Direi che quest'anno gli scherzi saranno una bomba."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.PUMPKIN_COOKED"
@@ -170974,7 +170974,7 @@ msgstr "Immagino che diventerebbe presto un po' ripetitivo."
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_ADVENT"
 msgid "An appropriately seasonal choice."
-msgstr ""
+msgstr "Una scelta appropriata per la stagione."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.RECORD_BALATRO"
@@ -174039,7 +174039,7 @@ msgstr "È in fase di costruzione."
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.VAMPIRE_BUNNY"
 msgid "A hematophagous lagomorph? How odd!"
-msgstr ""
+msgstr "Un lagomorfo ematofago? Davvero bizzarro!"
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -175579,12 +175579,12 @@ msgstr "Facciamo crescere un vero albero, va bene?"
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "A classic tool of domestic labor."
-msgstr ""
+msgstr "Un classico strumento di lavoro domestico."
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.WITCHBROOM.LIVING"
 msgid "So the old tales were not entirely fanciful!"
-msgstr ""
+msgstr "Quindi le fiabe non erano del tutto campate in aria!"
 
 #. STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WICKERBOTTOM.DESCRIBE.WOBSTER_DEN"
@@ -184379,7 +184379,7 @@ msgstr "Ha bisogno di altri brutti pezzi vecchi."
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.FRANKEN_PIG"
 msgid "Do you and Bernie go to the same seamstress?"
-msgstr ""
+msgstr "Vai dalla stessa sarta di Bernie?"
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.FRESHFRUITCREPES"
@@ -185154,7 +185154,7 @@ msgstr "Posso bruciarlo?"
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "Those guys really sucked."
-msgstr ""
+msgstr "Quei tipetti ti drenavano."
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -185184,17 +185184,17 @@ msgstr "Lo fisserò a un albero."
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "It'll look nice and spooky hanging from a tree."
-msgstr ""
+msgstr "Sarà bella inquietante appesa all'albero."
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "It looks alright. It'd look better on fire."
-msgstr ""
+msgstr "È ok. Ma starebbe meglio tra le fiamme."
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "Let's get it up on the tree!"
-msgstr ""
+msgstr "Appendiamola all'albero!"
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.HAMBAT"
@@ -186184,7 +186184,7 @@ msgstr "Ehm, è giusto che sia verde?"
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.LEAFPILE"
 msgid "Bonfire season!"
-msgstr ""
+msgstr "È la stagione dei falò!"
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.LEAFYMEATBURGER"
@@ -186629,7 +186629,7 @@ msgstr "Che maschera raccapricciante."
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.MASK_CHARLIE_BOSSHAT
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.MASK_CHARLIE_BOSSHAT"
 msgid "A face only a monster could love."
-msgstr ""
+msgstr "Una faccia che solo un mostro potrebbe amare."
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.MASK_DOLLBROKENHAT
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.MASK_DOLLBROKENHAT"
@@ -187694,7 +187694,7 @@ msgstr "È così utile!"
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.MUMMY_MERM"
 msgid "Those soggy bandages really don't help with the swamp stink."
-msgstr ""
+msgstr "Quelle bende fradice non aiutano a combattere la puzza della palude."
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.MUSHGNOME"
@@ -189204,7 +189204,7 @@ msgstr "Eh sì, me la mangio tutta."
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.PUMPKIN_BOMB"
 msgid "Now that's my kinda pumpkin."
-msgstr ""
+msgstr "Una zucca come piace a me."
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.PUMPKIN_COOKED"
@@ -190029,7 +190029,7 @@ msgstr "Ehi, Max, è il tuo preferito!"
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_ADVENT"
 msgid "The holidays aren't so bad around here."
-msgstr ""
+msgstr "Qui le feste non sono poi così male."
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.RECORD_BALATRO"
@@ -193094,7 +193094,7 @@ msgstr "Non è finito, ma scommetto che continua a bruciare."
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Keep those teeth where I can see them, bunny!"
-msgstr ""
+msgstr "Tieni i dentoni dove posso vederli, coniglio!"
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -194639,12 +194639,12 @@ msgstr "Faremo crescere un albero?"
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "Heh. Bet it could sweep up a crime scene."
-msgstr ""
+msgstr "Heh. Scommetto che potrebbe ripulire una scena del crimine."
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.WITCHBROOM.LIVING"
 msgid "Hm. Spooky broom."
-msgstr ""
+msgstr "Mm. Una scopa inquietante."
 
 #. STRINGS.CHARACTERS.WILLOW.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WILLOW.DESCRIBE.WOBSTER_DEN"
@@ -203504,7 +203504,7 @@ msgstr "Deve essere montato di più."
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.FRANKEN_PIG"
 msgid "Whoever stitched him up is even worse at sewing than I am."
-msgstr ""
+msgstr "Chi l'ha confezionato cuce ancora peggio di me!"
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.FRESHFRUITCREPES"
@@ -204279,7 +204279,7 @@ msgstr "Ah! Quasi ci cascavo."
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "It's that time of year again."
-msgstr ""
+msgstr "È di nuovo quel periodo dell'anno."
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -204309,17 +204309,17 @@ msgstr "Il suo posto è su un albero."
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "Let's get decorating!"
-msgstr ""
+msgstr "Appendiamo delle decorazioni!"
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "Up on the tree you get!"
-msgstr ""
+msgstr "Ti metterò sull'albero!"
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "Lookin' spooky!"
-msgstr ""
+msgstr "Hai un aspetto spaventoso!"
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.HAMBAT"
@@ -205324,7 +205324,7 @@ msgstr "È difficile capire di cosa sa..."
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.LEAFPILE"
 msgid "High time for some fall cleanin'."
-msgstr ""
+msgstr "È ora delle pulizie autunnali."
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.LEAFYMEATBURGER"
@@ -205769,7 +205769,7 @@ msgstr "Perché ho la sensazione che mi stia osservando?"
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.MASK_CHARLIE_BOSSHAT
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.MASK_CHARLIE_BOSSHAT"
 msgid "This is horrible, Charlie."
-msgstr ""
+msgstr "È orribile, Charlie."
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.MASK_DOLLBROKENHAT
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.MASK_DOLLBROKENHAT"
@@ -206834,7 +206834,7 @@ msgstr "Non è davvero il mio forte."
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.MUMMY_MERM"
 msgid "That merm's seen better days."
-msgstr ""
+msgstr "Quel mermo ha visto giorni migliori."
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.MUSHGNOME"
@@ -208344,7 +208344,7 @@ msgstr "È il periodo in cui si può mangiare di tutto!"
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.PUMPKIN_BOMB"
 msgid "The kids are gonna love this."
-msgstr ""
+msgstr "Piacerà molto ai ragazzini."
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.PUMPKIN_COOKED"
@@ -209169,7 +209169,7 @@ msgstr "Davvero inquietante."
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_ADVENT"
 msgid "Happy Winter's Feast, Charlie..."
-msgstr ""
+msgstr "Buone festività invernali, Charlie..."
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.RECORD_BALATRO"
@@ -212234,7 +212234,7 @@ msgstr "Che tipo di testa calda lascia le cose a metà?"
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Those teeth are a bit too sharp for my liking."
-msgstr ""
+msgstr "Quei denti sono troppo affilati per i miei gusti."
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -213784,12 +213784,12 @@ msgstr "Ha solo bisogno di un albero."
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "Just add elbow grease, and it gets the job done."
-msgstr ""
+msgstr "Con un po' di olio di gomito, porterà a termine il lavoro."
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.WITCHBROOM.LIVING"
 msgid "Ain't right for a broom to feel this eerie."
-msgstr ""
+msgstr "Non è normale che una scopa abbia un aspetto tanto inquietante."
 
 #. STRINGS.CHARACTERS.WINONA.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WINONA.DESCRIBE.WOBSTER_DEN"
@@ -222614,7 +222614,7 @@ msgstr "Non sembra completo."
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.FRANKEN_PIG"
 msgid "S-s-something wrong with pig man!"
-msgstr ""
+msgstr "C-c'è qualcosa che non va con uomo maiale!"
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.FRESHFRUITCREPES"
@@ -223389,7 +223389,7 @@ msgstr "Wolfgang dovrebbe appenderlo da qualche parte."
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "Is not real, can't bite Wolfgang."
-msgstr ""
+msgstr "Non è reale, non può mordere Wolfgang."
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -223419,17 +223419,17 @@ msgstr "L'uccelletto finto ha bisogno di un albero!"
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "Is for scary tree."
-msgstr ""
+msgstr "Per albero spaventoso."
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "Is scary little decoration."
-msgstr ""
+msgstr "Piccola decorazione spaventosa."
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "Wolfgang will hang on tree."
-msgstr ""
+msgstr "Wolfgang ti appenderà all'albero."
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.HAMBAT"
@@ -224419,7 +224419,7 @@ msgstr "Questo cibo confonde Wolfgang."
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.LEAFPILE"
 msgid "Wolfgang make clean sweep of all leaf pile!"
-msgstr ""
+msgstr "Wolfgang spazzerà via tutte le foglie!"
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.LEAFYMEATBURGER"
@@ -225929,7 +225929,7 @@ msgstr "Taglia e scava! Posso farlo per tutto il giorno."
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.MUMMY_MERM"
 msgid "Eep!! Stay away from Wolfgang!"
-msgstr ""
+msgstr "Aaah! Stai lontano da Wolfgang!"
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.MUSHGNOME"
@@ -227439,7 +227439,7 @@ msgstr "La pancia di Wolfgang diventerà più grande dei suoi muscoli..."
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.PUMPKIN_BOMB"
 msgid "PUMPKIN FULL OF SURPRISE!"
-msgstr ""
+msgstr "ZUCCA CON SORPRESA!"
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.PUMPKIN_COOKED"
@@ -228264,7 +228264,7 @@ msgstr "Dà a Wolfgang brutte sensazioni."
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_ADVENT"
 msgid "Is giving Wolfgang the happy feelings."
-msgstr ""
+msgstr "Riempie Wolfgang di felicità."
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.RECORD_BALATRO"
@@ -231329,7 +231329,7 @@ msgstr "Non mi fido di lavoro incompiuto."
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Do not take Wolfgang's blood!!"
-msgstr ""
+msgstr "Non prendere il sangue di Wolfgang!"
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -232869,12 +232869,12 @@ msgstr "Un piccolo vasetto molto carino!"
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "Even strongman must do chore."
-msgstr ""
+msgstr "Anche i forzuti devono sbrigare le faccende."
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.WITCHBROOM.LIVING"
 msgid "Is there scary witch missing this broom?"
-msgstr ""
+msgstr "Questa scopa appartiene a strega spaventosa?"
 
 #. STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WOLFGANG.DESCRIBE.WOBSTER_DEN"
@@ -241644,7 +241644,7 @@ msgstr "Non ha ancora completato il suo compito, a quanto pare."
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.FRANKEN_PIG"
 msgid "A bunch of bacon bits sewn together."
-msgstr ""
+msgstr "Qualcuno ha cucito assieme dei pezzi di pancetta."
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.FRESHFRUITCREPES"
@@ -242419,7 +242419,7 @@ msgstr "È soltanto finto, eh."
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "Better hang it up, eh?"
-msgstr ""
+msgstr "Sarà meglio appenderla, eh?"
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -242449,17 +242449,17 @@ msgstr "Argh! Certo che vorrei appenderne uno vero così."
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "Pick out a good branch for this one, Luce."
-msgstr ""
+msgstr "Trova un bel ramo per questa decorazione, Lucy."
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "I was just aboot to put it on the tree."
-msgstr ""
+msgstr "Stavo giusto per metterla sull'albero."
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "It'll look good on a tree."
-msgstr ""
+msgstr "Starà bene sull'albero."
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.HAMBAT"
@@ -243449,7 +243449,7 @@ msgstr "Non fa per me."
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.LEAFPILE"
 msgid "If I chop all the trees, there'll be no leaves to sweep."
-msgstr ""
+msgstr "Se tagliassi tutti gli alberi, non ci sarebbero più foglie da spazzare."
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.LEAFYMEATBURGER"
@@ -244964,7 +244964,7 @@ msgstr "È... è bellissima."
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.MUMMY_MERM"
 msgid "That mummy's alive!"
-msgstr ""
+msgstr "Quella mummia è viva!"
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.MUSHGNOME"
@@ -246474,7 +246474,7 @@ msgstr "Non dico mai no a una torta."
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.PUMPKIN_BOMB"
 msgid "That's one way to clear the yard."
-msgstr ""
+msgstr "Un modo come un altro per ripulire il cortile."
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.PUMPKIN_COOKED"
@@ -247299,7 +247299,7 @@ msgstr "Un classico."
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_ADVENT"
 msgid "Makes me wanna find a big pine to chop down!"
-msgstr ""
+msgstr "Mi fa venire voglia di trovare un bel pino da abbattere!"
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.RECORD_BALATRO"
@@ -250364,7 +250364,7 @@ msgstr "Non sembra sicuro."
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Why's he lookin' at me the way a tapper looks at a maple tree?"
-msgstr ""
+msgstr "Perché mi guarda come uno spillatore osserva gli aceri?"
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -251904,12 +251904,12 @@ msgstr "Sono sicuro di avere una pigna di riserva da qualche parte."
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "Not as satisfyin' as choppin' wood, but it'll do."
-msgstr ""
+msgstr "Non sarà soddisfacente come tagliare la legna, ma meglio di niente."
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.WITCHBROOM.LIVING"
 msgid "Whaddya mean you know that broom, Luce?"
-msgstr ""
+msgstr "Come sarebbe a dire che conosci quella scopa, Lucy?"
 
 #. STRINGS.CHARACTERS.WOODIE.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WOODIE.DESCRIBE.WOBSTER_DEN"
@@ -260714,7 +260714,7 @@ msgstr "Non fatto"
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.FRANKEN_PIG"
 msgid "Twirly Tail okay?"
-msgstr ""
+msgstr "Bene maialino?"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.FRESHFRUITCREPES"
@@ -261489,7 +261489,7 @@ msgstr "Uuuuuuuu!"
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "Oh. Not real"
-msgstr ""
+msgstr "Oh. Non vero"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -261519,17 +261519,17 @@ msgstr "Vivo, cip cip? No"
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "Give to friend"
-msgstr ""
+msgstr "Do ad amico"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "Friend wants to hold it"
-msgstr ""
+msgstr "Amica vuole tenerla"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "So little!"
-msgstr ""
+msgstr "Piccola!"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.HAMBAT"
@@ -262534,7 +262534,7 @@ msgstr "Amico? O non amico?"
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.LEAFPILE"
 msgid "Little friends back where begin"
-msgstr ""
+msgstr "Piccole amiche tornate a inizio"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.LEAFYMEATBURGER"
@@ -262979,7 +262979,7 @@ msgstr "Ciao? Oh! Non amico, solo faccia"
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.MASK_CHARLIE_BOSSHAT
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.MASK_CHARLIE_BOSSHAT"
 msgid "Lady... face"
-msgstr ""
+msgstr "Faccia... signora"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.MASK_DOLLBROKENHAT
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.MASK_DOLLBROKENHAT"
@@ -264044,7 +264044,7 @@ msgstr "Bastone utile"
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.MUMMY_MERM"
 msgid "Oh! Glub Glub hurt?"
-msgstr ""
+msgstr "Oh! Glu glu fatto male?"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.MUSHGNOME"
@@ -265554,7 +265554,7 @@ msgstr "Mmmm..."
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.PUMPKIN_BOMB"
 msgid "Pumpkin friend... scared?"
-msgstr ""
+msgstr "Amica zucca... spaventata?"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.PUMPKIN_COOKED"
@@ -266379,7 +266379,7 @@ msgstr "Canzone per sempre"
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_ADVENT"
 msgid "Happy time!"
-msgstr ""
+msgstr "Tempi felici!"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.RECORD_BALATRO"
@@ -269444,7 +269444,7 @@ msgstr "Mmmm..."
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Sharp tooth Hopper!"
-msgstr ""
+msgstr "Salterello denti affilati!"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -270984,7 +270984,7 @@ msgstr "Per amici"
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "Stick friend help clean!"
-msgstr ""
+msgstr "Amico bastone aiuta pulire!"
 
 #. STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WORMWOOD.DESCRIBE.WITCHBROOM.LIVING"
@@ -279939,7 +279939,7 @@ msgstr "Mancano ancora un paio di pezzi."
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.FRANKEN_PIG"
 msgid "A ponderously plodding patchwork piggy!"
-msgstr ""
+msgstr "Come ti hanno conciato, povero maiale raffazzonato?"
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.FRESHFRUITCREPES"
@@ -280714,7 +280714,7 @@ msgstr "Mi fa venir fame, davvero!"
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "Left in the trees to flutter in the breeze."
-msgstr ""
+msgstr "Non sei contento di svolazzare al vento?"
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -280744,17 +280744,17 @@ msgstr "Credo che sia abbastanza morto!"
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "A piggy pendant for the tree."
-msgstr ""
+msgstr "Un ninnolo per decorare l'albero."
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "A mummification decoration."
-msgstr ""
+msgstr "Una decorazione a tema mummificazione."
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "What a batty old bunny."
-msgstr ""
+msgstr "Che brutto cipiglio ha quel coniglio."
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.HAMBAT"
@@ -281744,7 +281744,7 @@ msgstr "Sembra non piacere nemmeno ai mortali."
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.LEAFPILE"
 msgid "Fallen from grace, are we?"
-msgstr ""
+msgstr "Siete cascate dal pero?"
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.LEAFYMEATBURGER"
@@ -282189,7 +282189,7 @@ msgstr "Una maschera in disuso con cui coprirmi il muso."
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.MASK_CHARLIE_BOSSHAT
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.MASK_CHARLIE_BOSSHAT"
 msgid "A bad case of broken face! Hyuyu!"
-msgstr ""
+msgstr "Hai perso la faccia? Hiuuù!"
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.MASK_DOLLBROKENHAT
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.MASK_DOLLBROKENHAT"
@@ -283254,7 +283254,7 @@ msgstr "Non riusciva a decidersi."
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.MUMMY_MERM"
 msgid "What did that merm get wrapped up in? Hyuyu!"
-msgstr ""
+msgstr "Servono a tener fermo quel mermo? Hiuuù!"
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.MUSHGNOME"
@@ -284764,7 +284764,7 @@ msgstr "Non tirarti indietro, assaggia la torta e non sarai più tetro!"
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.PUMPKIN_BOMB"
 msgid "This will make a delightful mess!"
-msgstr ""
+msgstr "Un'esplosione per una splendida confusione!"
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.PUMPKIN_COOKED"
@@ -285589,7 +285589,7 @@ msgstr "Bis!"
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_ADVENT"
 msgid "It fills my ears with holiday cheer!"
-msgstr ""
+msgstr "Evviva evviva l'allegria festiva!"
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.RECORD_BALATRO"
@@ -288654,7 +288654,7 @@ msgstr "Cosa diavolo è?"
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Blood is a trifling thing compared to sucking up souls."
-msgstr ""
+msgstr "Succhi sangue? Pfui! Io succhio le anime..."
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -290194,12 +290194,12 @@ msgstr "Ci deve entrare un albero."
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "Chores aren't really an imp thing."
-msgstr ""
+msgstr "I lavoretti non son cosa per diavoletti."
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.WITCHBROOM.LIVING"
 msgid "It has soul!"
-msgstr ""
+msgstr "Ha un'anima!"
 
 #. STRINGS.CHARACTERS.WORTOX.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WORTOX.DESCRIBE.WOBSTER_DEN"
@@ -299094,7 +299094,7 @@ msgstr "Servono altre ossa inquietanti."
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.FRANKEN_PIG"
 msgid "Glorph. Didn't think Pigman could get uglier."
-msgstr ""
+msgstr "Glorf. Non pensavo maialino potesse diventare più brutto."
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.FRESHFRUITCREPES"
@@ -299869,7 +299869,7 @@ msgstr "Buuu! Eh eh!"
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "Bad doggy stay on tree!"
-msgstr ""
+msgstr "Cane cattivo resta su albero!"
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -299899,17 +299899,17 @@ msgstr "Bell'uccellino."
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "Glurgh. Why we need this one?"
-msgstr ""
+msgstr "Glurgh. Perché ci serve proprio questa?"
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "Mine!! Me put on tree!"
-msgstr ""
+msgstr "Mia!!! Metto io su albero!"
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "Bitey Bunnyman for tree."
-msgstr ""
+msgstr "Uomo-coniglio che morde per albero."
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.HAMBAT"
@@ -300914,7 +300914,7 @@ msgstr "No-no."
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.LEAFPILE"
 msgid "Me best sweeper! Flort!"
-msgstr ""
+msgstr "Io spazzo meglio di tutti! Flort!"
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.LEAFYMEATBURGER"
@@ -302424,7 +302424,7 @@ msgstr "Molto intelligente, florp."
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.MUMMY_MERM"
 msgid "Mermfolk come back from dead!"
-msgstr ""
+msgstr "Mermi tornano da morti!"
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.MUSHGNOME"
@@ -303934,7 +303934,7 @@ msgstr "Mmmmmmmmmm!"
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.PUMPKIN_BOMB"
 msgid "Hee-hee, surprise for Pigman."
-msgstr ""
+msgstr "Eh eh, sorpresa per maialino."
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.PUMPKIN_COOKED"
@@ -304764,7 +304764,7 @@ msgstr "Di nuovo."
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_ADVENT"
 msgid "It present time now?"
-msgstr ""
+msgstr "È tempo di regali?"
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.RECORD_BALATRO"
@@ -307829,7 +307829,7 @@ msgstr "Cosa quello?"
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.VAMPIRE_BUNNY"
 msgid "Flort! No bite allowed!"
-msgstr ""
+msgstr "Flort! Vietato mordere!"
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -309369,12 +309369,12 @@ msgstr "Devo trovare cono di pino!"
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "Sweep, sweep! No more dirties!"
-msgstr ""
+msgstr "Spazza, spazza! Niente più sporco!"
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.WITCHBROOM.LIVING"
 msgid "Huh? Weird broom."
-msgstr ""
+msgstr "Eh? Scopa strana."
 
 #. STRINGS.CHARACTERS.WURT.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WURT.DESCRIBE.WOBSTER_DEN"
@@ -318289,7 +318289,7 @@ msgstr "MONTAGGIO RICHIESTO"
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.FRANKEN_PIG
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.FRANKEN_PIG"
 msgid "A DISGUSTING CONFIGURATION OF SPARE PARTS"
-msgstr ""
+msgstr "CONFIGURAZIONE DI PEZZI DI RICAMBIO DISGUSTOSA"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.FRESHFRUITCREPES
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.FRESHFRUITCREPES"
@@ -319064,7 +319064,7 @@ msgstr "ERRORE: NON FUNZIONA NELL'INVENTARIO"
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_10"
 msgid "PLEASINGLY ARTIFICIAL"
-msgstr ""
+msgstr "PIACEVOLMENTE ARTIFICIALE"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_2"
@@ -319094,17 +319094,17 @@ msgstr "SACCO DI CARNE SENZA CARNE"
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_7"
 msgid "IT BELONGS ON THE AWFUL TREE"
-msgstr ""
+msgstr "APPARTIENE ALL'ALBERO ORRIBILE"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_8"
 msgid "TREE ATTACHMENT"
-msgstr ""
+msgstr "ACCESSORIO PER ALBERO"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.HALLOWEEN_ORNAMENT_9"
 msgid "SUPPOSEDLY THIS WILL INDUCE FEAR IN ORGANICS"
-msgstr ""
+msgstr "DOVREBBE INCUTERE TIMORE NEGLI ESSERI ORGANICI"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.HAMBAT
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.HAMBAT"
@@ -320094,7 +320094,7 @@ msgstr "CONTIENE UNA QUANTITÀ SODDISFACENTE DI SOSTANZE NUTRITIVE"
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.LEAFPILE
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.LEAFPILE"
 msgid "FILTHY TREES LITTERING EVERYWHERE"
-msgstr ""
+msgstr "SPORCHI ALBERI CHE SPORCANO DAPPERTUTTO"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.LEAFYMEATBURGER
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.LEAFYMEATBURGER"
@@ -321604,7 +321604,7 @@ msgstr "UNO STRUMENTO PRATICO"
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.MUMMY_MERM
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.MUMMY_MERM"
 msgid "IS IT ATTEMPTING TO COVER ITS HIDEOUS MEAT BODY? GOOD"
-msgstr ""
+msgstr "STA CERCANDO DI COPRIRE IL SUO DISGUSTOSO CORPO DI CARNE? BENE"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.MUSHGNOME
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.MUSHGNOME"
@@ -323114,7 +323114,7 @@ msgstr "IL DOLCE PASTICCIO DI ZUCCA MI RIFORNISCE DI CARBURANTE"
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.PUMPKIN_BOMB
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.PUMPKIN_BOMB"
 msgid "DETONATION WILL ENHANCE FESTIVE ATMOSPHERE"
-msgstr ""
+msgstr "L'ESPLOSIONE ACCRESCERÀ L'ATMOSFERA FESTIVA"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.PUMPKIN_COOKED
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.PUMPKIN_COOKED"
@@ -323939,7 +323939,7 @@ msgstr "IO NON SENTO NULLA"
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_ADVENT
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_ADVENT"
 msgid "YOUR PATHETIC ATTEMPTS TO INFECT ME WITH HOLIDAY CHEER WILL NOT SUCCEED"
-msgstr ""
+msgstr "QUESTI PATETICI TENTATIVI DI INFETTARMI CON L'ALLEGRIA FESTIVA SARANNO INUTILI"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_BALATRO
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.RECORD_BALATRO"
@@ -327019,7 +327019,7 @@ msgstr "ATTENZIONE: NON IMPLEMENTATO"
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.VAMPIRE_BUNNY
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.VAMPIRE_BUNNY"
 msgid "WHERE DID IT GET THAT CAPE?"
-msgstr ""
+msgstr "DOVE HA PRESO QUEL MANTELLO?"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.VAULT_CHANDELIER_BROKEN
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.VAULT_CHANDELIER_BROKEN"
@@ -328559,12 +328559,12 @@ msgstr "I MIEI SEGUACI HANNO PROMESSO CHE CI CRESCERÀ UN ALBERO SPECIALE"
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.WITCHBROOM.GENERIC
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.WITCHBROOM.GENERIC"
 msgid "CHORES ARE BENEATH ME"
-msgstr ""
+msgstr "LE FACCENDE NON SPETTANO A ME"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.WITCHBROOM.LIVING
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.WITCHBROOM.LIVING"
 msgid "BROOM IS CORRUPTED"
-msgstr ""
+msgstr "LA SCOPA È CORROTTA"
 
 #. STRINGS.CHARACTERS.WX78.DESCRIBE.WOBSTER_DEN
 msgctxt "STRINGS.CHARACTERS.WX78.DESCRIBE.WOBSTER_DEN"
@@ -343074,7 +343074,7 @@ msgstr "Strano scheletro"
 #. STRINGS.NAMES.FRANKEN_PIG
 msgctxt "STRINGS.NAMES.FRANKEN_PIG"
 msgid "Frankenswine"
-msgstr ""
+msgstr "Porkenstein"
 
 #. STRINGS.NAMES.FRESHFRUITCREPES
 msgctxt "STRINGS.NAMES.FRESHFRUITCREPES"
@@ -343739,12 +343739,12 @@ msgstr "Decorazione fantasma"
 #. STRINGS.NAMES.HALLOWEEN_ORNAMENT_10
 msgctxt "STRINGS.NAMES.HALLOWEEN_ORNAMENT_10"
 msgid "Hound Batilisk Decoration"
-msgstr ""
+msgstr "Decorazione pipilisco segugio"
 
 #. STRINGS.NAMES.HALLOWEEN_ORNAMENT_2
 msgctxt "STRINGS.NAMES.HALLOWEEN_ORNAMENT_2"
 msgid "Batilisk Decoration"
-msgstr ""
+msgstr "Decorazione pipilisco"
 
 #. STRINGS.NAMES.HALLOWEEN_ORNAMENT_3
 msgctxt "STRINGS.NAMES.HALLOWEEN_ORNAMENT_3"
@@ -343769,17 +343769,17 @@ msgstr "Decorazione corvo"
 #. STRINGS.NAMES.HALLOWEEN_ORNAMENT_7
 msgctxt "STRINGS.NAMES.HALLOWEEN_ORNAMENT_7"
 msgid "Frankenswine Decoration"
-msgstr ""
+msgstr "Decorazione porkenstein"
 
 #. STRINGS.NAMES.HALLOWEEN_ORNAMENT_8
 msgctxt "STRINGS.NAMES.HALLOWEEN_ORNAMENT_8"
 msgid "Mermummy Decoration"
-msgstr ""
+msgstr "Decorazione mermummia"
 
 #. STRINGS.NAMES.HALLOWEEN_ORNAMENT_9
 msgctxt "STRINGS.NAMES.HALLOWEEN_ORNAMENT_9"
 msgid "Vamphare Decoration"
-msgstr ""
+msgstr "Decorazione draconiglio"
 
 #. STRINGS.NAMES.HAMBAT
 msgctxt "STRINGS.NAMES.HAMBAT"
@@ -344754,7 +344754,7 @@ msgstr "Polpettone foglioso"
 #. STRINGS.NAMES.LEAFPILE
 msgctxt "STRINGS.NAMES.LEAFPILE"
 msgid "Leaf Pile"
-msgstr ""
+msgstr "Mucchio di foglie"
 
 #. STRINGS.NAMES.LEAFYMEATBURGER
 msgctxt "STRINGS.NAMES.LEAFYMEATBURGER"
@@ -345174,7 +345174,7 @@ msgstr "Maschera da fabbro"
 #. STRINGS.NAMES.MASK_CHARLIE_BOSSHAT
 msgctxt "STRINGS.NAMES.MASK_CHARLIE_BOSSHAT"
 msgid "Queen's Visage"
-msgstr ""
+msgstr "Volto della regina"
 
 #. STRINGS.NAMES.MASK_DOLLBROKENHAT
 msgctxt "STRINGS.NAMES.MASK_DOLLBROKENHAT"
@@ -346069,7 +346069,7 @@ msgstr "Piccascia"
 #. STRINGS.NAMES.MUMMY_MERM
 msgctxt "STRINGS.NAMES.MUMMY_MERM"
 msgid "Mermummy"
-msgstr ""
+msgstr "Mermummia"
 
 #. STRINGS.NAMES.MUSHGNOME
 msgctxt "STRINGS.NAMES.MUSHGNOME"
@@ -347424,7 +347424,7 @@ msgstr "Torta di zucca"
 #. STRINGS.NAMES.PUMPKIN_BOMB
 msgctxt "STRINGS.NAMES.PUMPKIN_BOMB"
 msgid "Pumpkin Bomb"
-msgstr ""
+msgstr "Bomba a zucca"
 
 #. STRINGS.NAMES.PUMPKIN_COOKED
 msgctxt "STRINGS.NAMES.PUMPKIN_COOKED"
@@ -351244,7 +351244,7 @@ msgstr "Ignoto"
 #. STRINGS.NAMES.VAMPIRE_BUNNY
 msgctxt "STRINGS.NAMES.VAMPIRE_BUNNY"
 msgid "Vamphare"
-msgstr ""
+msgstr "Draconiglio"
 
 #. STRINGS.NAMES.VAULTRELIC
 msgctxt "STRINGS.NAMES.VAULTRELIC"
@@ -352409,12 +352409,12 @@ msgstr "Fioriera albero festivo"
 #. STRINGS.NAMES.WITCHBROOM
 msgctxt "STRINGS.NAMES.WITCHBROOM"
 msgid "Witch's Broom"
-msgstr ""
+msgstr "Scopa della strega"
 
 #. STRINGS.NAMES.WITCHBROOM_LIVING
 msgctxt "STRINGS.NAMES.WITCHBROOM_LIVING"
 msgid "Enchanted Witch's Broom"
-msgstr ""
+msgstr "Scopa della strega incantata"
 
 #. STRINGS.NAMES.WOBSTER_DEN
 msgctxt "STRINGS.NAMES.WOBSTER_DEN"
@@ -359959,7 +359959,7 @@ msgstr "Decora l'albero delle feste invernali!"
 #. STRINGS.RECIPE_DESC.WITCHBROOM
 msgctxt "STRINGS.RECIPE_DESC.WITCHBROOM"
 msgid "Less cackling, more sweeping!"
-msgstr ""
+msgstr "Pensa a spazzare, non a volare!"
 
 #. STRINGS.RECIPE_DESC.WOBY_TREAT
 msgctxt "STRINGS.RECIPE_DESC.WOBY_TREAT"
@@ -370344,7 +370344,7 @@ msgstr "Questa armatura sarà pesante, ma fa librare in alto lo spirito dei guer
 #. STRINGS.SKIN_DESCRIPTIONS.armor_rocky_spikey
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_rocky_spikey"
 msgid "Spikes are very punk rock."
-msgstr ""
+msgstr "Le spine fanno molto punk rock."
 
 #. STRINGS.SKIN_DESCRIPTIONS.armor_ruins_an
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_ruins_an"
@@ -370429,7 +370429,7 @@ msgstr "Un capo malvagio consumato fino alle sue fibre malvagie."
 #. STRINGS.SKIN_DESCRIPTIONS.armor_wood_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_wood_advent"
 msgid "Protection from grievous bodily harm is the best gift of all!"
-msgstr ""
+msgstr "Non c'è regalo migliore della protezione dalle ferite!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.armor_wood_fangedcollar
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.armor_wood_fangedcollar"
@@ -370504,7 +370504,7 @@ msgstr "Un'ascia d'argento elegantemente intagliata."
 #. STRINGS.SKIN_DESCRIPTIONS.backpack_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.backpack_advent"
 msgid "A merry pack to carry."
-msgstr ""
+msgstr "Lo zaino più allegro dell'anno!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.backpack_babybeef
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.backpack_babybeef"
@@ -374009,7 +374009,7 @@ msgstr "Un ampio luogo per i tuoi libri."
 #. STRINGS.SKIN_DESCRIPTIONS.boomerang_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.boomerang_advent"
 msgid "It's flung where you can see."
-msgstr ""
+msgstr "Come volano le feste!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.boomerang_bananarang
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.boomerang_bananarang"
@@ -374029,7 +374029,7 @@ msgstr "Afferra questo boomerang-tigre per la coda."
 #. STRINGS.SKIN_DESCRIPTIONS.brush_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.brush_advent"
 msgid "Keep your fuzzy friend feeling their festive best."
-msgstr ""
+msgstr "Anche il tuo destriero desidera sentirsi al meglio per le feste."
 
 #. STRINGS.SKIN_DESCRIPTIONS.bugnet_frog
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.bugnet_frog"
@@ -374144,7 +374144,7 @@ msgstr "Le bacche mollicce e poco appetibili creano un travestimento perfetto."
 #. STRINGS.SKIN_DESCRIPTIONS.campfire_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.campfire_advent"
 msgid "Complete with peppermint bark kindling."
-msgstr ""
+msgstr "Completo di tronchetti alla menta piperita."
 
 #. STRINGS.SKIN_DESCRIPTIONS.campfire_cabin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.campfire_cabin"
@@ -374189,12 +374189,12 @@ msgstr "Un bastone per accompagnarti nella tua passeggiata pomeridiana."
 #. STRINGS.SKIN_DESCRIPTIONS.cartographydesk_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.cartographydesk_advent"
 msgid "Get wrapped up in mapping out holiday plans."
-msgstr ""
+msgstr "Tieni traccia di tutte le festività."
 
 #. STRINGS.SKIN_DESCRIPTIONS.catcoonhat_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.catcoonhat_advent"
 msgid "Give your head that warm and fuzzy holiday feeling."
-msgstr ""
+msgstr "Conferisce tutto il calore delle feste."
 
 #. STRINGS.SKIN_DESCRIPTIONS.catcoonhat_clown
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.catcoonhat_clown"
@@ -374489,7 +374489,7 @@ msgstr "Goditi le conversazioni e la buona compagnia alla calda luce di questo l
 #. STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_advent"
 msgid "Winter's Feast never sounded so sweet."
-msgstr ""
+msgstr "Lasciati coccolare dalla dolcezza delle festività invernali."
 
 #. STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_cawnival
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.decor_phonograph_cawnival"
@@ -375239,7 +375239,7 @@ msgstr "Digita /yawn per far sapere a tutti che sei pronto per schiacciare un be
 #. STRINGS.SKIN_DESCRIPTIONS.endtable_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.endtable_advent"
 msgid "This table is the centerpiece of any Winter's Feast party."
-msgstr ""
+msgstr "Ospita un gustoso punch fatto in casa."
 
 #. STRINGS.SKIN_DESCRIPTIONS.endtable_carpet
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.endtable_carpet"
@@ -376289,7 +376289,7 @@ msgstr "Far entrare le persone è sopravvalutato."
 #. STRINGS.SKIN_DESCRIPTIONS.fence_gate_hallowed
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.fence_gate_hallowed"
 msgid "It lets you in with a creepy grin."
-msgstr ""
+msgstr "Ti accoglie con un ghigno raccapricciante."
 
 #. STRINGS.SKIN_DESCRIPTIONS.fence_gate_picketbrown
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.fence_gate_picketbrown"
@@ -376354,7 +376354,7 @@ msgstr "Un modo decorativo per dire \"stai alla larga\"."
 #. STRINGS.SKIN_DESCRIPTIONS.fence_hallowed
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.fence_hallowed"
 msgid "Plant a perimeter of peculiar pumpkins."
-msgstr ""
+msgstr "Delimita il perimetro con una peculiare fila di zucche."
 
 #. STRINGS.SKIN_DESCRIPTIONS.fence_hallowed_item
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.fence_hallowed_item"
@@ -376504,12 +376504,12 @@ msgstr "n/d"
 #. STRINGS.SKIN_DESCRIPTIONS.firepit_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.firepit_advent"
 msgid "A hearthwarming holiday tradition."
-msgstr ""
+msgstr "Una tradizione che scalda il cuore."
 
 #. STRINGS.SKIN_DESCRIPTIONS.firepit_baker
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.firepit_baker"
 msgid "The comforting warmth of the fire makes you feel right at home."
-msgstr ""
+msgstr "Il suo calore avvolgente fa sentire a casa."
 
 #. STRINGS.SKIN_DESCRIPTIONS.firepit_chess
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.firepit_chess"
@@ -376794,7 +376794,7 @@ msgstr "La cosa più bella dell'essere un detective è l'abito!"
 #. STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_advent"
 msgid "Fancy and festive!"
-msgstr ""
+msgstr "Elegante e festiva!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_garden
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.golden_farmhoe_garden"
@@ -376809,7 +376809,7 @@ msgstr "Esegui un'imitazione assolutamente convincente di una costosa zappa da o
 #. STRINGS.SKIN_DESCRIPTIONS.goldenaxe_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenaxe_advent"
 msgid "Fancy and festive!"
-msgstr ""
+msgstr "Elegante e festiva!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.goldenaxe_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenaxe_invisible"
@@ -376824,7 +376824,7 @@ msgstr "Una splendente ascia dorata, che ricorda i tempi andati."
 #. STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_advent"
 msgid "Fancy and festive!"
-msgstr ""
+msgstr "Elegante e festivo!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpickaxe_invisible"
@@ -376839,7 +376839,7 @@ msgstr "Uno splendente piccone dorato, che ricorda i tempi andati."
 #. STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_advent"
 msgid "Fancy and festive!"
-msgstr ""
+msgstr "Elegante e festivo!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenpitchfork_invisible"
@@ -376849,7 +376849,7 @@ msgstr "Esegui un'imitazione assolutamente convincente di un costoso forcone."
 #. STRINGS.SKIN_DESCRIPTIONS.goldenshovel_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenshovel_advent"
 msgid "Fancy and festive!"
-msgstr ""
+msgstr "Elegante e festiva!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.goldenshovel_invisible
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.goldenshovel_invisible"
@@ -378014,7 +378014,7 @@ msgstr "Sarai anche una testa di legno, ma almeno hai stile."
 #. STRINGS.SKIN_DESCRIPTIONS.hatbat_bosscorpse_vampire
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.hatbat_bosscorpse_vampire"
 msgid "Feel your life force slowly drain away... in style."
-msgstr ""
+msgstr "Lascia che la tua forza vitale scivoli via... con stile."
 
 #. STRINGS.SKIN_DESCRIPTIONS.heatrock_fantasy
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.heatrock_fantasy"
@@ -378199,7 +378199,7 @@ msgstr "Incrocia il suo sguardo per scrutare il vuoto."
 #. STRINGS.SKIN_DESCRIPTIONS.icebox_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.icebox_advent"
 msgid "Don't skimp on the icing!"
-msgstr ""
+msgstr "Non lesinare sulla glassa!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.icebox_coffin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.icebox_coffin"
@@ -378294,7 +378294,7 @@ msgstr "Quel pilastro c'è sempre stato? Hai finalmente deciso di cedere alla pa
 #. STRINGS.SKIN_DESCRIPTIONS.king_cane_scorpion
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.king_cane_scorpion"
 msgid "A scorpion can't help but poison all it touches."
-msgstr ""
+msgstr "Uno scorpione non può fare a meno di avvelenare tutto ciò che tocca."
 
 #. STRINGS.SKIN_DESCRIPTIONS.kitten_black
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.kitten_black"
@@ -380464,7 +380464,7 @@ msgstr "C'è oro nelle grotte!"
 #. STRINGS.SKIN_DESCRIPTIONS.minisign_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_advent"
 msgid "This is your sign to start decorating for the holidays."
-msgstr ""
+msgstr "È il segnale che ti serve per iniziare ad addobbare in vista delle feste."
 
 #. STRINGS.SKIN_DESCRIPTIONS.minisign_advent_drawn
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.minisign_advent_drawn"
@@ -380784,7 +380784,7 @@ msgstr "Questo scrigno contiene\ncuriosità delle Notti di Hallowed."
 #. STRINGS.SKIN_DESCRIPTIONS.mysterybox_trickortreat_2026
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.mysterybox_trickortreat_2026"
 msgid "This chest contains\nHallowed Nights curios."
-msgstr ""
+msgstr "Questo scrigno contiene\ncuriosità delle Notti di Hallowed."
 
 #. STRINGS.SKIN_DESCRIPTIONS.mysterybox_trickortreat_alt
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.mysterybox_trickortreat_alt"
@@ -381084,7 +381084,7 @@ msgstr "Questo Scrigno di Wurt contiene il personaggio giocabile Wurt: la Piccol
 #. STRINGS.SKIN_DESCRIPTIONS.pack_chess_items
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pack_chess_items"
 msgid "This Chess Chest contains the following skin items: Cavalier Grand Suit, Cold Gambit Firepit, Black Rook Post, Black Pawn Post, Black Bishop Post, White Rook Post, White Pawn Post, White Bishop Post, Knightstand, Pawnfire, Gallant Deconstructor, Castle Cane, Castle Explorer, King's Science Machine, Royal Alchemy Engine, Chess Club, Cavalier Crown, Royal Spear, Fiery Royal Staff, Icy Queen Staff, Piecemaker, Blazing Bishop Staff, Bishop's Moon Staff, Royal Position Marker, Royal Advance Staff, Royal Pavilion, and Knight's Thurible."
-msgstr ""
+msgstr "Questo Scrigno Scacchi contiene le seguenti skin: Grancorazza del destriero, Focolare glaciale del gambetto, Palo della torre nera, Palo del pedone nero, Palo dell'alfiere nero, Palo della torre bianca, Palo del pedone bianco, Palo dell'alfiere bianco, Tavolino cavalleresco, Focolare di pedoni, Decostruttore galante, Bastone arroccato, Esploratore arroccato, Macchina della scienza del re, Motore di alchimia regale, Mazza scacchistica, Corona del destriero, Lancia regale, Bastone focoso del re, Bastone glaciale della regina, Tornio tattico, Bastone fiammeggiante dell'alfiere, Bastone lunare dell'alfiere, Traspositore regale, Bastone della mossa del re, Padiglione regale e Turibolo del cavallo."
 
 #. STRINGS.SKIN_DESCRIPTIONS.pack_chess_shadow
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pack_chess_shadow"
@@ -381474,7 +381474,7 @@ msgstr "Lo Scrigno Incompiuto contiene il set completo delle skin Notti di Hallo
 #. STRINGS.SKIN_DESCRIPTIONS.pack_hallowednights_2026
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pack_hallowednights_2026"
 msgid "This Pumpkin Patch Chest contains the following skin items: Haunted Hovel, Pumpkin Patch Wall, Pumpkin Patch Gate, and Pumpkin Patch Fence."
-msgstr ""
+msgstr "Lo Scrigno delle zucche contiene le seguenti skin: Capanna infestata, Muro delle zucche, Cancello delle zucche e Recinzione delle zucche."
 
 #. STRINGS.SKIN_DESCRIPTIONS.pack_hamlet_wormwood
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pack_hamlet_wormwood"
@@ -383624,7 +383624,7 @@ msgstr "I maialini hanno sacrificato la loro pelle per permetterti di espandere 
 #. STRINGS.SKIN_DESCRIPTIONS.pighouse_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pighouse_advent"
 msgid "A tastefully decorated cookie abode."
-msgstr ""
+msgstr "Una casetta di biscotto arredata con gusto."
 
 #. STRINGS.SKIN_DESCRIPTIONS.pighouse_cabin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pighouse_cabin"
@@ -383639,7 +383639,7 @@ msgstr "Nonostante anni di abbandono, questo maniero conserva tutta la sua atmos
 #. STRINGS.SKIN_DESCRIPTIONS.pighouse_hallowed
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pighouse_hallowed"
 msgid "You'd better hope no one's home."
-msgstr ""
+msgstr "Spera che non ci sia nessuno in casa."
 
 #. STRINGS.SKIN_DESCRIPTIONS.pighouse_logcabin
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pighouse_logcabin"
@@ -384509,7 +384509,7 @@ msgstr "Il confine tra vivere e sopravvivere sta nella ricchezza dei cibi che si
 #. STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent"
 msgid "Cultivate a little extra Winter's Feast cheer."
-msgstr ""
+msgstr "Tingi di verde le festività invernali."
 
 #. STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent2
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.pottedfern_advent2"
@@ -385879,7 +385879,7 @@ msgstr "n/d"
 #. STRINGS.SKIN_DESCRIPTIONS.queen_torch_lotus
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.queen_torch_lotus"
 msgid "Even in deepest darkness, life persists."
-msgstr ""
+msgstr "Anche nelle tenebre più profonde la vita continua."
 
 #. STRINGS.SKIN_DESCRIPTIONS.rabbithouse_carrat
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.rabbithouse_carrat"
@@ -385954,7 +385954,7 @@ msgstr "Preparati per un'altra avventura sul filo del rasoio."
 #. STRINGS.SKIN_DESCRIPTIONS.record_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.record_advent"
 msgid "The holidays always roll back around in record time."
-msgstr ""
+msgstr "Le festività invernali sono tutta un'altra musica."
 
 #. STRINGS.SKIN_DESCRIPTIONS.record_creepyforest
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.record_creepyforest"
@@ -386354,12 +386354,12 @@ msgstr "Il posto migliore per tutte le festività che hanno a che fare con i muf
 #. STRINGS.SKIN_DESCRIPTIONS.saddle_race_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.saddle_race_advent"
 msgid "Dash away, dash away all!"
-msgstr ""
+msgstr "Sfreccia a consegnare i regali!"
 
 #. STRINGS.SKIN_DESCRIPTIONS.saddle_war_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.saddle_war_advent"
 msgid "Enforce your Winter's Feast itinerary with an iron fist."
-msgstr ""
+msgstr "Creata per resistere alle abbuffate delle festività invernali."
 
 #. STRINGS.SKIN_DESCRIPTIONS.saltbox_kitchen
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.saltbox_kitchen"
@@ -386739,7 +386739,7 @@ msgstr "La sacca preferita degli chef giramondo."
 #. STRINGS.SKIN_DESCRIPTIONS.stagehand_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.stagehand_advent"
 msgid "This \"table\" is the centerpiece of any Winter's Feast party."
-msgstr ""
+msgstr "Ospita un gustoso punch fatto... a mano."
 
 #. STRINGS.SKIN_DESCRIPTIONS.stagehand_carpet
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.stagehand_carpet"
@@ -386759,7 +386759,7 @@ msgstr "Un piccolo tavolo festivo che ti ricorda i tuoi amici pennuti."
 #. STRINGS.SKIN_DESCRIPTIONS.stagehand_chess
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.stagehand_chess"
 msgid "A table fit for a knight, but not for chess."
-msgstr ""
+msgstr "Munito di un valoroso centrotavola."
 
 #. STRINGS.SKIN_DESCRIPTIONS.stagehand_dragonfly
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.stagehand_dragonfly"
@@ -387144,7 +387144,7 @@ msgstr "Tutti i maghi che si rispettino hanno bisogno di un lungo cappello a pun
 #. STRINGS.SKIN_DESCRIPTIONS.torch_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.torch_advent"
 msgid "May your night be merry and bright."
-msgstr ""
+msgstr "Illumina la notte di dolcezza."
 
 #. STRINGS.SKIN_DESCRIPTIONS.torch_barber
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.torch_barber"
@@ -387579,7 +387579,7 @@ msgstr "n/d"
 #. STRINGS.SKIN_DESCRIPTIONS.wall_hay_hallowed
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.wall_hay_hallowed"
 msgid "Enjoy the last flowers of autumn, before they wither away."
-msgstr ""
+msgstr "Goditi gli ultimi fiori d'autunno prima che appassiscano."
 
 #. STRINGS.SKIN_DESCRIPTIONS.wall_hay_halloweditem
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.wall_hay_halloweditem"
@@ -387729,7 +387729,7 @@ msgstr "n/d"
 #. STRINGS.SKIN_DESCRIPTIONS.walrushat_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.walrushat_advent"
 msgid "Wishing you a very berry holiday!"
-msgstr ""
+msgstr "Invoglia a recitare poesie festive."
 
 #. STRINGS.SKIN_DESCRIPTIONS.walrushat_blue
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.walrushat_blue"
@@ -389769,7 +389769,7 @@ msgstr "Una brutale dimostrazione di potenza."
 #. STRINGS.SKIN_DESCRIPTIONS.winterhat_advent
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.winterhat_advent"
 msgid "Don't worry, it's a faux fir."
-msgstr ""
+msgstr "È un sempreverde nel mondo della moda."
 
 #. STRINGS.SKIN_DESCRIPTIONS.winterhat_bearger
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.winterhat_bearger"
@@ -391224,7 +391224,7 @@ msgstr "Armatura della vittoria di marmo"
 #. STRINGS.SKIN_NAMES.armor_rocky_spikey
 msgctxt "STRINGS.SKIN_NAMES.armor_rocky_spikey"
 msgid "Spiky Carapace"
-msgstr ""
+msgstr "Carapace spinoso"
 
 #. STRINGS.SKIN_NAMES.armor_ruins_an
 msgctxt "STRINGS.SKIN_NAMES.armor_ruins_an"
@@ -391309,7 +391309,7 @@ msgstr "Stracci vacui"
 #. STRINGS.SKIN_NAMES.armor_wood_advent
 msgctxt "STRINGS.SKIN_NAMES.armor_wood_advent"
 msgid "Gift-Wrapped Wood Armor"
-msgstr ""
+msgstr "Armatura di legno incartata"
 
 #. STRINGS.SKIN_NAMES.armor_wood_fangedcollar
 msgctxt "STRINGS.SKIN_NAMES.armor_wood_fangedcollar"
@@ -391384,7 +391384,7 @@ msgstr "Ascia eccentrica"
 #. STRINGS.SKIN_NAMES.backpack_advent
 msgctxt "STRINGS.SKIN_NAMES.backpack_advent"
 msgid "Yule Lug"
-msgstr ""
+msgstr "Sacca di Yule"
 
 #. STRINGS.SKIN_NAMES.backpack_babybeef
 msgctxt "STRINGS.SKIN_NAMES.backpack_babybeef"
@@ -394889,7 +394889,7 @@ msgstr "Nicchia per libri"
 #. STRINGS.SKIN_NAMES.boomerang_advent
 msgctxt "STRINGS.SKIN_NAMES.boomerang_advent"
 msgid "Missiletoe"
-msgstr ""
+msgstr "Agrifogliorang"
 
 #. STRINGS.SKIN_NAMES.boomerang_bananarang
 msgctxt "STRINGS.SKIN_NAMES.boomerang_bananarang"
@@ -394909,7 +394909,7 @@ msgstr "Boomerang-tigre"
 #. STRINGS.SKIN_NAMES.brush_advent
 msgctxt "STRINGS.SKIN_NAMES.brush_advent"
 msgid "Festive Brush"
-msgstr ""
+msgstr "Spazzola festiva"
 
 #. STRINGS.SKIN_NAMES.bugnet_frog
 msgctxt "STRINGS.SKIN_NAMES.bugnet_frog"
@@ -395024,7 +395024,7 @@ msgstr "Cappello con muschiobacche"
 #. STRINGS.SKIN_NAMES.campfire_advent
 msgctxt "STRINGS.SKIN_NAMES.campfire_advent"
 msgid "Candy Cane Campfire"
-msgstr ""
+msgstr "Fuoco da campo glassato"
 
 #. STRINGS.SKIN_NAMES.campfire_cabin
 msgctxt "STRINGS.SKIN_NAMES.campfire_cabin"
@@ -395069,12 +395069,12 @@ msgstr "Bastone testa di capra"
 #. STRINGS.SKIN_NAMES.cartographydesk_advent
 msgctxt "STRINGS.SKIN_NAMES.cartographydesk_advent"
 msgid "Gift-Mapping Station"
-msgstr ""
+msgstr "Stazione di mappatura dei regali"
 
 #. STRINGS.SKIN_NAMES.catcoonhat_advent
 msgctxt "STRINGS.SKIN_NAMES.catcoonhat_advent"
 msgid "Festive Fluff Cat Cap"
-msgstr ""
+msgstr "Berretto del gatto delle nevi"
 
 #. STRINGS.SKIN_NAMES.catcoonhat_clown
 msgctxt "STRINGS.SKIN_NAMES.catcoonhat_clown"
@@ -395369,7 +395369,7 @@ msgstr "Lume da salotto"
 #. STRINGS.SKIN_NAMES.decor_phonograph_advent
 msgctxt "STRINGS.SKIN_NAMES.decor_phonograph_advent"
 msgid "Gingerbread Gramophone"
-msgstr ""
+msgstr "Grammofono di pan di zenzero"
 
 #. STRINGS.SKIN_NAMES.decor_phonograph_cawnival
 msgctxt "STRINGS.SKIN_NAMES.decor_phonograph_cawnival"
@@ -396119,7 +396119,7 @@ msgstr "Emote Sbadiglio"
 #. STRINGS.SKIN_NAMES.endtable_advent
 msgctxt "STRINGS.SKIN_NAMES.endtable_advent"
 msgid "Holiday Punch Table"
-msgstr ""
+msgstr "Tavolo del punch festivo"
 
 #. STRINGS.SKIN_NAMES.endtable_carpet
 msgctxt "STRINGS.SKIN_NAMES.endtable_carpet"
@@ -397169,7 +397169,7 @@ msgstr "Cancello con vetrata"
 #. STRINGS.SKIN_NAMES.fence_gate_hallowed
 msgctxt "STRINGS.SKIN_NAMES.fence_gate_hallowed"
 msgid "Pumpkin Patch Gate"
-msgstr ""
+msgstr "Cancello delle zucche"
 
 #. STRINGS.SKIN_NAMES.fence_gate_picketbrown
 msgctxt "STRINGS.SKIN_NAMES.fence_gate_picketbrown"
@@ -397234,12 +397234,12 @@ msgstr "Recinzione gotica"
 #. STRINGS.SKIN_NAMES.fence_hallowed
 msgctxt "STRINGS.SKIN_NAMES.fence_hallowed"
 msgid "Pumpkin Patch Fence"
-msgstr ""
+msgstr "Recinzione delle zucche"
 
 #. STRINGS.SKIN_NAMES.fence_hallowed_item
 msgctxt "STRINGS.SKIN_NAMES.fence_hallowed_item"
 msgid "Pumpkin Patch Fence"
-msgstr ""
+msgstr "Recinzione delle zucche"
 
 #. STRINGS.SKIN_NAMES.fence_picketbrown
 msgctxt "STRINGS.SKIN_NAMES.fence_picketbrown"
@@ -397339,7 +397339,7 @@ msgstr "Cancello con vetrata"
 #. STRINGS.SKIN_NAMES.fencegate_hallowed_item
 msgctxt "STRINGS.SKIN_NAMES.fencegate_hallowed_item"
 msgid "Pumpkin Patch Gate"
-msgstr ""
+msgstr "Cancello delle zucche"
 
 #. STRINGS.SKIN_NAMES.fencegate_picketbrown_item
 msgctxt "STRINGS.SKIN_NAMES.fencegate_picketbrown_item"
@@ -397384,12 +397384,12 @@ msgstr "Antico cancello di bronzo"
 #. STRINGS.SKIN_NAMES.firepit_advent
 msgctxt "STRINGS.SKIN_NAMES.firepit_advent"
 msgid "Festive Fireplace"
-msgstr ""
+msgstr "Caminetto festivo"
 
 #. STRINGS.SKIN_NAMES.firepit_baker
 msgctxt "STRINGS.SKIN_NAMES.firepit_baker"
 msgid "Homestyle Hearth"
-msgstr ""
+msgstr "Focolare domestico"
 
 #. STRINGS.SKIN_NAMES.firepit_chess
 msgctxt "STRINGS.SKIN_NAMES.firepit_chess"
@@ -397454,7 +397454,7 @@ msgstr "Bastone ape fuoco"
 #. STRINGS.SKIN_NAMES.firestaff_chess
 msgctxt "STRINGS.SKIN_NAMES.firestaff_chess"
 msgid "Fiery Royal Staff"
-msgstr ""
+msgstr "Bastone focoso del re"
 
 #. STRINGS.SKIN_NAMES.firestaff_flamelash
 msgctxt "STRINGS.SKIN_NAMES.firestaff_flamelash"
@@ -397674,7 +397674,7 @@ msgstr "Occhialini da piedipiatti"
 #. STRINGS.SKIN_NAMES.golden_farmhoe_advent
 msgctxt "STRINGS.SKIN_NAMES.golden_farmhoe_advent"
 msgid "Pepperminted Garden Hoe"
-msgstr ""
+msgstr "Zappa da orto alla menta"
 
 #. STRINGS.SKIN_NAMES.golden_farmhoe_garden
 msgctxt "STRINGS.SKIN_NAMES.golden_farmhoe_garden"
@@ -397689,7 +397689,7 @@ msgstr "Zappa da orto superba mimata"
 #. STRINGS.SKIN_NAMES.goldenaxe_advent
 msgctxt "STRINGS.SKIN_NAMES.goldenaxe_advent"
 msgid "Pepperminted Axe"
-msgstr ""
+msgstr "Ascia alla menta"
 
 #. STRINGS.SKIN_NAMES.goldenaxe_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenaxe_invisible"
@@ -397704,7 +397704,7 @@ msgstr "Ascia nordica ornata"
 #. STRINGS.SKIN_NAMES.goldenpickaxe_advent
 msgctxt "STRINGS.SKIN_NAMES.goldenpickaxe_advent"
 msgid "Pepperminted Pickaxe"
-msgstr ""
+msgstr "Piccone alla menta"
 
 #. STRINGS.SKIN_NAMES.goldenpickaxe_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenpickaxe_invisible"
@@ -397719,7 +397719,7 @@ msgstr "Piccone nordico ornato"
 #. STRINGS.SKIN_NAMES.goldenpitchfork_advent
 msgctxt "STRINGS.SKIN_NAMES.goldenpitchfork_advent"
 msgid "Pepperminted Pitchfork"
-msgstr ""
+msgstr "Forcone alla menta"
 
 #. STRINGS.SKIN_NAMES.goldenpitchfork_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenpitchfork_invisible"
@@ -397729,7 +397729,7 @@ msgstr "Forcone raffinato mimato"
 #. STRINGS.SKIN_NAMES.goldenshovel_advent
 msgctxt "STRINGS.SKIN_NAMES.goldenshovel_advent"
 msgid "Pepperminted Shovel"
-msgstr ""
+msgstr "Pala alla menta"
 
 #. STRINGS.SKIN_NAMES.goldenshovel_invisible
 msgctxt "STRINGS.SKIN_NAMES.goldenshovel_invisible"
@@ -398894,7 +398894,7 @@ msgstr "Cappello di legno umido"
 #. STRINGS.SKIN_NAMES.hatbat_bosscorpse_vampire
 msgctxt "STRINGS.SKIN_NAMES.hatbat_bosscorpse_vampire"
 msgid "Vampire Bat Hat"
-msgstr ""
+msgstr "Cappello di pipistrello vampiro"
 
 #. STRINGS.SKIN_NAMES.heatrock_fantasy
 msgctxt "STRINGS.SKIN_NAMES.heatrock_fantasy"
@@ -399079,7 +399079,7 @@ msgstr "Hutch dallo sguardo vacuo"
 #. STRINGS.SKIN_NAMES.icebox_advent
 msgctxt "STRINGS.SKIN_NAMES.icebox_advent"
 msgid "Frosted Ice Box"
-msgstr ""
+msgstr "Ghiacciaia glassata"
 
 #. STRINGS.SKIN_NAMES.icebox_coffin
 msgctxt "STRINGS.SKIN_NAMES.icebox_coffin"
@@ -399174,7 +399174,7 @@ msgstr "Pilastro oscuro"
 #. STRINGS.SKIN_NAMES.king_cane_scorpion
 msgctxt "STRINGS.SKIN_NAMES.king_cane_scorpion"
 msgid "Scorpion Cane"
-msgstr ""
+msgstr "Bastone dello scorpione"
 
 #. STRINGS.SKIN_NAMES.kitten_black
 msgctxt "STRINGS.SKIN_NAMES.kitten_black"
@@ -401344,17 +401344,17 @@ msgstr "Lampada frontale da minatore"
 #. STRINGS.SKIN_NAMES.minisign_advent
 msgctxt "STRINGS.SKIN_NAMES.minisign_advent"
 msgid "Festive Mini Sign"
-msgstr ""
+msgstr "Mini segnale festivo"
 
 #. STRINGS.SKIN_NAMES.minisign_advent_drawn
 msgctxt "STRINGS.SKIN_NAMES.minisign_advent_drawn"
 msgid "Festive Mini Sign"
-msgstr ""
+msgstr "Mini segnale festivo"
 
 #. STRINGS.SKIN_NAMES.minisign_advent_item
 msgctxt "STRINGS.SKIN_NAMES.minisign_advent_item"
 msgid "Festive Mini Sign"
-msgstr ""
+msgstr "Mini segnale festivo"
 
 #. STRINGS.SKIN_NAMES.minisign_cawnival
 msgctxt "STRINGS.SKIN_NAMES.minisign_cawnival"
@@ -402354,7 +402354,7 @@ msgstr "Scrigno Incompiuto"
 #. STRINGS.SKIN_NAMES.pack_hallowednights_2026
 msgctxt "STRINGS.SKIN_NAMES.pack_hallowednights_2026"
 msgid "Pumpkin Patch Chest"
-msgstr ""
+msgstr "Scrigno delle zucche"
 
 #. STRINGS.SKIN_NAMES.pack_hamlet_wormwood
 msgctxt "STRINGS.SKIN_NAMES.pack_hamlet_wormwood"
@@ -404504,7 +404504,7 @@ msgstr "Zaino sanguigno"
 #. STRINGS.SKIN_NAMES.pighouse_advent
 msgctxt "STRINGS.SKIN_NAMES.pighouse_advent"
 msgid "Giant Gingerbread Pig House"
-msgstr ""
+msgstr "Casa del maiale di pan di zenzero"
 
 #. STRINGS.SKIN_NAMES.pighouse_cabin
 msgctxt "STRINGS.SKIN_NAMES.pighouse_cabin"
@@ -404519,7 +404519,7 @@ msgstr "Maniero fatiscente"
 #. STRINGS.SKIN_NAMES.pighouse_hallowed
 msgctxt "STRINGS.SKIN_NAMES.pighouse_hallowed"
 msgid "Haunted Hovel"
-msgstr ""
+msgstr "Capanna infestata"
 
 #. STRINGS.SKIN_NAMES.pighouse_logcabin
 msgctxt "STRINGS.SKIN_NAMES.pighouse_logcabin"
@@ -405389,17 +405389,17 @@ msgstr "Macinino in grès porcellanato"
 #. STRINGS.SKIN_NAMES.pottedfern_advent
 msgctxt "STRINGS.SKIN_NAMES.pottedfern_advent"
 msgid "Potted Mini Tree"
-msgstr ""
+msgstr "Alberello in vaso"
 
 #. STRINGS.SKIN_NAMES.pottedfern_advent2
 msgctxt "STRINGS.SKIN_NAMES.pottedfern_advent2"
 msgid "Potted Mini Tree"
-msgstr ""
+msgstr "Alberello in vaso"
 
 #. STRINGS.SKIN_NAMES.pottedfern_advent3
 msgctxt "STRINGS.SKIN_NAMES.pottedfern_advent3"
 msgid "Potted Mini Tree"
-msgstr ""
+msgstr "Alberello in vaso"
 
 #. STRINGS.SKIN_NAMES.pottedfern_cotl
 msgctxt "STRINGS.SKIN_NAMES.pottedfern_cotl"
@@ -406759,7 +406759,7 @@ msgstr "n/d"
 #. STRINGS.SKIN_NAMES.queen_torch_lotus
 msgctxt "STRINGS.SKIN_NAMES.queen_torch_lotus"
 msgid "Dark Bloom Torch"
-msgstr ""
+msgstr "Torcia del bocciolo nero"
 
 #. STRINGS.SKIN_NAMES.rabbithouse_carrat
 msgctxt "STRINGS.SKIN_NAMES.rabbithouse_carrat"
@@ -407234,12 +407234,12 @@ msgstr "Sella festosa"
 #. STRINGS.SKIN_NAMES.saddle_race_advent
 msgctxt "STRINGS.SKIN_NAMES.saddle_race_advent"
 msgid "Dasher Saddle"
-msgstr ""
+msgstr "Sella della notte delle feste"
 
 #. STRINGS.SKIN_NAMES.saddle_war_advent
 msgctxt "STRINGS.SKIN_NAMES.saddle_war_advent"
 msgid "Holiday Throne Saddle"
-msgstr ""
+msgstr "Sella rinforzata delle feste"
 
 #. STRINGS.SKIN_NAMES.saltbox_kitchen
 msgctxt "STRINGS.SKIN_NAMES.saltbox_kitchen"
@@ -407619,7 +407619,7 @@ msgstr "Sacca per avanzi di cucina"
 #. STRINGS.SKIN_NAMES.stagehand_advent
 msgctxt "STRINGS.SKIN_NAMES.stagehand_advent"
 msgid "Holiday Punch Stagehand"
-msgstr ""
+msgstr "Tavolino del punch festivo"
 
 #. STRINGS.SKIN_NAMES.stagehand_carpet
 msgctxt "STRINGS.SKIN_NAMES.stagehand_carpet"
@@ -408024,7 +408024,7 @@ msgstr "Cappello del mago oscuro"
 #. STRINGS.SKIN_NAMES.torch_advent
 msgctxt "STRINGS.SKIN_NAMES.torch_advent"
 msgid "Candy Cane Torch"
-msgstr ""
+msgstr "Torcia glassata"
 
 #. STRINGS.SKIN_NAMES.torch_barber
 msgctxt "STRINGS.SKIN_NAMES.torch_barber"
@@ -408459,12 +408459,12 @@ msgstr "Muro di mais"
 #. STRINGS.SKIN_NAMES.wall_hay_hallowed
 msgctxt "STRINGS.SKIN_NAMES.wall_hay_hallowed"
 msgid "Pumpkin Patch Wall"
-msgstr ""
+msgstr "Muro delle zucche"
 
 #. STRINGS.SKIN_NAMES.wall_hay_halloweditem
 msgctxt "STRINGS.SKIN_NAMES.wall_hay_halloweditem"
 msgid "Pumpkin Patch Wall"
-msgstr ""
+msgstr "Muro delle zucche"
 
 #. STRINGS.SKIN_NAMES.wall_moonrock_victorian
 msgctxt "STRINGS.SKIN_NAMES.wall_moonrock_victorian"
@@ -408609,7 +408609,7 @@ msgstr "Libreria in noce"
 #. STRINGS.SKIN_NAMES.walrushat_advent
 msgctxt "STRINGS.SKIN_NAMES.walrushat_advent"
 msgid "Holly Berry Tammie"
-msgstr ""
+msgstr "Yule o' shanter"
 
 #. STRINGS.SKIN_NAMES.walrushat_blue
 msgctxt "STRINGS.SKIN_NAMES.walrushat_blue"
@@ -410649,7 +410649,7 @@ msgstr "Generatore puntuto"
 #. STRINGS.SKIN_NAMES.winterhat_advent
 msgctxt "STRINGS.SKIN_NAMES.winterhat_advent"
 msgid "Festive Fir Hat"
-msgstr ""
+msgstr "Berretto ad abete festivo"
 
 #. STRINGS.SKIN_NAMES.winterhat_bearger
 msgctxt "STRINGS.SKIN_NAMES.winterhat_bearger"
@@ -413893,7 +413893,7 @@ msgstr "Gambe"
 
 #. STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENT
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENT"
-msgid "Advent Collection"
+msgid "Finder's Feast Collection"
 msgstr ""
 
 #. STRINGS.SKIN_TAG_CATEGORIES.COLLECTION.ADVENTURE
@@ -414579,7 +414579,7 @@ msgstr "Boomerang"
 #. STRINGS.SKIN_TAG_CATEGORIES.ITEM.BRUSH
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.BRUSH"
 msgid "Brush"
-msgstr ""
+msgstr "Spazzola"
 
 #. STRINGS.SKIN_TAG_CATEGORIES.ITEM.BUGNET
 msgctxt "STRINGS.SKIN_TAG_CATEGORIES.ITEM.BUGNET"
@@ -425344,7 +425344,7 @@ msgstr " -- Seleziona nuovo input -- "
 #. STRINGS.UI.CONTROLSSCREEN.CONTROL_SELECT_NEEDS_MOUSE
 msgctxt "STRINGS.UI.CONTROLSSCREEN.CONTROL_SELECT_NEEDS_MOUSE"
 msgid "Please use mouse mode to bind."
-msgstr ""
+msgstr "Usa i comandi stile mouse per associare."
 
 #. STRINGS.UI.CONTROLSSCREEN.DEFAULT_CONTROL_TEXT
 msgctxt "STRINGS.UI.CONTROLSSCREEN.DEFAULT_CONTROL_TEXT"
@@ -428531,6 +428531,11 @@ msgctxt "STRINGS.UI.CREDITS.NAMES.94"
 msgid "Nathan Bosia"
 msgstr "Nathan Bosia"
 
+#. STRINGS.UI.CREDITS.NAMES.95
+msgctxt "STRINGS.UI.CREDITS.NAMES.95"
+msgid "Hailey Sato"
+msgstr ""
+
 #. STRINGS.UI.CREDITS.NX_THANKS
 msgctxt "STRINGS.UI.CREDITS.NX_THANKS"
 msgid "Kristen Lynch\nTed Regulski"
@@ -431159,17 +431164,17 @@ msgstr "Non ora"
 #. STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_BODY
 msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_BODY"
 msgid "Player 2 must accept the End User License Agreement to play online."
-msgstr ""
+msgstr "Il giocatore 2 deve accettare il Contratto di licenza d'uso per giocare online."
 
 #. STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_TITLE
 msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_REQUIRED_TITLE"
 msgid "Agreement Required"
-msgstr ""
+msgstr "Consenso necessario"
 
 #. STRINGS.UI.EULADIALOG.PLAYER_2_REVIEW
 msgctxt "STRINGS.UI.EULADIALOG.PLAYER_2_REVIEW"
 msgid "Review"
-msgstr ""
+msgstr "Leggi"
 
 #. STRINGS.UI.EULADIALOG.TITLE
 msgctxt "STRINGS.UI.EULADIALOG.TITLE"
@@ -433459,47 +433464,47 @@ msgstr "Avvia GameShare"
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_BODY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_BODY"
 msgid "This feature is unavailable while GameShare is active."
-msgstr ""
+msgstr "Questa funzionalità non è disponibile mentre GameShare è attivo."
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_TITLE
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_COMMERCE_TITLE"
 msgid "GameShare Active"
-msgstr ""
+msgstr "GameShare attivo"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_LOCAL_PLAY_LIMITED_TITLE
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOCAL_PLAY_LIMITED_TITLE"
 msgid "Local Play Limited"
-msgstr ""
+msgstr "Condivisione in locale limitata"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_LOGIN_BODY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOGIN_BODY"
 msgid "Logging in will end your GameShare session. Do you want to continue?"
-msgstr ""
+msgstr "Effettuando l'accesso, interromperai la sessione di GameShare. Desideri continuare?"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_BODY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_BODY"
 msgid "Logging out will end your GameShare session. Do you want to continue?"
-msgstr ""
+msgstr "Effettuando la disconnessione, interromperai la sessione di GameShare. Desideri continuare?"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_TITLE
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_LOGOUT_TITLE"
 msgid "GameShare Active"
-msgstr ""
+msgstr "GameShare attivo"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_GAMECHAT
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_GAMECHAT"
 msgid "GameChat"
-msgstr ""
+msgstr "GameChat"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_NEARBY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_NEARBY"
 msgid "Nearby"
-msgstr ""
+msgstr "In locale"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_BODY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_BODY"
 msgid "How would you like to start GameShare?"
-msgstr ""
+msgstr "Seleziona la modalità di questa sessione di GameShare."
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_TITLE
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_MODE_SELECTION_TITLE"
@@ -433509,57 +433514,57 @@ msgstr "Avvia GameShare"
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_OFFLINE_ONLY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_OFFLINE_ONLY"
 msgid "GameShare is limited to Offline Play only."
-msgstr ""
+msgstr "GameShare è limitato alla condivisione offline."
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_ONLINE_UNAVAILABLE_TITLE
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_ONLINE_UNAVAILABLE_TITLE"
 msgid "Online Play Unavailable"
-msgstr ""
+msgstr "Condivisione online non disponibile"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_STOP
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_STOP"
 msgid "Stop GameShare"
-msgstr ""
+msgstr "Interrompi GameShare"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_BODY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_BODY"
 msgid "The game browser is unavailable while GameShare is active. Please use \"Host Game\" to start a game (or end GameShare to browse games)."
-msgstr ""
+msgstr "Il browser delle partite non è disponibile mentre GameShare è attivo. Seleziona \"Ospita partita\" per iniziare una partita (o interrompi GameShare per sfogliare le partite)."
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_TITLE
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_BROWSE_TITLE"
 msgid "Game Browser Disabled"
-msgstr ""
+msgstr "Browser delle partite disattivato"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_DIRECT_JOIN_BODY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_DIRECT_JOIN_BODY"
 msgid "You cannot join this game while GameShare is active."
-msgstr ""
+msgstr "Non puoi partecipare a questa partita mentre GameShare è attivo."
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_INVITE_BODY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_INVITE_BODY"
 msgid "You cannot join an invited game while GameShare is active."
-msgstr ""
+msgstr "Non puoi partecipare a una partita su invito mentre GameShare è attivo."
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_SPLITSCREEN_BODY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_SPLITSCREEN_BODY"
 msgid "GameShare cannot be started while a second player is present.\n\nPlease remove the second player and try again."
-msgstr ""
+msgstr "GameShare non può essere avviato mentre è presente un secondo giocatore.\n\nRimuovi il secondo giocatore e riprova."
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_TITLE
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_TITLE"
 msgid "GameShare Unavailable"
-msgstr ""
+msgstr "GameShare non disponibile"
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_UGC_BODY
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_UNAVAILABLE_UGC_BODY"
 msgid "GameShare is disabled due to parental control settings for your account."
-msgstr ""
+msgstr "GameShare è disattivato a causa delle impostazioni relative al filtro famiglia del tuo account."
 
 #. STRINGS.UI.MAINSCREEN.GAMESHARE_WARNING_LOCAL_LAN
 msgctxt "STRINGS.UI.MAINSCREEN.GAMESHARE_WARNING_LOCAL_LAN"
 msgid "This server will be limited to you and your GameShare guest. Players will not be able to receive or use Collection Items in this world."
-msgstr ""
+msgstr "Questo server è riservato a te e al tuo ospite di GameShare. In questo mondo i giocatori non potranno ricevere o usare gli oggetti da collezione."
 
 #. STRINGS.UI.MAINSCREEN.GAMEWIZARD
 msgctxt "STRINGS.UI.MAINSCREEN.GAMEWIZARD"
@@ -434179,7 +434184,7 @@ msgstr "Sei sicuro?"
 #. STRINGS.UI.MAINSCREEN.SWITCH2_UPGRADE
 msgctxt "STRINGS.UI.MAINSCREEN.SWITCH2_UPGRADE"
 msgid "Nintendo Switch 2 Edition"
-msgstr ""
+msgstr "Nintendo Switch 2 Edition"
 
 #. STRINGS.UI.MAINSCREEN.TESTING
 msgctxt "STRINGS.UI.MAINSCREEN.TESTING"
@@ -434229,7 +434234,7 @@ msgstr "Prepara le offerte per l'altare del Masticatore in questo evento a tempo
 #. STRINGS.UI.MAINSCREEN.TOOLTIP_GAMESHARE
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_GAMESHARE"
 msgid "Invite a guest to play together via GameShare"
-msgstr ""
+msgstr "Invita un ospite a giocare insieme tramite GameShare"
 
 #. STRINGS.UI.MAINSCREEN.TOOLTIP_HOST
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_HOST"
@@ -434274,7 +434279,7 @@ msgstr "Levati dai piedi!"
 #. STRINGS.UI.MAINSCREEN.TOOLTIP_SWITCH2_UPGRADE
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_SWITCH2_UPGRADE"
 msgid "The Nintendo Switch 2 Edition upgrade pack is available in Nintendo eShop"
-msgstr ""
+msgstr "Il pacchetto upgrade Nintendo Switch 2 Edition è disponibile nel Nintendo eShop"
 
 #. STRINGS.UI.MAINSCREEN.TOOLTIP_WIZARD
 msgctxt "STRINGS.UI.MAINSCREEN.TOOLTIP_WIZARD"
@@ -436314,7 +436319,7 @@ msgstr "Avanzate"
 #. STRINGS.UI.OPTIONS.ALTER_BINDINGS
 msgctxt "STRINGS.UI.OPTIONS.ALTER_BINDINGS"
 msgid "Customize"
-msgstr ""
+msgstr "Personalizza"
 
 #. STRINGS.UI.OPTIONS.AMBIENT
 msgctxt "STRINGS.UI.OPTIONS.AMBIENT"
@@ -436634,22 +436639,22 @@ msgstr "Volume effetti sonori:"
 #. STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_BODY
 msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_BODY"
 msgid "Applying this change will end your GameShare session. Do you want to continue?"
-msgstr ""
+msgstr "Applicando queste modifiche, interromperai la sessione di GameShare. Desideri continuare?"
 
 #. STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_TITLE
 msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_APPLY_CHANGE_TITLE"
 msgid "GameShare Active"
-msgstr ""
+msgstr "GameShare attivo"
 
 #. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA
 msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA"
 msgid "Delete GameShare Data"
-msgstr ""
+msgstr "Elimina i dati di GameShare"
 
 #. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_BODY
 msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_BODY"
 msgid "All GameShare guests share one set of saved progress on this console. Deleting it clears that progress so the next guest starts fresh."
-msgstr ""
+msgstr "Tutti gli ospiti della sessione di GameShare condividono un unico salvataggio su questa console. Eliminandolo, i progressi verranno azzerati e il nuovo ospite potrà ricominciare da zero."
 
 #. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_CONFIRM
 msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_CONFIRM"
@@ -436659,17 +436664,17 @@ msgstr "Canc"
 #. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_DONE_BODY
 msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_DONE_BODY"
 msgid "GameShare data has been deleted."
-msgstr ""
+msgstr "I dati di GameShare sono stati eliminati."
 
 #. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_FAILED_BODY
 msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_FAILED_BODY"
 msgid "GameShare data could not be deleted. Please try again."
-msgstr ""
+msgstr "Non è stato possibile eliminare i dati di GameShare. Riprova più tardi."
 
 #. STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_TITLE
 msgctxt "STRINGS.UI.OPTIONS.GAMESHARE_DELETE_GUEST_DATA_TITLE"
 msgid "Delete GameShare Data"
-msgstr ""
+msgstr "Elimina i dati di GameShare"
 
 #. STRINGS.UI.OPTIONS.GRAPHICS
 msgctxt "STRINGS.UI.OPTIONS.GRAPHICS"
@@ -436784,12 +436789,12 @@ msgstr "Opzioni lingua"
 #. STRINGS.UI.OPTIONS.LAYOUT_VIEW_GAMEPAD
 msgctxt "STRINGS.UI.OPTIONS.LAYOUT_VIEW_GAMEPAD"
 msgid "Controller Controls"
-msgstr ""
+msgstr "Comandi dei controller"
 
 #. STRINGS.UI.OPTIONS.LAYOUT_VIEW_MOUSE
 msgctxt "STRINGS.UI.OPTIONS.LAYOUT_VIEW_MOUSE"
 msgid "Mouse Controls"
-msgstr ""
+msgstr "Comandi stile mouse"
 
 #. STRINGS.UI.OPTIONS.LOADING_TIPS
 msgctxt "STRINGS.UI.OPTIONS.LOADING_TIPS"
@@ -436849,17 +436854,17 @@ msgstr "Altro"
 #. STRINGS.UI.OPTIONS.MOUSE_AUTO_SWAP_BUTTONS
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_AUTO_SWAP_BUTTONS"
 msgid "Auto Swap Mouse Buttons:"
-msgstr ""
+msgstr "Scambia automaticamente i comandi stile mouse:"
 
 #. STRINGS.UI.OPTIONS.MOUSE_CAMERA_STICK
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_CAMERA_STICK"
 msgid "Rotate Camera / Zoom"
-msgstr ""
+msgstr "Ruota la visuale / zoom"
 
 #. STRINGS.UI.OPTIONS.MOUSE_CONTROLS
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS"
 msgid "Mouse Controls:"
-msgstr ""
+msgstr "Comandi stile mouse:"
 
 #. STRINGS.UI.OPTIONS.MOUSE_CONTROLS_ALWAYS
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_CONTROLS_ALWAYS"
@@ -436879,52 +436884,52 @@ msgstr "Mai"
 #. STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_DISABLED
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_DISABLED"
 msgid "To enable customization set the Mouse Controls setting to Auto or Always in the Controller section."
-msgstr ""
+msgstr "Per attivare la personalizzazione, imposta i comandi stile mouse su \"Auto\" o \"Sempre\" nella sezione Controller."
 
 #. STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_TITLE
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_CUSTOMIZE_TITLE"
 msgid "Joy-Con 2 Mouse Customization"
-msgstr ""
+msgstr "Personalizzazione dei comandi stile mouse dei Joy-Con 2"
 
 #. STRINGS.UI.OPTIONS.MOUSE_PREVIEW_TITLE
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_PREVIEW_TITLE"
 msgid "Joy-Con 2 Mouse Preview"
-msgstr ""
+msgstr "Anteprima dei comandi stile mouse dei Joy-Con 2"
 
 #. STRINGS.UI.OPTIONS.MOUSE_PRIMARY_CLICK
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_PRIMARY_CLICK"
 msgid "Primary Click"
-msgstr ""
+msgstr "Clic primario"
 
 #. STRINGS.UI.OPTIONS.MOUSE_SECONDARY_CLICK
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_SECONDARY_CLICK"
 msgid "Secondary Click"
-msgstr ""
+msgstr "Clic secondario"
 
 #. STRINGS.UI.OPTIONS.MOUSE_SHOULDER_PAIRED
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_SHOULDER_PAIRED"
 msgid "This action's button swaps controller based on which Joy-Con 2 is being used as the mouse."
-msgstr ""
+msgstr "Il pulsante di questa azione scambia il controller Joy-Con 2 che viene utilizzato come mouse."
 
 #. STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS"
 msgid "Stick Roles:"
-msgstr ""
+msgstr "Ruolo degli stick:"
 
 #. STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS_SWAPPED
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWAP_STICKS_SWAPPED"
 msgid "Swapped"
-msgstr ""
+msgstr "Scambiati"
 
 #. STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY"
 msgid "Mouse/Controller Delay:"
-msgstr ""
+msgstr "Ritardo mouse/controller:"
 
 #. STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_MS
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_MS"
 msgid "%d ms"
-msgstr ""
+msgstr "%d ms"
 
 #. STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_NONE
 msgctxt "STRINGS.UI.OPTIONS.MOUSE_SWITCH_DELAY_NONE"
@@ -437009,12 +437014,12 @@ msgstr "Icone dei punti di interesse:"
 #. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_CONSOLE
 msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_CONSOLE"
 msgid "Prefer In-Game Keyboard:"
-msgstr ""
+msgstr "Prediligi la tastiera integrata nel gioco:"
 
 #. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_EVERYWHERE
 msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_EVERYWHERE"
 msgid "Everywhere"
-msgstr ""
+msgstr "Ovunque"
 
 #. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_NEVER
 msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_NEVER"
@@ -437024,7 +437029,7 @@ msgstr "Mai"
 #. STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_SPLITSCREEN
 msgctxt "STRINGS.UI.OPTIONS.PREFER_INGAME_KEYBOARD_SPLITSCREEN"
 msgid "SplitScreen"
-msgstr ""
+msgstr "SplitScreen"
 
 #. STRINGS.UI.OPTIONS.PROMOTIONS
 msgctxt "STRINGS.UI.OPTIONS.PROMOTIONS"
@@ -437049,7 +437054,7 @@ msgstr "Freq. aggiornamento:"
 #. STRINGS.UI.OPTIONS.RENDERQUALITY
 msgctxt "STRINGS.UI.OPTIONS.RENDERQUALITY"
 msgid "Render Quality:"
-msgstr ""
+msgstr "Qualità di rendering:"
 
 #. STRINGS.UI.OPTIONS.RENDERQUALITY_PERFORMANCE
 msgctxt "STRINGS.UI.OPTIONS.RENDERQUALITY_PERFORMANCE"
@@ -437059,7 +437064,7 @@ msgstr "Prestazioni"
 #. STRINGS.UI.OPTIONS.RENDERQUALITY_QUALITY
 msgctxt "STRINGS.UI.OPTIONS.RENDERQUALITY_QUALITY"
 msgid "Quality"
-msgstr ""
+msgstr "Qualità"
 
 #. STRINGS.UI.OPTIONS.RESET_LAYOUT
 msgctxt "STRINGS.UI.OPTIONS.RESET_LAYOUT"
@@ -437284,12 +437289,12 @@ msgstr "Allontana la visuale dal tuo personaggio."
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.100
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.100"
 msgid "While placing a structure, hold to turn grid snapping on if it is off, or off if it is on."
-msgstr ""
+msgstr "Quando posizioni una struttura, tieni premuto per attivare l'allineamento alla griglia se è disattivato, oppure per disattivarlo se è attivo."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.101
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.101"
 msgid "While placing a structure, cycle how finely placement snaps to the grid."
-msgstr ""
+msgstr "Quando posizioni una struttura, regola il livello di precisione con cui il posizionamento si allinea alla griglia."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.11
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.11"
@@ -437314,7 +437319,7 @@ msgstr "Apri/chiudi la minimappa"
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.2
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.2"
 msgid "Attack whatever you are pointing at."
-msgstr ""
+msgstr "Attacca ciò a cui stai mirando."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.3
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.3"
@@ -437324,7 +437329,7 @@ msgstr "Esamina il bersaglio attuale."
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.39
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.39"
 msgid "Hold, then attack or click to force an attack, including on targets you wouldn't normally attack."
-msgstr ""
+msgstr "Tieni premuto, quindi attacca o clicca per forzare un attacco, anche contro bersagli che normalmente non attaccheresti."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.45
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.CONTROLS_EDITOR.45"
@@ -437579,22 +437584,22 @@ msgstr "Visualizza le opzioni aggiuntive"
 #. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_AUTO_SWAP_BUTTONS
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_AUTO_SWAP_BUTTONS"
 msgid "Move your buttons to the matching ones on the other Joy-Con 2 when you hold the Joy-Con 2 (L) as your mouse."
-msgstr ""
+msgstr "Quando usi il Joy-Con 2 (L) come mouse, sposta i pulsanti su quelli corrispondenti del secondo Joy-Con 2."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_CONTROLS
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_CONTROLS"
 msgid "When a Joy-Con 2 acts as a mouse. Auto follows the Joy-Con 2 on and off the surface, Always keeps mouse controls on while a Joy-Con 2 mouse is connected, and Never keeps the Joy-Con 2 controllers in regular controller mode."
-msgstr ""
+msgstr "Quando usi un Joy-Con 2 come mouse. \"Auto\" segue il Joy-Con 2 quando viene appoggiato e rimosso dalla superficie, \"Sempre\" mantiene attivi i comandi stile mouse finché il Joy-Con 2 rimane collegato come mouse, mentre \"Mai\" mantiene i Joy-Con 2 in modalità controller standard."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWAP_STICKS
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWAP_STICKS"
 msgid "Swap which Joy-Con 2 stick walks your character and which controls the camera."
-msgstr ""
+msgstr "Scambia la funzione dello stick con cui muovi il personaggio con lo stick con cui muovi la visuale nei Joy-Con 2"
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWITCH_DELAY
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOUSE_SWITCH_DELAY"
 msgid "How long a Joy-Con 2 may be lifted off the surface before Auto switches back from mouse controls to the controller. A longer delay lets you pick the mouse up and reposition it without the controls changing. Only used by the Auto setting."
-msgstr ""
+msgstr "Per quanto tempo un Joy-Con 2 può rimanere sollevato dalla superficie prima di passare dai comandi stile mouse a quelli del controller. Un ritardo maggiore consente di sollevare il mouse e riposizionarlo senza che i comandi cambino. Disponibile solo con l'opzione \"Auto\"."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.MOVEMENTPREDICTION
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.MOVEMENTPREDICTION"
@@ -437624,12 +437629,12 @@ msgstr "Nascondi tutte le icone dei punti di interesse."
 #. STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE"
 msgid "Choose when to use the In-Game Keyboard."
-msgstr ""
+msgstr "Scegli quando usare la tastiera integrata nel gioco."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE_OUNCE
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.PREFER_INGAME_KEYBOARD_CONSOLE_OUNCE"
 msgid "Choose when to use the In-Game Keyboard. During GameShare, the host may not use the In-Game Keyboard and the guest may use the In-Game Keyboard, regardless of this setting."
-msgstr ""
+msgstr "Scegli quando usare la tastiera integrata nel gioco. Durante la sessione di GameShare, la tastiera integrata può essere utilizzata dall'ospite ma non dall'host, indipendentemente da questa impostazione."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.PROMOTIONS
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.PROMOTIONS"
@@ -437644,7 +437649,7 @@ msgstr "Personalizza quante volte al secondo viene aggiornata la visuale. (Solo 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.RENDERQUALITY
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.RENDERQUALITY"
 msgid "Performance lowers the world's render resolution when the GPU is under load to keep the framerate smooth (the interface stays sharp); Quality always renders at full resolution."
-msgstr ""
+msgstr "L'opzione \"Prestazioni\" garantisce un numero elevato di fotogrammi al secondo, mentre \"Qualità\" assicura un'immagine nitida."
 
 #. STRINGS.UI.OPTIONS.TOOLTIPS.RESOLUTION
 msgctxt "STRINGS.UI.OPTIONS.TOOLTIPS.RESOLUTION"
@@ -438774,7 +438779,7 @@ msgstr "Annulla"
 #. STRINGS.UI.PREMIUM_ONLINE.INVITE_REQUIRED_BODY
 msgctxt "STRINGS.UI.PREMIUM_ONLINE.INVITE_REQUIRED_BODY"
 msgid "Joining a friend's game requires an active\n%s membership."
-msgstr ""
+msgstr "Per partecipare alla partita di un amico è necessaria\nun'iscrizione a %s."
 
 #. STRINGS.UI.PREMIUM_ONLINE.MEMBERSHIP_REQUIRED_BODY
 msgctxt "STRINGS.UI.PREMIUM_ONLINE.MEMBERSHIP_REQUIRED_BODY"
@@ -439134,12 +439139,12 @@ msgstr "Ora di sistema non corretta"
 #. STRINGS.UI.PURCHASEPACKSCREEN.STORE_EMPTY
 msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.STORE_EMPTY"
 msgid "There are no chests available in the store right now."
-msgstr ""
+msgstr "Al momento non sono disponibili scrigni al negozio."
 
 #. STRINGS.UI.PURCHASEPACKSCREEN.STORE_UNAVAILABLE
 msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.STORE_UNAVAILABLE"
 msgid "The store is currently unavailable. Please try again later."
-msgstr ""
+msgstr "Al momento il negozio non è disponibile. Riprova più tardi."
 
 #. STRINGS.UI.PURCHASEPACKSCREEN.TITLE
 msgctxt "STRINGS.UI.PURCHASEPACKSCREEN.TITLE"
@@ -440668,8 +440673,8 @@ msgstr "Cambia modalità del mondo"
 
 #. STRINGS.UI.SERVERCREATIONSCREEN.CHANGE_MODE_TO_OFFLINE
 msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.CHANGE_MODE_TO_OFFLINE"
-msgid "This world was last played online. Do you want to change it to an offline world? Only players on your local network will be able to join. Your skins and characters still work but gifts will be unavailable."
-msgstr "L'ultima volta che hai giocato in questo mondo eri online. Desideri trasformarlo in un mondo offline? Potranno partecipare solo i giocatori nella tua rete locale. Disporrai ancora delle tue skin e dei tuoi personaggi, ma i regali non saranno disponibili."
+msgid "This world was last played online. Do you want to change it to an offline world? Only players on your local network will be able to join."
+msgstr ""
 
 #. STRINGS.UI.SERVERCREATIONSCREEN.CHANGE_MODE_TO_ONLINE
 msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.CHANGE_MODE_TO_ONLINE"
@@ -441124,7 +441129,7 @@ msgstr "Rete locale"
 #. STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_WIRELESS
 msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.LOCAL_WIRELESS"
 msgid "Local Wireless"
-msgstr ""
+msgstr "Wireless locale"
 
 #. STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.PUBLIC
 msgctxt "STRINGS.UI.SERVERCREATIONSCREEN.PRIVACY.PUBLIC"
@@ -441679,7 +441684,7 @@ msgstr ""
 #. STRINGS.UI.SERVERLISTINGSCREEN.LOCAL_WIRELESS
 msgctxt "STRINGS.UI.SERVERLISTINGSCREEN.LOCAL_WIRELESS"
 msgid "Local Wireless"
-msgstr ""
+msgstr "Wireless locale"
 
 #. STRINGS.UI.SERVERLISTINGSCREEN.LOGOUT
 msgctxt "STRINGS.UI.SERVERLISTINGSCREEN.LOGOUT"
@@ -442729,7 +442734,7 @@ msgstr "CONTROLLER 2 DISCONNESSO"
 #. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_POSTFIX
 msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_POSTFIX"
 msgid "TO SIGN THE AGREEMENT"
-msgstr ""
+msgstr "PER ACCETTARE IL CONTRATTO"
 
 #. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_PREFIX
 msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_EULA_PROMPT_PREFIX"
@@ -442749,7 +442754,7 @@ msgstr "PREMI"
 #. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_POSTFIX
 msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_POSTFIX"
 msgid "TO SIGN IN"
-msgstr ""
+msgstr "PER ACCEDERE"
 
 #. STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_PREFIX
 msgctxt "STRINGS.UI.SPLITSCREEN_REGISTRATION.PLAYER_2_SIGN_IN_PROMPT_PREFIX"
