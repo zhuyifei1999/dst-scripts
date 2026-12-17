@@ -24,22 +24,20 @@ local GelBlobSpawner = Class(function(self, inst)
     self.logictickaccumulator = 0
     self.LOGIC_TICK_TIME = 1
 
-    if TUNING.SPAWN_GELBLOBS then
-        inst:ListenForEvent("ms_registergelblobspawningground", function(inst, spawnpoint)
-            self:TryToRegisterSpawningPoint(spawnpoint)
-        end)
+    inst:ListenForEvent("ms_registergelblobspawningground", function(inst, spawnpoint)
+        self:TryToRegisterSpawningPoint(spawnpoint)
+    end)
 
-        local function UpdateState()
-            local riftspawner = _world.components.riftspawner
-            if riftspawner and riftspawner:IsShadowPortalActive() then
-                self:StartGelBlobs()
-            else
-                self:StopGelBlobs()
-            end
+    local function UpdateState()
+        local riftspawner = _world.components.riftspawner
+        if riftspawner and riftspawner:IsShadowPortalActive() then
+            self:StartGelBlobs()
+        else
+            self:StopGelBlobs()
         end
-        inst:ListenForEvent("ms_riftaddedtopool", UpdateState, _world)
-        inst:ListenForEvent("ms_riftremovedfrompool", UpdateState, _world)
     end
+    inst:ListenForEvent("ms_riftaddedtopool", UpdateState, _world)
+    inst:ListenForEvent("ms_riftremovedfrompool", UpdateState, _world)
 end)
 
 function GelBlobSpawner:UnregisterGelBlobSpawningPoint(spawnpoint)
@@ -123,6 +121,11 @@ function GelBlobSpawner:SpawnGelBlobFromSpawner(spawner, player)
             self.cooldownspawners[spawner] = self.COOLDOWN_GELBLOB_SPAWNER_TIME
             return true
         end
+    end
+
+    -- This bit is here because we do still want the spawner to run, for the sake of the shadow parasites
+    if not TUNING.SPAWN_GELBLOBS then
+        return false
     end
 
     local spawncount = math.random(self.MIN_GELBLOBS_PER_SPAWNER, self.MAX_GELBLOBS_PER_SPAWNER)

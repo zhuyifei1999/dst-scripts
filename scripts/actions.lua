@@ -475,7 +475,7 @@ ACTIONS =
     BUNDLE = Action({ rmb=true, priority=2 }),
     BUNDLESTORE = Action({ instant=true }),
     WRAPBUNDLE = Action({ instant=true }),
-    UNWRAP = Action({ rmb=true, priority=2 }),
+    UNWRAP = Action({ rmb=true, priority=2, invalid_hold_action=true, }),
     PEEKBUNDLE = Action({rmb=true, priority=2}),
 	BREAK = Action({ rmb=true, priority=2 }),
 	CONSTRUCT = Action({ priority=1, distance=2.5 }),
@@ -1152,7 +1152,8 @@ ACTIONS.RUMMAGE.strfn = function(act)
 			container = mount.replica.container
 		end
 		if container and container:IsOpenedBy(act.doer) then
-			return "CLOSE"
+            return act.target and act.target:HasTag("decoratable") and "STOPDECORATE"
+                or "CLOSE"
 		end
     end
     if act.target then
@@ -4369,6 +4370,13 @@ ACTIONS.WRAPBUNDLE.fn = function(act)
         end
         return true
     end
+end
+
+ACTIONS.UNWRAP.strfn = function(act)
+    local target = act.target or act.invobject
+    return target ~= nil and
+        target:HasTag("winter_stocking") and "STOCKING"
+        or nil
 end
 
 ACTIONS.UNWRAP.fn = function(act)

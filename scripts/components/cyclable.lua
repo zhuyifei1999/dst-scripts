@@ -37,10 +37,10 @@ function Cyclable:SetOnCycleFn(fn)
 	self.oncyclefn = fn
 end
 
-function Cyclable:SetStep(step, doer, ignore_callback)
+function Cyclable:SetStep(step, doer)
 	self.step = math.max(math.min(step, self.num_steps), 1)
 
-	if not ignore_callback and self.oncyclefn ~= nil then
+	if self.oncyclefn ~= nil then
 		self.oncyclefn(self.inst, self.step, doer)
 	end
 end

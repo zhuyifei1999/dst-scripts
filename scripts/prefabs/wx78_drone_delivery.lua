@@ -1,8 +1,7 @@
 local easing = require("easing")
 
 local function _dbg_print(...)
-	print("[wx78_drone_delivery]:", ...)
-	return true
+	--print("[wx78_drone_delivery]:", ...)
 end
 
 local LIFTOFF_TIME = 2.5

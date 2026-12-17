@@ -5,6 +5,7 @@ PREFAB_SKINS = {
 	{
 		"abigail_ancient",
 		"abigail_creepy",
+		"abigail_dessert",
 		"abigail_formal",
 		"abigail_funeral",
 		"abigail_gladiator",
@@ -26,6 +27,7 @@ PREFAB_SKINS = {
 	{
 		"abigail_flower_ancient",
 		"abigail_flower_creepy",
+		"abigail_flower_dessert",
 		"abigail_flower_formal",
 		"abigail_flower_funeral",
 		"abigail_flower_gladiator",
@@ -227,6 +229,7 @@ PREFAB_SKINS = {
 		"bedroll_furry_quilt_green_hunters",
 		"bedroll_furry_quilt_grey",
 		"bedroll_furry_quilt_orange_honey",
+		"bedroll_furry_quilt_polkadot_blue_agean",
 		"bedroll_furry_quilt_red_polkadot",
 		"bedroll_furry_quilt_red_redbird",
 		"bedroll_furry_quilt_white_ivory",
@@ -253,6 +256,7 @@ PREFAB_SKINS = {
 	{
 		"beefalohat_fantasy",
 		"beefalohat_klaus",
+		"beefalohat_moosegoose",
 		"beefalohat_mystical",
 		"beefalohat_pigking",
 		"beefalohat_pigking_alt",
@@ -314,6 +318,7 @@ PREFAB_SKINS = {
 	birdtrap =
 	{
 		"birdtrap_an",
+		"birdtrap_insect",
 	},
 	blueamulet =
 	{
@@ -859,6 +864,7 @@ PREFAB_SKINS = {
 	{
 		"firestaff_bee",
 		"firestaff_chess",
+		"firestaff_dessert",
 		"firestaff_flamelash",
 		"firestaff_gungnir",
 		"firestaff_hockey",
@@ -902,6 +908,7 @@ PREFAB_SKINS = {
 		"footballhat_adventure",
 		"footballhat_combathelm",
 		"footballhat_combathelm2",
+		"footballhat_dessert",
 		"footballhat_hockey",
 		"footballhat_rw_gustree",
 		"footballhat_western",
@@ -990,6 +997,8 @@ PREFAB_SKINS = {
 	},
 	hambat =
 	{
+		"hambat_dessert",
+		"hambat_frozen",
 		"hambat_nautical",
 		"hambat_potroast",
 		"hambat_spiralcut",
@@ -1116,6 +1125,7 @@ PREFAB_SKINS = {
 	{
 		"icestaff_bee",
 		"icestaff_chess",
+		"icestaff_dessert",
 		"icestaff_gungnir",
 		"icestaff_hockey",
 		"icestaff_icerod",
@@ -1143,6 +1153,7 @@ PREFAB_SKINS = {
 	lantern =
 	{
 		"lantern_crystal",
+		"lantern_dessert",
 		"lantern_flower",
 		"lantern_flower_alt",
 		"lantern_gothic",
@@ -1376,6 +1387,7 @@ PREFAB_SKINS = {
 	{
 		"nightsword_cotl",
 		"nightsword_curve",
+		"nightsword_dessert",
 		"nightsword_lightsbane",
 		"nightsword_sharp",
 		"nightsword_wizard",
@@ -1800,6 +1812,7 @@ PREFAB_SKINS = {
 	{
 		"spear_bee",
 		"spear_chess",
+		"spear_dessert",
 		"spear_forge_gungnir",
 		"spear_forge_lance",
 		"spear_hockey",
@@ -2305,6 +2318,7 @@ PREFAB_SKINS = {
 		"wathgrithr_deerclops",
 		"wathgrithr_deerclops_d",
 		"wathgrithr_deerclops_p",
+		"wathgrithr_dessert",
 		"wathgrithr_formal",
 		"wathgrithr_formalp",
 		"wathgrithr_gladiator",
@@ -2384,6 +2398,7 @@ PREFAB_SKINS = {
 		"webber_boy",
 		"webber_combatant",
 		"webber_cook",
+		"webber_dessert",
 		"webber_formal",
 		"webber_formalp",
 		"webber_gladiator",
@@ -2411,6 +2426,7 @@ PREFAB_SKINS = {
 	{
 		"webber_beard_bat",
 		"webber_beard_boy",
+		"webber_beard_dessert",
 		"webber_beard_formal",
 		"webber_beard_gladiator",
 		"webber_beard_ice",
@@ -2434,6 +2450,7 @@ PREFAB_SKINS = {
 		"wendy_combatant",
 		"wendy_cook",
 		"wendy_creepy",
+		"wendy_dessert",
 		"wendy_formal",
 		"wendy_formalp",
 		"wendy_gladiator",
@@ -2463,6 +2480,7 @@ PREFAB_SKINS = {
 		"wes_clown",
 		"wes_combatant",
 		"wes_cook",
+		"wes_dessert",
 		"wes_formal",
 		"wes_formalp",
 		"wes_gladiator",
@@ -2699,6 +2717,13 @@ PREFAB_SKINS = {
 		"winterometer_circus",
 		"winterometer_mystical",
 	},
+	wintersfeaststocking =
+	{
+		"wintersfeaststocking_classic",
+		"wintersfeaststocking_frosty",
+		"wintersfeaststocking_gingerbread",
+		"wintersfeaststocking_greenery",
+	},
 	wobybig =
 	{
 		"woby_big_baddog",
@@ -2904,6 +2929,7 @@ PREFAB_SKINS = {
 		"wx78_ancient",
 		"wx78_combatant",
 		"wx78_cook",
+		"wx78_dessert",
 		"wx78_formal",
 		"wx78_formalp",
 		"wx78_gladiator",

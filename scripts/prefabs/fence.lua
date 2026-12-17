@@ -658,6 +658,7 @@ local function MakeWall(name, anims, isdoor, klaussackkeyid, data)
 
         -----------------------------------------------------------------------
         inst.entity:SetPristine()
+
         if not TheWorld.ismastersim then
             if isdoor then
                 inst:DoTaskInTime(0, OnInitDoorClient)
@@ -666,10 +667,12 @@ local function MakeWall(name, anims, isdoor, klaussackkeyid, data)
             return inst
         end
 
-        inst.scrapbook_anim    = "idle"
-        inst.scrapbook_build   = (anims.build or anims.wide) .. (inst.variant_num and 1 or "")
-        inst.scrapbook_bank    = anims.wide
-        inst.scrapbook_facing  = FACING_DOWN
+        if CREATING_SCRAPBOOK_DATA then
+            inst.scrapbook_anim    = "idle"
+            inst.scrapbook_build   = (anims.build or anims.wide) .. (inst.variant_num and 1 or "")
+            inst.scrapbook_bank    = anims.wide
+            inst.scrapbook_facing  = FACING_DOWN
+        end
 
         inst:AddComponent("inspectable")
 

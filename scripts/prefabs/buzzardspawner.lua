@@ -133,7 +133,7 @@ local function CancelAwakeTasks(inst)
 end
 
 local function TryUpdateShadows(inst)
-    if not inst:IsAsleep() then
+    if not inst:IsAsleep() and TUNING.BUZZARDSPAWNER_ENABLED then
         -- The shadows can still appear during lunar hail
         if not TheWorld.state.isnight and not TheWorld.state.iswinter then
             UpdateShadows(inst)
@@ -147,13 +147,15 @@ local function OnWakeTask(inst)
 end
 
 local function UpdateAwakeTasks(inst)
-    local _worldstate = TheWorld.state
-    if not _worldstate.isnight and not _worldstate.iswinter then
-        if inst.waketask == nil then
-            inst.waketask = inst:DoTaskInTime(.5, OnWakeTask)
-        end
-        if inst.foodtask == nil and not _worldstate.islunarhailing then
-            inst.foodtask = inst:DoPeriodicTask(math.random(20, 40) * .1, LookForFood)
+    if TUNING.BUZZARDSPAWNER_ENABLED then
+        local _worldstate = TheWorld.state
+        if not _worldstate.isnight and not _worldstate.iswinter then
+            if inst.waketask == nil then
+                inst.waketask = inst:DoTaskInTime(.5, OnWakeTask)
+            end
+            if inst.foodtask == nil and not _worldstate.islunarhailing then
+                inst.foodtask = inst:DoPeriodicTask(math.random(20, 40) * .1, LookForFood)
+            end
         end
     end
 end
@@ -161,17 +163,19 @@ end
 local function CreateFlareDetonatedListener(hit_num)
     return function(inst, data)
         data.hit_num_buzzards = data.hit_num_buzzards or 0
-        if data.sourcept and inst:GetDistanceSqToPoint(data.sourcept) <= TUNING.BUZZARDSPAWNER_FLARE_HIT_DIST_SQ and data.hit_num_buzzards < hit_num then
-            local buzzard
-            repeat
-                inst.forcefall = true
-                buzzard = inst.components.childspawner:SpawnChild(data.igniter)
-                inst.forcefall = nil
-                if buzzard ~= nil then
-                    buzzard.Transform:OffsetPosition(0, math.random() * 15 - 7.5, 0)
-                    data.hit_num_buzzards = data.hit_num_buzzards + 1
-                end
-            until data.hit_num_buzzards >= hit_num or buzzard == nil
+        if TUNING.BUZZARDSPAWNER_ENABLED then
+            if data.sourcept and inst:GetDistanceSqToPoint(data.sourcept) <= TUNING.BUZZARDSPAWNER_FLARE_HIT_DIST_SQ and data.hit_num_buzzards < hit_num then
+                local buzzard
+                repeat
+                    inst.forcefall = true
+                    buzzard = inst.components.childspawner:SpawnChild(data.igniter)
+                    inst.forcefall = nil
+                    if buzzard ~= nil then
+                        buzzard.Transform:OffsetPosition(0, math.random() * 15 - 7.5, 0)
+                        data.hit_num_buzzards = data.hit_num_buzzards + 1
+                    end
+                until data.hit_num_buzzards >= hit_num or buzzard == nil
+            end
         end
     end
 end
@@ -237,7 +241,7 @@ local function SpawnerOnIsNight(inst, isnight)
 end
 
 local function OnLunarHailLevel(inst, lunarhaillevel)
-    if lunarhaillevel <= inst._drop_buzzards_at_lunar_hail_level then
+    if TUNING.BUZZARDSPAWNER_ENABLED and lunarhaillevel <= inst._drop_buzzards_at_lunar_hail_level then
         if inst.components.childspawner.childreninside > 0 then
             inst.components.childspawner.spawnoffscreen = true -- For if we're off screen.
 
@@ -319,6 +323,20 @@ local function SpawnerOnInit(inst)
     end
 end
 
+local function OnPreLoad(inst, data)
+    WorldSettings_ChildSpawner_PreLoad(inst, data, TUNING.BUZZARD_SPAWN_PERIOD, TUNING.BUZZARD_REGEN_PERIOD)
+    if data and data.childspawner then
+        if data.childspawner.childreninside and not TUNING.BUZZARDSPAWNER_ENABLED then
+            data.childspawner.childreninside = 0
+        end
+        if data.childspawner.maxchildren then
+            if (TUNING.BUZZARDSPAWNER_MAX_CHILDREN[1] > data.childspawner.maxchildren) or (TUNING.BUZZARDSPAWNER_MAX_CHILDREN[2] < data.childspawner.maxchildren) then
+                data.childspawner.maxchildren = math.random(TUNING.BUZZARDSPAWNER_MAX_CHILDREN[1], TUNING.BUZZARDSPAWNER_MAX_CHILDREN[2])
+            end
+        end
+    end
+end
+
 local function fn()
     local inst = CreateEntity()
 
@@ -342,16 +360,24 @@ local function fn()
     inst.components.childspawner.childname = "buzzard"
     inst.components.childspawner:SetSpawnedFn(OnSpawn)
     inst.components.childspawner:SetOnAddChildFn(OnAddChild)
-    inst.components.childspawner:SetMaxChildren(math.random(1, 2))
+    inst.components.childspawner:SetMaxChildren(math.random(TUNING.BUZZARDSPAWNER_MAX_CHILDREN[1], TUNING.BUZZARDSPAWNER_MAX_CHILDREN[2]))
     inst.components.childspawner:SetSpawnPeriod(TUNING.BUZZARD_SPAWN_PERIOD + math.random(-TUNING.BUZZARD_SPAWN_VARIANCE, TUNING.BUZZARD_SPAWN_VARIANCE))
     inst.components.childspawner:SetRegenPeriod(TUNING.BUZZARD_REGEN_PERIOD)
     inst.components.childspawner:StopRegen()
     inst.components.childspawner.save_max_children = true
 
+    WorldSettings_ChildSpawner_SpawnPeriod(inst, TUNING.BUZZARD_SPAWN_PERIOD, TUNING.BUZZARDSPAWNER_ENABLED)
+    WorldSettings_ChildSpawner_RegenPeriod(inst, TUNING.BUZZARD_REGEN_PERIOD, TUNING.BUZZARDSPAWNER_ENABLED)
+    if not TUNING.BUZZARDSPAWNER_ENABLED then
+        inst.components.childspawner.childreninside = 0
+    end
+
     inst.buzzardshadows = {}
     inst.foodtask = nil
     inst.waketask = nil
     inst:DoTaskInTime(0, SpawnerOnInit)
+
+    inst.OnPreLoad = OnPreLoad
 
     return inst
 end

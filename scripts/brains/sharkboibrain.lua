@@ -84,9 +84,9 @@ local function KeepTraderFn(inst, target)
 end
 
 local function GetWanderDir(inst)
+	local x, _, z = inst.Transform:GetWorldPosition()
 	if inst.hole then
-		local x, y, z = inst.Transform:GetWorldPosition()
-		local x1, y1, z1 = inst.hole.Transform:GetWorldPosition()
+		local x1, _, z1 = inst.hole.Transform:GetWorldPosition()
 		if x ~= x1 or z ~= z1 then
 			local dx = x1 - x
 			local dz = z1 - z
@@ -98,6 +98,15 @@ local function GetWanderDir(inst)
 			end
 			local theta = math.abs(math.asin(rad / math.sqrt(dsq)))
 			return angle + theta + math.random() * (PI2 - 2 * theta)
+		end
+	else
+		local map = TheWorld.Map
+		local theta = math.random() * TWOPI
+		for i = 1, 8 do
+			if map:IsVisualGroundAtPoint(x + 6 * math.cos(theta), 0, z - 6 * math.sin(theta)) then
+				return theta
+			end
+			theta = theta + QUARTERPI
 		end
 	end
 end
@@ -154,13 +163,13 @@ function SharkboiBrain:OnStart()
 						},
 						WanderAroundHole(self.inst))),
 				--Out of stock (after defeated)
-				IfNode(function() return self.inst.components.trader and self.inst.stock <= 0 end, "Out of stock",
+				IfNode(function() return self.inst.components.trader and self.inst.stock <= 0 and self.inst.skaterhatgiven end, "Out of stock",
 					PriorityNode({
 						FaceEntity(self.inst, GetTraderFn, KeepTraderFn),
 						WanderAroundHole(self.inst),
 					}, 0.5)),
 				--Trader (after defeated)
-				WhileNode(function() return self.inst.components.trader and self.inst.stock > 0 end, "Friendly",
+				WhileNode(function() return self.inst.components.trader and (self.inst.stock > 0 or not self.inst.skaterhatgiven) end, "Friendly",
 					PriorityNode({
 						ChattyNode(self.inst, {
 								name = "SHARKBOI_TALK_ATTEMPT_TRADE",
@@ -168,17 +177,34 @@ function SharkboiBrain:OnStart()
 							},
 							FaceEntity(self.inst, GetFarTraderFn, KeepTraderFn)),
 						FaceEntity(self.inst, GetNearTraderFn, KeepTraderFn),
-						SequenceNode{
-							ChattyNode(self.inst, {
-									name = "SHARKBOI_TALK_FRIENDLY",
-									chatterparams = CHATTERPARAMS_HIGH,
+						WhileNode(function() return self.inst.stock > 0 end, "Regular stock",
+							SequenceNode{
+								ChattyNode(self.inst, {
+										name = "SHARKBOI_TALK_FRIENDLY",
+										chatterparams = CHATTERPARAMS_HIGH,
+									},
+									FaceEntity(self.inst, GetNearbyPlayerFn, KeepNearbyPlayerFn, 6)),
+								ParallelNodeAny{
+									WanderAroundHole(self.inst),
+									WaitNode(7),
 								},
-								FaceEntity(self.inst, GetNearbyPlayerFn, KeepNearbyPlayerFn, 6)),
-							ParallelNodeAny{
-								WanderAroundHole(self.inst),
-								WaitNode(7),
-							},
-						},
+							}),
+						IfNode(function() return self.inst.stock <= 0 and not self.inst.skaterhatgiven end, "IceSkaterHat",
+							SequenceNode{
+								ParallelNodeAny{
+									WanderAroundHole(self.inst),
+									WaitNode(3),
+								},
+								ChattyNode(self.inst, {
+										name = "SHARKBOI_HINT_ICESKATERHAT",
+										chatterparams = CHATTERPARAMS_HIGH,
+									},
+									FaceEntity(self.inst, GetNearbyPlayerFn, KeepNearbyPlayerFn, 6)),
+								ParallelNodeAny{
+									WanderAroundHole(self.inst),
+									WaitNode(2),
+								},
+							}),
 						WanderAroundHole(self.inst),
 					}, 0.5)),
 				--When first spawned; alternate between wandering and looking at you

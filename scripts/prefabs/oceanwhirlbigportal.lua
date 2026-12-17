@@ -40,6 +40,10 @@ local function EnableMapIcon(inst, enable)
 	end
 end
 
+local function IsEnabled(inst) -- used by mapscroll.lua
+    return inst.icon ~= nil
+end
+
 --------------------------------------------------------------------------
 
 local function AddAnimLayer(inst, layer, height)
@@ -286,10 +290,11 @@ local function fn()
 
     inst:SetDeployExtraSpacing(TUNING.OCEANWHIRLBIGPORTAL_RADIUS)
 
+    inst.IsEnabled = IsEnabled
+
     inst.highlightoverride = {0.1, 0.1, 0.3}
     inst.scrapbook_inspectonseen = true
 	inst.scrapbook_ignore = true -- when closed, can't be seen
-	inst.scrapbook_thingtype = "POI" --specify this because pointofinterest component is missing when closed
 
 	inst.syncanims = net_event(inst.GUID, "oceanwhirlbigportal.syncanims")
 
@@ -318,12 +323,10 @@ local function fn()
         return inst
     end
 
-    inst.scrapbook_anim = "open_loop"
-    --inst.scrapbook_scale = 1.5
-    --inst.scrapbook_animoffsetx = 30
-    --inst.scrapbook_animoffsety = -10
-    --inst.scrapbook_animoffsetbgx = 80
-    --inst.scrapbook_animoffsetbgy = 40
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "open_loop"
+	    inst.scrapbook_thingtype = "POI" --specify this because pointofinterest component is missing when closed
+    end
 
     inst.focalcooldowns = {}
     inst.OnFocalCooldownEnd = OnFocalCooldownEnd

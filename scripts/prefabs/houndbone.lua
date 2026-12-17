@@ -71,7 +71,9 @@ local function fn()
         return inst
     end
 
-    inst.scrapbook_anim = "piece1"
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "piece1"
+    end
 
     inst:AddComponent("workable")
     inst.components.workable:SetWorkAction(ACTIONS.HAMMER)

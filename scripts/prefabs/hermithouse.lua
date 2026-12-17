@@ -29,7 +29,7 @@ local UNLOCKABLE_LVL5_CONSTR = { minscore = 0, maxscore = 0 }
 
 
 local function _dbg_print(...)
-	print("[hermithouse.lua]:", ...)
+	--print("[hermithouse.lua]:", ...)
 end
 
 local function onsave(inst, data)

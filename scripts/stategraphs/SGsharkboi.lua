@@ -18,6 +18,16 @@ end
 
 --------------------------------------------------------------------------
 
+local function IsIceAtXZ(x, z) --any land counts as ice
+	local map = TheWorld.Map
+	local tile = map:GetTileAtPoint(x, 0, z)
+	local ocean = TileGroupManager:IsOceanTile(tile)
+	if (ocean or TileGroupManager:IsInvalidTile(tile)) and not map:IsVisualGroundAtPoint(x, 0, z) then
+		return false, ocean
+	end
+	return true
+end
+
 local function ChooseAttack(inst, target)
 	target = target or inst.components.combat.target
 	if target and not target:IsValid() then
@@ -25,7 +35,10 @@ local function ChooseAttack(inst, target)
 	end
 
 	if inst.sg:HasStateTag("fin") then
-		if inst.sg:HasStateTag("moving") then
+		local x, _, z = inst.Transform:GetWorldPosition()
+		if not IsIceAtXZ(x, z) then
+			return false
+		elseif inst.sg:HasStateTag("moving") then
 			inst.sg.statemem.fin = true
 			inst.sg:GoToState("fin_stop", { "dive_jump_delay", target })
 		elseif inst.sg.currentstate.name == "fin_stop" then
@@ -173,7 +186,7 @@ local AOE_RANGE_PADDING = 3
 local AOE_TARGET_MUSTHAVE_TAGS = { "_combat" }
 local AOE_TARGET_CANT_TAGS = { "INLIMBO", "flight", "invisible", "notarget", "noattack" }
 
-local function _AOEAttack(inst, dig, dist, radius, arc, heavymult, mult, forcelanded, targets)
+local function _AOEAttack(inst, dig, dist, radius, arc, heavymult, mult, forcelanded, targets, nodmg)
 	inst.components.combat.ignorehitrange = true
 	local x, y, z = inst.Transform:GetWorldPosition()
 	local arcx, cos_theta, sin_theta
@@ -211,7 +224,9 @@ local function _AOEAttack(inst, dig, dist, radius, arc, heavymult, mult, forcela
 					if targets and mult and v.components.rider and v.components.rider.mount then
 						targets[v.components.rider.mount] = true
 					end
-					inst.components.combat:DoAttack(v)
+					if not nodmg then
+						inst.components.combat:DoAttack(v)
+					end
 					if mult then
 						local strengthmult = (v.components.inventory and v.components.inventory:ArmorHasTag("heavyarmor") or v:HasTag("heavybody")) and heavymult or mult
 						v:PushEvent("knockback", { knocker = inst, radius = radius + dist, strengthmult = strengthmult, forcelanded = forcelanded })
@@ -351,9 +366,9 @@ local function DoAOEAttackAndWork(inst, dist, radius, heavymult, mult, forceland
 	_AOEAttack(inst, false, dist, radius, nil, heavymult, mult, forcelanded, targets)
 end
 
-local function DoAOEAttackAndDig(inst, dist, radius, heavymult, mult, forcelanded, targets)
+local function DoAOEAttackAndDig(inst, dist, radius, heavymult, mult, forcelanded, targets, nodmg)
 	DoAOEWork(inst, true, dist, radius, nil, targets)
-	_AOEAttack(inst, true, dist, radius, nil, heavymult, mult, forcelanded, targets)
+	_AOEAttack(inst, true, dist, radius, nil, heavymult, mult, forcelanded, targets, nodmg)
 	TossItems(inst, dist, radius)
 end
 
@@ -386,9 +401,13 @@ local SWIPE_RADIUS = 3.5
 
 --------------------------------------------------------------------------
 
+local function _SpawnPooledFx(inst, prefab)
+	return inst.pools[prefab]:Get()
+end
+
 local function SpawnSwipeFX(inst, offset, reverse)
 	--spawn 3 frames early (with 3 leading blank frames) since anim is super short, and tends to get lost with network timing
-	inst.sg.statemem.fx = SpawnPrefab("sharkboi_swipe_fx")
+	inst.sg.statemem.fx = _SpawnPooledFx(inst, "sharkboi_swipe_fx")
 	inst.sg.statemem.fx.entity:SetParent(inst.entity)
 	inst.sg.statemem.fx.Transform:SetPosition(offset, 0, 0)
 	if reverse then
@@ -397,23 +416,25 @@ local function SpawnSwipeFX(inst, offset, reverse)
 end
 
 local function KillSwipeFX(inst)
-	if inst.sg.statemem.fx ~= nil then
-		if inst.sg.statemem.fx:IsValid() then
-			inst.sg.statemem.fx:Remove()
+	local fx = inst.sg.statemem.fx
+	if fx then
+		if fx.pool and fx:IsValid() then
+			fx.pool:Recycle(fx)
 		end
 		inst.sg.statemem.fx = nil
 	end
 end
 
 local function SpawnIcePlowFX(inst, sideoffset)
-	local x, y, z = inst.Transform:GetWorldPosition()
-	if sideoffset and sideoffset ~= 0 then
-		local theta = (inst.Transform:GetRotation() + 90) * DEGREES
-		x = x + math.cos(theta) * sideoffset
-		z = z - math.sin(theta) * sideoffset
+	local x, _, z = inst.Transform:GetWorldPosition()
+	if IsIceAtXZ(x, z) then
+		if sideoffset and sideoffset ~= 0 then
+			local theta = (inst.Transform:GetRotation() + 90) * DEGREES
+			x = x + math.cos(theta) * sideoffset
+			z = z - math.sin(theta) * sideoffset
+		end
+		_SpawnPooledFx(inst, "sharkboi_iceplow_fx").Transform:SetPosition(x, 0, z)
 	end
-	local fx = SpawnPrefab("sharkboi_iceplow_fx")
-	fx.Transform:SetPosition(x, 0, z)
 end
 
 local function SpawnIceImpactFX(inst, x, z)
@@ -421,15 +442,19 @@ local function SpawnIceImpactFX(inst, x, z)
 		local y
 		x, y, z = inst.Transform:GetWorldPosition()
 	end
-	local fx = SpawnPrefab("sharkboi_iceimpact_fx")
-	fx.Transform:SetPosition(x, 0, z)
+	_SpawnPooledFx(inst, "sharkboi_iceimpact_fx").Transform:SetPosition(x, 0, z)
 end
 
 local function SpawnIceTrailFX(inst)
-	local x, y, z = inst.Transform:GetWorldPosition()
-	local fx = SpawnPrefab("sharkboi_icetrail_fx")
-	fx.Transform:SetPosition(x, 0, z)
-	fx.Transform:SetRotation(inst.Transform:GetRotation())
+	local x, _, z = inst.Transform:GetWorldPosition()
+	local ice, ocean = IsIceAtXZ(x, z)
+	if ice then
+		local fx = _SpawnPooledFx(inst, "sharkboi_icetrail_fx")
+		fx.Transform:SetPosition(x, 0, z)
+		fx.Transform:SetRotation(inst.Transform:GetRotation())
+	elseif ocean then
+		SpawnPrefab("ocean_splash_med"..tostring(math.random(2))).Transform:SetPosition(x, 0, z)
+	end
 end
 
 local function SpawnIceHoleFX(inst, x, z)
@@ -437,7 +462,7 @@ local function SpawnIceHoleFX(inst, x, z)
 		local y
 		x, y, z = inst.Transform:GetWorldPosition()
 	end
-	local fx = SpawnPrefab("sharkboi_icehole_fx")
+	local fx = _SpawnPooledFx(inst, "sharkboi_icehole_fx")
 	fx.Transform:SetPosition(x, 0, z)
 	return fx
 end
@@ -458,6 +483,28 @@ local SPAWN_CHECK_TAGS = { "locomotor" }
 local SPAWN_CHECK_NOTAGS = { "INLIMBO", "invisible", "flight" }
 local function IsSpawnPointClear(pt)
 	return #TheSim:FindEntities(pt.x, 0, pt.z, 2, SPAWN_CHECK_TAGS, SPAWN_CHECK_NOTAGS) == 0
+end
+
+local function TrySinking(inst)
+	local x, _, z = inst.Transform:GetWorldPosition()
+	local ice, ocean = IsIceAtXZ(x, z)
+	if not ice then
+		if inst.sg:HasStateTag("fin") then
+			inst.sg.statemem.fin = true
+			inst.sg:GoToState("fin_stop", { "sink" })
+		else
+			if ocean then
+				SpawnPrefab("splash_green_large").Transform:SetPosition(x, 0, z)
+				SpawnPrefab("boss_ripple_fx").Transform:SetPosition(x, 0, z)
+			else
+				SpawnPrefab("fallingswish_clouds").Transform:SetPosition(x, 0, z)
+				SpawnPrefab("fallingswish_lines").Transform:SetPosition(x, 0, z)
+			end
+			inst.sg:GoToState("sink")
+		end
+		return true
+	end
+	return false
 end
 
 --------------------------------------------------------------------------
@@ -508,7 +555,9 @@ local states =
 		tags = { "idle", "canrotate" },
 
 		onenter = function(inst, norotate)
-			if inst.sg.mem.sleeping then
+			if inst:GetTimeAlive() > 0 and TrySinking(inst) then
+				return
+			elseif inst.sg.mem.sleeping then
 				inst.sg:GoToState("sleep")
 				return
 			elseif inst.pendingreward then
@@ -650,7 +699,15 @@ local states =
 			inst.AnimState:PlayAnimation("sharkboi_take")
 			inst.sg.statemem.giver = giver
 			if inst.pendingreward then
-				TryChatter(inst, inst.pendingreward > 1 and "SHARKBOI_ACCEPT_BIG_OCEANFISH" or "SHARKBOI_ACCEPT_OCEANFISH", nil, nil, true)
+                if type(inst.pendingreward) == "number" then
+                    TryChatter(inst, inst.pendingreward > 1 and "SHARKBOI_ACCEPT_BIG_OCEANFISH" or "SHARKBOI_ACCEPT_OCEANFISH", nil, nil, true)
+                else
+                    if inst.pendingreward == inst.SPECIALREWARDS.SKATERHAT then
+                        TryChatter(inst, "SHARKBOI_GIVE_ICESKATERHAT", nil, nil, true)
+                    else -- Generic fallback.
+                        TryChatter(inst, "SHARKBOI_ACCEPT_BIG_OCEANFISH", nil, nil, true)
+                    end
+                end
 			end
 		end,
 
@@ -704,14 +761,16 @@ local states =
 		name = "spawn",
 		tags = { "busy", "jumping", "nosleep", "noattack", "temp_invincible", "notalksound", "noelectrocute" },
 
-		onenter = function(inst)
+		onenter = function(inst, silent)
 			inst.components.locomotor:Stop()
 			inst.AnimState:PlayAnimation("spawn")
 			inst.SoundEmitter:PlaySound("turnoftides/common/together/water/emerge/large")
 			inst.SoundEmitter:PlaySound("meta3/sharkboi/spawn")
 			local pos = inst:GetPosition()
 			SpawnPrefab("splash_green_large").Transform:SetPosition(pos.x, 0, pos.z)
-			TryChatter(inst, "SHARKBOI_TALK_IDLE", nil, true, true)
+			if not silent then
+				TryChatter(inst, "SHARKBOI_TALK_IDLE", nil, true, true)
+			end
 			inst.components.talker:IgnoreAll("spawn")
 
 			local offset, angle = FindWalkableOffset(pos, math.random() * PI2, 3.75, 8, false, nil, IsSpawnPointClear, false, false)
@@ -725,6 +784,9 @@ local states =
 		timeline =
 		{
 			FrameEvent(16, function(inst)
+				if TrySinking(inst) then
+					return
+				end
 				PlayFootstep(inst)
 				inst.Physics:SetMotorVelOverride(4, 0, 0)
 				local x, y, z = inst.Transform:GetWorldPosition()
@@ -760,6 +822,75 @@ local states =
 			inst.components.talker:StopIgnoringAll("spawn")
 			inst.Physics:ClearMotorVelOverride()
 			inst.Physics:Stop()
+			if inst.sg.mem.isobstaclepassthrough then
+				local x, y, z = inst.Transform:GetWorldPosition()
+				ToggleOnAllObjectCollisionsAt(inst, x, z)
+			end
+		end,
+	},
+
+	State{
+		name = "spawn_from_ice", --used if stuck under ice with no aggro
+		tags = { "busy", "nosleep", "noattack", "invisible", "temp_invincible", "notalksound", "noelectrocute" },
+
+		onenter = function(inst)
+			inst.components.locomotor:Stop()
+			inst.AnimState:PlayAnimation("spawn_ice")
+			--combines down facing of "icedive_jump_pre" (5 frames)
+			--with "spawn" (skipping 2 frames)
+			--overall delay relative to "spawn" state timeline: 5 - 2 = 3 frames
+			inst.DynamicShadow:Enable(false)
+			inst.components.talker:IgnoreAll("spawn")
+			ToggleOffAllObjectCollisions(inst)
+			DoDiggingShake(inst)
+		end,
+
+		timeline =
+		{
+			FrameEvent(3, function(inst) --see dive_jump_pre state
+				inst.sg:RemoveStateTag("invisible")
+				inst.sg:RemoveStateTag("temp_invincible")
+				inst.DynamicShadow:Enable(true)
+				inst.SoundEmitter:PlaySound("meta3/sharkboi/popup")
+				SpawnIceImpactFX(inst)
+				DoJumpOutShake(inst)
+				DoAOEAttackAndDig(inst, 0, 2, nil, 0.75, true, nil, true) --last true is for nodmg on spawn
+			end),
+			FrameEvent(3 + 16, function(inst) --see spawn state
+				if TrySinking(inst) then
+					return
+				end
+				PlayFootstep(inst)
+				local x, _, z = inst.Transform:GetWorldPosition()
+				ToggleOnAllObjectCollisionsAt(inst, x, z)
+				DoLandingWork(inst)
+			end),
+			CommonHandlers.OnNoSleepFrameEvent(3 + 24, function(inst) --see spawn state
+				inst.sg:RemoveStateTag("busy")
+				inst.sg:RemoveStateTag("nosleep")
+				inst.sg:RemoveStateTag("noattack")
+				inst.sg:RemoveStateTag("temp_invincible")
+				inst.sg:RemoveStateTag("noelectrocute")
+			end),
+		},
+
+		events =
+		{
+			EventHandler("animover", function(inst)
+				if inst.AnimState:AnimDone() then
+					if inst.AnimState:IsCurrentAnimation("spawn_ice_pre") then
+						inst.AnimState:PlayAnimation("spawn")
+						inst.AnimState:SetFrame(2)
+					else
+						inst.sg:GoToState("idle")
+					end
+				end
+			end),
+		},
+
+		onexit = function(inst)
+			inst.DynamicShadow:Enable(true)
+			inst.components.talker:StopIgnoringAll("spawn")
 			if inst.sg.mem.isobstaclepassthrough then
 				local x, y, z = inst.Transform:GetWorldPosition()
 				ToggleOnAllObjectCollisionsAt(inst, x, z)
@@ -861,7 +992,9 @@ local states =
 		{
 			EventHandler("animover", function(inst)
 				if inst.AnimState:AnimDone() then
-					if IsTargetInFront(inst, inst.sg.statemem.target, SWIPE_ARC) then
+					if TrySinking(inst) then
+						return
+					elseif IsTargetInFront(inst, inst.sg.statemem.target, SWIPE_ARC) then
 						inst.sg:GoToState("attack2", inst.sg.statemem.target)
 					elseif inst.components.combat.target ~= inst.sg.statemem.target and IsTargetInFront(inst, inst.components.combat.target, SWIPE_ARC) then
 						inst.sg:GoToState("attack2", inst.components.combat.target)
@@ -928,7 +1061,9 @@ local states =
 		{
 			EventHandler("animover", function(inst)
 				if inst.AnimState:AnimDone() then
-					if IsTargetInFront(inst, inst.sg.statemem.target, 120) then
+					if TrySinking(inst) then
+						return
+					elseif IsTargetInFront(inst, inst.sg.statemem.target, 120) then
 						inst.sg:GoToState("attack2_delay", inst.sg.statemem.target)
 					elseif inst.components.combat.target ~= inst.sg.statemem.target and IsTargetInFront(inst, inst.components.combat.target, 120) then
 						inst.sg:GoToState("attack2_delay", inst.components.combat.target)
@@ -1057,6 +1192,9 @@ local states =
 				DoArcAttack(inst, SWIPE_OFFSET, SWIPE_RADIUS, SWIPE_ARC, nil, 1)
 			end),
 			FrameEvent(19, function(inst)
+				if TrySinking(inst) then
+					return
+				end
 				inst.sg:AddStateTag("caninterrupt")
 			end),
 			FrameEvent(24, function(inst)
@@ -1126,7 +1264,7 @@ local states =
 				local theta = inst.Transform:GetRotation() * DEGREES
 				x = x + math.cos(theta)
 				z = z - math.sin(theta)
-				inst.sg.statemem.fx = SpawnPrefab("sharkboi_icetunnel_fx")
+				inst.sg.statemem.fx = _SpawnPooledFx(inst, "sharkboi_icetunnel_fx")
 				inst.sg.statemem.fx.Transform:SetPosition(x, 0, z)
 				inst.sg.statemem.fx.Transform:SetRotation(inst.Transform:GetRotation())
 			end),
@@ -1150,8 +1288,11 @@ local states =
 		},
 
 		onexit = function(inst)
-			if not inst.sg.statemem.not_interrupted and inst.sg.statemem.fx and inst.sg.statemem.fx:IsValid() then
-				inst.sg.statemem.fx:Remove()
+			if not inst.sg.statemem.not_interrupted then
+				local fx = inst.sg.statemem.fx
+				if fx and fx.pool and fx:IsValid() then
+					fx.pool:Recycle(fx)
+				end
 			end
 		end,
 	},
@@ -1265,6 +1406,9 @@ local states =
 		{
 			EventHandler("animover", function(inst)
 				if inst.AnimState:AnimDone() then
+					if TrySinking(inst) then
+						return
+					end
 					inst.sg.statemem.torpedo = true
 					inst.sg:GoToState("torpedo", inst.sg.statemem.targets)
 				end
@@ -1294,6 +1438,7 @@ local states =
 			ToggleOffCharacterCollisions(inst)
 			inst.sg:SetTimeout(1)
 			inst.sg.statemem.targets = targets or {}
+			inst.sg.statemem.sinkdelay = 4
 			inst.sg.statemem.icedelay = 0
 			inst.sg.statemem.traildelay = 0
 			inst.sg.statemem.shakedelay = 8
@@ -1307,6 +1452,13 @@ local states =
 			DoAOEAttackAndDig(inst, -0.4, 3, nil, 1, nil, inst.sg.statemem.targets)
 			if inst.sg.currentstate.name ~= "torpedo" then
 				return
+			end
+			if inst.sg.statemem.sinkdelay > 0 then
+				inst.sg.statemem.sinkdelay = inst.sg.statemem.sinkdelay - 1
+			elseif TrySinking(inst) then
+				return
+			else
+				inst.sg.statemem.sinkdelay = 4
 			end
 			if inst.sg.statemem.icedelay > 0 then
 				inst.sg.statemem.icedelay = inst.sg.statemem.icedelay - 1
@@ -1331,6 +1483,9 @@ local states =
 		end,
 
 		ontimeout = function(inst)
+			if TrySinking(inst) then
+				return
+			end
 			inst.sg:GoToState("torpedo_climb")
 		end,
 
@@ -1743,6 +1898,9 @@ local states =
 		{
 			EventHandler("animover", function(inst)
 				if inst.AnimState:AnimDone() then
+					if TrySinking(inst) then
+						return
+					end
 					inst.sg:GoToState("dive_dig_pre", inst.sg.statemem.targets)
 				end
 			end),
@@ -1922,8 +2080,13 @@ local states =
 		{
 			--Bounce
 			FrameEvent(9, PlayFootstep),
-			FrameEvent(12, function(inst) inst.Physics:SetMotorVelOverride(2, 0, 0) end),
-			FrameEvent(12, DoDiggingShake),
+			FrameEvent(12, function(inst)
+				if TrySinking(inst) then
+					return
+				end
+				inst.Physics:SetMotorVelOverride(2, 0, 0)
+				DoDiggingShake(inst)
+			end),
 
 			--Bounce
 			FrameEvent(17, PlayFootstep),
@@ -1970,19 +2133,29 @@ local states =
 		name = "fin_idle",
 		tags = { "fin", "idle", "canrotate", "nosleep", "noattack", "invisible", "noelectrocute" },
 
-		onenter = function(inst)
+		onenter = function(inst, sinking)
 			inst.components.locomotor:StopMoving()
 			inst:Hide()
 			ToggleOffAllObjectCollisions(inst)
-			inst.sg:SetTimeout(0.6)
+			if sinking then
+				inst.components.combat:RestartCooldown()
+			else
+				inst.sg:SetTimeout(0.6)
+			end
 		end,
 
 		ontimeout = function(inst)
 			inst.components.combat:ResetCooldown()
+			if not inst:HasTag("hostile") then
+				local x, _, z = inst.Transform:GetWorldPosition()
+				if IsIceAtXZ(x, z) then
+					inst.sg:GoToState("spawn_from_ice")
+				end
+			end
 		end,
 
 		onexit = function(inst)
-			local x, y, z = inst.Transform:GetWorldPosition()
+			local x, _, z = inst.Transform:GetWorldPosition()
 			ToggleOnAllObjectCollisionsAt(inst, x, z)
 			inst:Show()
 		end,
@@ -2067,8 +2240,15 @@ local states =
 		},
 
 		ontimeout = function(inst)
+			if TrySinking(inst) then
+				return
+			end
 			inst.sg.statemem.fin = true
-			inst.sg:GoToState("fin")
+			if inst:HasTag("hostile") then
+				inst.sg:GoToState("fin")
+			else
+				inst.sg:GoToState("fin_stop", { "spawn_from_ice" })
+			end
 		end,
 
 		onexit = function(inst)
@@ -2085,12 +2265,20 @@ local states =
 		onenter = function(inst, nextstateparams)
 			inst.components.locomotor:RunForward()
 			inst.AnimState:PlayAnimation("fin_pst")
-			if not inst.SoundEmitter:PlayingSound("loop") then
-				inst.SoundEmitter:PlaySound("meta3/sharkboi/movement_thru_ice", "loop")
-			end
 			if nextstateparams then
 				inst.sg.statemem.nextstateparams = nextstateparams
-				inst.sg:AddStateTag("jumping")
+				if nextstateparams[1] == "sink" then
+					inst.sg:AddStateTag("busy")
+					inst.SoundEmitter:KillSound("loop")
+					return
+				elseif nextstateparams[1] == "spawn_from_ice" then
+					inst.sg:AddStateTag("busy")
+				else
+					inst.sg:AddStateTag("jumping")
+				end
+			end
+			if not inst.SoundEmitter:PlayingSound("loop") then
+				inst.SoundEmitter:PlaySound("meta3/sharkboi/movement_thru_ice", "loop")
 			end
 			SpawnIceTrailFX(inst)
 		end,
@@ -2279,6 +2467,80 @@ local states =
 			end
 		end,
 	},
+
+	State{
+		name = "sink",
+		tags = { "fin", "busy", "canrotate", "nosleep", "noattack", "invisible", "noelectrocute" },
+
+		onenter = function(inst)
+			inst.components.sleeper:WakeUp()
+			inst.components.locomotor:StopMoving()
+			inst:Hide()
+			ToggleOffAllObjectCollisions(inst)
+			inst.sg:SetTimeout(
+				inst.sg.lasttags["fin"] and
+				0.7 + 0.3 * math.random() or
+				1.5 + 0.5 * math.random())
+		end,
+
+		ontimeout = function(inst)
+			inst.components.combat:RestartCooldown()
+			if inst.hole then
+				inst.Physics:Teleport(inst.hole.Transform:GetWorldPosition())
+				inst.sg.statemem.not_interrupted = true
+				inst.sg:GoToState("spawn", true)
+			else
+				local sharkboimanager = TheWorld.components.sharkboimanager
+				local validgroundfn =
+					sharkboimanager and
+					function(x, z) return sharkboimanager:IsPointInArena(x, 0, z) end or
+					IsIceAtXZ
+
+				local x, _, z = inst.Transform:GetWorldPosition()
+				local theta = inst.Transform:GetRotation() * DEGREES
+				for dist = 4, 20, 4 do
+					for delta = 0, 4 do
+						for deltasign = delta > 0 and delta < 4 and -1 or 1, 1, 2 do
+							local theta1 = theta + delta * deltasign
+							local costheta = math.cos(theta1)
+							local sintheta = math.sin(theta1)
+							local x1 = x + dist * costheta
+							local z1 = z - dist * sintheta
+							if validgroundfn(x1, z1) then
+								for i = 1, 3 do
+									local x2 = x1 - costheta
+									local z2 = z1 + sintheta
+									if not validgroundfn(x2, z2) then
+										break
+									end
+									x1, z1 = x2, z2
+								end
+								inst.Physics:Teleport(x1, 0, z1)
+								inst.sg.statemem.not_interrupted = true
+								inst.sg:GoToState("fin_idle", true)
+								return
+							end
+						end
+					end
+				end
+				--Unlikely, but just in case, test our current position anyway
+				if validgroundfn(x, z) then
+					inst.sg.statemem.not_interrupted = true
+					inst.sg:GoToState("fin_idle", true)
+					return
+				end
+				inst:Remove()
+			end
+		end,
+
+		onexit = function(inst)
+			if not inst.sg.statemem.not_interrupted then
+				local x, _, z = inst.Transform:GetWorldPosition()
+				ToggleOnAllObjectCollisionsAt(inst, x, z)
+			end
+			inst:Show()
+		end,
+	},
 }
 
 local function DoFootstep(inst, volume)
@@ -2286,12 +2548,23 @@ local function DoFootstep(inst, volume)
 	PlayFootstep(inst, volume)
 end
 
+local TrySinkingTimelineEvent = FrameEvent(0, TrySinking)
+
 CommonStates.AddWalkStates(states,
 {
+	starttimeline =
+	{
+		TrySinkingTimelineEvent,
+	},
 	walktimeline =
 	{
+		TrySinkingTimelineEvent,
 		FrameEvent(2, DoFootstep),
 		FrameEvent(20, DoFootstep),
+	},
+	endtimeline =
+	{
+		TrySinkingTimelineEvent,
 	},
 },
 nil, nil, nil,
@@ -2309,10 +2582,12 @@ CommonStates.AddRunStates(states,
 {
 	starttimeline =
 	{
+		TrySinkingTimelineEvent,
 		FrameEvent(1, DoRunWork),
 	},
 	runtimeline =
 	{
+		TrySinkingTimelineEvent,
 		FrameEvent(2, DoFootstep),
 		FrameEvent(16, DoFootstep),
 
@@ -2323,6 +2598,10 @@ CommonStates.AddRunStates(states,
 		FrameEvent(16, DoRunWork),
 		FrameEvent(20, DoRunWork),
 		FrameEvent(24, DoRunWork),
+	},
+	endtimeline =
+	{
+		TrySinkingTimelineEvent,
 	},
 },
 nil, nil, nil,

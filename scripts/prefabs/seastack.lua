@@ -34,10 +34,11 @@ local NUM_STACK_TYPES = 5
 
 local function UpdateArt(inst)
     local workleft = inst.components.workable.workleft
+    local has_medium_state = (inst.stackid == 1) or (inst.stackid == 2) or (inst.stackid == 4)
 
     inst.AnimState:PlayAnimation(
         (workleft > 6 and inst.stackid.."_full") or
-        (workleft > 3 and inst.has_medium_state and inst.stackid.."_med") or
+        (workleft > 3 and has_medium_state and inst.stackid.."_med") or
         inst.stackid.."_low"
     )
 end
@@ -187,7 +188,6 @@ local function fn()
 
     MakeInventoryFloatable(inst, "med", 0.1, {1.1, 0.9, 1.1})
     inst.components.floater:SetIsObstacle()
-    inst.components.floater.bob_percent = 0
 
     local land_time = POPULATING and (math.random() * 5 * FRAMES) or 0
     inst:DoTaskInTime(land_time, CLIENT_ForceFloaterUpdate)

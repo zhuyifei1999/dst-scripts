@@ -4064,6 +4064,13 @@ function hermitcrab_teashop_clear_fn(inst)
     end
 end
 
+function wintersfeaststocking_init_fn(inst, build_name)
+    basic_init_fn(inst, build_name, "wintersfeaststocking")
+end
+function wintersfeaststocking_clear_fn(inst)
+    basic_clear_fn(inst, "wintersfeaststocking")
+end
+
 function CreatePrefabSkin(name, info)
     local prefab_skin = Prefab(name, nil, info.assets, info.prefabs)
     prefab_skin.is_skin = true

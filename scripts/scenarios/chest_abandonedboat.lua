@@ -101,7 +101,7 @@ local function TriggerTrap(inst, scenariorunner, data)
     if roll <= 0.33 and data.player ~= nil and TheWorld.components.piratespawner ~= nil then
         TheWorld.components.piratespawner:SpawnPiratesForPlayer(data.player)
 
-    elseif roll <= 0.66 and data.player ~= nil and skeleton ~= nil then
+    elseif roll <= 0.66 and data.player ~= nil and skeleton ~= nil and TUNING.GHOST_ENABLED then
         local x, y, z = skeleton.Transform:GetWorldPosition()
 
         local ghost = SpawnPrefab("ghost")

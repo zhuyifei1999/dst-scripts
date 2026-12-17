@@ -1025,18 +1025,27 @@ function TEMPLATES.KleiPointsCounter(number_of_points)
     return points
 end
 
+                   
+-- Shows an animated spools icon and count.
+-- The origin is on the left centre of the icon
+-- ┌─────────┐┌─────┐     
+-- │         ││label│     
+-- ┼  image  │├─────┴────┐
+-- │         ││bolt_count│
+-- └─────────┘└──────────┘
 function TEMPLATES.BoltCounter(number_of_bolts)
     local bolt = Widget("BoltCounter")
     bolt.image = bolt:AddChild(UIAnim())
     bolt.image:GetAnimState():SetBank("cloth")
     bolt.image:GetAnimState():SetBuild("bolt_of_cloth")
     bolt.image:GetAnimState():PlayAnimation("idle", true)
-    bolt.image:SetScale(1.3)
+    bolt.image:SetScale(0.35)
 
-	bolt.bolt_count = bolt:AddChild(Text(CHATFONT_OUTLINE, 35, nil, UICOLOURS.WHITE))
-    bolt.bolt_count:SetPosition(0, -60)
-    bolt.bolt_count:SetRegionSize(200, 43)
-    bolt.bolt_count:SetHAlign(ANCHOR_MIDDLE)
+    bolt.label = bolt:AddChild(Text(HEADERFONT, 20, STRINGS.UI.PURCHASEPACKSCREEN.VIRTUAL_CURRENCY, UICOLOURS.HIGHLIGHT_GOLD))
+    bolt.label:SetHAlign(ANCHOR_LEFT)
+
+	bolt.bolt_count = bolt:AddChild(Text(HEADERFONT, 30, nil, UICOLOURS.GOLD_SELECTED))
+    bolt.bolt_count:SetHAlign(ANCHOR_LEFT)
 
     bolt._CountFn = function(self)
         if self.num_display_bolts ~= self.num_bolts then
@@ -1071,6 +1080,22 @@ function TEMPLATES.BoltCounter(number_of_bolts)
             self.num_bolts = new_count
             self.bolt_count:SetString("x"..new_count)
         end
+
+        -- Layout icon and text
+        local icon_w, icon_h = self.image:GetBoundingBoxSize()
+        self.image:SetPosition(icon_w/2, 0)
+        local icon_spacing = 5 -- Between icon and text
+        local label_w, label_h = self.label:GetRegionSize()
+        self.label:SetPosition(icon_w + icon_spacing + label_w/2, 8)
+        local count_w, count_h = self.bolt_count:GetRegionSize()
+        self.bolt_count:SetPosition(icon_w + icon_spacing + count_w/2, -13)
+
+        self.width = icon_w + icon_spacing + math.max(label_w, count_w)
+        self.height = icon_h
+    end
+
+    bolt.GetSize = function(self)
+        return self.width, self.height
     end
 
     bolt:SetCount(number_of_bolts)
@@ -1731,22 +1756,22 @@ end
 -- buttons (optional) are anchored to bottom.
 function TEMPLATES.CurlyWindow(sizeX, sizeY, title_text, bottom_buttons, button_spacing, body_text)
     local w = NineSlice("images/dialogcurly_9slice.xml")
-    local top = w:AddCrown("crown-top-fg.tex", ANCHOR_MIDDLE, ANCHOR_TOP, 0, 68)
-    local top_bg = w:AddCrown("crown-top.tex", ANCHOR_MIDDLE, ANCHOR_TOP, 0, 44)
-    top_bg:MoveToBack()
+    w.top_crown_fg = w:AddCrown("crown-top-fg.tex", ANCHOR_MIDDLE, ANCHOR_TOP, 0, 68)
+    w.top_crown_bg = w:AddCrown("crown-top.tex", ANCHOR_MIDDLE, ANCHOR_TOP, 0, 44)
+    w.top_crown_bg:MoveToBack()
 
     -- Background overlaps behind and foreground overlaps in front.
-    local bottom = w:AddCrown("crown-bottom-fg.tex", ANCHOR_MIDDLE, ANCHOR_BOTTOM, 0, -14)
-    bottom:MoveToFront()
+    w.bottom_crown = w:AddCrown("crown-bottom-fg.tex", ANCHOR_MIDDLE, ANCHOR_BOTTOM, 0, -14)
+    w.bottom_crown:MoveToFront()
 
     -- Ensure we're within the bounds of looking good and fitting on screen.
     sizeX = math.clamp(sizeX or 200, 190, 1000)
-    sizeY = math.clamp(sizeY or 200, 90, 500)
+    sizeY = math.clamp(sizeY or 200, 90, 530)
     w:SetSize(sizeX, sizeY)
     w:SetScale(0.7, 0.7)
 
     if title_text then
-        w.title = top:AddChild(Text(HEADERFONT, 40, title_text, UICOLOURS.GOLD_SELECTED))
+        w.title = w.top_crown_fg:AddChild(Text(HEADERFONT, 40, title_text, UICOLOURS.GOLD_SELECTED))
         w.title:SetPosition(0, -50)
         w.title:SetRegionSize(600, 50)
         w.title:SetHAlign(ANCHOR_MIDDLE)
@@ -1780,7 +1805,7 @@ function TEMPLATES.CurlyWindow(sizeX, sizeY, title_text, bottom_buttons, button_
         end
 
         -- Does text need to be smaller than 30 for JapaneseOnPS4()?
-        w.actions = bottom:AddChild(Menu(bottom_buttons, button_spacing, true, style, nil, 30))
+        w.actions = w.bottom_crown:AddChild(Menu(bottom_buttons, button_spacing, true, style, nil, 30))
         w.actions:SetPosition(-(button_spacing*(#bottom_buttons-1))/2, button_height)
 
         w.focus_forward = w.actions
@@ -2032,6 +2057,12 @@ function TEMPLATES.ScrollingGrid(items, opts)
         opts.scrollbar_height_offset,
 		opts.scroll_per_click
         )
+    if (opts.start_padding and opts.start_padding > 0) or (opts.end_padding and opts.end_padding > 0) then
+        scroller:SetScrollPadding(
+            (opts.start_padding or 0) / opts.widget_height,
+            (opts.end_padding or 0) / opts.widget_height
+        )
+    end
     scroller:SetItemsData(items)
     scroller.GetScrollRegionSize = function(self)
         return scissor_width, scissor_height

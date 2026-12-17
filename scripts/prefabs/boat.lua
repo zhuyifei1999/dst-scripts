@@ -1328,11 +1328,12 @@ local function ice_fn()
 
     local boattrail = inst.components.boattrail
     if boattrail then
-        local scale = TUNING.OCEAN_ICE_RADIUS / TUNING.BOAT.RADIUS
+        local scale = 0.75
         boattrail.scale_x = scale
         boattrail.scale_y = scale
+        boattrail.scale_z = scale
 
-        boattrail.radius = boattrail.radius * scale
+        boattrail.radius = boattrail.radius * 0.45
     end
 
     inst.entity:SetPristine()
@@ -1369,21 +1370,29 @@ local function ice_fn()
     inst.sinkloot = function()
         local ignitefragments = false --(inst.activefires > 0)
         local locus_point = inst:GetPosition()
-        local num_loot = 3
+        local num_loot = 2
+        local num_fx = 3
         local loot_angle = PI2/num_loot
+        local fx_angle = PI2/num_fx
         local loot_radius = (OCEANICE_BOAT_DATA.radius/2)
         for i = 1, num_loot do
             local r = (1 + math.sqrt(math.random()))*loot_radius
             local t = (i + 2 * math.random()) * loot_angle
             SpawnFragment(locus_point, "ice", math.cos(t) * r, 0, math.sin(t) * r, ignitefragments)
-
+            if math.random() <= 0.8 then
+                break
+            end
+        end
+        for i = 1, num_fx do
+            local r = (1 + math.sqrt(math.random()))*loot_radius
+            local t = (i + 2 * math.random()) * fx_angle
             r = (1 + math.sqrt(math.random()))*loot_radius
-            t = t + loot_angle * (0.3 + 0.6 * math.random())
+            t = t + fx_angle * (0.3 + 0.6 * math.random())
             SpawnFragment(locus_point, "degrade_fx_ice", math.cos(t) * r, 0, math.sin(t) * r)
         end
     end
 	inst.sinkloot_asleep = function()
-		local num_loot = math.random(3) - 1
+		local num_loot = math.random(0, 1)
 		if num_loot > 0 then
 			local locus_point = inst:GetPosition()
 			local loot_angle = PI2/num_loot

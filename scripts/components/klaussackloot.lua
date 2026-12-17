@@ -4,7 +4,8 @@ local giant_loot1 =
     "dragon_scales",
     "hivehat",
     "shroom_skin",
-    "mandrake",
+    "armor_rocky",
+    "bat_bosscorpsehat",
 }
 
 local giant_loot2 =
@@ -24,26 +25,37 @@ local giant_loot3 =
 {
     "bearger_fur",
     "royal_jelly",
-    "goose_feather",
+    { "goose_feather", 5 }, -- 5 feathers instead of 1 so its at least usable for feather fan craft
     "lavae_egg",
     "spiderhat",
     "steelwool",
     "townportaltalisman",
 	"malbatross_beak",
-	"tallbirdegg",
 }
 
 function AddGiantLootPrefabs(prefabs)
     for i, v in ipairs(giant_loot1) do
-        table.insert(prefabs, v)
+        if type(v) == "string" then
+            table.insert(prefabs, v)
+        else
+            table.insert(prefabs, v[1])
+        end
     end
 
     for i, v in ipairs(giant_loot2) do
-        table.insert(prefabs, v)
+        if type(v) == "string" then
+            table.insert(prefabs, v)
+        else
+            table.insert(prefabs, v[1])
+        end
     end
 
     for i, v in ipairs(giant_loot3) do
-        table.insert(prefabs, v)
+        if type(v) == "string" then
+            table.insert(prefabs, v)
+        else
+            table.insert(prefabs, v[1])
+        end
     end
 end
 

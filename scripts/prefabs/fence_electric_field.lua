@@ -143,8 +143,17 @@ local function DoCollideShock(other, inst)
 
 		inst.targets[other] = t + GetShockCooldown(other)
 	end
+end
 
-	other.do_collide_shock_task = nil
+local ENTS_TO_SHOCK = {} -- [inst] = { other, other2 }
+local function OnPostUpdate(inst)
+	if ENTS_TO_SHOCK[inst] then
+		for i, v in ipairs(ENTS_TO_SHOCK[inst]) do
+			DoCollideShock(v, inst)
+		end
+		ENTS_TO_SHOCK[inst] = nil
+	end
+	inst:RemoveComponent("updatelooper")
 end
 
 -- NOTE(Omar): A little trick!
@@ -160,12 +169,14 @@ local function OnCollisionCallback(inst, other)
         return
     end
 
-	if not other.do_collide_shock_task then
-		-- if other.components.locomotor and CanShockEnt(other) and (inst.targets[other] or -math.huge) < GetTime() then
-		-- 	other.components.locomotor:Stop()
-		-- end
+	if not ENTS_TO_SHOCK[inst] or not table.contains(ENTS_TO_SHOCK[inst], other) then
+		if not inst.components.updatelooper then
+			inst:AddComponent("updatelooper")
+			inst.components.updatelooper:AddPostUpdateFn(OnPostUpdate)
+		end
 
-		other.do_collide_shock_task = other:DoTaskInTime(0, DoCollideShock, inst) -- Next frame for physics safety
+		ENTS_TO_SHOCK[inst] = ENTS_TO_SHOCK[inst] or {}
+		table.insert(ENTS_TO_SHOCK[inst], other)
 	end
 end
 
@@ -289,7 +300,6 @@ local function SetBeam(inst, len, rot)
 	end
 end
 
---TODO fix on boats
 local function SetUpPhysics(inst)
 	inst.entity:AddPhysics()
     inst.Physics:SetMass(0)
@@ -325,6 +335,10 @@ local function OnEntitySleep(inst)
 		inst.update_physics_task = nil
 	end
 	ClearSegs(inst)
+end
+
+local function OnRemoveEntity(inst)
+	ENTS_TO_SHOCK[inst] = nil
 end
 
 local function CanMouseThrough() -- So that we don't block trying to select other entities.
@@ -365,6 +379,7 @@ local function fn()
 	inst.SetBeam = SetBeam
 	inst.OnEntitySleep = OnEntitySleep
 	inst.OnEntityWake = OnEntityWake
+	inst.OnRemoveEntity = OnRemoveEntity
 
 	inst.persists = false
 

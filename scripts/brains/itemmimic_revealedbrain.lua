@@ -9,6 +9,14 @@ local AVOID_PLAYER_DIST = 4.0
 local AVOID_PLAYER_STOP = 6.0
 local LEASH_RANGE = TUNING.SKILLS.WX78.MIMICHEART_SPAWN_DENSITY_RANGE * 0.5 -- FIXME(JBK): WX: Move this to data stored on the inst somewhere.
 
+local RUNAWAY_FROM_PLAYER_PARAMS =
+{
+	getfn = function(inst)
+		local x, y, z = inst.Transform:GetWorldPosition()
+		return FindClosestPlayer(x, y, z)
+	end,
+}
+
 local itemmimic_data = require("prefabs/itemmimic_data")
 
 local function GetClosestPlayer(inst)
@@ -81,7 +89,7 @@ function ItemMimic_RevealedBrain:OnStart()
                 WhileNode(function() return self.inst.components.timer:TimerExists("recently_spawned") end, "Just Spawned",
                     PanicAndAvoid(self.inst, GetClosestPlayer, AVOID_PLAYER_STOP)
                 ),
-                RunAway(self.inst, "player", AVOID_PLAYER_DIST, AVOID_PLAYER_STOP),
+                RunAway(self.inst, RUNAWAY_FROM_PLAYER_PARAMS, AVOID_PLAYER_DIST, AVOID_PLAYER_STOP),
 
                 FailIfSuccessDecorator(ActionNode(function() LookForMimicAction(self.inst) end, "Spy For Mimicables")),
                 FailIfSuccessDecorator(ConditionWaitNode(function() return not self.inst._mimicry_queued end, "Block While Doing Mimic Action")),

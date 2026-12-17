@@ -200,9 +200,12 @@ end
 
 --------------------------------------------------------------------------
 
-function PlayerSpeedMult:_dbg_print(...)
-	if BRANCH == "dev" then
-		print("[PlayerSpeedMult]:", ...)
+if BRANCH == "dev" then
+	function PlayerSpeedMult:_dbg_print(...)
+		--print("[PlayerSpeedMult]:", ...)
+	end
+else
+	function PlayerSpeedMult:_dbg_print(...)
 	end
 end
 

@@ -207,6 +207,7 @@ return{
             QUEENBUSY = "Hairy lady is busy. Wolfgang will wait.",
             CARNIVALGAME_GOLFGAME_NOTREADY = "Wolfgang need to finish set up course first.",
             KINGSTAFF_COOLDOWN = "Too stuck for even mighty Wolfgang?!", -- can't give it a new gem because it's on cooldown
+            WINTERSFEASTCANDLE_NOTIME = "Not enough time tonight! Wolfgang try earlier tomorrow night.", -- Keep in sync with SUSPENDED.
         },
         GIVE_TACKLESKETCH =
 		{
@@ -427,6 +428,8 @@ return{
 			MESSAGEBOTTLEMANAGER_NOT_FOUND = "Wolfgang can't read in here.",--Likely trying to read messagebottle treasure map in caves
 
             STASH_MAP_NOT_FOUND = "Is hard to read monkey writing.",-- Likely trying to read stash map  in world without stash                  
+
+            WHIRLPOOL_NOT_FOUND = "Wolfgang can't make sense of map.", -- LIkely trying to read whirlpool scroll where the whirlpool doesn't exist.
         },
 		TELLSTORY =
 		{
@@ -1266,6 +1269,19 @@ return{
 	ANNOUNCE_STOMP_SHROUDEN = "Big red eye is so squishy!",
 
     ANNOUNCE_DREADSTONE_SPIKE_EXPLODING = "Going to explode because Wolfgang too enlightened.", -- exploding because of enlightenment.
+
+    -- Winter's Feast 2026
+
+    ANNOUNCE_ATTACH_BUFF_FREEZEATTACK = "There is ice in Wolfgang veins!", -- players attack builds up freeze on enemy slightly when attacking
+    ANNOUNCE_DETACH_BUFF_FREEZEATTACK = "Wolfgang feel warm and fuzzy again.", -- it's worn off now.
+
+    ANNOUNCE_ARMOR_WINTERSFEASTBUG_RUNG = "Now you have mighty ringing in your ear!",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_TOOMANYBUGS = "No more humming bugs for Wolfgang!",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_UNDERGROUND = "Little humming bugs are scared of dark cave!", -- can't summon them underground.
+
+    ANNOUNCE_WINTERSFEASTCANDLE_EVENT_BEGIN = "Wolfgang hear ringing!", -- the candle event is starting, the bugs are coming (they heard a bunch of jingling)
+
+	ANNOUNCE_CAN_ICESKATE = "The ice is calling to Wolfgang!",
 
 	BATTLECRY =
 	{
@@ -2218,6 +2234,7 @@ return{
         CHESSPIECE_WORMBOSS_SHADOW = "Mama worm took Wolfgang to dark place.",
         CHESSPIECE_CHARLIE_BOSS = "Is pity what happen to scary night lady.",
         CHESSPIECE_SHROUDEN = "Aw, little red eye is kind of cute, no?",
+        CHESSPIECE_WINTERSFEASTBUG = "Wolfgang have mixed feeling about humming bugs.",
 
         CHESSJUNK1 = "Metal junk.",
         CHESSJUNK2 = "Metal junk.",
@@ -3460,6 +3477,7 @@ return{
         WINTER_FOOD7 = "Little fruit is sweet and tasty!", --apple cider
         WINTER_FOOD8 = "Wolfgang likes feeling cozy.", --hot cocoa
         WINTER_FOOD9 = "Is much protein inside, yes?", --eggnog
+        WINTER_FOOD10 = "Wolfgang love orange, chocolate and candy!", --chocolate orange
 
 		WINTERSFEASTOVEN =
 		{
@@ -6386,6 +6404,45 @@ return{
 		HALLOWEEN_ORNAMENT_8 = "Is scary little decoration.", -- mummy merm
 		HALLOWEEN_ORNAMENT_9 = "Wolfgang will hang on tree.", -- vampire bunnyman
 		HALLOWEEN_ORNAMENT_10 = "Is not real, can't bite Wolfgang.", -- hound batilisk
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE =
+        {
+            GENERIC = "Candle really dazzle at night!",
+            UNLIT = "Aww, poor candle have no cheer.",
+            SUSPENDED = "Not enough time tonight! Wolfgang try earlier tomorrow night.", -- Keep in sync with WINTERSFEASTCANDLE_NOTIME.
+            CAVE = "Bah! Candle refuse to burn in cave!",
+        },
+
+        WINTERSFEASTBUG =
+        {
+            GENERIC = "Wolfgang squash annoying humming bug!",
+            FRIENDLY = "Aw, little humming bug is kind of cute!",
+        },
+
+        WINTERSFEASTBUG_SHELL = "Makes Wolfgang kind of sad.",
+        WINTERSFEASTSTOCKING =
+        {
+            GENERIC = "Wolfgang love to decorate tree.", -- empty stock, can have a hint to put it on tree
+            FULL = "Oooh, what is there for Wolfgang?", -- full of something (could be nice, or could be bad)
+        },
+        WINTERSFEASTPOKER = "A mighty poking stick!",
+        WINTERSFEASTBUG_ORNAMENT = "Ah! Reminds Wolfgang of decorating bottom of tree as little boy!",
+        WINTERSFEASTBUG_BUGBELL = "Ding-ding! Is time to fight!",
+        SINGINGSHELL_WINTERSFEASTBUG = "Wolfgang make beautiful music.",
+        SINGINGSHELL_WINTERSFEASTBUG_ITEM = "Wolfgang make beautiful music.",
+
+        HERMITCRABTEA_WINTERSFEAST = "Wolfgang love frosty holiday refreshment!", -- winter exclusive tea that pearl sells, gives a buff to freeze enemies when attacking when drunk
+
+        ARMOR_WINTERSFEASTBUG = "Wolfgang will be mightiest bug!",
+		ICESKATERHAT =
+		{
+			GENERIC = "Wolfgang look sharp in sharky hat.",
+			BROKEN = "Cute sharky hat need ice!",
+		},
+		ICESKATER_WFHAT = "Wolfgang will be mightiest elf!",
+
+        MAPSCROLL_WHIRLPOOL = "Wolfgang knows way to mighty whirlpool!",
     },
 
     DESCRIBE_GENERIC = "What is this thing?",

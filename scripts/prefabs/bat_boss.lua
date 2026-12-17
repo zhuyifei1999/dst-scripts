@@ -38,6 +38,7 @@ local prefabs_shadow =
 	"bat_bosshat_fx",
 	"bat_boss_shadow_split_fx",
 	"chesspiece_batboss_shadow_sketch",
+	"winter_ornament_boss_shadow_houndbat",
 }
 
 local brain = require("brains/bat_bossbrain")
@@ -437,7 +438,7 @@ local function OnEntitySleep(inst)
 			if home:GetDistanceSqToInst(inst) > 30 * 30 then
 				inst.go_home_task = inst:DoTaskInTime(10, DoReturn)
 			else
-				TheWorld.components.acidbatwavemanager.StopTrackingFn(inst)
+				TheWorld.components.acidbatwavemanager.StopTrackingAcidBatFn(inst)
 			end
 		end
 	end

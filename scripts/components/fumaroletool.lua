@@ -31,7 +31,7 @@ local function OnFumaroleToolTemperatureDelta(inst, data)
 end
 
 local function OnFumaroleToolOnAttack(inst, data)
-    inst.components.fumaroletool:OnUsed(data.attacker, data.target)
+    inst.components.fumaroletool:OnUsed(data.attacker, data.target, ACTIONS.ATTACK)
 end
 
 local FumaroleTool = Class(function(self, inst)
@@ -118,9 +118,12 @@ function FumaroleTool:SetOnUpdateTemperatureRange(heat)
 	self.onupdatetemperaturerange = heat
 end
 
-function FumaroleTool:OnUsed(doer, target) -- from attack, or from OnUsedAsItem (automatically called from bufferedaction)
+function FumaroleTool:OnUsed(doer, target, action) -- from attack, or from OnUsedAsItem (automatically called from bufferedaction)
 	if self.heatonuse ~= nil then
-		local mult = doer.components.aoediminishingreturns and doer.components.aoediminishingreturns.mult:Get() or 1
+		local mult = 1
+		if doer ~= nil and doer:IsValid() and doer.components.efficientuser ~= nil and action then
+			mult = mult * (doer.components.efficientuser:GetMultiplier(action) or 1)
+		end
 		local heatonuse = mult * self.heatonuse
 		self.inst.components.inventoryitem:AddTemperature(heatonuse)
 
@@ -148,7 +151,7 @@ end
 
 function FumaroleTool:OnUsedAsItem(action, doer, target)
 	if self.inst:CanDoAction(action) then
-		self:OnUsed(doer, target)
+		self:OnUsed(doer, target, action)
 	end
 end
 

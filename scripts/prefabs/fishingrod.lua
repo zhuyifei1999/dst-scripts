@@ -62,8 +62,6 @@ local function fn()
     local floater_swap_data = {sym_build = "swap_fishingrod"}
     MakeInventoryFloatable(inst, "med", 0.05, {0.8, 0.4, 0.8}, true, -12, floater_swap_data)
 
-    inst.scrapbook_subcat = "tool"
-
     inst.entity:SetPristine()
 
     if not TheWorld.ismastersim then

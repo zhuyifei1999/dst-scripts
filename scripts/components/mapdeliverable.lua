@@ -207,7 +207,7 @@ function MapDeliverable:OnLoad(data)--, newents)
 end
 
 function MapDeliverable:_dbg_print(...)
-	print("MapDeliverable:", ...)
+	--print("MapDeliverable:", ...)
 end
 
 return MapDeliverable

@@ -330,7 +330,7 @@ end
 local function OnCycle(inst, step, doer)
 	inst.AnimState:OverrideSymbol("number_par_01", "carnivalgame_golf_tee", string.format("number_par_%02d", step))
 
-	if not POPULATING then
+	if not (POPULATING or inst:IsAsleep() or inst.sleepstatepending) then
 		local canplay = inst.golfgame and inst.golfgame:CanStartGame() or nil
 		inst.AnimState:PlayAnimation(canplay and "active_par_cycle" or "inactive_par_cycle")
 		inst.AnimState:PushAnimation(canplay and "idle_active" or "idle_inactive")

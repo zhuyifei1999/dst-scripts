@@ -56,6 +56,14 @@ local MED_FOLLOW = 15
 local MIN_RUNAWAY = 8
 local MAX_RUNAWAY = MED_FOLLOW
 
+local RUNAWAY_FROM_PLAYER_PARAMS =
+{
+	getfn = function(inst)
+		local x, y, z = inst.Transform:GetWorldPosition()
+		return FindClosestPlayer(x, y, z)
+	end,
+}
+
 local KrampusBrain = Class(Brain, function(self, inst)
     Brain._ctor(self, inst)
     self.mytarget = nil
@@ -104,7 +112,7 @@ function KrampusBrain:OnStart()
         MinPeriod(self.inst, 10, true,
             stealnode),
 
-        RunAway(self.inst, "player", MIN_RUNAWAY, MAX_RUNAWAY),
+        RunAway(self.inst, RUNAWAY_FROM_PLAYER_PARAMS, MIN_RUNAWAY, MAX_RUNAWAY),
         Follow(self.inst, function() return self.mytarget end, MIN_FOLLOW, MED_FOLLOW, MAX_FOLLOW),
         Wander(self.inst, function() local player = self.mytarget if player then return Vector3(player.Transform:GetWorldPosition()) end end, 20)
     }, 2)

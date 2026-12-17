@@ -43,8 +43,6 @@ local function fn()
     inst.AnimState:SetBuild("flowers_evil")
     inst.AnimState:SetRayTestOnBB(true)
 
-    inst.scrapbook_anim = "f1"
-
     inst:AddTag("flower")
 
     inst.pickupsound = "vegetation_grassy"
@@ -55,7 +53,10 @@ local function fn()
         return inst
     end
 
-    inst.scrapbook_removedeps = { "nightmarefuel" }
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_removedeps = { "nightmarefuel" }
+        inst.scrapbook_anim = "f1"
+    end
 
     inst.animname = names[math.random(#names)]
     inst.AnimState:PlayAnimation(inst.animname)

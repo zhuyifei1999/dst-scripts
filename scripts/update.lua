@@ -313,30 +313,32 @@ function LongUpdate(dt, ignore_player)
         end
 
         for k, v in pairs(Ents) do
-            local should_ignore = false
+            if not dbg_IsInPool(v) then
+                local should_ignore = false
 
-            if v.components.inventoryitem ~= nil then
-                local grand_owner = v.components.inventoryitem:GetGrandOwner()
-                if grand_owner ~= nil and
-                    (   grand_owner:HasTag("player") or
-                        (   grand_owner.components.container and
-                            grand_owner.components.follower and
-                            grand_owner.components.follower:GetLeader() and
-                            grand_owner.components.follower:GetLeader():HasTag("player")
-                        )
-                    ) then
-                    should_ignore = true
+                if v.components.inventoryitem ~= nil then
+                    local grand_owner = v.components.inventoryitem:GetGrandOwner()
+                    if grand_owner ~= nil and
+                        (   grand_owner:HasTag("player") or
+                            (   grand_owner.components.container and
+                                grand_owner.components.follower and
+                                grand_owner.components.follower:GetLeader() and
+                                grand_owner.components.follower:GetLeader():HasTag("player")
+                            )
+                        ) then
+                        should_ignore = true
+                    end
                 end
-            end
 
-            if not (    should_ignore or
-                        v:HasTag("player") or
-                        (   v.components.follower and
-                            v.components.follower:GetLeader() and
-                            v.components.follower:GetLeader():HasTag("player")
-                        )
-                    ) then
-                v:LongUpdate(dt)
+                if not (    should_ignore or
+                            v:HasTag("player") or
+                            (   v.components.follower and
+                                v.components.follower:GetLeader() and
+                                v.components.follower:GetLeader():HasTag("player")
+                            )
+                        ) then
+                    v:LongUpdate(dt)
+                end
             end
         end
 
@@ -347,7 +349,9 @@ function LongUpdate(dt, ignore_player)
         end
     else
         for k, v in pairs(Ents) do
-            v:LongUpdate(dt)
+            if not dbg_IsInPool(v) then
+                v:LongUpdate(dt)
+            end
         end
     end
 end

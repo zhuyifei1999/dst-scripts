@@ -429,7 +429,7 @@ local function temp_spawnerfn()
 	inst:AddTag("ignorewalkableplatformdrowning")
 
     local function CheckSpawnStatus()
-        if inst:IsAsleep() then
+        if inst:IsAsleep() and TUNING.SHADOWTHRALL_CENTIPEDE_ENABLED then
             if inst.ready_to_spawn then
                 SpawnAt("shadowthrall_centipede_controller", inst:GetPosition())
                 inst.ready_to_spawn = nil

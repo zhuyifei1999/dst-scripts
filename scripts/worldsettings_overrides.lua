@@ -742,6 +742,33 @@ local applyoverrides_pre = {
         }
         OverrideTuningVariables(tuning_vars[difficulty])
     end,
+    ghosts = function(difficulty)
+        local tuning_vars =
+        {
+            never = {
+                GHOST_ENABLED = false,
+            },
+            rare = {
+                GHOST_MOUND_DIG_CHANCE = 0.025,
+            },
+            --[[
+            default = {
+                GHOST_MOUND_DIG_CHANCE = 0.1,
+                GHOST_MOUND_MAXCHILDREN = 1,
+                GHOST_ENABLED = true,
+            },
+            --]]
+            often = {
+                GHOST_MOUND_DIG_CHANCE = 0.25,
+                GHOST_MOUND_MAXCHILDREN = 2,
+            },
+            always = {
+                GHOST_MOUND_DIG_CHANCE = 0.5,
+                GHOST_MOUND_MAXCHILDREN = 3,
+            },
+        }
+        OverrideTuningVariables(tuning_vars[difficulty])
+    end,
     itemmimics = function(difficulty)
         local tuning_vars =
         {
@@ -1343,6 +1370,213 @@ local applyoverrides_pre = {
         }
         OverrideTuningVariables(tuning_vars[difficulty])
     end,
+    shadowthrall_parasites = function(difficulty)
+        local tuning_vars =
+        {
+            never = {
+                SHADOWTHRALL_PARASITE_TIMEOUT = TUNING.TOTAL_DAY_TIME*1,
+                SHADOWTHRALL_PARASITE_WAVE_ENABLED = false,
+            },
+            rare = {
+                SHADOWTHRALL_PARASITE_TIMEOUT = TUNING.TOTAL_DAY_TIME*4,
+                SHADOWTHRALL_PARASITE_BLOBOVERRIDE = 0.1,
+                SHADOWTHRALL_PARASITE_WAVE_MIN = 3, -- these are number of floaters
+                SHADOWTHRALL_PARASITE_WAVE_VAR = 3,
+                SHADOWTHRALL_PARASITE_WAVE_CREATURE_MIN = 3,
+                SHADOWTHRALL_PARASITE_WAVE_CREATURE_VAR = 2,
+            },
+            --[[
+            default = {
+                SHADOWTHRALL_PARASITE_TIMEOUT = TUNING.TOTAL_DAY_TIME*5,
+                SHADOWTHRALL_PARASITE_BLOBOVERRIDE = 0.2,
+                SHADOWTHRALL_PARASITE_WAVE_MIN = 6, -- these are number of floaters
+                SHADOWTHRALL_PARASITE_WAVE_VAR = 6, --6 + 6 = 12
+                SHADOWTHRALL_PARASITE_WAVE_CREATURE_MIN = 5,
+                SHADOWTHRALL_PARASITE_WAVE_CREATURE_VAR = 3,
+                SHADOWTHRALL_PARASITE_WAVES_PER_RIFT = 1,
+                SHADOWTHRALL_PARASITE_WAVE_ENABLED = true,
+            },
+            --]]
+            often = {
+                SHADOWTHRALL_PARASITE_TIMEOUT = TUNING.TOTAL_DAY_TIME*6,
+                SHADOWTHRALL_PARASITE_BLOBOVERRIDE = 0.4,
+                SHADOWTHRALL_PARASITE_WAVE_MIN = 9, -- these are number of floaters
+                SHADOWTHRALL_PARASITE_WAVE_VAR = 9,
+                SHADOWTHRALL_PARASITE_WAVE_CREATURE_MIN = 8,
+                SHADOWTHRALL_PARASITE_WAVE_CREATURE_VAR = 5,
+                SHADOWTHRALL_PARASITE_WAVES_PER_RIFT = 2,
+            },
+            always = {
+                SHADOWTHRALL_PARASITE_TIMEOUT = TUNING.TOTAL_DAY_TIME*7,
+                SHADOWTHRALL_PARASITE_BLOBOVERRIDE = 0.6,
+                SHADOWTHRALL_PARASITE_WAVE_MIN = 12, -- these are number of floaters
+                SHADOWTHRALL_PARASITE_WAVE_VAR = 12,
+                SHADOWTHRALL_PARASITE_WAVE_CREATURE_MIN = 12,
+                SHADOWTHRALL_PARASITE_WAVE_CREATURE_VAR = 6,
+                SHADOWTHRALL_PARASITE_WAVES_PER_RIFT = 4,
+            },
+        }
+        OverrideTuningVariables(tuning_vars[difficulty])
+    end,
+    tallbirds_setting = function(difficulty)
+        local tuning_vars =
+        {
+            never = {
+                TALLBIRDNEST_ENABLED = false,
+            },
+            rare = {
+		        TALLBIRD_LAY_EGG_TIME_MIN = 6 * TUNING.TOTAL_DAY_TIME,
+		        TALLBIRD_LAY_EGG_TIME_VAR = 4 * TUNING.TOTAL_DAY_TIME,
+                TALLBIRDNEST_REGEN_PERIOD = 10 * TUNING.TOTAL_DAY_TIME,
+            },
+            --[[
+            default = {
+		        TALLBIRD_LAY_EGG_TIME_MIN = 3 * TUNING.TOTAL_DAY_TIME,
+		        TALLBIRD_LAY_EGG_TIME_VAR = 2 * TUNING.TOTAL_DAY_TIME,
+                TALLBIRDNEST_REGEN_PERIOD = 5 * TUNING.TOTAL_DAY_TIME,
+                TALLBIRDNEST_SPAWN_PERIOD = 0,
+                TALLBIRDNEST_MAX_CHILDREN = 1,
+                TALLBIRDNEST_ENABLED = true,
+            },
+            --]]
+            often = {
+		        TALLBIRD_LAY_EGG_TIME_MIN = 2 * TUNING.TOTAL_DAY_TIME,
+		        TALLBIRD_LAY_EGG_TIME_VAR = 1 * TUNING.TOTAL_DAY_TIME,
+                TALLBIRDNEST_REGEN_PERIOD = 3 * TUNING.TOTAL_DAY_TIME,
+            },
+            always = {
+		        TALLBIRD_LAY_EGG_TIME_MIN = 1 * TUNING.TOTAL_DAY_TIME,
+		        TALLBIRD_LAY_EGG_TIME_VAR = 1 * TUNING.TOTAL_DAY_TIME,
+                TALLBIRDNEST_REGEN_PERIOD = 2 * TUNING.TOTAL_DAY_TIME,
+                TALLBIRDNEST_MAX_CHILDREN = 2,
+            },
+        }
+        OverrideTuningVariables(tuning_vars[difficulty])
+    end,
+    gelblobs = function(difficulty)
+        local tuning_vars =
+        {
+            never = {
+                SPAWN_GELBLOBS = false,
+            },
+            rare = {
+                MIN_GELBLOBS_PER_SPAWNER = 3,
+                MAX_GELBLOBS_PER_SPAWNER = 5,
+                MAX_GELBLOBS_TOTAL_IN_WORLD = 75,
+                MIN_GELBLOB_DIST_FROM_EACHOTHER = 4,
+                COOLDOWN_GELBLOB_SPAWNER_TIME = 7.5 * TUNING.TOTAL_DAY_TIME,
+            },
+            --[[
+            default = {
+                SPAWN_GELBLOBS = true, -- For world settings.
+                MIN_GELBLOBS_PER_SPAWNER = 5,
+                MAX_GELBLOBS_PER_SPAWNER = 10,
+                MAX_GELBLOBS_TOTAL_IN_WORLD = 100,
+                MIN_GELBLOB_DIST_FROM_EACHOTHER = 3,
+                MAX_GELBLOB_DIST_FROM_SPAWNER = 12,
+                COOLDOWN_GELBLOB_SPAWNER_TIME = 5 * TUNING.TOTAL_DAY_TIME,
+            },
+            --]]
+            often = {
+                MIN_GELBLOBS_PER_SPAWNER = 8,
+                MAX_GELBLOBS_PER_SPAWNER = 15,
+                MAX_GELBLOBS_TOTAL_IN_WORLD = 125,
+                MIN_GELBLOB_DIST_FROM_EACHOTHER = 2,
+                MAX_GELBLOB_DIST_FROM_SPAWNER = 16,
+                COOLDOWN_GELBLOB_SPAWNER_TIME = 3.75 * TUNING.TOTAL_DAY_TIME,
+            },
+            always = {
+                MIN_GELBLOBS_PER_SPAWNER = 10,
+                MAX_GELBLOBS_PER_SPAWNER = 20,
+                MAX_GELBLOBS_TOTAL_IN_WORLD = 175,
+                MIN_GELBLOB_DIST_FROM_EACHOTHER = 1.75,
+                MAX_GELBLOB_DIST_FROM_SPAWNER = 20,
+                COOLDOWN_GELBLOB_SPAWNER_TIME = 2.5 * TUNING.TOTAL_DAY_TIME,
+            },
+        }
+        OverrideTuningVariables(tuning_vars[difficulty])
+    end,
+    ink_blights = function(difficulty)
+        local tuning_vars =
+        {
+            never = {
+                FISSURE_SHADOWTHRALLS_ENABLED = false,
+            },
+            rare = {
+                FISSURE_COOLDOWN_DEFEATED_ANY_THRALLS = TUNING.TOTAL_DAY_TIME * 8,
+                FISSURE_DREADSTONE_COOLDOWN = TUNING.TOTAL_DAY_TIME * 2,
+            },
+            --[[
+            default = {
+                FISSURE_COOLDOWN_DEFEATED_ANY_THRALLS = TUNING.TOTAL_DAY_TIME * 3,
+                FISSURE_DREADSTONE_COOLDOWN = TUNING.TOTAL_DAY_TIME * 1,
+                FISSURE_SHADOWTHRALLS_ENABLED = true,
+            },
+            --]]
+            often = {
+                FISSURE_COOLDOWN_DEFEATED_ANY_THRALLS = TUNING.TOTAL_DAY_TIME * 1.5,
+                FISSURE_DREADSTONE_COOLDOWN = TUNING.TOTAL_DAY_TIME * 0.75,
+            },
+            always = {
+                FISSURE_COOLDOWN_DEFEATED_ANY_THRALLS = TUNING.TOTAL_DAY_TIME * 0.75,
+                FISSURE_DREADSTONE_COOLDOWN = TUNING.TOTAL_DAY_TIME * 0.5,
+            },
+        }
+        OverrideTuningVariables(tuning_vars[difficulty])
+    end,
+    lunarthrall_plants = function(difficulty)
+        -- Lunar Rift time depends on number of waves, so try to keep the wave periods and number of waves
+        -- so that it matches 8 - 12 days of max lunar rift
+        local tuning_vars =
+        {
+            never = {
+                LUNARTHRALL_PLANT_WAVES_ENABLED = false,
+            },
+            rare = {
+                -- 2 to 3 brightshade waves
+                LUNARTHRALL_PLANT_WAVES_TO_RELEASE_BASE = 1,
+                LUNARTHRALL_PLANT_WAVES_TO_RELEASE_VAR = 2,
+                LUNARTHRALL_PLANT_WAVES_PERIOD = 4 * TUNING.TOTAL_DAY_TIME,
+                LUNARTHRALL_PLANT_WAVES_SPAWN_RANDOMVAR = 12 * TUNING.SEG_TIME,
+            },
+            --[[
+            default = {
+                -- 4 to 6 brightshade waves
+                -- 8 to 12 days of max lunar rift
+                LUNARTHRALL_PLANT_WAVES_TO_RELEASE_BASE = 3,
+                LUNARTHRALL_PLANT_WAVES_TO_RELEASE_VAR = 3,
+                LUNARTHRALL_PLANT_WAVES_PERIOD = 2 * TUNING.TOTAL_DAY_TIME,
+                LUNARTHRALL_PLANT_WAVES_SPAWN_RANDOMVAR = 8 * TUNING.SEG_TIME,
+                LUNARTHRALL_PLANT_WAVES_PLANT_COUNT = 3,
+                LUNARTHRALL_PLANT_WAVES_ENABLED = true,
+                LUNARTHRALL_PLANT_WAVES_CANSPAWNTOOTHERPLANT = false,
+                LUNARTHRALL_PLANT_MIN_SPACE = 2.5,
+                LUNARTHRALL_PLANT_MAX_SPACE = 8,
+            },
+            --]]
+            often = {
+                -- 8 to 12 brightshade waves
+                LUNARTHRALL_PLANT_WAVES_TO_RELEASE_BASE = 7,
+                LUNARTHRALL_PLANT_WAVES_TO_RELEASE_VAR = 5,
+                LUNARTHRALL_PLANT_WAVES_PERIOD = 1 * TUNING.TOTAL_DAY_TIME,
+                LUNARTHRALL_PLANT_WAVES_SPAWN_RANDOMVAR = 6 * TUNING.SEG_TIME,
+                LUNARTHRALL_PLANT_MIN_SPACE = 2,
+                LUNARTHRALL_PLANT_MAX_SPACE = 10,
+            },
+            always = {
+                -- 8 to 12 brightshades waves (but more brightshades)
+                LUNARTHRALL_PLANT_WAVES_TO_RELEASE_BASE = 7,
+                LUNARTHRALL_PLANT_WAVES_TO_RELEASE_VAR = 5,
+                LUNARTHRALL_PLANT_WAVES_PERIOD = 1 * TUNING.TOTAL_DAY_TIME,
+                LUNARTHRALL_PLANT_WAVES_SPAWN_RANDOMVAR = 4 * TUNING.SEG_TIME,
+                LUNARTHRALL_PLANT_WAVES_PLANT_COUNT = 6,
+                LUNARTHRALL_PLANT_WAVES_CANSPAWNTOOTHERPLANT = true,
+                LUNARTHRALL_PLANT_MIN_SPACE = 1,
+                LUNARTHRALL_PLANT_MAX_SPACE = 14,
+            },
+        }
+        OverrideTuningVariables(tuning_vars[difficulty])
+    end,
 
     --animals
     butterfly = function(difficulty)
@@ -1933,7 +2167,8 @@ local applyoverrides_pre = {
         local tuning_vars =
         {
             never = {
-                LIGHTNING_GOAT_ENABLED = true,
+                LIGHTNINGGOATHERD_MAX_SIZE = 4,
+                LIGHTNING_GOAT_ENABLED = false,
             },
             rare = {
                 LIGHTNINGGOATHERD_MAX_SIZE = 4,
@@ -1956,6 +2191,41 @@ local applyoverrides_pre = {
                 LIGHTNINGGOATHERD_MAX_SIZE = 12,
                 LIGHTNING_GOAT_MATING_SEASON_BABYDELAY = TUNING.TOTAL_DAY_TIME*0.5,
                 LIGHTNING_GOAT_MATING_SEASON_BABYDELAY_VARIANCE = TUNING.TOTAL_DAY_TIME*0.25,
+            },
+        }
+        OverrideTuningVariables(tuning_vars[difficulty])
+    end,
+    buzzard_setting = function(difficulty)
+        local tuning_vars =
+        {
+            never = {
+                BUZZARDSPAWNER_ENABLED = false,
+            },
+            rare = {
+                BUZZARDSPAWNER_MAX_CHILDREN = {1, 1},
+                BUZZARD_REGEN_PERIOD = TUNING.TOTAL_DAY_TIME*3,
+                BUZZARD_SPAWN_PERIOD = TUNING.SEG_TIME*1.5,
+                BUZZARD_SPAWN_VARIANCE = TUNING.SEG_TIME*0.5,
+            },
+            --[[
+            default = {
+                BUZZARDSPAWNER_MAX_CHILDREN = {1, 2},
+                BUZZARD_REGEN_PERIOD = TUNING.TOTAL_DAY_TIME*3,
+                BUZZARD_SPAWN_PERIOD = TUNING.SEG_TIME*1.5,
+                BUZZARD_SPAWN_VARIANCE = TUNING.SEG_TIME*0.5,
+            },
+            --]]
+            often = {
+                BUZZARDSPAWNER_MAX_CHILDREN = {2, 4},
+                BUZZARD_REGEN_PERIOD = TUNING.TOTAL_DAY_TIME*2,
+                BUZZARD_SPAWN_PERIOD = TUNING.SEG_TIME*1,
+                BUZZARD_SPAWN_VARIANCE = TUNING.SEG_TIME*0.25,
+            },
+            always = {
+                BUZZARDSPAWNER_MAX_CHILDREN = {4, 6},
+                BUZZARD_REGEN_PERIOD = TUNING.TOTAL_DAY_TIME*1,
+                BUZZARD_SPAWN_PERIOD = TUNING.SEG_TIME*1,
+                BUZZARD_SPAWN_VARIANCE = TUNING.SEG_TIME*0.25,
             },
         }
         OverrideTuningVariables(tuning_vars[difficulty])
@@ -1989,41 +2259,6 @@ local applyoverrides_pre = {
                 BEEFALO_MAX_SIZE = 20,
                 BEEFALO_MATING_SEASON_BABYDELAY = TUNING.TOTAL_DAY_TIME*0.5,
                 BEEFALO_MATING_SEASON_BABYDELAY_VARIANCE = TUNING.TOTAL_DAY_TIME*0.25,
-            },
-        }
-        OverrideTuningVariables(tuning_vars[difficulty])
-    end,
-    buzzard_setting = function(difficulty)
-        local tuning_vars =
-        {
-            never = {
-                BUZZARDSPAWNER_ENABLED = false,
-            },
-            rare = {
-                BUZZARDSPAWNER_MAX_CHILDREN = {1, 1},
-                BUZZARD_REGEN_PERIOD = TUNING.TOTAL_DAY_TIME*3,
-                BUZZARD_SPAWN_PERIOD = TUNING.SEG_TIME*1.5,
-                BUZZARD_SPAWN_VARIANCE = TUNING.SEG_TIME*0.5,
-            },
-            --[[
-            default = {
-                BUZZARDSPAWNER_MAX_CHILDREN = {1, 2},
-                BUZZARD_REGEN_PERIOD = TUNING.TOTAL_DAY_TIME*3,
-                BUZZARD_SPAWN_PERIOD = TUNING.SEG_TIME*1.5,
-                BUZZARD_SPAWN_VARIANCE = TUNING.SEG_TIME*0.5,
-            },
-            --]]
-            often = {
-                BUZZARDSPAWNER_MAX_CHILDREN = {2, 3},
-                BUZZARD_REGEN_PERIOD = TUNING.TOTAL_DAY_TIME*2,
-                BUZZARD_SPAWN_PERIOD = TUNING.SEG_TIME*1,
-                BUZZARD_SPAWN_VARIANCE = TUNING.SEG_TIME*0.25,
-            },
-            always = {
-                BUZZARDSPAWNER_MAX_CHILDREN = {3, 4},
-                BUZZARD_REGEN_PERIOD = TUNING.TOTAL_DAY_TIME*1,
-                BUZZARD_SPAWN_PERIOD = TUNING.SEG_TIME*1,
-                BUZZARD_SPAWN_VARIANCE = TUNING.SEG_TIME*0.25,
             },
         }
         OverrideTuningVariables(tuning_vars[difficulty])
@@ -2117,6 +2352,7 @@ local applyoverrides_pre = {
         local tuning_vars =
         {
             never = {
+                -- we check against this specific value in sharkboi_arena_shadow_data.lua
                 SCHOOL_SPAWNER_FISH_OCEAN_PERCENT = 1.1,
             },
             rare = {
@@ -2177,6 +2413,20 @@ local applyoverrides_pre = {
             always = {
                 OTTERDEN_REGEN_PERIOD = TUNING.TOTAL_DAY_TIME * 1,
             },
+        }
+        OverrideTuningVariables(tuning_vars[difficulty])
+    end,
+    shadowthrall_centipede = function(difficulty)
+        local tuning_vars =
+        {
+            never = {
+                SHADOWTHRALL_CENTIPEDE_ENABLED = false,
+            },
+            --[[
+            default = {
+                SHADOWTHRALL_CENTIPEDE_ENABLED = true,
+            },
+            --]]
         }
         OverrideTuningVariables(tuning_vars[difficulty])
     end,
@@ -4025,7 +4275,6 @@ local function areaambientdefault(prefab)
         world:PushEvent("overrideambientsound", { tile = WORLD_TILES.FOREST, override = WORLD_TILES.SINKHOLE })
         world:PushEvent("overrideambientsound", { tile = WORLD_TILES.CHECKER, override = WORLD_TILES.SINKHOLE })
         world:PushEvent("overrideambientsound", { tile = WORLD_TILES.MARSH, override = WORLD_TILES.SINKHOLE })
-        -- NOTE(Omar): Not used?
         world:PushEvent("overrideambientsound", { tile = WORLD_TILES.IMPASSABLE, override = "ABYSS" })
     else
         -- Clear out the cave sounds

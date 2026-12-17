@@ -139,6 +139,10 @@ local function GetCloneWanderHome(inst)
 	return clone and clone:GetPosition()
 end
 
+local function GetWanderPos(inst)
+    return inst.components.knownlocations:GetLocation("home")
+end
+
 function BatBossBrain:OnStart()
 	local root = self.inst:HasTag("shadowthrall") and
 		--bat_boss_shadow brain
@@ -208,11 +212,15 @@ function BatBossBrain:OnStart()
 					IfNode(function() return IsTrackedAcidBat(self.inst) end, "Is tracked acid bat",
 						MinPeriod(self.inst, TUNING.BAT_ESCAPE_TIME, false,
 							DoAction(self.inst, GoHomeAction))),
-					Wander(self.inst),
+					Wander(self.inst, GetWanderPos),
 				}, 0.25)),
 		}, 0.25)
 
 	self.bt = BT(self.inst, root)
+end
+
+function BatBossBrain:OnInitializationComplete()
+    self.inst.components.knownlocations:RememberLocation("home", self.inst:GetPosition(), true)
 end
 
 return BatBossBrain

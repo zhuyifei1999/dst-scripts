@@ -79,6 +79,14 @@ local function ShouldRunAwayFromPlayer(inst, player)
     return GetLeader(inst) == nil and not inst:HasTag("companion")
 end
 
+local RUN_AWAY_FROM_PLAYER_PARAMS =
+{
+	getfn = function(inst)
+		local x, y, z = inst.Transform:GetWorldPosition()
+		return FindClosestPlayer(x, y, z)
+	end,
+}
+
 local SmallBirdBrain = Class(Brain, function(self, inst)
     Brain._ctor(self, inst)
 end)
@@ -106,7 +114,7 @@ function SmallBirdBrain:OnStart()
             WaitNode(math.random()*.9),
             ChaseAndAttack(self.inst, SpringCombatMod(MAX_CHASE_TIME)),
         },
-        RunAway(self.inst, "player", START_RUN_DIST, STOP_RUN_DIST, function(target) return ShouldRunAwayFromPlayer(self.inst, target) end ),
+        RunAway(self.inst, RUN_AWAY_FROM_PLAYER_PARAMS, START_RUN_DIST, STOP_RUN_DIST, function(target) return ShouldRunAwayFromPlayer(self.inst, target) end ),
         SequenceNode{
             ConditionNode(function() return IsHungry(self.inst) and CanSeeFood(self.inst) end, "SeesFoodToEat"),
             ParallelNodeAny {

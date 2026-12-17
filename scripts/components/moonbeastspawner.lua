@@ -61,6 +61,7 @@ end
 local SPAWN_CANT_TAGS = { "INLIMBO" }
 local SPAWN_ONEOF_TAGS = { --[["moonbeast",]] "gargoyle", "werepig", "hound" }
 local SPAWN_WALLS_ONEOF_TAGS = { "wall", "playerskeleton" }
+local SPAWN_WALLS_CANT_TAGS = { "fence_electric" }
 local function DoSpawn(inst, self)
     local pos = inst:GetPosition()
     local ents = TheSim:FindEntities(pos.x, pos.y, pos.z, self.range, nil, SPAWN_CANT_TAGS, SPAWN_ONEOF_TAGS)
@@ -113,7 +114,7 @@ local function DoSpawn(inst, self)
         end
         self.cc = newcc
     elseif #offscreenworkers > 0 then
-        local walls = TheSim:FindEntities(pos.x, pos.y, pos.z, 10, nil, nil, SPAWN_WALLS_ONEOF_TAGS)
+        local walls = TheSim:FindEntities(pos.x, pos.y, pos.z, 10, nil, SPAWN_WALLS_CANT_TAGS, SPAWN_WALLS_ONEOF_TAGS)
         for i, v in ipairs(walls) do
             if math.random(self.maxspawns * 2 + 1) <= #offscreenworkers then
                 if v.components.health ~= nil and not v.components.health:IsDead() then
@@ -125,6 +126,8 @@ local function DoSpawn(inst, self)
                 end
             end
         end
+        -- NOTE(Omar): I'm not going to bother with preventing the moonbase from being worked if it's covered in tingle nodes
+        -- we do not usually simulate offscreen behaviour to the extent this component does it!
         for i, v in ipairs(offscreenworkers) do
             inst.components.workable:WorkedBy(v, 1)
             if not self.started then

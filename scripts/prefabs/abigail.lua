@@ -42,18 +42,20 @@ local function do_transparency(transparency_level, inst)
     inst.AnimState:OverrideMultColour(1.0, 1.0, 1.0, transparency_level)
 end
 
-local function UndoTransparency(inst)
-
+local function UndoTransparency(inst, recalling)
    -- inst.components.fader:Fade(0.3, 1.0, 0.75, do_transparency)
     inst.fade_toggle:set(false)
-
-    if not inst:HasTag("gestalt") then inst.components.aura:Enable(true) end
 
     inst.components.locomotor:RemoveExternalSpeedMultiplier(inst, "transparency")
     inst:RemoveTag("notarget")
     inst._is_transparent = false
 
-    inst.sg:GoToState("escape_end")
+    if not (inst.components.health:IsDead() or recalling) then
+        if not inst:HasTag("gestalt") then
+            inst.components.aura:Enable(true)
+        end
+        inst.sg:GoToState("escape_end")
+    end
 end
 
 local function SetMaxHealth(inst)
@@ -948,6 +950,7 @@ local function fn()
     inst.SetToNormal = SetToNormal
     inst.AddBonusHealth = AddBonusHealth
     inst.updatehealingbuffs = updatehealingbuffs
+    inst.UndoTransparency = UndoTransparency
 
     --
 

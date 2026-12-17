@@ -207,6 +207,7 @@ return{
             QUEENBUSY = "Sorry ma'am, I'll wait until you're ready.",
             CARNIVALGAME_GOLFGAME_NOTREADY = "We can't play until there's a flaghole, Woby!",
             KINGSTAFF_COOLDOWN = "It won't come out, Woby!", -- can't give it a new gem because it's on cooldown
+            WINTERSFEASTCANDLE_NOTIME = "Aww, too late! Let's try earlier tomorrow night!", -- Keep in sync with SUSPENDED.
         },
         GIVE_TACKLESKETCH =
 		{
@@ -427,6 +428,8 @@ return{
 			MESSAGEBOTTLEMANAGER_NOT_FOUND = "Come on Walter, gotta focus! Don't get distracted!",--Likely trying to read messagebottle treasure map in caves
 
             STASH_MAP_NOT_FOUND = "Um... those monkeys aren't very good at making maps.",-- Likely trying to read stash map  in world without stash                  
+
+            WHIRLPOOL_NOT_FOUND = "I don't think this map will get us anywhere, Wobes.", -- LIkely trying to read whirlpool scroll where the whirlpool doesn't exist.
         },
 		TELLSTORY =
 		{
@@ -1307,6 +1310,19 @@ return{
 	ANNOUNCE_STOMP_SHROUDEN = "This is so gross! I love it!",
 
     ANNOUNCE_DREADSTONE_SPIKE_EXPLODING = "These rocks don't like it when we're enlightened, Woby!", -- exploding because of enlightenment.
+
+    -- Winter's Feast 2026
+
+    ANNOUNCE_ATTACH_BUFF_FREEZEATTACK = "Ha! My hands feel ice cold!", -- players attack builds up freeze on enemy slightly when attacking
+    ANNOUNCE_DETACH_BUFF_FREEZEATTACK = "My hands are warm again!", -- it's worn off now.
+
+    ANNOUNCE_ARMOR_WINTERSFEASTBUG_RUNG = "I'm glad that ringing doesn't bother you, Woby!",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_TOOMANYBUGS = "We have too many bugs, Wobes!",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_UNDERGROUND = "I don't think the hum bugs come underground.", -- can't summon them underground.
+
+    ANNOUNCE_WINTERSFEASTCANDLE_EVENT_BEGIN = "You here that, Woby?", -- the candle event is starting, the bugs are coming (they heard a bunch of jingling)
+
+	ANNOUNCE_CAN_ICESKATE = "I've got the itch to hit the ice, Wobes!",
 
 	BATTLECRY =
 	{
@@ -2259,6 +2275,7 @@ return{
         CHESSPIECE_WORMBOSS_SHADOW = "That was a whopper, eh, Woby?",
         CHESSPIECE_CHARLIE_BOSS = "She sure had a lot going on!",
         CHESSPIECE_SHROUDEN = "It can't hurt us now, Woby!",
+        CHESSPIECE_WINTERSFEASTBUG = "Aw, too bad they don't ring!",
 
         CHESSJUNK1 = "I don't think they're going to get up anytime soon.",
         CHESSJUNK2 = "I don't think they're going to get up anytime soon.",
@@ -3501,6 +3518,7 @@ return{
         WINTER_FOOD7 = "Mmm, so warm and cinnamon-y!", --apple cider
         WINTER_FOOD8 = "It really warms you up!", --hot cocoa
         WINTER_FOOD9 = "It's so sweet!", --eggnog
+        WINTER_FOOD10 = "No chocolate for you, Woby!", --chocolate orange
 
 		WINTERSFEASTOVEN =
 		{
@@ -6427,6 +6445,45 @@ return{
 		HALLOWEEN_ORNAMENT_8 = "It sure looks great on the tree!", -- mummy merm
 		HALLOWEEN_ORNAMENT_9 = "Should I hang it upside-down?", -- vampire bunnyman
 		HALLOWEEN_ORNAMENT_10 = "I think it's kinda cute!", -- hound batilisk
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE =
+        {
+            GENERIC = "Ooooh, we're having some fun tonight!",
+            UNLIT = "Aww, this candle needs a little cheer!",
+            SUSPENDED = "Aww, too late! Let's try earlier tomorrow night!", -- Keep in sync with WINTERSFEASTCANDLE_NOTIME.
+            CAVE = "Oh no! The candle won't light up the in a cave!",
+        },
+
+        WINTERSFEASTBUG =
+        {
+            GENERIC = "Quit buggin' us! Heh.",
+            FRIENDLY = "Thanks for your help, bug buddy!",
+        },
+
+        WINTERSFEASTBUG_SHELL = "It's the source of all their chime, Woby!",
+        WINTERSFEASTSTOCKING =
+        {
+            GENERIC = "Ooh, a stocking for the tree!", -- empty stock, can have a hint to put it on tree
+            FULL = "That stocking is stuffed!", -- full of something (could be nice, or could be bad)
+        },
+        WINTERSFEASTPOKER = "We gotta be very careful with the pointy end!",
+        WINTERSFEASTBUG_ORNAMENT = "Now it'll sound like the holidays!",
+        WINTERSFEASTBUG_BUGBELL = "Ring for air support!",
+        SINGINGSHELL_WINTERSFEASTBUG = "Shall we play a song, Woby?",
+        SINGINGSHELL_WINTERSFEASTBUG_ITEM = "Shall we play a song, Woby?",
+
+        HERMITCRABTEA_WINTERSFEAST = "It's chill and cheer all in one cup!", -- winter exclusive tea that pearl sells, gives a buff to freeze enemies when attacking when drunk
+
+        ARMOR_WINTERSFEASTBUG = "Looks like it can take a few dings, and give some back too!",
+		ICESKATERHAT =
+		{
+			GENERIC = "Cool fins! Nice one, Walter!",
+			BROKEN = "Those tips need frosting!",
+		},
+		ICESKATER_WFHAT = "Think I make a good elf, Woby?",
+
+        MAPSCROLL_WHIRLPOOL = "Look, Woby! A deadly giant whirlpool!",
     },
 
     DESCRIBE_GENERIC = "That sure is a mystery!",

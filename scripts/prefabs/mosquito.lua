@@ -146,6 +146,7 @@ local function OnChangedLeader(inst, new_leader, prev_leader)
     end
 end
 
+local FX_OFFSET = Vector3(0, -1, 1)
 local function mosquito()
     local inst = CreateEntity()
 
@@ -219,8 +220,8 @@ local function mosquito()
     inst.components.workable:SetWorkLeft(1)
     inst.components.workable:SetOnFinishCallback(OnWorked)
 
-    MakeSmallBurnableCharacter(inst, "body", Vector3(0, -1, 1))
-    MakeTinyFreezableCharacter(inst, "body", Vector3(0, -1, 1))
+    MakeSmallBurnableCharacter(inst, "body", FX_OFFSET)
+    MakeTinyFreezableCharacter(inst, "body", FX_OFFSET)
 
 
     ------------------

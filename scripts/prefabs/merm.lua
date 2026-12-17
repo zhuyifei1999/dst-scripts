@@ -113,37 +113,30 @@ local SLIGHTDELAY = 1
 local LOW_HEALTH_PERCENT = 0.2
 
 local function FindInvaderFn(guy, inst)
-    if guy:HasTag("NPC_contestant") then
-        return nil
-    end
-
-    local leader = inst.components.follower and inst.components.follower:GetLeader()
-
     local leader_guy = guy.components.follower and guy.components.follower:GetLeader()
     if leader_guy and leader_guy.components.inventoryitem then
         leader_guy = leader_guy.components.inventoryitem:GetGrandOwner()
     end
-
-	return guy:HasTag("character")
-		and not guy:HasTag("merm")
-		and not (TheWorld.components.mermkingmanager and TheWorld.components.mermkingmanager:HasKingAnywhere())
-		and not (leader and leader.isplayer)
-		and not (leader_guy and leader_guy:HasTag("merm") and not guy:HasAnyTag("pig", "wonkey"))
+	return not (leader_guy and leader_guy:HasTag("merm") and not guy:HasAnyTag("pig", "wonkey"))
 end
 
+local RETARGET_MUST_TAGS = { "character" }
+local RETARGET_CANT_TAGS = { "INLIMBO", "merm", "NPC_contestant" }
 local function RetargetFn(inst)
-    if inst:HasTag("NPC_contestant") then
+    local leader = inst.components.follower and inst.components.follower:GetLeader()
+    if inst:HasTag("NPC_contestant")
+    or (TheWorld.components.mermkingmanager and TheWorld.components.mermkingmanager:HasKingAnywhere())
+    or (leader and leader.isplayer) then
         return nil
     end
 
     local defend_dist = (inst:HasTag("mermguard") and TUNING.MERM_GUARD_DEFEND_DIST) or TUNING.MERM_DEFEND_DIST
     defend_dist = (defend_dist * defend_dist)
     local home = inst.components.homeseeker and inst.components.homeseeker.home
-
     local defenseTarget = (home ~= nil and inst:GetDistanceSqToInst(home) < defend_dist and home)
         or inst
 
-    return FindEntity(defenseTarget, SpringCombatMod(TUNING.MERM_TARGET_DIST), FindInvaderFn)
+    return FindEntity(defenseTarget, SpringCombatMod(TUNING.MERM_TARGET_DIST), FindInvaderFn, RETARGET_MUST_TAGS, RETARGET_CANT_TAGS)
 end
 
 local function KeepTargetFn(inst, target)

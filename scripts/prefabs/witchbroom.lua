@@ -164,8 +164,6 @@ local function fn()
         return inst
     end
 
-    inst.scrapbook_subcat = "tool"
-
     inst:AddComponent("inspectable")
     inst.components.inspectable.getstatus = GetStatus
 
@@ -260,21 +258,11 @@ end
 
 local function fx_DoTrail(inst)
     local owner = inst.entity:GetParent()
-    if not owner then
-        return
-    end
-
-	local moving
-	if owner.sg then
-		moving = owner.sg:HasStateTag("moving")
-	else
-		moving = owner:HasTag("moving")
-	end
-
-    if moving then
-        local x, y, z = inst.Transform:GetWorldPosition()
-        local fx = GetPooledTrailFx(inst)
-        fx.Transform:SetPosition(x, y, z)
+	if owner and (
+		owner.AnimState:IsCurrentAnimation("run_witchbroom_loop") or
+		owner.AnimState:IsCurrentAnimation("run_witchbroom_pre")
+	) then
+		GetPooledTrailFx(inst).Transform:SetPosition(inst.Transform:GetWorldPosition())
     end
 end
 

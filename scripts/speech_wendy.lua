@@ -207,6 +207,7 @@ return{
             QUEENBUSY = "She doesn't have time for someone like me.",
             CARNIVALGAME_GOLFGAME_NOTREADY = "It's incomplete. Like me.",
             KINGSTAFF_COOLDOWN = "It is stuck.", -- can't give it a new gem because it's on cooldown
+            WINTERSFEASTCANDLE_NOTIME = "What a pity. Let's start earlier tomorrow evening.", -- Keep in sync with SUSPENDED.
         },
         GIVE_TACKLESKETCH =
 		{
@@ -427,6 +428,8 @@ return{
 			MESSAGEBOTTLEMANAGER_NOT_FOUND = "The world is too dark... I can't see it clearly.",--Likely trying to read messagebottle treasure map in caves
 
             STASH_MAP_NOT_FOUND = "There's nothing marked on this map... what a cruel joke.",-- Likely trying to read stash map  in world without stash                  
+
+            WHIRLPOOL_NOT_FOUND = "This map is not helpful.", -- LIkely trying to read whirlpool scroll where the whirlpool doesn't exist.
         },
 		TELLSTORY =
 		{
@@ -1269,6 +1272,19 @@ return{
 	ANNOUNCE_STOMP_SHROUDEN = "A fitting end for you.",
 
     ANNOUNCE_DREADSTONE_SPIKE_EXPLODING = "What do they have against the enlightened?", -- exploding because of enlightenment.
+
+    -- Winter's Feast 2026
+
+    ANNOUNCE_ATTACH_BUFF_FREEZEATTACK = "I feel the frost at my fingertips.", -- players attack builds up freeze on enemy slightly when attacking
+    ANNOUNCE_DETACH_BUFF_FREEZEATTACK = "My hands are warm again, unlike my heart.", -- it's worn off now.
+
+    ANNOUNCE_ARMOR_WINTERSFEASTBUG_RUNG = "It's karma.",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_TOOMANYBUGS = "There are no more coming.",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_UNDERGROUND = "It seems the hum bugs stay out of the caves.", -- can't summon them underground.
+
+    ANNOUNCE_WINTERSFEASTCANDLE_EVENT_BEGIN = "I find that jingling quite unsettling.", -- the candle event is starting, the bugs are coming (they heard a bunch of jingling)
+
+	ANNOUNCE_CAN_ICESKATE = "Shall we go for a skate, Abigail?",
 
 	BATTLECRY =
 	{
@@ -2221,6 +2237,7 @@ return{
         CHESSPIECE_WORMBOSS_SHADOW = "It was cursed with an endless hunger.",
         CHESSPIECE_CHARLIE_BOSS = "I feel sorry for her.",
         CHESSPIECE_SHROUDEN = "That was the worst.",
+        CHESSPIECE_WINTERSFEASTBUG = "Their final notes were quite beautiful.",
 
         CHESSJUNK1 = "Cold, dead artificial life.",
         CHESSJUNK2 = "Cold, dead artificial life.",
@@ -3463,6 +3480,7 @@ return{
         WINTER_FOOD7 = "I don't want Winter's Feast to end...", --apple cider
         WINTER_FOOD8 = "I missed cocoa.", --hot cocoa
         WINTER_FOOD9 = "So aggressively delicious. You can't help but feel better.", --eggnog
+        WINTER_FOOD10 = "I never thought I'd enjoy this combination.", --chocolate orange
 
 		WINTERSFEASTOVEN =
 		{
@@ -6389,6 +6407,45 @@ return{
 		HALLOWEEN_ORNAMENT_8 = "Hang it from the highest tree.", -- mummy merm
 		HALLOWEEN_ORNAMENT_9 = "I will find a barren branch to leave it on.", -- vampire bunnyman
 		HALLOWEEN_ORNAMENT_10 = "A grim souvenir from the dark tunnels below.", -- hound batilisk
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE =
+        {
+            GENERIC = "This will be quite the evening, Abigail.",
+            UNLIT = "I too lack the cheer that makes one shine so bright.",
+            SUSPENDED = "What a pity. Let's start earlier tomorrow evening.", -- Keep in sync with WINTERSFEASTCANDLE_NOTIME.
+            CAVE = "How fitting. The candle won't light down here.",
+        },
+
+        WINTERSFEASTBUG =
+        {
+            GENERIC = "Do your worst. Life has already put out my flame.",
+            FRIENDLY = "You're not so bad after all.",
+        },
+
+        WINTERSFEASTBUG_SHELL = "May it rest in peace... and quiet.",
+        WINTERSFEASTSTOCKING =
+        {
+            GENERIC = "This stocking needn't come in a pair.", -- empty stock, can have a hint to put it on tree
+            FULL = "Shall we see what's inside, Abi?", -- full of something (could be nice, or could be bad)
+        },
+        WINTERSFEASTPOKER = "Remember when Father let us light the fire, Abi?",
+        WINTERSFEASTBUG_ORNAMENT = "How pretty.",
+        WINTERSFEASTBUG_BUGBELL = "Those bugs prove to be quite loyal.",
+        SINGINGSHELL_WINTERSFEASTBUG = "It makes a lovely sound.",
+        SINGINGSHELL_WINTERSFEASTBUG_ITEM = "It makes a lovely sound.",
+
+        HERMITCRABTEA_WINTERSFEAST = "It's no colder than what I feel inside.", -- winter exclusive tea that pearl sells, gives a buff to freeze enemies when attacking when drunk
+
+        ARMOR_WINTERSFEASTBUG = "It's actually rather cute.",
+		ICESKATERHAT =
+		{
+			GENERIC = "I'm glad it isn't made from actual shark.",
+			BROKEN = "Those tips would look better frosted.",
+		},
+		ICESKATER_WFHAT = "How delightfully silly. Abi would love it.",
+
+        MAPSCROLL_WHIRLPOOL = "Hm, a giant, deadly whirlpool... How inviting.",
     },
 
     DESCRIBE_GENERIC = "Sigh... I don't know.",

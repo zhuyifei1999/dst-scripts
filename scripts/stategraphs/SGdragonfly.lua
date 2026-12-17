@@ -399,7 +399,7 @@ local states =
             TimeEvent(16*FRAMES, function(inst) inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/dragonfly/blink") end),
 			TimeEvent(26*FRAMES, function(inst)
 				inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/dragonfly/fly", "flying")
-				inst.sg:RemoveStateTag("electrocute")
+				inst.sg:RemoveStateTag("noelectrocute")
 			end),
         },
 

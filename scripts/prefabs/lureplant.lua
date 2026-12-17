@@ -413,7 +413,7 @@ local function fn()
     inst.components.burnable:SetBurnTime(30 * TUNING.PLANTMOB_BURNTIME_MULT)
     inst.components.health.fire_damage_scale = TUNING.PLANTMOB_FIRE_DAMAGE_SCALE
 
-    MakeHauntableIgnite(inst, TUNING.HAUNT_CHANCE_OCCASIONAL)
+    MakeHauntableIgnite(inst)
     AddHauntableCustomReaction(inst, OnHaunt, false, false, true)
 
     inst.OnLoad = OnLoad

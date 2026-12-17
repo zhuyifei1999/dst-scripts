@@ -488,6 +488,29 @@ local RPC_HANDLERS =
 		end
 	end,
 
+	DriftFacing = function(player, dir, vx, vz)
+		if not (	(	(	--these are either all nil
+							vx == nil and
+							vz == nil
+						) or
+						(	--or all validated
+							checknumber(vx) and
+							checknumber(vz)
+						)
+					) and
+					--common to both cases
+					checknumber(dir)
+				)
+		then
+			printinvalid("DriftFacing", player)
+			return
+		end
+		local playercontroller = player.components.playercontroller
+		if playercontroller then
+			playercontroller:OnRemoteDriftFacing(dir, vx, vz)
+		end
+	end,
+
     StartHop = function(player, x, z, platform, has_platform)
         if not (checknumber(x) and
                 checknumber(z) and
@@ -1379,6 +1402,14 @@ local RPC_HANDLERS =
 			player:StopInspectingModules()
 		else
 			printinvalid("StopInspectingModules", player)
+		end
+	end,
+
+	PredictStopIceSkating = function(player)
+		if player.components.iceskater then
+			player.components.iceskater:Stop()
+		else
+			printinvalid("PredictStopIceSkating", player)
 		end
 	end,
 

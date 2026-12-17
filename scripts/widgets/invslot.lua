@@ -13,7 +13,8 @@ function InvSlot:OnControl(control, down)
         return false
     end
 
-    local isreadonlycontainer = self.container.IsReadOnlyContainer and self.container:IsReadOnlyContainer()
+	local isreadonlycontainer = self.container.IsReadOnlyContainer ~= nil and self.container:IsReadOnlyContainer()
+	local isblockingallactions = self.owner ~= nil and self.owner.components.playeractionpicker ~= nil and self.owner.components.playeractionpicker:IsBlockingAllActions()
 
     if control == CONTROL_ACCEPT then
         --generic click, with possible modifiers
@@ -22,6 +23,10 @@ function InvSlot:OnControl(control, down)
             return true
         end
         if TheInput:IsControlPressed(CONTROL_FORCE_INSPECT) then
+			if isblockingallactions then
+				TheFocalPoint.SoundEmitter:PlaySound("dontstarve/HUD/click_negative")
+				return true
+			end
             self:Inspect()
         elseif TheInput:IsControlPressed(CONTROL_FORCE_TRADE) then
 			local stack_mod = TheInput:IsControlPressed(CONTROL_FORCE_STACK)
@@ -52,6 +57,9 @@ function InvSlot:OnControl(control, down)
 					)
 			then
 				self:UseItem()
+			elseif isblockingallactions then
+				TheFocalPoint.SoundEmitter:PlaySound("dontstarve/HUD/click_negative")
+				return true
 			else
 				self:DropItem(single)
 			end
@@ -86,7 +94,7 @@ function InvSlot:OnControl(control, down)
             return false
         end
     elseif control == CONTROL_INSPECT then
-        if isreadonlycontainer then
+		if isreadonlycontainer or isblockingallactions then
             TheFocalPoint.SoundEmitter:PlaySound("dontstarve/HUD/click_negative")
             return true
         end
@@ -388,9 +396,12 @@ function InvSlot:TradeItem(stack_mod)
 end
 
 function InvSlot:DropItem(single)
-    if self.owner and self.owner.replica.inventory and self.tile and self.tile.item then
-		self.owner.replica.inventory:DropItemFromInvTile(self.tile.item, single)
-    end
+	if self.tile and self.tile.item then
+		local inventory = self.owner and self.owner.replica.inventory
+		if inventory then
+			inventory:DropItemFromInvTile(self.tile.item, single)
+		end
+	end
 end
 
 function InvSlot:UseItem()

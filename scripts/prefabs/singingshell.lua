@@ -45,13 +45,14 @@ local NOTES =
 	"B",
 }
 
-local TRIGGER_DIST_SQ = 3*3
-
 local PLANT_TAGS = {"tendable_farmplant"}
 
 local function PlaySound(inst, doer)
-	inst.SoundEmitter:PlaySoundWithParams(inst._sound, {note = inst.components.cyclable.step - 1 + 0.1})
+	if (POPULATING or inst:IsAsleep() or inst.sleepstatepending or (inst:GetTimeAlive() == 0)) then
+		return
+	end
 
+	inst.SoundEmitter:PlaySoundWithParams(inst._sound, {note = inst.components.cyclable.step - 1 + 0.1})
 	inst.AnimState:PlayAnimation("music")
 
     local x,y,z = inst.Transform:GetWorldPosition()
@@ -66,11 +67,6 @@ local function OnCycle(inst, step, doer)
 	PlaySound(inst, doer)
 end
 
-local function OnActivate(inst)
-	inst.components.cyclable:Cycle()
-	inst.components.cyclable.inactive = true
-end
-
 local function onfinishwork(inst, worker)
 	inst.components.lootdropper:DropLoot()
 	SpawnPrefab("singingshell_critterfx").Transform:SetPosition(inst.Transform:GetWorldPosition())
@@ -81,7 +77,6 @@ end
 local function OnHaunt(inst, haunter)
 	if haunter.isplayer and math.random() > TUNING.HAUNT_CHANCE_OCCASIONAL then
 		inst.components.cyclable:Cycle(haunter, math.random() > 0.5)-- 50% chance to cycle backwards
-		inst:PushEvent("ontuned")
 	end
 end
 
@@ -112,17 +107,6 @@ local function OnLoad(inst, data)
 		inst._variation = data.variation
 		inst.AnimState:OverrideSymbol("shell_placeholder", "singingshell", "octave"..inst._octave.."_"..inst._variation)
 		inst.components.inventoryitem:ChangeImageName("singingshell_octave"..inst._octave.."_"..inst._variation)
-	end
-end
-
-local TRIGGER_MUST_TAGS = { "singingshelltrigger" }
-local TRIGGER_CANT_TAGS = { "playerghost" }
-local function PreventImmediateActivate(inst)
-	if inst.entity:IsAwake() then
-		local x, y, z = inst.Transform:GetWorldPosition()
-		for _, v in ipairs(TheSim:FindEntities(x, y, z, TUNING.SINGINGSHELL_TRIGGER_RANGE, TRIGGER_MUST_TAGS, TRIGGER_CANT_TAGS)) do
-			v.components.singingshelltrigger.overlapping[inst] = true
-		end
 	end
 end
 
@@ -174,9 +158,6 @@ local function MakeShell(octave, common_postinit, master_postinit, prefabs)
 		-- Called from singingshelltrigger
 		inst._activatefn = PlaySound
 
-		-- Prevents shell from immediately playing if spawning within range of a singingshelltrigger
-		inst:DoTaskInTime(0, PreventImmediateActivate)
-
 		inst._sound = "hookline_2/common/shells/sea_sound_"..(octave == 3 and 1 or octave == 4 and 2 or 3).."_LP"
 
 		inst._octave = octave
@@ -206,7 +187,7 @@ local function MakeShell(octave, common_postinit, master_postinit, prefabs)
 		inst:AddComponent("cyclable")
 		inst.components.cyclable:SetOnCycleFn(OnCycle)
 		inst.components.cyclable:SetNumSteps(12)
-		inst.components.cyclable:SetStep(math.random(inst.components.cyclable.num_steps), nil, true)
+		inst.components.cyclable:SetStep(math.random(inst.components.cyclable.num_steps))
 
 		inst:AddComponent("hauntable")
 		inst.components.hauntable:SetHauntValue(TUNING.HAUNT_SMALL)
@@ -219,8 +200,6 @@ local function MakeShell(octave, common_postinit, master_postinit, prefabs)
 
 		inst.OnEntityWake = RegisterActiveShell
 		inst.OnEntitySleep = UnregisterActiveShell
-
-		inst:ListenForEvent("exitlimbo", PreventImmediateActivate)
 
 		if master_postinit ~= nil then
 			master_postinit(inst)

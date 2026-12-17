@@ -1214,6 +1214,7 @@ function VirtualRoomSet:OnSave()
         roomsavedata = self.roomsavedata,
         originalfloortiles = self.originalfloortiles,
         roomindexbeforerotate = self.roomindexbeforerotate,
+        customdata = self.customdata,
     }
     return data
 end

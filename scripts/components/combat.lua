@@ -98,8 +98,6 @@ local Combat = Class(function(self, inst)
 			self:DropTarget()
 		end
 	end
-
-	inst:ListenForEvent("knockback", CommonHandlers.ResetHitRecoveryDelay)
 end,
 nil,
 {
@@ -206,7 +204,7 @@ function Combat:ShareTarget(target, range, fn, maxnum, musttags)
         if v ~= self.inst
             and not (v.components.health ~= nil and
                     v.components.health:IsDead())
-            and (fn == nil or fn(v, self.inst))
+            and (fn == nil or fn(v, self.inst, target))
             and v.components.combat:SuggestTarget(target) then
 
             --print("    share with", v)
@@ -556,7 +554,9 @@ function Combat:BattleCry()
                         self.inst.components.talker:Say(cry, 2)
                     end
                 end
-            elseif self.inst.sg.sg.states.taunt and not self.inst.sg:HasStateTag("busy") then
+            elseif self.custombattlecryfn then
+                self.custombattlecryfn(self.inst)
+            elseif self.inst.sg:HasState("taunt") and not self.inst.sg:HasStateTag("busy") then
                 self.inst.sg:GoToState("taunt")
             end
         end
@@ -1368,7 +1368,6 @@ function Combat:OnRemoveFromEntity()
         self.retargettask:Cancel()
         self.retargettask = nil
     end
-	self.inst:RemoveEventCallback("knockback", CommonHandlers.ResetHitRecoveryDelay)
 end
 
 return Combat

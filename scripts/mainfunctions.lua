@@ -432,8 +432,8 @@ function SpawnPrefab(name, skin, skin_id, creator, skin_custom)
         print("Unknown skin", skin)
 		skin = nil
     end
-    local guid = TheSim:SpawnPrefab(name, skin, skin_id, creator, skin_custom)
-    return Ents[guid]
+	return TrySpawnServerPooledFx(name)
+		or Ents[TheSim:SpawnPrefab(name, skin, skin_id, creator, skin_custom)]
 end
 
 function ReplacePrefab(original_inst, name, skin, skin_id, creator)
@@ -835,6 +835,10 @@ function OnServerPauseDirty(pause, autopause, gameautopause, source)
     end
 
     TheHaptics:PauseEffects(IsNormalPaused)
+end
+
+function AddFollowerComponentFromSim(guid)
+	Ents[guid].entity:AddFollower()
 end
 
 function ReplicateEntity(guid)
@@ -1494,6 +1498,10 @@ function DoLoadingPortal(cb)
 	TheFrontEnd:Fade(FADE_OUT, SCREEN_FADE_TIME, cb, nil, nil, "white")
 end
 
+-- The map load waiting on the loading fade; OnNetworkDisconnect cancels it, because loading a
+-- joined world after the connection dropped builds its network state on a destroyed peer.
+local pending_map_load = nil
+
 -- This is for joining a game: once we're done downloading the map, we load it and simreset
 function LoadMapFile(map_name)
     local function do_load_file()
@@ -1505,7 +1513,14 @@ function LoadMapFile(map_name)
         -- Must be a synchronous load if we're in any game play state (including lobby screen)
         do_load_file()
     else
-        DoLoadingPortal(do_load_file)
+        pending_map_load = do_load_file
+        DoLoadingPortal(function()
+            local load = pending_map_load
+            pending_map_load = nil
+            if load ~= nil then
+                load()
+            end
+        end)
     end
 end
 
@@ -1835,6 +1850,8 @@ end
 
 -- Receive a disconnect notification
 function OnNetworkDisconnect( message, should_reset, force_immediate_reset, details, miscdata)
+    pending_map_load = nil
+
     -- The client has requested we immediately close this connection
     if force_immediate_reset == true then
         DoRestart(true)
@@ -1922,8 +1939,10 @@ function OnNetworkDisconnect( message, should_reset, force_immediate_reset, deta
         end
     end
 
-    if TheFrontEnd:GetFadeLevel() > 0 then --we're already fading
-        if TheFrontEnd.fadedir == false then
+    -- A fade-out that started this frame (the loading portal) is still at level 0; without the
+    -- fadedir test the popup would sit under the finished white fade with controls disabled.
+    if TheFrontEnd:GetFadeLevel() > 0 or TheFrontEnd.fadedir == FADE_OUT then --we're already fading
+        if TheFrontEnd.fadedir == FADE_OUT then
             local cb = TheFrontEnd.fadecb
             TheFrontEnd.fadecb = function()
                 if cb then cb() end

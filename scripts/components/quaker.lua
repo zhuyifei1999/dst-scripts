@@ -38,6 +38,11 @@ for k, v in pairs(HEAVY_WORK_ACTIONS) do
 end
 local HEAVY_NON_SMASHABLE_TAGS = { "INLIMBO", "playerghost", "irreplaceable", "caveindebris", "outofreach" }
 
+local ENABLED_TUNINGS =
+{
+    ["mole"] = "MOLE_ENABLED",
+    ["rabbit"] = "RABBIT_ENABLED",
+}
 --------------------------------------------------------------------------
 --[[ Member variables ]]
 --------------------------------------------------------------------------
@@ -136,7 +141,9 @@ local GetDebris = _ismastersim and function(node_data)
             todrop = droptable[index]
             if todrop == "mole" or todrop == "rabbit" or todrop == "carrat" then
                 -- if it's a small creature, count it, or remove it from the table and try again
-                if _mammalsremaining == 0 then
+                local enabled = ENABLED_TUNINGS[todrop] and TUNING[ENABLED_TUNINGS[todrop]]
+                -- checking false specifically!
+                if enabled == false or _mammalsremaining == 0 then
                     table.remove(droptable, index)
                     todrop = nil
                 end
@@ -263,7 +270,7 @@ local _GroundDetectionUpdate = _ismastersim and function(debris, override_densit
                 debris.prefab == "carrat" or
                 not (math.random() < .75 or
                     --NOTE: There will always be at least one found within DENSITYRADIUS, ourself!
-                    #TheSim:FindEntities(x, 0, y, density, nil, QUAKEDEBRIS_CANT_TAGS, QUAKEDEBRIS_ONEOF_TAGS) > 1
+                    TheSim:CountEntities(x, 0, z, density, nil, QUAKEDEBRIS_CANT_TAGS, QUAKEDEBRIS_ONEOF_TAGS) > 1
                 ) then
                 --keep it
                 debris.persists = true

@@ -1706,7 +1706,7 @@ local function MakeHat(name)
 
         inst:AddComponent("repairable")
         inst.components.repairable.repairmaterial = MATERIALS.ICE
-        inst.components.repairable.announcecanfix = false
+		inst.components.repairable.noannounce = true
 
         return inst
     end
@@ -6748,6 +6748,287 @@ local function MakeHat(name)
         return inst
     end
 
+	fns.iceskater_doskatingperish = function(inst, delta, frozen)
+		if inst.components.perishable:GetPercent() > 0 then
+			if frozen then
+				local modifier = inst.components.perishable:CalcModifier()
+				if modifier < 1 then
+					modifier = Remap(math.max(0, modifier), 0, 1, TUNING.ICESKATERHAT_SKATING_PERISH_COLD_MULT, 1)
+				end
+				delta = delta * modifier
+			end
+			inst.components.perishable:ReducePercent(delta)
+			if inst.components.perishable:GetPercent() <= 0 then
+				inst.components.perishable:Perish()
+			end
+		end
+	end
+
+	fns.iceskater_setowner = function(inst, owner)
+		if inst._owner ~= owner then
+			if inst._owner then
+				inst._owner:RemoveComponent("iceskater")
+				inst:RemoveEventCallback("starticeskating", inst._onstarticeskating, inst._owner)
+				inst:RemoveEventCallback("stopiceskating", inst._onstopiceskating, inst._owner)
+				if inst._onstopiceskating then
+					inst._onstopiceskating(inst._owner)
+				end
+			end
+			inst._owner = owner
+			if owner and owner.isplayer then
+				owner:AddComponent("iceskater")
+				if inst.isdepleted then
+					owner.components.iceskater:SetCanEnableFn(function(owner)
+						return not inst.isdepleted:value()
+					end)
+				end
+
+				if inst._onstarticeskating == nil then
+					inst._onstarticeskating = function(owner)
+						if inst._perishtask == nil then
+							inst._perishtask = inst:DoPeriodicTask(1, fns.iceskater_doskatingperish, nil, inst.iceskating_usage_rate, inst:HasTag("frozen"))
+						end
+					end
+					inst._onstopiceskating = function(owner)
+						if inst._perishtask then
+							local dt = 1 - GetTaskRemaining(inst._perishtask)
+							inst._perishtask:Cancel()
+							inst._perishtask = nil
+							fns.iceskater_doskatingperish(inst, inst.iceskating_usage_rate * dt, inst:HasTag("frozen"))
+						end
+					end
+				end
+				inst:ListenForEvent("starticeskating", inst._onstarticeskating, owner)
+				inst:ListenForEvent("stopiceskating", inst._onstopiceskating, owner)
+
+				if owner.components.iceskater:IsEnabled() then
+					owner:PushEvent("ms_announcecaniceskate")
+				end
+			end
+		end
+	end
+
+	fns.iceskater_makesharkdisguise = function(inst, owner)
+		if inst._disguised ~= owner then
+			if inst._disguised then
+				if inst._ownerwasscarytooceanprey then
+					inst._ownerwasscarytooceanprey = nil
+				else
+					inst._disguised:RemoveTag("scarytooceanprey")
+				end
+				inst._disguised:RemoveTag("sharkdisguise")
+			end
+			inst._disguised = owner
+			if owner then
+				if owner:HasTag("scarytooceanprey") then
+					inst._ownerwasscarytooceanprey = true
+				else
+					owner:AddTag("scarytooceanprey")
+				end
+				owner:AddTag("sharkdisguise")
+			end
+		end
+	end
+
+	fns.iceskater_onequip = function(inst, owner)
+		_onequip(inst, owner)
+		fns.iceskater_makesharkdisguise(inst, owner)
+		fns.iceskater_setowner(inst, owner)
+
+		if inst.fx then
+			inst.fx:Remove()
+		end
+		inst.fx = SpawnPrefab("iceskaterhat_fx")
+		inst.fx:AttachToOwner(owner)
+		if inst.isdepleted:value() then
+			inst.fx:HideIce()
+		end
+	end
+
+	fns.iceskater_onunequip = function(inst, owner)
+		_onunequip(inst, owner)
+		fns.iceskater_makesharkdisguise(inst, nil)
+		fns.iceskater_setowner(inst, nil)
+
+		if inst.fx then
+			inst.fx:Remove()
+			inst.fx = nil
+		end
+	end
+
+	fns.iceskater_onperish = function(inst)
+		inst.components.perishable:StopPerishing()
+		inst.components.perishable:SetPercent(0)
+		inst.isdepleted:set(true)
+
+		if inst.fx then
+			inst.fx:HideIce()
+		end
+		inst.AnimState:Hide("ICE")
+		inst.components.inventoryitem:ChangeImageName("iceskaterhat_broken")
+
+		local iceskater = inst._owner and inst._owner.components.iceskater
+		if iceskater then
+			iceskater:SetEnabled(false)
+		end
+	end
+
+	fns.iceskater_onrepaired = function(inst, doer, repair_item)
+		inst.AnimState:PlayAnimation("anim")
+		inst.isdepleted:set(false)
+
+		if inst.fx then
+			inst.fx:ShowIce()
+		end
+		inst.AnimState:Show("ICE")
+		inst.components.inventoryitem:ChangeImageName()
+
+		local iceskater = inst._owner and inst._owner.components.iceskater
+		if iceskater then
+			local wasenabled = iceskater:IsEnabled()
+			iceskater:SetEnabled(iceskater:ShouldEnable())
+			if not wasenabled and iceskater:IsEnabled() then
+				inst._owner:PushEvent("ms_announcecaniceskate", true) --true to force the quip
+			end
+		end
+		inst.components.perishable:StartPerishing()
+	end
+
+	fns.iceskater_ondeconstruct = function(inst)
+		local x, y, z = inst.Transform:GetWorldPosition()
+		local physrad = inst:GetPhysicsRadius(1)
+		local numice = math.min(3, math.floor(inst.components.perishable:GetPercent() * 4))
+		for i = 1, numice do
+			local ice = SpawnPrefab("ice")
+			local r = physrad + ice:GetPhysicsRadius(1)
+			local theta = math.random() * TWOPI
+			ice.Transform:SetPosition(x + r * math.cos(theta), y, z - r * math.sin(theta))
+			Launch(ice, inst, 1)
+		end
+	end
+
+	fns.iceskater_onload = function(inst)--, data, ents)
+		if inst.components.perishable:GetPercent() <= 0 then
+			fns.iceskater_onperish(inst)
+		end
+	end
+
+	fns.iceskater_displaynamefn = function(inst)
+		return inst.isdepleted:value() and STRINGS.NAMES.ICESKATERHAT_BROKEN or nil
+	end
+
+	fns.iceskater_displayadjectivefn = function(inst)
+		return not (inst.isdepleted:value() or inst:HasTag("fresh")) and STRINGS.UI.HUD.STALE_FROZEN or nil
+	end
+
+	fns.iceskater_getstatus = function(inst)--, viewer)
+		return inst.isdepleted:value() and "BROKEN" or nil
+	end
+
+	fns.iceskater_custom_init = function(inst)
+		inst:AddTag("show_spoilage")
+		inst:AddTag("frozen")
+		inst:AddTag("noslip")
+
+		inst.isdepleted = net_bool(inst.GUID, "iceskaterhat.isdepleted")
+
+		inst.displaynamefn = fns.iceskater_displaynamefn
+		inst.displayadjectivefn = fns.iceskater_displayadjectivefn
+	end
+
+	fns.iceskater = function()
+		local inst = simple(fns.iceskater_custom_init)
+
+		inst.components.floater:SetSize("med")
+		inst.components.floater:SetVerticalOffset(0.16)
+
+		if not TheWorld.ismastersim then
+			return inst
+		end
+
+		inst.iceskating_usage_rate = TUNING.ICESKATERHAT_SKATING_PERISH_RATE
+
+		inst.components.inspectable.getstatus = fns.iceskater_getstatus
+
+		inst:AddComponent("insulator")
+		inst.components.insulator:SetInsulation(TUNING.INSULATION_SMALL)
+
+		inst.components.equippable.dapperness = TUNING.DAPPERNESS_TINY
+		inst.components.equippable:SetOnEquip(fns.iceskater_onequip)
+		inst.components.equippable:SetOnUnequip(fns.iceskater_onunequip)
+
+		inst:AddComponent("perishable")
+		inst.components.perishable:SetPerishTime(TUNING.PERISH_FASTISH)
+		inst.components.perishable:SetOnPerishFn(fns.iceskater_onperish)
+		inst.components.perishable:StartPerishing()
+
+		inst:AddComponent("repairable")
+		inst.components.repairable.repairmaterial = MATERIALS.ICE
+		inst.components.repairable.noannounce = true
+		inst.components.repairable.onrepaired = fns.iceskater_onrepaired
+
+		inst:ListenForEvent("ondeconstructstructure", fns.iceskater_ondeconstruct)
+
+		inst.OnLoad = fns.iceskater_onload
+
+		return inst
+	end
+
+	fns.iceskater_wf_onequip = function(inst, owner)
+		_onequip(inst, owner)
+		fns.iceskater_setowner(inst, owner)
+
+		if inst.fx then
+			inst.fx:Remove()
+		end
+		inst.fx = SpawnPrefab("iceskater_wfhat_fx")
+		inst.fx:AttachToOwner(owner)
+	end
+
+	fns.iceskater_wf_onunequip = function(inst, owner)
+		_onunequip(inst, owner)
+		fns.iceskater_setowner(inst, nil)
+
+		if inst.fx then
+			inst.fx:Remove()
+			inst.fx = nil
+		end
+	end
+
+	fns.iceskater_wf_displayadjectivefn = function(inst) end
+
+	fns.iceskater_wf_custom_init = function(inst)
+		inst:AddTag("noslip")
+
+		inst.displayadjectivefn = fns.iceskater_wf_displayadjectivefn
+	end
+
+	fns.iceskater_wf = function()
+		local inst = simple(fns.iceskater_wf_custom_init)
+
+		inst.components.floater:SetSize("med")
+		inst.components.floater:SetVerticalOffset(0.16)
+
+		if not TheWorld.ismastersim then
+			return inst
+		end
+
+		inst.iceskating_usage_rate = TUNING.ICESKATER_WFHAT_SKATING_PERISH_RATE
+
+		inst:AddComponent("insulator")
+		inst.components.insulator:SetInsulation(TUNING.INSULATION_SMALL)
+
+		inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
+		inst.components.equippable:SetOnEquip(fns.iceskater_wf_onequip)
+		inst.components.equippable:SetOnUnequip(fns.iceskater_wf_onunequip)
+
+		inst:AddComponent("perishable")
+		inst.components.perishable:SetPerishTime(TUNING.PERISH_FASTISH)
+		inst.components.perishable:SetOnPerishFn(inst.Remove)
+
+		return inst
+	end
+
     -----------------------------------------------------------------------------
     local fn = nil
     local assets = { Asset("ANIM", "anim/"..fname..".zip") }
@@ -6979,6 +7260,21 @@ local function MakeHat(name)
         prefabs = { "bat_bosscorpsehat_fx" }
     elseif name == "mask_charlie_boss" then
         fn = fns.mask_charlie_boss
+	elseif name == "iceskater" then
+		fn = fns.iceskater
+		prefabs =
+		{
+			"iceskater_fx",
+			"iceskaterhat_fx",
+		}
+		table.insert(assets, Asset("INV_IMAGE", "iceskaterhat_broken"))
+	elseif name == "iceskater_wf" then
+		fn = fns.iceskater_wf
+		prefabs =
+		{
+			"iceskater_fx",
+			"iceskater_wfhat_fx",
+		}
     end
 
     table.insert(ALL_HAT_PREFAB_NAMES, prefabname)
@@ -7738,6 +8034,126 @@ fns2.bat_bosscorpsehat_fx_common_postinit = function(inst)
 	inst:DoTaskInTime(0, fns2.bat_bosscorpsehat_fx_Init)
 end
 
+fns2.iceskaterhat_CreateFxFollowFrame = function(i)
+	local inst = CreateEntity()
+
+	--[[Non-networked entity]]
+	inst.entity:AddTransform()
+	inst.entity:AddAnimState()
+	inst.entity:AddFollower()
+
+	inst:AddTag("FX")
+
+	inst.AnimState:SetBank("iceskaterhat")
+	inst.AnimState:SetBuild("hat_iceskater")
+	inst.AnimState:PlayAnimation("idle"..tostring(i))
+
+	inst:AddComponent("highlightchild")
+
+	inst.persists = false
+
+	return inst
+end
+
+fns2.iceskaterhat_OnFollowFxSpawned = function(inst, owner)
+	if owner and owner:HasTag("locomotor") then
+		inst._settlevar_t = -math.huge
+		inst:AddComponent("autojiggle")
+		inst.components.autojiggle:SetOnJiggleLoopFn(fns2.iceskaterhat_fx_OnJiggleLoopFn)
+		inst.components.autojiggle:SetOnJiggleOneShotFn(fns2.iceskaterhat_fx_OnJiggleOneShotFn)
+		inst.components.autojiggle:SetOwner(owner)
+	end
+end
+
+fns2.iceskaterhat_fx_DoBellSound = function(sfx, final)
+	sfx.SoundEmitter:PlaySound("dontstarve/movement/foley/bell_armor")
+	if not final and math.random() < 0.5 then
+		sfx:DoTaskInTime(2 * FRAMES, fns2.iceskaterhat_fx_DoBellSound, true)
+	end
+end
+
+fns2.iceskaterhat_fx_OnJiggleLoopFn = function(inst)
+	inst._settlevar_t = -math.huge
+	for i, v in ipairs(inst.fx) do
+		v.AnimState:PlayAnimation("idle_loop"..tostring(i), true)
+	end
+	if inst.sfx then
+		if inst.sfx._sfxlooptask then
+			inst.sfx._sfxlooptask:Cancel()
+		end
+		inst.sfx._sfxlooptask = inst.sfx:DoPeriodicTask(8 * FRAMES, fns2.iceskaterhat_fx_DoBellSound, 4 * FRAMES)
+	end
+end
+
+fns2.iceskaterhat_fx_OnJiggleOneShotFn = function(inst)
+	local anim
+	local t = GetTime()
+	if inst._settlevar_t >= t then
+		anim = "idle_settleA"
+	else
+		anim = inst._settlevar_t + 2.5 < t and "idle_settleA" or "idle_settleB"
+		inst._settlevar_t = t + 1.25 + 1.25 * math.random()
+	end
+	for i, v in ipairs(inst.fx) do
+		i = tostring(i)
+		v.AnimState:PlayAnimation(anim..i)
+		v.AnimState:PushAnimation("idle"..i, false)
+	end
+	if inst.sfx then
+		if inst.sfx._sfxlooptask then
+			inst.sfx._sfxlooptask:Cancel()
+			inst.sfx._sfxlooptask = nil
+		end
+		fns2.iceskaterhat_fx_DoBellSound(inst.sfx)
+	end
+end
+
+fns2.iceskaterhat_fx_ShowIce = function(inst)
+	for i, v in ipairs(inst.fx) do
+		v.AnimState:Show("ICE")
+	end
+end
+
+fns2.iceskaterhat_fx_HideIce = function(inst)
+	for i, v in ipairs(inst.fx) do
+		v.AnimState:Hide("ICE")
+	end
+end
+
+fns2.iceskaterhat_fx_master_postinit = function(inst)
+	inst.ShowIce = fns2.iceskaterhat_fx_ShowIce
+	inst.HideIce = fns2.iceskaterhat_fx_HideIce
+end
+
+fns2.iceskater_wfhat_CreateFxFollowFrame = function(i)
+	local inst = CreateEntity()
+
+	--[[Non-networked entity]]
+	inst.entity:AddTransform()
+	inst.entity:AddAnimState()
+	inst.entity:AddFollower()
+	if i == 1 then
+		inst.entity:AddSoundEmitter()
+	end
+
+	inst:AddTag("FX")
+
+	inst.AnimState:SetBank("iceskater_wfhat")
+	inst.AnimState:SetBuild("hat_iceskater_wf")
+	inst.AnimState:PlayAnimation("idle"..tostring(i))
+
+	inst:AddComponent("highlightchild")
+
+	inst.persists = false
+
+	return inst
+end
+
+fns2.iceskater_wfhat_OnFollowFxSpawned = function(inst, owner)
+	fns2.iceskaterhat_OnFollowFxSpawned(inst, owner)
+	inst.sfx = inst.fx[1]
+end
+
 --------------------------------------------------------------------------
 
 local function FollowFx_OnRemoveEntity(inst)
@@ -7951,6 +8367,8 @@ return  MakeHat("straw"),
 
         MakeHat("bat_bosscorpse"),
         MakeHat("mask_charlie_boss"),
+		MakeHat("iceskater"),
+		MakeHat("iceskater_wf"),
 
         MakeFollowFx("mask_halfwit_fx", {
 			createfn = fns2.mask_halfwit_CreateFxFollowFrame,
@@ -8030,6 +8448,24 @@ return  MakeHat("straw"),
 			framebegin = 1,
 			frameend = 3,
 			assets = { Asset("ANIM", "anim/hat_bat_bosscorpse.zip") },
+		}),
+		MakeFollowFx("iceskaterhat_fx", {
+			createfn = fns2.iceskaterhat_CreateFxFollowFrame,
+			master_postinit = fns2.iceskaterhat_fx_master_postinit,
+			onfollowfxspawnedfn = fns2.iceskaterhat_OnFollowFxSpawned,
+			framebegin = 1,
+			frameend = 3,
+			assets = { Asset("ANIM", "anim/hat_iceskater.zip") },
+		}),
+		MakeFollowFx("iceskater_wfhat_fx", {
+			createfn = fns2.iceskater_wfhat_CreateFxFollowFrame,
+			onfollowfxspawnedfn = fns2.iceskater_wfhat_OnFollowFxSpawned,
+			framebegin = 1,
+			frameend = 3,
+			assets =
+			{
+				Asset("ANIM", "anim/hat_iceskater_wf.zip"),
+			},
 		}),
 
 		Prefab("minerhatlight", fns2.minerhatlightfn),

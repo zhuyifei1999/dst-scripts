@@ -17,7 +17,7 @@ local function on_gnome_spawned(inst, gnome)
 end
 
 local function do_spawn_test(inst)
-    if not inst.components.childspawner:CanSpawn() then
+    if not inst.components.childspawner:CanSpawn() or not TUNING.MUSHGNOME_ENABLED then
         if inst._PeriodicSpawnTesting ~= nil then
             inst._PeriodicSpawnTesting:Cancel()
             inst._PeriodicSpawnTesting = nil

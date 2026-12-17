@@ -665,6 +665,16 @@ CLOTHING =
 		rarity_modifier = "Woven",
 		release_group = 176,
 	},
+	body_pj_polkadot_blue_agean =
+	{
+		type = "body",
+		skin_tags = { "CLOTHING_BODY", "CLOTHING", "BLUE", },
+		symbol_overrides = { "torso", "arm_upper", "arm_lower", "arm_lower_cuff", },
+		torso_tuck = "untucked",
+		rarity = "Spiffy",
+		rarity_modifier = "Woven",
+		release_group = 189,
+	},
 	body_pj_purple_mauve =
 	{
 		type = "body",
@@ -2030,6 +2040,17 @@ CLOTHING =
 		legs_cuff_size = 3,
 		release_group = 105,
 	},
+	body_wathgrithr_dessert =
+	{
+		type = "body",
+		skin_tags = { "DESSERT", "CLOTHING_BODY", "CLOTHING", },
+		symbol_overrides = { "arm_upper", "leg", "torso", "torso_pelvis", },
+		symbol_overrides_by_character = { default = { leg = "leg", },walter = { leg = "leg_walter", },wanda = { leg = "leg_wanda", },warly = { leg = "leg_warly", },waxwell = { leg = "leg_waxwell", },webber = { leg = "leg_webber", },wormwood = { leg = "leg_wormwood", },wortox = { leg = "leg_wortox", },wurt = { leg = "leg_wurt", },wx78 = { leg = "leg_wx78", },},
+		torso_tuck = "untucked",
+		rarity = "Distinguished",
+		rarity_modifier = "Woven",
+		release_group = 189,
+	},
 	body_wathgrithr_formal =
 	{
 		type = "body",
@@ -2579,6 +2600,17 @@ CLOTHING =
 		marketable = true,
 		release_group = 100,
 	},
+	body_webber_dessert =
+	{
+		type = "body",
+		skin_tags = { "DESSERT", "CLOTHING_BODY", "CLOTHING", },
+		symbol_overrides = { "arm_lower", "arm_upper", "arm_upper_skin", "foot", "hand", "leg", "torso", "torso_pelvis", },
+		symbol_in_base_hides = { "arm_lower_cuff", },
+		torso_tuck = "untucked",
+		rarity = "Distinguished",
+		rarity_modifier = "Woven",
+		release_group = 189,
+	},
 	body_webber_formal =
 	{
 		type = "body",
@@ -2834,6 +2866,17 @@ CLOTHING =
 		rarity_modifier = "Woven",
 		release_group = 49,
 	},
+	body_wendy_dessert =
+	{
+		type = "body",
+		skin_tags = { "DESSERT", "CLOTHING_BODY", "CLOTHING", },
+		symbol_overrides = { "arm_upper", "skirt", "torso", "torso_pelvis", },
+		symbol_overrides_by_character = { default = { torso = "torso", },walter = { torso = "torso_walter", },wanda = { torso = "torso_wanda", },warly = { torso = "torso_warly", },waxwell = { torso = "torso_waxwell", },webber = { torso = "torso_webber", },wormwood = { torso = "torso_wormwood", },wortox = { torso = "torso_wortox", },wurt = { torso = "torso_wurt", },wx78 = { torso = "torso_wx78", },},
+		torso_tuck = "untucked",
+		rarity = "Distinguished",
+		rarity_modifier = "Woven",
+		release_group = 189,
+	},
 	body_wendy_formal =
 	{
 		type = "body",
@@ -3079,6 +3122,18 @@ CLOTHING =
 		rarity = "Distinguished",
 		marketable = true,
 		release_group = 100,
+	},
+	body_wes_dessert =
+	{
+		type = "body",
+		skin_tags = { "DESSERT", "CLOTHING_BODY", "CLOTHING", },
+		symbol_overrides = { "arm_lower", "arm_lower_cuff", "arm_upper", "leg", "torso", "torso_pelvis", },
+		symbol_hides = { "skirt", "arm_upper_skin", },
+		torso_tuck = "full",
+		rarity = "Distinguished",
+		rarity_modifier = "Woven",
+		legs_cuff_size = 2,
+		release_group = 189,
 	},
 	body_wes_formal =
 	{
@@ -5618,6 +5673,16 @@ CLOTHING =
 		marketable = true,
 		release_group = 100,
 	},
+	body_wx78_dessert =
+	{
+		type = "body",
+		skin_tags = { "DESSERT", "CLOTHING_BODY", "CLOTHING", },
+		symbol_overrides = { "arm_lower", "arm_lower_cuff", "arm_upper", "arm_upper_skin", "foot", "hand", "leg", "torso", "torso_pelvis", },
+		torso_tuck = "full",
+		rarity = "Distinguished",
+		rarity_modifier = "Woven",
+		release_group = 189,
+	},
 	body_wx78_formal =
 	{
 		type = "body",
@@ -6635,6 +6700,16 @@ CLOTHING =
 		feet_cuff_size = 1,
 		release_group = 156,
 	},
+	feet_wathgrithr_dessert =
+	{
+		type = "feet",
+		skin_tags = { "DESSERT", "CLOTHING_FEET", "CLOTHING", },
+		symbol_overrides = { "foot", },
+		rarity = "Classy",
+		rarity_modifier = "Woven",
+		feet_cuff_size = 2,
+		release_group = 189,
+	},
 	feet_wathgrithr_gladiator =
 	{
 		type = "feet",
@@ -6861,6 +6936,15 @@ CLOTHING =
 		feet_cuff_size = 2,
 		release_group = 49,
 	},
+	feet_wendy_dessert =
+	{
+		type = "feet",
+		skin_tags = { "DESSERT", "CLOTHING_FEET", "CLOTHING", },
+		symbol_overrides = { "foot", },
+		rarity = "Classy",
+		rarity_modifier = "Woven",
+		release_group = 189,
+	},
 	feet_wendy_gladiator =
 	{
 		type = "feet",
@@ -6972,6 +7056,16 @@ CLOTHING =
 		rarity_modifier = "Woven",
 		feet_cuff_size = 3,
 		release_group = 49,
+	},
+	feet_wes_dessert =
+	{
+		type = "feet",
+		skin_tags = { "DESSERT", "CLOTHING_FEET", "CLOTHING", },
+		symbol_overrides = { "foot", },
+		rarity = "Classy",
+		rarity_modifier = "Woven",
+		feet_cuff_size = 1,
+		release_group = 189,
 	},
 	feet_wes_gladiator =
 	{
@@ -8012,6 +8106,16 @@ CLOTHING =
 		rarity_modifier = "Woven",
 		release_group = 70,
 	},
+	hand_wathgrithr_dessert =
+	{
+		type = "hand",
+		skin_tags = { "DESSERT", "CLOTHING_HAND", "CLOTHING", },
+		symbol_overrides = { "hand", },
+		symbol_in_base_hides = { "arm_lower_cuff", },
+		rarity = "Spiffy",
+		rarity_modifier = "Woven",
+		release_group = 189,
+	},
 	hand_wathgrithr_gladiator =
 	{
 		type = "hand",
@@ -8317,6 +8421,15 @@ CLOTHING =
 		rarity = "Spiffy",
 		rarity_modifier = "Woven",
 		release_group = 164,
+	},
+	hand_wendy_dessert =
+	{
+		type = "hand",
+		skin_tags = { "DESSERT", "CLOTHING_HAND", "CLOTHING", },
+		symbol_overrides = { "arm_lower_cuff", },
+		rarity = "Spiffy",
+		rarity_modifier = "Woven",
+		release_group = 189,
 	},
 	hand_wendy_gladiator =
 	{
@@ -9943,6 +10056,17 @@ CLOTHING =
 		rarity_modifier = "Woven",
 		legs_cuff_size = 2,
 		release_group = 176,
+	},
+	legs_pj_polkadot_blue_agean =
+	{
+		type = "legs",
+		skin_tags = { "CLOTHING_LEGS", "CLOTHING", "BLUE", },
+		symbol_overrides = { "torso_pelvis", "leg", },
+		symbol_hides = { "skirt", },
+		rarity = "Spiffy",
+		rarity_modifier = "Woven",
+		legs_cuff_size = 2,
+		release_group = 189,
 	},
 	legs_pj_purple_mauve =
 	{

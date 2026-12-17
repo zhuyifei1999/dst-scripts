@@ -1,3 +1,7 @@
+--V2C: *deprecated*; using local pooled fx in boattrail.lua & spider.lua instead
+--     prefabs are still valid in case mods are using them
+--     anim dependencies needed by boattrail are still loaded via this prefab
+
 local assets =
 {
     Asset("ANIM", "anim/boat_water_fx2.zip"),

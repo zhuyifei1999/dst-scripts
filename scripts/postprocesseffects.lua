@@ -244,14 +244,12 @@ function BuildColourCubeShader()
         UniformVariables.RINGDISTORT_POINTS, UniformVariables.RINGDISTORT_RADII, UniformVariables.RINGDISTORT_SHAPE_PARAMS,
         UniformVariables.RINGDISTORT_RING_PARAMS)
 
---[[
     PostProcessorEffects.ColourCubeRingDistort = PostProcessor:AddPostProcessEffect("shaders/postprocess_colourcube_ringdistort.ksh")
     PostProcessor:AddSampler(PostProcessorEffects.ColourCubeRingDistort, SamplerEffectBase.Shader, SamplerEffects.CombineColourCubes)
     PostProcessor:SetEffectUniformVariables(PostProcessorEffects.ColourCubeRingDistort,
         UniformVariables.LINEDISTORT_LINE_CORRECTED_PARAMS, UniformVariables.LINEDISTORT_LINE_DIR_PARAMS, UniformVariables.LINEDISTORT_DISTORTION_PARAMS,
         UniformVariables.RINGDISTORT_POINTS, UniformVariables.RINGDISTORT_RADII, UniformVariables.RINGDISTORT_SHAPE_PARAMS,
         UniformVariables.RINGDISTORT_RING_PARAMS)
-]]
 end
 
 function BuildZoomBlurShader()
@@ -347,9 +345,9 @@ function SortAndEnableShaders()
     PostProcessor:SetBasePostProcessEffect(PostProcessorEffects.ColourCube)
     --bool PostProcessor:SetPostProcessEffectBefore(source_effect_id, target_effect_id) returns true if successfully added into the sorted post processor list.
     --bool PostProcessor:SetPostProcessEffectAfter(source_effect_id, target_effect_id) returns true if successfully added into the sorted post processor list.
---    PostProcessor:SetPostProcessEffectBefore(PostProcessorEffects.ColourCubeRingDistort , PostProcessorEffects.ColourCube)
---    PostProcessor:SetPostProcessEffectBefore(PostProcessorEffects.ColourCubeLineDistort, PostProcessorEffects.ColourCubeRingDistort)
-    PostProcessor:SetPostProcessEffectBefore(PostProcessorEffects.ColourCubeLineDistort, PostProcessorEffects.ColourCube)
+    PostProcessor:SetPostProcessEffectBefore(PostProcessorEffects.ColourCubeRingDistort , PostProcessorEffects.ColourCube)
+    PostProcessor:SetPostProcessEffectBefore(PostProcessorEffects.ColourCubeLineDistort, PostProcessorEffects.ColourCubeRingDistort)
+--    PostProcessor:SetPostProcessEffectBefore(PostProcessorEffects.ColourCubeLineDistort, PostProcessorEffects.ColourCube)
 
 	PostProcessor:SetPostProcessEffectBefore(PostProcessorEffects.Distort, PostProcessorEffects.ColourCubeLineDistort)
     PostProcessor:SetPostProcessEffectBefore(PostProcessorEffects.Bloom, PostProcessorEffects.Distort)
@@ -383,8 +381,8 @@ function SetVisualEffect(effect)
 	if target == activeVisualEffect then
 		return
 	end
---	local specialEffects = { PostProcessorEffects.ColourCube, PostProcessorEffects.ColourCubeRingDistort, PostProcessorEffects.ColourCubeLineDistort }
-	local specialEffects = { PostProcessorEffects.ColourCube, PostProcessorEffects.ColourCubeLineDistort }
+	local specialEffects = { PostProcessorEffects.ColourCube, PostProcessorEffects.ColourCubeRingDistort, PostProcessorEffects.ColourCubeLineDistort }
+--	local specialEffects = { PostProcessorEffects.ColourCube, PostProcessorEffects.ColourCubeLineDistort }
 	for _, id in ipairs(specialEffects) do
 		PostProcessor:EnablePostProcessEffect(id, id == target)
 	end
@@ -487,3 +485,26 @@ function Effect_BossRipple(t, scale)
     return inner_radius * scale, outer_radius * scale, ring_width_inner * scale, ring_width_outer * scale, spacing_power, inner_fade_amount, displacement_strength * scale, ring_count, phase
 end
 
+function Effect_CandleFlameRipple(t, scale)
+    scale = scale or 0.25
+
+    local start_radius = 0.05 -- shared starting radius for both inner and outer
+    local max_radius = 1.5
+    local ring_width_inner = 0.025
+    local start_ring_width_outer = 0.4
+    local end_ring_width_outer = 0
+    local spacing_power = 5.0
+    local inner_fade_amount = 1.0
+    local displacement_strength = 0.3
+    local ring_count = 3
+    local phase = 0
+
+    local outer_t = easing.outQuad(t, 0, 1, 1)
+    local inner_t = easing.inQuad(t, 0, 1, 1)
+
+    local inner_radius = start_radius + (max_radius - start_radius) * inner_t
+    local outer_radius = start_radius + (max_radius - start_radius) * outer_t
+    local ring_width_outer = start_ring_width_outer + (end_ring_width_outer - start_ring_width_outer) * outer_t
+
+    return inner_radius * scale, outer_radius * scale, ring_width_inner * scale, ring_width_outer * scale, spacing_power, inner_fade_amount, displacement_strength * scale, ring_count, phase
+end

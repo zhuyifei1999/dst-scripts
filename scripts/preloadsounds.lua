@@ -262,6 +262,9 @@ local MainSounds =
 
     "rifts8.fev",
     "rifts8.fsb",
+
+	"wintersfeast2026.fev",
+	"wintersfeast2026.fsb",
 }
 
 function PreloadSoundList(list)

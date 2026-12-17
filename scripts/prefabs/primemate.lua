@@ -272,10 +272,6 @@ local function onmonkeychange(inst, data)
     end
 end
 
-local function ontalk(inst, script)
-    inst.SoundEmitter:PlaySound("monkeyisland/primemate/speak")
-end
-
 local function OnDeath(inst,data)
     local item = SpawnPrefab("cursed_monkey_token")
     inst.components.inventory:DropItem(item, nil, true)
@@ -335,8 +331,6 @@ local function fn()
     if not TheWorld.ismastersim then
         return inst
     end
-
-    inst.components.talker.ontalk = ontalk
 
     inst.scrapbook_hide = SCRAPBOOK_HIDE_SYMBOLS
     inst.scrapbook_overridedata = SCRAPBOOK_OVERRIDEDATA

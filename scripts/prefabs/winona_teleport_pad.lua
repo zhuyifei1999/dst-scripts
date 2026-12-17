@@ -891,7 +891,7 @@ local function itemfn()
 	inst.components.deployable:SetDeploySpacing(DEPLOYSPACING.LARGE)
 
 	inst:AddComponent("hauntable")
-	inst.components.hauntable:SetHauntValue(TUNING.HUANT_TINY)
+	inst.components.hauntable:SetHauntValue(TUNING.HAUNT_TINY)
 
 	MakeMediumBurnable(inst)
 	MakeMediumPropagator(inst)

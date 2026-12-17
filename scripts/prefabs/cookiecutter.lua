@@ -50,6 +50,10 @@ local function DoReturn(inst)
 end
 
 local function findtargetcheck(target)
+	-- the search for "wood" tag is really meant for just wooden boats, but we have other content marked as "wood"
+	if target:HasTag("wood") and not target:HasTag("boat") then
+		return nil
+	end
 	local x, y, z = target.Transform:GetWorldPosition()
 	return TheWorld.Map:IsOceanAtPoint(x, y, z, target:HasTag("boat"))
 end
@@ -73,7 +77,7 @@ local function ValidateTargetWood(inst)
 	local wood = inst.target_wood
 	return (wood ~= nil and wood:IsValid()
 			and inst:IsNear(wood, TUNING.COOKIECUTTER.BOAT_DETECTION_DIST + TUNING.COOKIECUTTER.BOAT_DETECTION_SHARE_DIST + 1) -- max follow dist
-			and not (wood:HasTag("INLIMBO") or wood:HasTag("fire") or wood:HasTag("smolder")))
+			and not wood:HasAnyTag("INLIMBO", "fire", "smolder"))
 			and wood
 			or nil
 end
@@ -81,7 +85,7 @@ end
 local FINDEDIBLE_CANT_TAGS = { "INLIMBO", "fire", "smolder" }
 local FINDEDIBLE_ONEOF_TAGS = { "wood", "edible_WOOD" }
 local function CheckForBoats(inst)
-	if inst.sg ~= nil and not (inst.sg:HasStateTag("drilling") or inst.sg:HasStateTag("jumping") or inst.sg:HasStateTag("busy")) then
+	if inst.sg ~= nil and not inst.sg:HasAnyStateTag("drilling", "jumping", "busy") then
 		if not CanTargetBoats(inst) then
 			inst.target_wood = nil
 		else
@@ -136,6 +140,7 @@ local function OnLoadPostPass(inst)
 	end
 end
 
+local DIET = { FOODTYPE.WOOD }
 local function fn()
     local inst = CreateEntity()
 
@@ -189,7 +194,7 @@ local function fn()
     inst:AddComponent("inspectable")
 
     inst:AddComponent("eater")
-    inst.components.eater:SetDiet({ FOODTYPE.WOOD }, { FOODTYPE.WOOD })
+    inst.components.eater:SetDiet(DIET, DIET)
 	inst.components.eater:SetOnEatFn(OnEatFn)
 
 	inst:AddComponent("sleeper")

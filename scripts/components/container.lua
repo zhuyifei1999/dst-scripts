@@ -1148,10 +1148,12 @@ function Container:TakeActiveItemFromHalfOfSlot(slot, opener)
         return
     end
     local inventory, active_item = QueryActiveItem(self, opener)
+	if not (inventory and inventory:IsOpenedBy(opener)) then
+		return
+	end
     local item = self:GetItemInSlot(slot)
     if item ~= nil and
         active_item == nil and
-        inventory ~= nil and
         item.components.stackable ~= nil and
         item.components.stackable:IsStack() then
 
@@ -1172,10 +1174,13 @@ function Container:TakeActiveItemFromCountOfSlot(slot, count, opener)
         return
     end
     local inventory, active_item = QueryActiveItem(self, opener)
+	if not (inventory and inventory:IsOpenedBy(opener)) then
+		return
+	end
     local item = self:GetItemInSlot(slot)
     if item ~= nil and
-        active_item == nil and
-        inventory ~= nil then
+		active_item == nil
+	then
         self.currentuser = opener
         local stackable = item.components.stackable
         local fullstacksize = stackable and (stackable:IsOverStacked() and stackable.originalmaxsize or stackable:StackSize()) or 1
@@ -1201,10 +1206,13 @@ function Container:TakeActiveItemFromAllOfSlot(slot, opener)
         return
     end
     local inventory, active_item = QueryActiveItem(self, opener)
+	if not (inventory and inventory:IsOpenedBy(opener)) then
+		return
+	end
     local item = self:GetItemInSlot(slot)
     if item ~= nil and
-        active_item == nil and
-        inventory ~= nil then
+		active_item == nil
+	then
 
 		if item.components.inventoryitem and item.components.inventoryitem.islockedinslot then
 			assert(BRANCH ~= "dev")

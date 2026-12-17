@@ -412,9 +412,11 @@ local function single()
         inst.AnimState:SetBuild("bulb_plant"..inst.plantname)
     end
 
-    inst.scrapbook_bank  = "bulb_plant_double"
-    inst.scrapbook_build = "bulb_plant_double"
-    inst.scrapbook_anim  = "idle"
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_bank  = "bulb_plant_double"
+        inst.scrapbook_build = "bulb_plant_double"
+        inst.scrapbook_anim  = "idle"
+    end
 
     inst.components.pickable:SetUp("lightbulb", TUNING.FLOWER_CAVE_REGROW_TIME)
 
@@ -499,9 +501,11 @@ local function withered_single()
         inst.AnimState:SetBuild("bulb_plant"..inst.plantname.."_withered_build")
     end
 
-    inst.scrapbook_bank  = "bulb_plant_double"
-    inst.scrapbook_build = "bulb_plant_double_withered_build"
-    inst.scrapbook_anim  = "idle"
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_bank  = "bulb_plant_double"
+        inst.scrapbook_build = "bulb_plant_double_withered_build"
+        inst.scrapbook_anim  = "idle"
+    end
 
     inst.components.pickable:SetUp("spoiled_food", TUNING.FLOWER_CAVE_REGROW_TIME)
 

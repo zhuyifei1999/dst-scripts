@@ -40,6 +40,7 @@ local prefabs_shadow =
 	"rocky_snip_fx",
 	"rocky_dash_fx",
 	"chesspiece_rockyboss_shadow_sketch",
+	"winter_ornament_boss_shadow_rocky",
 }
 
 local brain = require("brains/rocky_bossbrain")
@@ -80,7 +81,7 @@ end
 
 local SHADOW_SHARE_TAGS = { "shadowthrall" }
 local PARASITE_SHARE_TAGS = { "_combat", "shadowthrall_parasite_hosted" }
-local ROCKY_SHARE_TAGS = { "rocky" }
+local ROCKY_SHARE_TAGS = { "_combat", "rocky" }
 local function ValidShareTarget(v, inst)
 	return not v:IsInLimbo()
 end

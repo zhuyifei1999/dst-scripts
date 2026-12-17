@@ -19,6 +19,7 @@ require "splitscreenutils_pc"
 local MotdManager = require "motdmanager"
 
 local REPEAT_TIME = .15
+local REPEAT_TIME_INITIAL = .35
 local SCROLL_REPEAT_TIME = .05
 local MOUSE_SCROLL_REPEAT_TIME = 0
 local SPINNER_REPEAT_TIME = .25
@@ -415,7 +416,7 @@ function FrontEnd:OnFocusMove(dir, down)
 	end
 end
 
-ValidateLineNumber(418)
+ValidateLineNumber(419)
 function FrontEnd:OnControl(control, down)
     if control == CONTROL_SEND_FEEDBACK and TheSim:FeedbackEnabled() then
 		local feedback = require "feedback"
@@ -499,7 +500,7 @@ function FrontEnd:OnControl(control, down)
     end
     self.isprimary = false
 end
-ValidateLineNumber(502)
+ValidateLineNumber(503)
 
 function FrontEnd:ShowTitle(text,subtext)
 	self.title:SetString(text)
@@ -858,7 +859,7 @@ function FrontEnd:Update(dt)
 					self.repeat_reps = 0
 				end
 			else
-				self.repeat_time = REPEAT_TIME
+				self.repeat_time = self.repeat_reps <= 1 and REPEAT_TIME_INITIAL or REPEAT_TIME
 
 				if TheInput:IsControlPressed(CONTROL_MOVE_LEFT) or TheInput:IsControlPressed(CONTROL_FOCUS_LEFT) then
 					self:OnFocusMove(MOVE_LEFT, true)

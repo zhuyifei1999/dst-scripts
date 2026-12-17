@@ -107,6 +107,22 @@ function self:ForEachTileInBetween(min_radius, max_radius, fn)
     end
 end
 
+function self:GetRandomArenaTilePosition(min_radius, max_radius)
+    local x, y, z = self.arena.origin.x, self.arena.origin.y, self.arena.origin.z
+    local tileoffset_cache = shallowcopy(self.TILEOFFSET_CACHE)
+    while true do
+        if #tileoffset_cache > 0 then
+            local v = table.remove(tileoffset_cache, #tileoffset_cache)
+            if v.r >= min_radius and v.r < max_radius then
+                return x + v.dx, y, z + v.dz
+            end
+        else
+            break
+        end
+    end
+    return nil
+end
+
 function self:FindWalkableOffsetInArena(sharkboi)
     if self.arena == nil then
         return nil
@@ -572,36 +588,48 @@ function self:CreateFishingHole(x, y, z)
     return fishinghole
 end
 
+local ARENA_CENTER_EXCLUDE_DIST_SQ = 3 * 3
 function self:CreateEntityDecorationsAtPoint(x, y, z)
-    -- Function stub for mods.
-
-    --[[for i = 1, 3 do
-        if math.random() < 0.1 then
-            local rad = math.random() * TILE_SCALE -- Not * 0.5 to give both overlap and potentially put ice in the ocean.
-            local theta = math.random() * PI2
-            local ex, ez = x + rad * math.cos(theta), z + rad * math.sin(theta)
-            local dx, dz = ex - self.arena.origin.x, ez - self.arena.origin.z
-            if dx * dx + dz * dz > 9 then -- 3 * 3 = 9 to stay away from center of arena.
-                local ice = SpawnPrefab("ice")
-                ice.Transform:SetPosition(ex, y, ez)
-            end
-        end
-    end]]
-
+    -- for i = 1, 3 do
+    --     if math.random() <= 0.1 then
+    --         local rad = math.random() * TILE_SCALE -- Not * 0.5 to give both overlap and potentially put ice in the ocean.
+    --         local theta = math.random() * PI2
+    --         local ex, ez = x + rad * math.cos(theta), z + rad * math.sin(theta)
+    --         local dx, dz = ex - self.arena.origin.x, ez - self.arena.origin.z
+    --         if dx * dx + dz * dz > ARENA_CENTER_EXCLUDE_DIST_SQ then
+    --             local ice = SpawnPrefab("ice")
+    --             ice.Transform:SetPosition(ex, y, ez)
+    --         end
+    --     end
+    -- end
 
         -- NOTES(DiogoW): Unimplemented, for now.
     --[[
-        if math.random() < 0.1 then
+        if math.random() <= 0.1 then
         local dx, dz = x - self.arena.origin.x, z - self.arena.origin.z
 
         local dist_origin = dx * dx + dz * dz
 
-        if dist_origin > 9 then -- 3 * 3 = 9 to stay away from center of arena.
+        if dist_origin > ARENA_CENTER_EXCLUDE_DIST_SQ then
             local fishbone = SpawnPrefab("fishbone_shadow")
             fishbone.Transform:SetPosition(x, 0, z)
         end
     end
     ]]
+
+    -- rolls, 13.5%, 9%, 4.5%
+    for i = 1, 3 do
+        if math.random() <= i * 0.045 then
+            local dx, dz = x - self.arena.origin.x, z - self.arena.origin.z
+            local dist_origin = dx * dx + dz * dz
+            if dist_origin > ARENA_CENTER_EXCLUDE_DIST_SQ then
+                local sx, sz = GetRandomWithVariance(x, 1.5), GetRandomWithVariance(z, 1.5)
+                local shadow = SpawnPrefab("sharkboi_arena_shadow")
+                shadow.Transform:SetPosition(sx, 0, sz)
+                shadow:RollItem() -- after positioning
+            end
+        end
+    end
 
 end
 
@@ -611,10 +639,16 @@ function self:ArenaFinishCreating()
     local x, y, z = self.arena.origin.x, self.arena.origin.y, self.arena.origin.z
     self.arena.fishinghole = self:CreateFishingHole(x, y, z)
 
+    local sx, sy, sz = self:GetRandomArenaTilePosition(0, self.arena.radius)
+    sx, sz = GetRandomWithVariance(sx, 1.5), GetRandomWithVariance(sz, 1.5)
+    local scrollshadow = SpawnPrefab("sharkboi_arena_shadow")
+    scrollshadow:SetItem("mapscroll_sharkboi")
+    scrollshadow.Transform:SetPosition(sx, sy, sz)
+
     -- NOTES(JBK): This is about 80 entities generated.
     for r = TILE_SCALE, self.MAX_ARENA_SIZE * 4, TILE_SCALE * 2 do
         for i = 1, math.max(r * 0.15, 2) do
-            local theta = math.random() * PI2
+            local theta = math.random() * TWOPI
             local rad = r + math.random() * TILE_SCALE
             local ex, ez = x + rad * math.cos(theta), z + rad * math.sin(theta)
             if TheSim:FindEntities(ex, y, ez, MAX_PHYSICS_RADIUS)[1] == nil and _map:IsOceanAtPoint(ex, y, ez, false) then

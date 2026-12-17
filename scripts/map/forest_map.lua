@@ -94,8 +94,8 @@ local MULTIPLY = {
 	["insane"] = 6,
 
 	["ocean_never"] = 0,
-	["ocean_rare"] = 0.65,
-	["ocean_uncommon"] = 0.85,
+	["ocean_rare"] = 0.5,
+	["ocean_uncommon"] = 0.75,
 	["ocean_default"] = 1,
 	["ocean_often"] = 1.3,
 	["ocean_mostly"] = 1.65,
@@ -146,23 +146,31 @@ local function prefab_spawner_ocean_multiply(density, mult)
 	return mult
 end
 
+local WALRUS_MULTIPLY = {
+	["never"] = 0,
+	["rare"] = 0.5, -- not a possible option but keeping it here anyways
+	["uncommon"] = 0.75, -- not a possible option but keeping it here anyways
+	["default"] = 1,
+	["often"] = 2,
+	["mostly"] = 4,
+	["always"] = 6,
+	["insane"] = 8,
+}
+local function walrus_camp_multiply(density, mult)
+	return WALRUS_MULTIPLY[density]
+end
+
 --spawners get a lower density, since spawners spawn multiple things.
+ -- slurper, worm and monkey spawner are excluded, because those aren't actual "spawners", those are for the ruins resets
+-- excluding ocean stuff using the ocean mult values above because they already get hit with dampened values
 local MULTIPLY_PREFABS = {
 	["tumbleweedspawner"] = 		prefab_spawner_multiply,
 	["buzzardspawner"] = 			prefab_spawner_multiply,
-    ["slurper_spawner"] =           prefab_spawner_multiply,
-    ["worm_spawner"] =             	prefab_spawner_multiply,
-	["monkeybarrel_spawner"] =      prefab_spawner_multiply,
 
 	--while it is an ocean setting, its spawning requirements mean it needs to get treated like a land setting.
 	["wobster_den_spawner_shore"] =	prefab_spawner_multiply,
-	--feels more impactful as a land setting multiplier.
-	["oceanfish_shoalspawner"] =	prefab_spawner_multiply,
 
-	["seastack_spawner_rough"] =	prefab_spawner_ocean_multiply,
-	["seastack_spawner_swell"] =	prefab_spawner_ocean_multiply,
-	["waterplant_spawner_rough"] =	prefab_spawner_ocean_multiply,
-	["boat_otterden"] = 			prefab_spawner_ocean_multiply,
+	["walrus_camp"] =				walrus_camp_multiply,
 }
 
 local TRANSLATE_TO_PREFABS = {
@@ -206,8 +214,8 @@ local TRANSLATE_TO_PREFABS = {
     ["mushtree"] =          {"mushtree_tall", "mushtree_medium", "mushtree_small", "mushtree_moon"},
     ["bats"] =              {"batcave"},
     ["fissure"] =           {"fissure", "fissure_lower"},
-    ["fern"] =              {"cave_fern"},
-    ["flower_cave"] =       {"flower_cave", "flower_cave_double", "flower_cave_triple"},
+    ["fern"] =              {"cave_fern", "cave_fern_withered"},
+    ["flower_cave"] =       {"flower_cave", "flower_cave_double", "flower_cave_triple", "lightflier_flower", "flower_cave_withered", "flower_cave_double_withered", "flower_cave_triple_withered"},
     ["slurper"] =           {"slurper", "slurper_spawner"},
     ["cavelight"] =         {"cavelight", "cavelight_small", "cavelight_tiny"},
     ["bunnymen"] =          {"rabbithouse"},
@@ -253,6 +261,8 @@ local TRANSLATE_TO_PREFABS = {
 	["balatro"] =		    {"balatro_machine"},
 
 	["tree_rock"] =			{ "tree_rock", "tree_rock1", "tree_rock2" },
+
+	["meteorspawner"] =		{ "meteorspawner" },
 }
 
 local TRANSLATE_TO_CLUMP = {

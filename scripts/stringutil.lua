@@ -622,6 +622,26 @@ function do_search_subwords(...)
     return string_search_subwords(...)
 end
 
+function search_match( search, str )
+    search = search:gsub(" ", "")
+    str = str:gsub(" ", "")
+
+    --Simple find in strings for multi word search
+    if string.find( str, search, 1, true ) ~= nil then
+        return true
+    end
+    local sub_len = string.len(search)
+
+    if sub_len > 3 then
+        if do_search_subwords( search, str, sub_len, 1 ) then return true end
+
+        --Try again with 1 fewer character
+        if do_search_subwords( search, str, sub_len - 1, 1 ) then return true end
+    end
+
+    return false
+end
+
 function GetMortalityStringFor(target)
     return target ~= nil and STRINGS.UI.MORTALITYSTRINGS[string.upper(target.prefab)] or STRINGS.UI.MORTALITYSTRINGS.DEFAULT
 end

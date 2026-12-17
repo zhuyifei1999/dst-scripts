@@ -857,14 +857,17 @@ local function tree(name, build, stage, data)
 
         MakeSnowCoveredPristine(inst)
 
-        inst.scrapbook_specialinfo = "TREE"
         inst.scrapbook_proxy = build == "twiggy" and "twiggy_tall" or inst.prefab.."_tall"
-        inst.scrapbook_speechname = inst.prefab
 
         inst.entity:SetPristine()
 
         if not TheWorld.ismastersim then
             return inst
+        end
+
+        if CREATING_SCRAPBOOK_DATA then
+            inst.scrapbook_specialinfo = "TREE"
+            inst.scrapbook_speechname = inst.prefab
         end
 
         local color = .5 + math.random() * .5

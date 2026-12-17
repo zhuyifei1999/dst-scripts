@@ -181,6 +181,9 @@ local assets =
     Asset("SOUNDPACKAGE", "sound/rifts8.fev"),
     Asset("FILE", "sound/rifts8.fsb"),
 
+	Asset("SOUNDPACKAGE", "sound/wintersfeast2026.fev"),
+	Asset("FILE", "sound/wintersfeast2026.fsb"),
+
     Asset("FILE", "sound/wilton.fsb"),         -- Legacy sound that can be used in mods
     Asset("FILE", "sound/winnie.fsb"),         -- Legacy sound that can be used in mods
     Asset("FILE", "sound/wallace.fsb"),        -- Legacy sound that can be used in mods
@@ -425,7 +428,7 @@ local assets =
     Asset("SHADER", "shaders/postprocess_none.ksh"),
     Asset("SHADER", "shaders/postprocess_bloom.ksh"),
     Asset("SHADER", "shaders/postprocess_colourcube.ksh"),
-    --Asset("SHADER", "shaders/postprocess_colourcube_ringdistort.ksh"),
+    Asset("SHADER", "shaders/postprocess_colourcube_ringdistort.ksh"),
     Asset("SHADER", "shaders/postprocess_colourcube_linedistort.ksh"),
     Asset("SHADER", "shaders/postprocess_distort.ksh"),
     Asset("SHADER", "shaders/postprocess_lunacy.ksh"),

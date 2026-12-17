@@ -42,6 +42,14 @@ local function GetLeader(inst)
     return inst.components.follower and inst.components.follower:GetLeader()
 end
 
+local function GetFaceLeaderFn(inst)
+    return GetLeader(inst)
+end
+
+local function KeepFaceLeaderFn(inst, target)
+    return GetLeader(inst) == target
+end
+
 local function GetHome(inst)
     return inst.components.homeseeker ~= nil and inst.components.homeseeker.home or nil
 end
@@ -167,7 +175,7 @@ function HoundBrain:OnStart()
             Leash(self.inst, GetClayLeaderLeashPos, 1, 1),
 
             Follow(self.inst, GetLeader, MIN_FOLLOW_LEADER, TARGET_FOLLOW_LEADER, MAX_FOLLOW_LEADER),
-            FaceEntity(self.inst, GetLeader, GetLeader),
+            FaceEntity(self.inst, GetFaceLeaderFn, KeepFaceLeaderFn),
 
             WhileNode(function() return GetLeader(self.inst) == nil end, "Abandoned",
                 ParallelNode{
@@ -228,7 +236,7 @@ function HoundBrain:OnStart()
 					IfNode(function() return not ismutated end, "non-mutated hound eat food",
 						DoAction(self.inst, EatFoodAction, "eat food", true)),
                     Follow(self.inst, GetLeader, MIN_FOLLOW_LEADER, TARGET_FOLLOW_LEADER, MAX_FOLLOW_LEADER),
-                    FaceEntity(self.inst, GetLeader, GetLeader),
+                    FaceEntity(self.inst, GetFaceLeaderFn, KeepFaceLeaderFn),
 
                     StandStill(self.inst, ShouldStandStill),
 

@@ -286,10 +286,9 @@ inst:ListenForEvent("ms_registerdeerspawningground", OnRegisterSurpriseSpawningP
 --------------------------------------------------------------------------
 
 function self:OnPostInit()
+    _worldsettingstimer:AddTimer(WINTERSURPRISE_TIMERNAME, TUNING.WINTERSURPRISE_SPAWN_DELAY + TUNING.WINTERSURPRISE_SPAWN_DELAY_VARIANCE, TUNING.SPAWN_WINTERSURPRISE, OnRespawnWinterSurpriseTimer)
     self:WatchWorldState("iswinter", OnIsWinter)
     OnIsWinter(self, TheWorld.state.iswinter)
-    _worldsettingstimer:AddTimer(WINTERSURPRISE_TIMERNAME, TUNING.WINTERSURPRISE_SPAWN_DELAY + TUNING.WINTERSURPRISE_SPAWN_DELAY_VARIANCE, TUNING.SPAWN_WINTERSURPRISE, OnRespawnWinterSurpriseTimer)
-    -- TODO Spawn one instantly?
 end
 
 --------------------------------------------------------------------------

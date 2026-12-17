@@ -1,13 +1,25 @@
+local function OnForcedBreathDirty(inst)
+    local self = inst.components.frostybreather
+    if self then
+        if self.forcedbreath:value() then
+            self:StartBreath()
+        else
+            self:OnTemperatureChanged(TheWorld.state.temperature)
+        end
+    end
+end
+
 local FrostyBreather = Class(function(self, inst)
     self.inst = inst
     self.breath = nil
     self.offset = Vector3(0, 0, 0)
     self.offset_fn = nil
     self.enabled = true
-    self.forced_breath = false
 
     self.breathevent = net_event(inst.GUID, "frostybreather.breathevent")
+    self.forcedbreath = net_bool(inst.GUID, "frostybreather.forcedbreath", "onforcedbreathdirty")
 
+    inst:ListenForEvent("onforcedbreathdirty", OnForcedBreathDirty)
     self:WatchWorldState("temperature", self.OnTemperatureChanged)
     self:OnTemperatureChanged(TheWorld.state.temperature)
 end)
@@ -81,7 +93,7 @@ function FrostyBreather:Disable()
 end
 
 function FrostyBreather:OnTemperatureChanged(temperature)
-    if not self.forced_breath then
+    if not self:IsForcedBreath() then
         if GetLocalTemperature(self.inst) > TUNING.FROSTY_BREATH then
             self:StopBreath()
         else
@@ -102,17 +114,22 @@ function FrostyBreather:EmitOnce()
     end
 end
 
+function FrostyBreather:IsForcedBreath()
+    return self.forcedbreath:value()
+end
+
+-- NOTE: ForceBreathOn and ForceBreathOff are SERVER only
 function FrostyBreather:ForceBreathOn()
-    if not self.forced_breath then
-        self.forced_breath = true
-        self:StartBreath()
+    if not self.forcedbreath:value() then
+        self.forcedbreath:set(true)
+        OnForcedBreathDirty(self.inst)
     end
 end
 
 function FrostyBreather:ForceBreathOff()
-    if self.forced_breath then
-        self.forced_breath = false
-        self:OnTemperatureChanged(TheWorld.state.temperature)
+    if self.forcedbreath:value() then
+        self.forcedbreath:set(false)
+        OnForcedBreathDirty(self.inst)
     end
 end
 

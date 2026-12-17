@@ -767,6 +767,18 @@ local states =
             inst.components.locomotor:Stop()
             inst.components.locomotor:Clear()
 
+			local drownable = inst.components.drownable
+			if drownable then
+				local fallingreason = drownable:GetFallingReason()
+				if fallingreason == FALLINGREASON.OCEAN then
+					inst.sg:GoToState("sink")
+					return
+				elseif fallingreason == FALLINGREASON.VOID then
+					inst.sg:GoToState("abyss_fall")
+					return
+				end
+			end
+
             if pushanim then
                 inst.AnimState:PushAnimation("idle_loop", true)
             else
@@ -2482,7 +2494,11 @@ local states =
             inst.components.locomotor:Stop()
             inst:ClearBufferedAction()
 
-			inst.AnimState:PlayAnimation(data and data.starthigh and "bucked" or "knockback_high")
+			inst.AnimState:PlayAnimation(
+				(data and data.starthigh and "bucked") or				--starts in the air, tosses high
+				(inst.sg.lasttags["lyingdown"] and "knockback_low") or	--starts on ground, tosses low
+				"knockback_high"										--starts on ground, tosses high
+			)
 
             if data ~= nil then
                 if data.disablecollision then
@@ -2592,9 +2608,22 @@ local states =
                 inst.SoundEmitter:PlaySound("dontstarve/movement/bodyfall_dirt")
             end),
 			FrameEvent(10, function(inst)
+				local drownable = inst.components.drownable
+				if drownable then
+					local fallingreason = drownable:GetFallingReason()
+					if fallingreason == FALLINGREASON.OCEAN then
+						inst.sg:GoToState("sink_fast_from_falling")
+						return
+					elseif fallingreason == FALLINGREASON.VOID then
+						inst.sg:GoToState("abyss_fall_from_falling")
+						return
+					end
+				end
+
 				inst.sg.statemem.landed = true
 				inst.sg:RemoveStateTag("nointerrupt")
 				inst.sg:RemoveStateTag("jumping")
+				inst.sg:AddStateTag("lyingdown")
 			end),
         },
 
@@ -2622,7 +2651,7 @@ local states =
 
     State{
         name = "knockback_pst",
-        tags = { "knockback", "busy", "nomorph", "nodangle" },
+		tags = { "knockback", "busy", "nomorph", "nodangle", "lyingdown" },
 
         onenter = function(inst)
             inst.AnimState:PlayAnimation("buck_pst")
@@ -2630,6 +2659,9 @@ local states =
 
         timeline =
         {
+			FrameEvent(13, function(inst)
+				inst.sg:RemoveStateTag("lyingdown")
+			end),
             FrameEvent(27 , function(inst)
                 inst.sg:RemoveStateTag("knockback")
                 inst.sg:RemoveStateTag("busy")
@@ -4456,6 +4488,59 @@ local states =
 
         end,
     },
+
+	State{
+		name = "abyss_drop_pst",
+		tags = { "busy", "nomorph", "nodangle", "falling", "lyingdown" },
+
+		onenter = function(inst)
+			inst.AnimState:PlayAnimation("buck_pst")
+		end,
+
+		timeline =
+		{
+			FrameEvent(13, function(inst)
+				inst.sg:RemoveStateTag("lyingdown")
+			end),
+			FrameEvent(27, function(inst)
+				inst.sg:RemoveStateTag("busy")
+				inst.sg:RemoveStateTag("nomorph")
+			end),
+		},
+
+		events =
+		{
+			EventHandler("animover", function(inst)
+				if inst.AnimState:AnimDone() then
+					inst.sg:GoToState("idle")
+				end
+			end),
+		},
+	},
+
+	State{
+		name = "abyss_fall_from_falling",
+		onenter = function(inst, data)
+			inst.sg:GoToState("abyss_fall", data)
+			if inst.sg.currentstate.name == "abyss_fall" then
+				local dt = 20 * FRAMES
+				inst.AnimState:SetTime(inst.AnimState:GetCurrentAnimationTime() + dt)
+				inst.sg:FastForward(dt)
+			end
+		end,
+	},
+
+	State{
+		name = "sink_fast_from_falling",
+		onenter = function(inst, data)
+			inst.sg:GoToState("sink", data)
+			if inst.sg.currentstate.name == "sink" then
+				local dt = 10 * FRAMES
+				inst.AnimState:SetTime(inst.AnimState:GetCurrentAnimationTime() + dt)
+				inst.sg:FastForward(dt)
+			end
+		end,
+	},
 }
 
 CommonStates.AddInitState(states, "idle")
@@ -4476,6 +4561,12 @@ CommonStates.AddSinkAndWashAshoreStates(states,
             inst.components.drownable:DropInventory()
         end),
     },
+	washashore =
+	{
+		FrameEvent(70, function(inst)
+			inst.sg:RemoveStateTag("lyingdown")
+		end),
+	},
 },
 { -- fns
     sink_onenter = function(inst)
@@ -4489,31 +4580,46 @@ CommonStates.AddSinkAndWashAshoreStates(states,
         inst.AnimState:Show("float_front")
         inst.AnimState:Show("float_back")
     end,
+	washashore_onenter = function(inst)
+		inst.sg:AddStateTag("lyingdown")
+	end,
 },
 { -- data
     skip_splash = true,
 })
+
 CommonStates.AddVoidFallStates(states,
 { -- anims
     fallinvoid = "abyss_fall",
-    voiddrop = "fall_high",
+	voiddrop = "fall_high", --24 frames
 },
 { -- timelines
+	fallinvoid =
+	{
+		FrameEvent(22, function(inst)
+			inst.AnimState:SetLayer(LAYER_BELOW_GROUND)
+		end),
+	},
     voiddrop =
     {
 		SoundFrameEvent(12, "dontstarve/movement/bodyfall_dirt"),
 		FrameEvent(14, function(inst)
 			inst.sg:RemoveStateTag("noattack")
 			inst.sg:RemoveStateTag("nointerrupt")
+			inst.sg:AddStateTag("lyingdown")
 			-- ToggleOnPhysics(inst)
 		end),
-        FrameEvent(22, function(inst)
-            inst.AnimState:SetLayer(LAYER_BELOW_GROUND)
-        end),
+		FrameEvent(24, function(inst)
+			inst.sg:GoToState("abyss_drop_pst")
+		end),
 	},
 },
-nil, -- fns
-{ -- data
+{ -- fns
+	fallinvoid_onexit = function(inst)
+		inst.AnimState:SetLayer(LAYER_WORLD)
+	end,
+},
+{ -- options
     skip_vfx = true,
 })
 

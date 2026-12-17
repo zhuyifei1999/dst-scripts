@@ -982,6 +982,7 @@ local states =
 			inst.components.lootdropper:SetChanceLootTable("shrouden2")
 			inst.components.lootdropper.spawn_loot_inside_prefab = true
 			inst.components.lootdropper.y_offset = nil
+			inst.components.lootdropper.overridewinterlootprefabname = ""
 			inst.components.lootdropper:DropLoot(inst:GetPosition())
 			inst.looted = true
 		end,

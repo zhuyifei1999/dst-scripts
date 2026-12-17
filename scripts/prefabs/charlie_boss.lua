@@ -22,6 +22,7 @@ local prefabs =
 	"horrorfuel",
 	"nightmarefuel",
 	"chesspiece_charlie_boss_sketch",
+	"winter_ornament_boss_charlie",
 }
 
 SetSharedLootTable("charlie_boss",

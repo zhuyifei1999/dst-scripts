@@ -4,6 +4,7 @@ ITEM_DISPLAY_BLACKLIST =
 {
 	abigail_flower_ancient = true,
 	abigail_flower_creepy = true,
+	abigail_flower_dessert = true,
 	abigail_flower_formal = true,
 	abigail_flower_funeral = true,
 	abigail_flower_gladiator = true,
@@ -129,6 +130,7 @@ ITEM_DISPLAY_BLACKLIST =
 	fencegate_victorianbronze_item = true,
 	firestaff_bee = true,
 	firestaff_chess = true,
+	firestaff_dessert = true,
 	firestaff_gungnir = true,
 	firestaff_hockey = true,
 	firestaff_lance = true,
@@ -153,6 +155,7 @@ ITEM_DISPLAY_BLACKLIST =
 	hutch_fishbowl_swamp = true,
 	icestaff_bee = true,
 	icestaff_chess = true,
+	icestaff_dessert = true,
 	icestaff_gungnir = true,
 	icestaff_hockey = true,
 	icestaff_lance = true,
@@ -414,6 +417,10 @@ ITEM_DISPLAY_BLACKLIST =
 	pumpkinhat_2 = true,
 	pumpkinhat_3 = true,
 	w_radio_basic = true,
+	wintersfeaststocking_classic = true,
+	wintersfeaststocking_frosty = true,
+	wintersfeaststocking_gingerbread = true,
+	wintersfeaststocking_greenery = true,
 }
 
 HIDE_SKIN_DECORATIONS =
@@ -446,6 +453,10 @@ HIDE_SKIN_DECORATIONS =
 	meatrack_hermit_multi_yule = true,
 	meatrack_hermit_yule = true,
 	w_radio_basic = true,
+	wintersfeaststocking_classic = true,
+	wintersfeaststocking_frosty = true,
+	wintersfeaststocking_gingerbread = true,
+	wintersfeaststocking_greenery = true,
 }
 
 SKINS_EVENTLOCK =
@@ -467,6 +478,10 @@ SKINS_EVENTLOCK =
 	hermithouse_yule = "winters_feast",
 	meatrack_hermit_multi_yule = "winters_feast",
 	meatrack_hermit_yule = "winters_feast",
+	wintersfeaststocking_classic = "winters_feast",
+	wintersfeaststocking_frosty = "winters_feast",
+	wintersfeaststocking_gingerbread = "winters_feast",
+	wintersfeaststocking_greenery = "winters_feast",
 }
 
 UNLOCKABLE_SKINS =

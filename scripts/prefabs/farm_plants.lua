@@ -833,8 +833,10 @@ local function MakePlant(plant_def)
             return inst
         end
 
-        inst.scrapbook_overridedata= {"soil01", "farm_soil", "soil01"}
-        inst.scrapbook_anim = plant_def.is_randomseed and "sow_idle" or "crop_full"
+        if CREATING_SCRAPBOOK_DATA then
+            inst.scrapbook_overridedata = {"soil01", "farm_soil", "soil01"}
+            inst.scrapbook_anim = plant_def.is_randomseed and "sow_idle" or "crop_full"
+        end
 
         inst._activatefn = PushFruitFlySpawnerEvent
 

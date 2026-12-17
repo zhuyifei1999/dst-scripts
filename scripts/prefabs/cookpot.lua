@@ -296,15 +296,16 @@ local function MakeCookPot(name, common_postinit, master_postinit, assets, prefa
 
         MakeSnowCoveredPristine(inst)
 
-        inst.scrapbook_specialinfo = "CROCKPOT"
-
         inst.entity:SetPristine()
 
         if not TheWorld.ismastersim then
             return inst
         end
 
-		inst.scrapbook_speechstatus = "EMPTY"
+        if CREATING_SCRAPBOOK_DATA then
+            inst.scrapbook_specialinfo = "CROCKPOT"
+		    inst.scrapbook_speechstatus = "EMPTY"
+        end
 
         inst:AddComponent("stewer")
         inst.components.stewer.onstartcooking = startcookfn

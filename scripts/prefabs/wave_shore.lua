@@ -1,3 +1,7 @@
+--V2C: *deprecated*; using local pooled fx in wavemanager.lua instead
+--     prefabs are still valid in case mods are using them
+--     anim dependencies needed by wavemanager are still loaded via these prefabs
+
 local assets =
 {
 	Asset("ANIM", "anim/wave_shore.zip")

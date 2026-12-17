@@ -481,6 +481,7 @@ local function blue()
     inst:AddComponent("heater")
     inst.components.heater:SetThermics(false, true)
     inst.components.heater.equippedheat = TUNING.BLUEGEM_COOLER
+	inst.components.heater.equippedheataffectsinventory = true
 
     inst:AddComponent("fueled")
     inst.components.fueled.fueltype = FUELTYPE.MAGIC

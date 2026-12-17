@@ -143,6 +143,7 @@ local function commonfn(bank, build, tag, common_postinit)
     end
 
     inst:AddComponent("locomotor")
+    inst:AddComponent("drownable")
 
     inst:SetStateGraph("SGslurtle")
 

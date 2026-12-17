@@ -106,7 +106,6 @@ local function MakeTrinket(num)
         inst.AnimState:SetBank("trinkets")
         inst.AnimState:SetBuild("trinkets")
         inst.AnimState:PlayAnimation(tostring(num))
-        inst.scrapbook_anim = tostring(num)
 
         inst:AddTag("molebait")
         inst:AddTag("cattoy")
@@ -130,6 +129,10 @@ local function MakeTrinket(num)
 
         if not TheWorld.ismastersim then
             return inst
+        end
+
+        if CREATING_SCRAPBOOK_DATA then
+            inst.scrapbook_anim = tostring(num)
         end
 
 		if EXTRA_DATA[num].slingshotammo then

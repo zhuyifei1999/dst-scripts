@@ -670,6 +670,7 @@ function Tune(overrides)
         LIGHTNING_GOAT_FOLLOW_TIME = 30,
         LIGHTNING_GOAT_MATING_SEASON_BABYDELAY = total_day_time*1.5,
         LIGHTNING_GOAT_MATING_SEASON_BABYDELAY_VARIANCE = 0.5*total_day_time,
+        LIGHTNING_GOAT_ENABLED = true,
 
 		LIGHTNINGGOATHERD_MAX_SIZE = 6,
 
@@ -749,6 +750,8 @@ function Tune(overrides)
         BUZZARD_REGEN_PERIOD = total_day_time*3*multiplayer_wildlife_respawn_modifier,
         BUZZARD_SPAWN_PERIOD = seg_time*1.5,
         BUZZARD_SPAWN_VARIANCE = seg_time*0.5,
+        BUZZARDSPAWNER_ENABLED = true,
+        BUZZARDSPAWNER_MAX_CHILDREN = { 1, 2 },
 
         FREEZING_KILL_TIME = 120,
         STARVE_KILL_TIME = 120,
@@ -775,6 +778,9 @@ function Tune(overrides)
         GHOST_GRAVESTONE_CHANCE = 0.05,
         GHOST_FOLLOW_DSQ = 30 * 30, -- Used in ghost.lua and ghostbrain.lua
         GHOST_SISTURN_CHANCE_PER_DECOR = 0.05,
+        GHOST_MOUND_DIG_CHANCE = 0.1,
+        GHOST_MOUND_MAXCHILDREN = 1,
+        GHOST_ENABLED = true,
 
         COOKINGRECIPECARD_GRAVESTONE_CHANCE = 0.1,
         SCRAPBOOK_PAGE_GRAVESTONE_CHANCE = 0.1,
@@ -1227,6 +1233,10 @@ function Tune(overrides)
         TEENBIRD_TARGET_DIST = 8,
 		TALLBIRD_LAY_EGG_TIME_MIN = 3 * total_day_time,
 		TALLBIRD_LAY_EGG_TIME_VAR = 2 * total_day_time,
+        TALLBIRDNEST_REGEN_PERIOD = 5 * total_day_time,
+        TALLBIRDNEST_SPAWN_PERIOD = 0,
+        TALLBIRDNEST_MAX_CHILDREN = 1,
+        TALLBIRDNEST_ENABLED = true,
 
         SMALLBIRD_HEALTH = 50,
         SMALLBIRD_DAMAGE = 10,
@@ -3623,6 +3633,13 @@ function Tune(overrides)
             ALTERGUARDIAN_PHASE1_LUNARRIFT  = {basic=1, special="winter_ornament_boss_celestialrevenant"},
             WAGBOSS_ROBOT                   = {basic=2, special="winter_ornament_boss_warbot"},
             ALTERGUARDIAN_PHASE4_LUNARRIFT  = {basic=2, special="winter_ornament_boss_celestialscion"},
+
+            VAULT_PILLAR_GUARD  = {basic=1}, -- special ornament is only dropped by last pillar guard
+            WORM_BOSS_SHADOW    = {basic=1, special="winter_ornament_boss_shadow_worm"},
+            ROCKY_BOSS_SHADOW   = {basic=1, special="winter_ornament_boss_shadow_rocky"},
+            BAT_BOSS_SHADOW     = {basic=1, special="winter_ornament_boss_shadow_houndbat"},
+            CHARLIE_BOSS        = {basic=2, special="winter_ornament_boss_charlie"},
+            SHROUDEN            = {basic=2, special="winter_ornament_boss_shrouden"},
         },
 
         WINTERS_FEAST_LOOT_EXCLUSION =
@@ -3633,6 +3650,7 @@ function Tune(overrides)
             KLAUS = true,
             STALKER = true,
             STALKER_FOREST = true,
+            BAT_BOSS = true,
         },
 
 		WINTERS_FEAST_OVEN_BASE_COOK_TIME = night_time*.3333,
@@ -7667,6 +7685,18 @@ function Tune(overrides)
         LUNARTHRALL_PLANT_REST_TIME = 5,
         LUNARTHRALL_PLANT_WAKE_TIME = 4,
 
+        -- 4 to 6 brightshade waves
+        -- 8 to 12 days of max lunar rift
+        LUNARTHRALL_PLANT_WAVES_TO_RELEASE_BASE = 3,
+        LUNARTHRALL_PLANT_WAVES_TO_RELEASE_VAR = 3,
+        LUNARTHRALL_PLANT_WAVES_PERIOD = 2 * total_day_time,
+        LUNARTHRALL_PLANT_WAVES_SPAWN_RANDOMVAR = 8 * seg_time,
+        LUNARTHRALL_PLANT_WAVES_PLANT_COUNT = 3,
+        LUNARTHRALL_PLANT_WAVES_ENABLED = true,
+        LUNARTHRALL_PLANT_WAVES_CANSPAWNTOOTHERPLANT = false,
+        LUNARTHRALL_PLANT_MIN_SPACE = 2.5,
+        LUNARTHRALL_PLANT_MAX_SPACE = 8,
+
         -- Rifts 2
         FUSED_SHADELING_DAMAGE = 40,
         FUSED_SHADELING_PLANAR_DAMAGE = 10,
@@ -7772,6 +7802,7 @@ function Tune(overrides)
         FISSURE_TIME_THRALLS_OUT_OF_COMBAT = 15.0, -- Seconds from last hit until a thrall is considered out of combat.
         FISSURE_DREADSTONE_WORK = 6,
         FISSURE_DREADSTONE_COOLDOWN = total_day_time * 1,
+        FISSURE_SHADOWTHRALLS_ENABLED = true,
 
         RIFT_SHADOW1_QUAKER_ODDS = 0.1, -- Odds for interfering with quaker drops on players.
         RIFT_SHADOW1_QUAKER_RADIUS = 4.0, -- Radius for interfered quaker drops on players.
@@ -8479,6 +8510,7 @@ function Tune(overrides)
         RABBITKING_NAUGHTINESS_NEEDED_VARIANCE = 10,
         RABBITKING_LUCKY_ODDS = 0.01, -- Percentage of a regular rabbit upgrading to a lucky one.
         RABBITKING_LUCKY_ODDS_QUAKER = 0.1, -- Same but for quaker which is more infrequent to happen.
+        RABBITKING_ENABLED = true,
 
         -- rabbitking
         RABBITKING_RUN_SPEED = 7,
@@ -8550,10 +8582,12 @@ function Tune(overrides)
 
         SHADOWTHRALL_PARASITE_TIMEOUT = total_day_time*5,
 
-        SHADOWTHRALL_PARASITE_WAVE_MIN = 6,
+        SHADOWTHRALL_PARASITE_WAVE_MIN = 6, -- these are number of floaters
         SHADOWTHRALL_PARASITE_WAVE_VAR = 6, --6 + 6 = 12
-
+        SHADOWTHRALL_PARASITE_WAVE_CREATURE_MIN = 5,
+        SHADOWTHRALL_PARASITE_WAVE_CREATURE_VAR = 3,
         SHADOWTHRALL_PARASITE_WAVE_ENABLED = true,
+        SHADOWTHRALL_PARASITE_WAVES_PER_RIFT = 1,
 
 		-- Winter's Feast 2024
 		SNOWMAN_MAX_DECOR = { 5, 15, 20 },
@@ -8893,6 +8927,7 @@ function Tune(overrides)
 
             ANGLE_INTERACT_WIDTH = 180 / RADIANS, -- must be in radians
         },
+        SHADOWTHRALL_CENTIPEDE_ENABLED = true,
 
         TREE_ROCK = {
             MINE = 6,
@@ -9499,7 +9534,7 @@ function Tune(overrides)
         FUMAROLEHAMMER_EFFECTIVENESS = { 1, 1, 1.25, 1.5 },
         -- no effectiveness for garden hoe!
 
-        TRAP_FUMAROLE_DAMAGE = 10, -- 10 fire damage every second
+        TRAP_FUMAROLE_DAMAGE = 25, -- 25 fire damage every second
         TRAP_FUMAROLE_MINTEMP = 0,
         TRAP_FUMAROLE_MAXTEMP = 90,
         TRAP_FUMAROLE_MAXTEMP_HELD = 25, -- a little under the threshold so we have time to be placed before changing threshold.
@@ -9819,6 +9854,73 @@ function Tune(overrides)
 		HN_MONSTER_TARGET_DISTSQ = 8 * 8,
 		HN_MONSTER_WALKSPEED = 0.8,
 		HN_MONSTER_RUNSPEED = 9,
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE = {
+            MAX_NIGHTSBURNT = 6,
+            BUGS_MAX_SPAWNED_PER_CANDLE = 6,
+            BUGS_SIMULTANEOUSLY_RINGING_TO_BREAK_FLAME = 3,
+            BUGS_SECONDS_INITIAL_WAVE_DELAY = 4,
+            BUGS_SECONDS_INITIAL_WAVE_DELAY_VARIANCE = 1,
+            BUGS_SECONDS_PER_WAVE = 14,
+            BUGS_SECONDS_PER_WAVE_VARIANCE = 1,
+            BUGS_PER_WAVE = 2,
+            BUGS_SPAWN_RADIUS_MAX = 6 * 4, -- 4 == TILE_SCALE
+            MIN_TIME_NEEDED_TO_START_EVENT = seg_time * 2 - 5, -- The 5 seconds is a tiny bit of leeway for the player during the shortest night cycles of 2 segments.
+            EVENT_TIME = seg_time * 2.5, -- 75 seconds of defending the candle
+
+            -- these multiply per burnt night
+            EXTRA_BUGS_COUNT = 1, -- past night 3
+            BUGS_MAX_SPAWNED_INCREASE_NIGHT = 1,
+            SUBTRACT_BUG_SECONDS_PER_WAVE = -0.80, -- 0.75 * 6 = 4.5, 15 - 4.5 = 11.5
+        },
+
+        WINTERSFEASTBUG_HEALTH = 200,
+        WINTERSFEASTBUG_WALKSPEED = 1.75,
+        WINTERSFEASTBUG_RUNSPEED = 6.25,
+        WINTERSFEASTBUG_RUN_COOLDOWNTIME = 2, -- seconds to "run"(fly) again
+        WINTERSFEASTBUG_RUN_COOLDOWNTIME_ONATTACKED = 6, -- seconds to "run"(fly) again\
+        WINTERSFEASTBUG_RUN_COOLDOWNTIME_CREEPMULT = 3, -- initally it was preventing them from flying, but then you could just cheese event with creep, so at least they take a while to get back up.
+        WINTERSFEASTBUG_RUN_REDUCECOOLDOWN_ONATTACKED = 1, -- reduce flying cooldown when attacked on ground by 1
+        WINTERSFEASTBUG_DAMAGE = 40, -- 25 against players
+        WINTERSFEASTBUG_DAMAGE_PLAYER_PERCENT = .625,
+        WINTERSFEASTBUG_ATTACK_RANGE = 10,
+        WINTERSFEASTBUG_HIT_RANGE = 2,
+        WINTERSFEASTBUG_ATTACK_PERIOD = 2, -- matches regular run cooldown time (this could probably be zero since its so dependant on the run state?)
+        WINTERSFEASTBUG_ATTACK_MAXLOOPS = 14,
+        WINTERSFEASTBUG_TRACKING_ARC = 120,
+        WINTERSFEASTBUG_TRACKING_ARC_LOSS = -4, -- 4 * WINTERSFEASTBUG_ATTACK_MAXLOOPS
+        WINTERSFEASTBUG_FLY_ATTACK_MOVESPEED_BASE = 8,
+        WINTERSFEASTBUG_FLY_ATTACK_MOVESPEED_GAIN = 0.3, -- per loop, max 12 speed
+
+        WINTERSFEASTPOKER_DAMAGE = wilson_attack*.8,
+        WINTERSFEASTPOKER_USES = 150,
+        WINTERSFEASTPOKER_RANGE = 1.25, -- this is ADDED on to player attack range
+
+        HERMITCRAB_WINTERSFEASTTEA_DURATION = seg_time * 2,
+        HERMITCRAB_WINTERSFEASTTEA_COLDNESSONATTACK = 0.5, -- coldness/freezable on target attack
+        HERMITCRAB_WINTERSFEASTTEA_TEMPERATUREONATTACK = -0.75, -- temperature loss on attacker
+        HERMITCRAB_WINTERSFEASTTEA_FREEZETIME = 5, -- from the usual 10 seconds
+        HERMITCRAB_WINTERSFEASTTEA_BONUS_TEMP = -15,
+
+        WINTERSFEASTBUG_BUGBELL_USES = 6,
+        WINTERSFEASTBUG_BUGBELL_RANGE = 25,
+        WINTERSFEASTBUG_BUGBELL_MAXCOUNT = 6,
+        WINTERSFEASTBUG_BUGBELL_SUMMONCOUNT = 3,
+
+        ARMORWINTERSFEASTBUG = wilson_health*5*multiplayer_armor_durability_modifier,
+        ARMORWINTERSFEASTBUG_ABSORPTION = .8*multiplayer_armor_absorption_modifier,
+        ARMORWINTERSFEASTBUG_PANICTIME = 8,
+        ARMORWINTERSFEASTBUG_SCARERADIUS = 5.5, -- also added to owners physics radius
+
+		ICESKATER_HUNGER_RATE_MULT = 1.33,
+		ICESKATERHAT_SKATING_PERISH_RATE = 1 / total_day_time,
+		ICESKATER_WFHAT_SKATING_PERISH_RATE = 2 / total_day_time,
+		ICESKATERHAT_SKATING_PERISH_COLD_MULT = 0.5,
+
+        SUNKENCHEST_WHIRLPOOL_SCROLL_CHANCE = 0.06,
+
+        SHARKBOI_ARENA_SHADOW_WORK = 3,
     }
 
     TUNING_MODIFIERS = {}

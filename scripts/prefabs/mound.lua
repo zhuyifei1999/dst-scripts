@@ -55,7 +55,7 @@ local function ReturnChildren(inst)
 end
 
 local function spawnghost(inst, chance, worker)
-    if inst.ghost == nil and TryLuckRoll(worker, chance or 1, LuckFormulas.ChildSpawnerRareChild) then
+    if inst.ghost == nil and TUNING.GHOST_ENABLED and TryLuckRoll(worker, chance or 1, LuckFormulas.ChildSpawnerRareChild) then
         inst.ghost = SpawnPrefab("ghost")
         if inst.ghost ~= nil then
             local x, y, z = inst.Transform:GetWorldPosition()
@@ -129,7 +129,7 @@ local function onfinishcallback(inst, worker)
 end
 
 local function onfullmoon(inst, isfullmoon)
-    if isfullmoon then
+    if isfullmoon and TUNING.GHOST_ENABLED then
         inst.components.childspawner:StartSpawning()
         inst.components.childspawner:StopRegen()
     else
@@ -202,7 +202,7 @@ local function fn()
     inst.components.workable:SetOnFinishCallback(onfinishcallback)
 
     inst.ghost = nil
-    inst.ghost_of_a_chance = 0.1
+    inst.ghost_of_a_chance = TUNING.GHOST_MOUND_DIG_CHANCE
 
     inst:AddComponent("hauntable")
     inst.components.hauntable:SetHauntValue(TUNING.HAUNT_SMALL)
@@ -210,7 +210,7 @@ local function fn()
 
     inst:AddComponent("childspawner")
     inst.components.childspawner.childname = "ghost"
-    inst.components.childspawner:SetMaxChildren(1)
+    inst.components.childspawner:SetMaxChildren(TUNING.GHOST_MOUND_MAXCHILDREN)
     inst.components.childspawner:SetSpawnPeriod(10, 3)
 
     inst:DoTaskInTime(0, oninit)

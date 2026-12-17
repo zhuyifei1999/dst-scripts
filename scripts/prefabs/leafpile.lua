@@ -505,11 +505,10 @@ local function fn()
 
     if CREATING_SCRAPBOOK_DATA then
         SetBuildType(inst, BUILDS.NONE)
+        inst.scrapbook_anim = "idle_medium"
     elseif not POPULATING then
         SetBuildType(inst)
     end
-
-    inst.scrapbook_anim = "idle_medium"
 
     inst.leafsize = LEAFSIZES.SMALL
 

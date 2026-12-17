@@ -421,7 +421,7 @@ local function lobbyfn()
 
 	inst.inittask = inst:DoStaticTaskInTime(0, OnAdd)
 	inst.OnLoad = OnLoad
-	inst:ListenForEvent("onremove", OnRemove)
+	inst:ListenForEvent("onremove", OnRemove_lobby)
     TheWorld:PushEvent("ms_register_virtualroom_entity", {inst = inst, roomsetname = VIRTUALROOMSETS.VAULT, context = VIRTUALROOMCONTEXT.MARKER, onlyoneprefab = true})
     TheWorld:PushEvent("ms_register_virtualroom_entity", {inst = inst, roomsetname = VIRTUALROOMSETS.LOBBYVAULT, context = VIRTUALROOMCONTEXT.MARKER, onlyoneprefab = true})
 

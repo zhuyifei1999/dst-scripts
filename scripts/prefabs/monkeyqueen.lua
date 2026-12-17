@@ -6,18 +6,19 @@ local assets =
 
 local prefabs =
 {
-    "dock_kit",
+    "dock_kit_blueprint",
+    "boat_cannon_kit_blueprint",
+    "cannonball_rock_item_blueprint",
+    "dock_woodposts_item_blueprint",
+    "turf_monkey_ground_blueprint",
+    "mapscroll_pirate",
 }
 
 local WAKEUP_DIST = 10
 local SLEEP_DIST = 15
 
-local function is_monkey_curse_item(item)
-    return item.prefab == MONKEY_CURSE_PREFAB
-end
-
 local function on_accept_item(inst, giver, item)
-    inst.sg:GoToState("getitem",{giver=giver, item=item})
+    inst.sg:GoToState("getitem", { giver = giver, item = item })
     item:Remove()
 end
 
@@ -33,12 +34,7 @@ local function able_to_accept_trade_test(inst, item, giver)
         success = false
         reason = "QUEENBUSY"
     end
-    --[[
-    if not giver:HasTag("wonkey") then
-        success = false
-        reason = "NOTAMONKEY"
-    end
-    ]]
+
     return success, reason
 end
 
@@ -51,27 +47,32 @@ local function speech_override_fn(inst, speech)
         return speech
     else
         return CraftMonkeySpeech()
-    end 
+    end
 end
 
+local function IsValidBribe(thing)
+    return thing:HasTag("monkeyqueenbribe")
+end
+local function IsValidGivingMonkey(guy)
+    return guy.components.inventory and guy.components.inventory:FindItem(IsValidBribe)
+end
+
+local MONKEY_MUST_TAGS = { "monkey", "pirate" }
 local function FindGivingMonkey(inst, dist)
-    return FindEntity(inst, dist, function(guy) 
-        return guy.components.inventory and guy.components.inventory:FindItem(function(thing) return thing.prefab == "cave_banana" or thing.prefab == "cave_banana_cooked" end)
-    end)
+    return FindEntity(inst, dist, IsValidGivingMonkey, MONKEY_MUST_TAGS)
 end
 
 local function findwakereason(inst, dist)
-    return FindClosestPlayerToInst(inst, WAKEUP_DIST, true) or FindGivingMonkey(inst, WAKEUP_DIST)
+    return FindClosestPlayerToInst(inst, dist, true) or FindGivingMonkey(inst, dist)
 end
 
 local function playerproxcheck(inst,dt)
-
     if findwakereason(inst, WAKEUP_DIST) then
         if inst.sg:HasStateTag("sleeping") then
             inst.sg:GoToState("wake")
         end
     elseif not findwakereason(inst, SLEEP_DIST) then
-        if not inst.sg:HasStateTag("sleeping") and not inst.sg:HasStateTag("channel") and not inst.sg:HasStateTag("busy") then
+        if not inst.sg:HasAnyStateTag("sleeping", "channel", "busy") then
             inst.sg:GoToState("sleep")
         end
     end
@@ -84,7 +85,7 @@ local function ontimerdone(inst, data)
             local ents = TheSim:FindEntities(x, y, z, 40, MONKEY_MUST)
             for i, ent in ipairs(ents) do
                 ent:DoTaskInTime(
-                    math.random()* 2, 
+                    math.random()* 2,
                     function() 
                         ent:PushEvent("victory",{say=STRINGS["MONKEY_BATTLECRY_TIME_UP"][math.random(1,#STRINGS["MONKEY_BATTLECRY_TIME_UP"])]} )
                     end)
@@ -95,25 +96,28 @@ end
 
 local function ontalk(inst, script)
     for i, text in ipairs(STRINGS.MONKEY_QUEEN_HAPPY) do
-        if text == script then 
+        if text == script then
             return nil
         end
     end
 
     for i, text in ipairs(STRINGS.MONKEY_QUEEN_BANANAS) do
-        if text == script then 
+        if text == script then
             return nil
         end
-    end    
+    end
     inst.SoundEmitter:PlaySound("monkeyisland/monkeyqueen/speak")
 end
 
 local function OnEntitySleep(inst)
     inst.SoundEmitter:KillSound("loop")
+    inst:RemoveComponent("updatelooper")
 end
 
 local function OnEntityWake(inst)
     inst.SoundEmitter:PlaySound("monkeyisland/amb/island_amb_monkeys", "loop")
+    inst:AddComponent("updatelooper")
+    inst.components.updatelooper:AddOnUpdateFn(playerproxcheck)
 end
 
 local function fn()
@@ -123,17 +127,15 @@ local function fn()
     inst.entity:AddAnimState()
     inst.entity:AddSoundEmitter()
     inst.entity:AddMiniMapEntity()
-    inst.entity:AddNetwork()
     inst.entity:AddDynamicShadow()
-    
-    inst:SetStateGraph("SGmonkeyqueen")
+    inst.entity:AddNetwork()
 
     inst.DynamicShadow:SetSize(6, 3.5)
 
     inst.MiniMapEntity:SetIcon("monkey_queen.png")
     inst.MiniMapEntity:SetPriority(1)
 
-    inst.AnimState:SetBank ("monkey_queen")
+    inst.AnimState:SetBank("monkey_queen")
     inst.AnimState:SetBuild("monkey_queen")
     inst.AnimState:PlayAnimation("idle", true)
 
@@ -148,10 +150,8 @@ local function fn()
     inst.components.talker.font = TALKINGFONT
     inst.components.talker.offset = Vector3(0, -1200, 0)
     inst.components.talker:MakeChatter()
-    inst.components.talker.ontalk = ontalk
 
-    inst.speech_override_fn = speech_override_fn    
-    inst.scrapbook_anim = "scrapbook"
+    inst.speech_override_fn = speech_override_fn
 
     if not TheNet:IsDedicated() then
         inst:AddComponent("pointofinterest")
@@ -159,13 +159,23 @@ local function fn()
     end
 
     inst.entity:SetPristine()
+
     if not TheWorld.ismastersim then
         return inst
     end
 
+    inst.components.talker.ontalk = ontalk
+
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "scrapbook"
+    end
+
+    inst:SetStateGraph("SGmonkeyqueen")
+
     inst:AddComponent("lootdropper")
-    
-    ------------------------------------------------------
+    inst.components.lootdropper.min_speed = 2
+    inst.components.lootdropper.max_speed = 4
+    inst.components.lootdropper.y_speed = 10
     inst:AddComponent("inspectable")
 
     ------------------------------------------------------
@@ -175,11 +185,7 @@ local function fn()
     inst.components.trader.onaccept = on_accept_item
     inst.components.trader.onrefuse = on_refuse_item
 
-    inst:AddComponent("updatelooper")
-    inst.components.updatelooper:AddOnUpdateFn(playerproxcheck)
-
     inst:AddComponent("timer")
-
     inst:ListenForEvent("timerdone", ontimerdone)
 
     inst.OnEntitySleep = OnEntitySleep

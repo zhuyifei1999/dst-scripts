@@ -11,6 +11,7 @@ local prefabs =
 --NOTE: "hermithouse_ornament_fx" is used also by:
 --      -hermithouse_laundry
 --      -wagstaff_items
+--		-wintersfeastbug_ornament
 
 local function UnlinkHighlight(inst)
 	if inst.highlightparent.highlightchildren then

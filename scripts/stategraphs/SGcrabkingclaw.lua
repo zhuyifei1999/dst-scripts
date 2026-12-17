@@ -294,6 +294,7 @@ local states =
                 inst.components.locomotor:StopMoving()
             end
             inst.AnimState:PlayAnimation("death")
+			inst.SoundEmitter:PlaySound("hookline_2/creatures/boss/crabking/claw_death")
             RemovePhysicsColliders(inst)
             inst.components.lootdropper:DropLoot(inst:GetPosition())
         end,

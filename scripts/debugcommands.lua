@@ -2275,7 +2275,10 @@ local function Scrapbook_DefineSubCategory(t)
         subcat = "elixer"
     elseif t:HasTag("farm_plant") then
         subcat = "farmplant"
-	elseif t.components.tool then
+    elseif Scrapbook_IsOnCraftingFilter("RIDING", t.prefab) or t.components.saddler or t:HasTag("bell") then
+        subcat = "riding"
+	elseif (t.components.tool or Scrapbook_IsOnCraftingFilter("TOOLS", t.prefab))
+        and not t:HasAnyTag("structure", "hat") then
         subcat = "tool"
 	elseif t.components.weapon then
         subcat = "weapon"
@@ -2323,8 +2326,6 @@ local function Scrapbook_DefineSubCategory(t)
         subcat = "tree"
     elseif (t.prefab:find("atrium_")) and not table.contains({"atrium_key"}, t.prefab) then
         subcat = "atrium"
-    elseif Scrapbook_IsOnCraftingFilter("RIDING", t.prefab) or t.components.saddler or t:HasTag("bell") then
-        subcat = "riding"
     elseif Scrapbook_IsOnCraftingFilter("SEAFARING", t.prefab) or
            Scrapbook_IsOnCraftingFilter("SEAFARING", t.prefab.."_item") or
            Scrapbook_IsOnCraftingFilter("SEAFARING", t.prefab.."_kit")

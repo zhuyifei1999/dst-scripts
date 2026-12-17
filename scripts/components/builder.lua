@@ -234,7 +234,6 @@ end
 local PROTOTYPER_TAGS = { "prototyper" }
 function Builder:EvaluateTechTrees()
 	local enabled = self.inst.player_classified == nil or self.inst.player_classified.iscraftingenabled:value()
-    local pos = self.inst:GetPosition()
 
     local ents
 	if self.override_current_prototyper then
@@ -253,7 +252,8 @@ function Builder:EvaluateTechTrees()
 	end
 	
 	if enabled and ents == nil then
-		ents = TheSim:FindEntities(pos.x, pos.y, pos.z, TUNING.RESEARCH_MACHINE_DIST, PROTOTYPER_TAGS, self.exclude_tags)
+        local x, y, z = self.inst.Transform:GetWorldPosition()
+		ents = TheSim:FindEntities(x, y, z, TUNING.RESEARCH_MACHINE_DIST, PROTOTYPER_TAGS, self.exclude_tags)
 	end
 
 	CopyTechTrees(self.accessible_tech_trees, self.old_accessible_tech_trees)
@@ -762,7 +762,7 @@ function Builder:DoBuild(recname, pt, rotation, skin)
                             self.inst.components.inventory:Equip(prod)
                             --Now spawn in the rest of the items and give them to the player.
                             for i = 2, numtogive do
-                                local addt_prod = SpawnPrefab(recipe.product)
+                                local addt_prod = SpawnPrefab(recipe.product, recipe.chooseskin or skin, nil, self.inst.userid)
                                 self.inst.components.inventory:GiveItem(addt_prod, nil, pt)
                             end
                         end
@@ -778,7 +778,7 @@ function Builder:DoBuild(recname, pt, rotation, skin)
 						GiveOrDropItem(self, recipe, prod, pt)
                         --Now spawn in the rest of the items and give them to the player.
                         for i = 2, numtogive do
-                            local addt_prod = SpawnPrefab(recipe.product)
+                            local addt_prod = SpawnPrefab(recipe.product, recipe.chooseskin or skin, nil, self.inst.userid)
 							GiveOrDropItem(self, recipe, addt_prod, pt)
                         end
                     end

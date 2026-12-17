@@ -29,9 +29,9 @@ local function fn()
 
     MakeInventoryFloatable(inst, "med", nil, 0.68)
 
-    inst.entity:SetPristine()
-
     inst.pickupsound = "wood"
+
+    inst.entity:SetPristine()
 
     if not TheWorld.ismastersim then
         return inst

@@ -371,6 +371,11 @@ end
 
 -------------------------
 
+local fxassets =
+{
+    Asset("ANIM", "anim/king_cane.zip"),
+}
+
 local function fx_OnGemShineDirty(inst)
     local parent = inst.entity:GetParent()
     if parent then
@@ -589,4 +594,4 @@ local function fxfn()
 end
 
 return Prefab("king_cane", fn, assets, prefabs),
-    Prefab("king_cane_fx", fxfn, assets)
+    Prefab("king_cane_fx", fxfn, fxassets)

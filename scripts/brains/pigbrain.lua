@@ -276,6 +276,14 @@ local RUN_AWAY_FROM_PIG_PARAMS =
 	end,
 }
 
+local RUN_AWAY_FROM_PLAYER_PARAMS =
+{
+	getfn = function(inst)
+		local x, y, z = inst.Transform:GetWorldPosition()
+		return FindClosestPlayer(x, y, z)
+	end,
+}
+
 local PigBrain = Class(Brain, function(self, inst)
     Brain._ctor(self, inst)
 end)
@@ -349,7 +357,7 @@ function PigBrain:OnStart()
             Leash(self.inst, GetNoLeaderHomePos, LEASH_MAX_DIST, LEASH_RETURN_DIST),
 
             ChattyNode(self.inst, "PIG_TALK_RUNAWAY_WILSON",
-                RunAway(self.inst, "player", START_RUN_DIST, STOP_RUN_DIST)),
+                RunAway(self.inst, RUN_AWAY_FROM_PLAYER_PARAMS, START_RUN_DIST, STOP_RUN_DIST)),
             ChattyNode(self.inst, "PIG_TALK_LOOKATWILSON",
                 FaceEntity(self.inst, GetFaceTargetNearestPlayerFn, KeepFaceTargetNearestPlayerFn)),
             Wander(self.inst, GetNoLeaderHomePos, MAX_WANDER_DIST)
@@ -361,7 +369,7 @@ function PigBrain:OnStart()
                 RunAway(self.inst, "spider", 4, 8)),
             ChattyNode(self.inst, "PIG_TALK_FIND_MEAT",
                 DoAction(self.inst, FindFoodAction )),
-            RunAway(self.inst, "player", START_RUN_DIST, STOP_RUN_DIST, function(target) return ShouldRunAway(self.inst, target) end ),
+            RunAway(self.inst, RUN_AWAY_FROM_PLAYER_PARAMS, START_RUN_DIST, STOP_RUN_DIST, function(target) return ShouldRunAway(self.inst, target) end ),
             ChattyNode(self.inst, "PIG_TALK_GO_HOME",
                 WhileNode( function() return not TheWorld.state.iscaveday or not self.inst:IsInLight() end, "Cave nightness",
                     DoAction(self.inst, GoHomeAction, "go home", true ))),

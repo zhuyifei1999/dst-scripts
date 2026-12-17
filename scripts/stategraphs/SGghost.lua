@@ -167,6 +167,7 @@ local states =
         onenter = function(inst)
             inst.Physics:Stop()
             inst.AnimState:PlayAnimation("dissipate")
+            inst:StopBrain("SGghost_dissipate") -- so that we don't move
             inst.SoundEmitter:PlaySound(inst:HasTag("girl") and "dontstarve/ghost/ghost_girl_howl" or "dontstarve/ghost/ghost_howl")
 
             RemovePhysicsColliders(inst)

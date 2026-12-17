@@ -43,6 +43,7 @@ local prefabs_shadow =
     "worm_boss_shadow_segment",
     "worm_boss_shadow_tail",
     "chesspiece_wormboss_shadow_sketch",
+    "winter_ornament_boss_shadow_worm",
 }
 
 -----------------------------------------------------------------------------------------------------------------------

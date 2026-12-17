@@ -401,7 +401,14 @@ local function saywisecrack(player)
     end
 end
 
-function MightyGym:CharacterExitGym(player)
+--[[
+OMAR:
+This function is run in places to make the player exit the gym traditionally,
+but it also runs in the gym states on exit, WHICH IS VERY BAD, because we could GoToState here
+and going to a state, while already under the control flow of exiting a state, breaks things MAJORLY.
+so nostate param has been added, pass true if running this function from exiting a states
+]]
+function MightyGym:CharacterExitGym(player, nostate)
     self.inst:RemoveEventCallback("onremove",trytoexitgym,player)
     self.inst:RemoveEventCallback("attacked", trytoexitgym, player)
 
@@ -451,7 +458,7 @@ function MightyGym:CharacterExitGym(player)
 
         if (player.components.freezable and player.components.freezable:IsFrozen()) or (player.components.sleeper and not player.components.sleeper:IsAsleep()) or (player.components.grogginess and player.components.grogginess.knockedout) then 
             teleport = true
-        else
+        elseif not nostate then
             player.sg.statemem.dontleavegym = true -- this is pretty confusing but basically, setting this true means that the gym wont auto try to run CharcterExitGym (THIS VERY FUNCTION) again.
             player.sg:GoToState("jumpout")
             player.sg:AddStateTag("nointerrupt") -- Make the player treat this like a dismounting action.

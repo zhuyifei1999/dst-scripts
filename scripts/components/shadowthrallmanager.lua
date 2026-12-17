@@ -85,6 +85,10 @@ function self:FindGoodFissureLocation()
 end
 
 function self:TickFindingGoodFissures()
+    if not TUNING.FISSURE_SHADOWTHRALLS_ENABLED then
+        return
+    end
+
     if GetTime() < _internal_cooldown then
         --print("TickFindingGoodFissures cooldown:", _internal_cooldown - GetTime())
         return

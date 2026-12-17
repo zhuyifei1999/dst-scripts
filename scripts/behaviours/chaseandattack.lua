@@ -85,7 +85,7 @@ function ChaseAndAttack:Visit()
                 local r = self.inst:GetPhysicsRadius(0) + combat.target:GetPhysicsRadius(-.1) + .1
                 if (running and dsq > r * r) or (not running and dsq > combat:CalcAttackRangeSq()) then
                     --self.inst.components.locomotor:RunInDirection(angle)
-                    self.inst.components.locomotor:GoToPoint(target_position, nil, not self.walk)
+                    self.inst.components.locomotor:GoToPoint(target_position, nil, not FunctionOrValue(self.walk, self.inst))
                 elseif not (self.inst.sg ~= nil and self.inst.sg:HasStateTag("jumping")) then
                     self.inst.components.locomotor:Stop()
                     if self.inst.sg:HasStateTag("canrotate") then

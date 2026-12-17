@@ -676,6 +676,14 @@ local function CanWanderAtPoint(pos)
     return true
 end
 
+local RUNAWAY_FROM_PLAYER_PARAMS =
+{
+	getfn = function(inst)
+		local x, y, z = inst.Transform:GetWorldPosition()
+		return FindClosestPlayer(x, y, z)
+	end,
+}
+
 function HermitBrain:OnStart()
 
     local day = WhileNode( function() return TheWorld.state.isday or self.inst:AllNightTest() end, "IsDay",
@@ -718,7 +726,7 @@ function HermitBrain:OnStart()
                         FaceEntity(self.inst, GetTraderFn, KeepTraderFn)),
                     FaceEntity(self.inst, GetTraderFn, KeepTraderFn),
                     IfNode( function() return runawaytest(self.inst) end, "unfriendly",
-                        RunAway(self.inst, "player", START_RUN_DIST, STOP_RUN_DIST)),
+                        RunAway(self.inst, RUNAWAY_FROM_PLAYER_PARAMS, START_RUN_DIST, STOP_RUN_DIST)),
                     IfNode( function() return self.inst.components.friendlevels.level > TUNING.HERMITCRAB.UNFRIENDLY_LEVEL end, "friendly",
                         FaceEntity(self.inst, GetFaceTargetFn, KeepFaceTargetFn, 7)),
                     DoAction(self.inst, DoReel, "reel", true ),
@@ -742,7 +750,7 @@ function HermitBrain:OnStart()
 
     local night = WhileNode( function() return not TheWorld.state.isday and not self.inst:AllNightTest() end, "IsNight",
         PriorityNode{
-            RunAway(self.inst, "player", START_RUN_DIST, STOP_RUN_DIST, function(target) return ShouldRunAway(self.inst, target) end ),
+            RunAway(self.inst, RUNAWAY_FROM_PLAYER_PARAMS, START_RUN_DIST, STOP_RUN_DIST, function(target) return ShouldRunAway(self.inst, target) end ),
             ChattyNode(self.inst, { name = "HERMITCRAB_GO_HOME", chatterparams = CHATTERPARAMS_LOW },
                 WhileNode( function() return not TheWorld.state.iscaveday or not self.inst:IsInLight() end, "Cave nightness",
                     DoAction(self.inst, GoHomeAction, "go home", true ))),

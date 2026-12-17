@@ -26,6 +26,8 @@ local PeriodicSpawner = Class(function(self, inst)
     self.spawntest = nil
 
     self.spawnoffscreen = false
+
+    self.useexternaltimer = false
 end)
 
 ----------------------------------------------------------------------------------------
@@ -91,22 +93,31 @@ function PeriodicSpawner:Start(timeoverride)
 
     self:Stop()
 
-    self.target_time = GetTime() + time
-    self.task = self.inst:DoTaskInTime(time, DoSpawn, self)
+    if self.useexternaltimer then
+        self.spawntimerstart(self.inst, time)
+    else
+        self.target_time = GetTime() + time
+        self.task = self.inst:DoTaskInTime(time, DoSpawn, self)
+    end
 end
 
 function PeriodicSpawner:SafeStart(timeoverride)
-    if self.target_time == nil then
+    if (self.useexternaltimer and not self.spawntimerexists(self.inst)) or
+        (self.target_time == nil) then
         self:Start(timeoverride)
     end
 end
 
 function PeriodicSpawner:Stop()
-    self.target_time = nil
+    if self.useexternaltimer then
+        self.spawntimerstop(self.inst)
+    else
+        self.target_time = nil
 
-    if self.task ~= nil then
-        self.task:Cancel()
-        self.task = nil
+        if self.task ~= nil then
+            self.task:Cancel()
+            self.task = nil
+        end
     end
 end
 
@@ -205,32 +216,38 @@ end
 ----------------------------------------------------------------------------------------
 
 function PeriodicSpawner:LongUpdate(dt)
-    if self.target_time == nil then
-        return
-    end
+    if not self.useexternaltimer then
+        if self.target_time == nil then
+            return
+        end
 
-    local new_time = self.target_time - GetTime() - dt
+        local new_time = self.target_time - GetTime() - dt
 
-    if new_time <= 0 then
-        self:DoSpawn()
-    else
-        self:Start(new_time)
+        if new_time <= 0 then
+            self:DoSpawn()
+        else
+            self:Start(new_time)
+        end
     end
 end
 
 ----------------------------------------------------------------------------------------
 
 function PeriodicSpawner:OnSave()
-    local time = GetTime()
+    if not self.useexternaltimer then
+        local time = GetTime()
 
-    if self.target_time ~= nil and self.target_time > time then
-        return { time = math.floor(self.target_time - time) }
+        if self.target_time ~= nil and self.target_time > time then
+            return { time = math.floor(self.target_time - time) }
+        end
     end
 end
 
 function PeriodicSpawner:OnLoad(data)
-    if data ~= nil and data.time ~= nil then
-        self:Start(data.time)
+    if not self.useexternaltimer then
+        if data.time ~= nil then
+            self:Start(data.time)
+        end
     end
 end
 

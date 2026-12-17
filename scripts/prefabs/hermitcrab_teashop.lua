@@ -9,6 +9,7 @@ local prefabs =
 {
     "collapse_small",
     "hermitcrab_teashop_front",
+    "hermitcrabtea_wintersfeast",
 }
 
 local TEA_RECIPES =
@@ -83,6 +84,9 @@ local function UpdateRecipes(inst)
 
     for i, v in ipairs(TEA_RECIPES) do
         inst.components.craftingstation:LearnItem(v, v.."_"..level)
+    end
+    if IsSpecialEventActive(SPECIAL_EVENTS.WINTERS_FEAST) then
+        inst.components.craftingstation:LearnItem("hermitcrabtea_wintersfeast", "hermitcrabtea_wintersfeast")
     end
 end
 

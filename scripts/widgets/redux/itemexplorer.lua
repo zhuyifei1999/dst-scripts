@@ -197,7 +197,7 @@ function ItemExplorer:_DoInit(title_text, contained_items, list_options)
 
     self.store_btn = self.footer:AddChild(ImageButton("images/frontend_redux.xml", "button_shop_vshort_normal.tex", "button_shop_vshort_hover.tex", "button_shop_vshort_disabled.tex", "button_shop_vshort_down.tex"))
     self.store_btn:SetOnClick( function() TheFrontEnd:FadeToScreen( TheFrontEnd:GetActiveScreen(), function()
-		local scr = PurchasePackScreen( nil, nil, { initial_item_key = self.last_interaction_target.item_key } )
+		local scr = PurchasePackScreen( nil, self.scroll_list.context.user_profile, { initial_item_key = self.last_interaction_target.item_key } )
 		scr.owned_by_wardrobe = true
 		return scr
 		end, nil ) end )
@@ -970,7 +970,7 @@ function ItemExplorer:OnControl(control, down)
                 return true
             elseif self.can_show_pack then
                 TheFrontEnd:FadeToScreen( TheFrontEnd:GetActiveScreen(), function()
-					local scr = PurchasePackScreen( nil, nil, { initial_item_key = self.last_interaction_target.item_key })
+					local scr = PurchasePackScreen( nil, self.scroll_list.context.user_profile, { initial_item_key = self.last_interaction_target.item_key })
 					scr.owned_by_wardrobe = true
 					return scr
 					end, nil )

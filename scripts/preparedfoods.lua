@@ -549,6 +549,7 @@ local foods =
         potlevel = "low",
         floater = {nil, 0.05, 0.95},
 		card_def = {ingredients = {{"cave_banana", 1}, {"ice", 2}, {"twigs", 1}} },
+		tags = { "monkeyqueenbribe" }
 	},
 
     frozenbananadaiquiri =
@@ -565,7 +566,7 @@ local foods =
         temperatureduration = TUNING.FOOD_TEMP_LONG,
         cooktime = 1,
         floater = {"small", 0.05, 0.7},
-		tags = { "fooddrink" },
+		tags = { "fooddrink", "monkeyqueenbribe" },
     },
 
     bananajuice =
@@ -580,7 +581,7 @@ local foods =
 		sanity = TUNING.SANITY_LARGE,
         cooktime = 0.5,
         floater = {"med", 0.05, 0.55},
-		tags = { "fooddrink" },
+		tags = { "fooddrink", "monkeyqueenbribe" },
     },
 
 	ceviche =

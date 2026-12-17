@@ -263,7 +263,7 @@ local function fn()
     inst.AnimState:OverrideSymbol("leak_part", "boat_leak_build", "leak_part")
 
     MakeInventoryFloatable(inst, "large", 0.1, {0.7, 0.65, 0.7})
-    inst.components.floater.bob_percent = 0
+    inst.components.floater:SetIsObstacle()
 
     local land_time = (POPULATING and math.random()*5*FRAMES) or 0
 

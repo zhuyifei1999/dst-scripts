@@ -161,11 +161,13 @@ local burnfx =
     generic = "fire",
 }
 
+local BURN_FX_OFFSET = Vector3(0, 0, 0) -- this won't ever be modified by burnable:AddBurnFX
+
 function MakeSmallBurnable(inst, time, offset, structure, sym)
     local burnable = inst:AddComponent("burnable")
     burnable:SetFXLevel(2)
     burnable:SetBurnTime(time or 10)
-    burnable:AddBurnFX(burnfx.generic, offset or Vector3(0, 0, 0), sym )
+    burnable:AddBurnFX(burnfx.generic, offset or BURN_FX_OFFSET, sym )
     burnable:SetOnIgniteFn(DefaultBurnFn)
     burnable:SetOnExtinguishFn(DefaultExtinguishFn)
     burnable:SetOnBurntFn((structure and DefaultBurntStructureFn) or DefaultBurntFn)
@@ -177,7 +179,7 @@ function MakeMediumBurnable(inst, time, offset, structure, sym)
     local burnable = inst:AddComponent("burnable")
     burnable:SetFXLevel(3)
     burnable:SetBurnTime(time or 20)
-    burnable:AddBurnFX(burnfx.generic, offset or Vector3(0, 0, 0), sym )
+    burnable:AddBurnFX(burnfx.generic, offset or BURN_FX_OFFSET, sym )
     burnable:SetOnIgniteFn(DefaultBurnFn)
     burnable:SetOnExtinguishFn(DefaultExtinguishFn)
     burnable:SetOnBurntFn((structure and DefaultBurntStructureFn) or DefaultBurntFn)
@@ -189,7 +191,7 @@ function MakeLargeBurnable(inst, time, offset, structure, sym)
     local burnable = inst:AddComponent("burnable")
     burnable:SetFXLevel(4)
     burnable:SetBurnTime(time or 30)
-    burnable:AddBurnFX(burnfx.generic, offset or Vector3(0, 0, 0), sym )
+    burnable:AddBurnFX(burnfx.generic, offset or BURN_FX_OFFSET, sym )
     burnable:SetOnIgniteFn(DefaultBurnFn)
     burnable:SetOnExtinguishFn(DefaultExtinguishFn)
     burnable:SetOnBurntFn((structure and DefaultBurntStructureFn) or DefaultBurntFn)
@@ -242,12 +244,16 @@ function MakeLargePropagator(inst)
     return propagator
 end
 
+-- these won't ever be modified directly by burnable:AddBurnFX
+local BURN_CHARACTER_FX_OFFSET = Vector3(0, 0.1, 0)
+local BURN_CHARACTER_FX_OFFSET_SYM = Vector3(0, 0, 0.1)
+
 function MakeSmallBurnableCharacter(inst, sym, offset)
     local burnable = inst:AddComponent("burnable")
     burnable:SetFXLevel(1)
     burnable:SetBurnTime(6)
     burnable.canlight = false
-	burnable:AddBurnFX(burnfx.character, offset or (sym and Vector3(0, 0, 0.1) or Vector3(0, 0.1, 0)), sym)
+	burnable:AddBurnFX(burnfx.character, offset or (sym and BURN_CHARACTER_FX_OFFSET_SYM or BURN_CHARACTER_FX_OFFSET), sym)
 
     local propagator = MakeSmallPropagator(inst)
     propagator.acceptsheat = false
@@ -260,7 +266,7 @@ function MakeMediumBurnableCharacter(inst, sym, offset)
     burnable:SetFXLevel(2)
     burnable.canlight = false
     burnable:SetBurnTime(8)
-	burnable:AddBurnFX(burnfx.character, offset or (sym and Vector3(0, 0, 0.1) or Vector3(0, 0.1, 0)), sym)
+	burnable:AddBurnFX(burnfx.character, offset or (sym and BURN_CHARACTER_FX_OFFSET_SYM or BURN_CHARACTER_FX_OFFSET), sym)
 
     local propagator = MakeSmallPropagator(inst)
     propagator.acceptsheat = false
@@ -273,7 +279,7 @@ function MakeLargeBurnableCharacter(inst, sym, offset, scale)
     burnable:SetFXLevel(3)
     burnable.canlight = false
     burnable:SetBurnTime(10)
-	burnable:AddBurnFX(burnfx.character, offset or (sym and Vector3(0, 0, 0.1) or Vector3(0, 0.1, 0)), sym, nil, scale)
+	burnable:AddBurnFX(burnfx.character, offset or (sym and BURN_CHARACTER_FX_OFFSET_SYM or BURN_CHARACTER_FX_OFFSET), sym, nil, scale)
 
     local propagator = MakeLargePropagator(inst)
     propagator.acceptsheat = false
@@ -285,7 +291,7 @@ function MakeSmallBurnableCorpse(inst, time, sym, offset, scale)
 	local burnable = inst:AddComponent("burnable")
 	burnable:SetFXLevel(1)
 	burnable:SetBurnTime(time or 6)
-	burnable:AddBurnFX(burnfx.character, offset or (sym and Vector3(0, 0, 0.1) or Vector3(0, 0.1, 0)), sym, nil, scale)
+	burnable:AddBurnFX(burnfx.character, offset or (sym and BURN_CHARACTER_FX_OFFSET_SYM or BURN_CHARACTER_FX_OFFSET), sym, nil, scale)
 	burnable:SetOnExtinguishFn(DefaultExtinguishCorpseFn)
 	burnable:SetOnBurntFn(DefaultBurntCorpseFn)
 
@@ -298,7 +304,7 @@ function MakeMediumBurnableCorpse(inst, time, sym, offset, scale)
 	local burnable = inst:AddComponent("burnable")
 	burnable:SetFXLevel(2)
 	burnable:SetBurnTime(time or 8)
-	burnable:AddBurnFX(burnfx.character, offset or (sym and Vector3(0, 0, 0.1) or Vector3(0, 0.1, 0)), sym, nil, scale)
+	burnable:AddBurnFX(burnfx.character, offset or (sym and BURN_CHARACTER_FX_OFFSET_SYM or BURN_CHARACTER_FX_OFFSET), sym, nil, scale)
 	burnable:SetOnExtinguishFn(DefaultExtinguishCorpseFn)
 	burnable:SetOnBurntFn(DefaultBurntCorpseFn)
 
@@ -311,7 +317,7 @@ function MakeLargeBurnableCorpse(inst, time, sym, offset, scale)
 	local burnable = inst:AddComponent("burnable")
 	burnable:SetFXLevel(3)
 	burnable:SetBurnTime(time or 10)
-	burnable:AddBurnFX(burnfx.character, offset or (sym and Vector3(0, 0, 0.1) or Vector3(0, 0.1, 0)), sym, nil, scale)
+	burnable:AddBurnFX(burnfx.character, offset or (sym and BURN_CHARACTER_FX_OFFSET_SYM or BURN_CHARACTER_FX_OFFSET), sym, nil, scale)
 	burnable:SetOnExtinguishFn(DefaultExtinguishCorpseFn)
 	burnable:SetOnBurntFn(DefaultBurntCorpseFn)
 
@@ -325,10 +331,12 @@ local shatterfx =
     character = "shatter",
 }
 
+local SHATTER_FX_OFFSET = Vector3(0, 0, 0) -- these won't ever be modified by freezable:AddShatterFX
+
 function MakeTinyFreezableCharacter(inst, sym, offset)
     local freezable = inst:AddComponent("freezable")
     freezable:SetShatterFXLevel(1)
-    freezable:AddShatterFX(shatterfx.character, offset or Vector3(0, 0, 0), sym)
+    freezable:AddShatterFX(shatterfx.character, offset or SHATTER_FX_OFFSET, sym)
 
     return freezable
 end
@@ -336,7 +344,7 @@ end
 function MakeSmallFreezableCharacter(inst, sym, offset)
     local freezable = inst:AddComponent("freezable")
     freezable:SetShatterFXLevel(2)
-    freezable:AddShatterFX(shatterfx.character, offset or Vector3(0, 0, 0), sym)
+    freezable:AddShatterFX(shatterfx.character, offset or SHATTER_FX_OFFSET, sym)
 
     return freezable
 end
@@ -345,7 +353,7 @@ function MakeMediumFreezableCharacter(inst, sym, offset)
     local freezable = inst:AddComponent("freezable")
     freezable:SetShatterFXLevel(3)
     freezable:SetResistance(2)
-    freezable:AddShatterFX(shatterfx.character, offset or Vector3(0, 0, 0), sym)
+    freezable:AddShatterFX(shatterfx.character, offset or SHATTER_FX_OFFSET, sym)
 
     return freezable
 end
@@ -354,7 +362,7 @@ function MakeLargeFreezableCharacter(inst, sym, offset)
     local freezable = inst:AddComponent("freezable")
     freezable:SetShatterFXLevel(4)
     freezable:SetResistance(3)
-    freezable:AddShatterFX(shatterfx.character, offset or Vector3(0, 0, 0), sym)
+    freezable:AddShatterFX(shatterfx.character, offset or SHATTER_FX_OFFSET, sym)
 
     return freezable
 end
@@ -363,7 +371,7 @@ function MakeHugeFreezableCharacter(inst, sym, offset)
     local freezable = inst:AddComponent("freezable")
     freezable:SetShatterFXLevel(5)
     freezable:SetResistance(4)
-    freezable:AddShatterFX(shatterfx.character, offset or Vector3(0, 0, 0), sym)
+    freezable:AddShatterFX(shatterfx.character, offset or SHATTER_FX_OFFSET, sym)
 
     return freezable
 end
@@ -1044,176 +1052,82 @@ function MakeDragonflyBait() end
 MaybeMakeDragonflyBait = MakeDragonflyBait
 RemoveDragonflyBait = MakeDragonflyBait
 
-function MakeHauntable(inst, cooldown, haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-	inst.components.hauntable:SetHauntValue(haunt_value or TUNING.HAUNT_TINY)
+-- NOTE (OMAR):
+--[[
+A lot of these hauntable functions don't do anything or are missing functionality to their name(e.g. MakeHauntableLaunchAndSmash doesn't smash)
+These were remnants of an old mechanic, theyre left in if modders want to hook and add back the original functionality.
+]]
+local function _hauntempty()
+    return false
 end
 
-function MakeHauntableLaunch(inst, chance, speed, cooldown, haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        chance = chance or TUNING.HAUNT_CHANCE_ALWAYS
-        if math.random() <= chance then
-            Launch(inst, haunter, speed or TUNING.LAUNCH_SPEED_SMALL)
-            inst.components.hauntable.hauntvalue = haunt_value or TUNING.HAUNT_TINY
+local function OnHauntLaunch(inst, haunter)
+    Launch(inst, haunter, TUNING.LAUNCH_SPEED_SMALL)
+    inst.components.hauntable.hauntvalue = TUNING.HAUNT_TINY
 
-			if inst.components.inventoryitem ~= nil and inst.components.inventoryitem.is_landed then
-				inst.components.inventoryitem:SetLanded(false, true)
-			end
-            return true
-        end
-        return false
-    end)
+	if inst.components.inventoryitem ~= nil and inst.components.inventoryitem.is_landed then
+		inst.components.inventoryitem:SetLanded(false, true)
+	end
+    return true
 end
 
-function MakeHauntableLaunchAndSmash(inst, launch_chance, smash_chance, speed, cooldown, launch_haunt_value, smash_haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        launch_chance = launch_chance or TUNING.HAUNT_CHANCE_ALWAYS
-        if math.random() <= launch_chance then
-            Launch(inst, haunter, speed or TUNING.LAUNCH_SPEED_SMALL)
-            inst.components.hauntable.hauntvalue = launch_haunt_value or TUNING.HAUNT_TINY
-
-			if inst.components.inventoryitem ~= nil and inst.components.inventoryitem.is_landed then
-				inst.components.inventoryitem:SetLanded(false, true)
-			end
-
-            --#HAUNTFIX
-            --smash_chance = smash_chance or TUNING.HAUNT_CHANCE_OCCASIONAL
-            --if math.random() < smash_chance then
-                --inst.components.hauntable.hauntvalue = smash_haunt_value or TUNING.HAUNT_SMALL
-                --inst.smashtask = inst:DoPeriodicTask(.1, function(inst)
-                    --local pt = Point(inst.Transform:GetWorldPosition())
-                    --if pt.y <= .2 then
-                        --inst.SoundEmitter:PlaySound("dontstarve/common/stone_drop")
-                        --local pt = Vector3(inst.Transform:GetWorldPosition())
-                        --local breaking = SpawnPrefab("ground_chunks_breaking") --spawn break effect
-                        --breaking.Transform:SetPosition(pt.x, 0, pt.z)
-                        --inst:Remove()
-                        --inst.smashtask:Cancel()
-                        --inst.smashtask = nil
-                    --end
-                --end)
-            --end
-            return true
-        end
-        return false
-    end)
-end
-
-function MakeHauntableWork(inst, chance, cooldown, haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        --#HAUNTFIX
-        --chance = chance or TUNING.HAUNT_CHANCE_OFTEN
-        --if math.random() <= chance then
-            --if inst.components.workable ~= nil and inst.components.workable:CanBeWorked() then
-                --inst.components.hauntable.hauntvalue = haunt_value or TUNING.HAUNT_SMALL
-                --inst.components.workable:WorkedBy(haunter, 1)
-                --return true
-            --end
-        --end
-        return false
-    end)
-end
-
-function MakeHauntableWorkAndIgnite(inst, work_chance, ignite_chance, cooldown, work_haunt_value, ignite_haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        local ret = false
-
-        --#HAUNTFIX
-        --work_chance = work_chance or TUNING.HAUNT_CHANCE_OFTEN
-        --if math.random() <= work_chance then
-            --if inst.components.workable ~= nil and inst.components.workable:CanBeWorked() then
-                --inst.components.hauntable.hauntvalue = work_haunt_value or TUNING.HAUNT_SMALL
-                --inst.components.workable:WorkedBy(haunter, 1)
-                --ret = true
-            --end
-        --end
-
-        --#HAUNTFIX
-        --ignite_chance = ignite_chance or TUNING.HAUNT_CHANCE_SUPERRARE
-        --if math.random() <= ignite_chance then
-            --if inst.components.burnable and not inst.components.burnable:IsBurning() then
-                --inst.components.burnable:Ignite()
-                --inst.components.hauntable.hauntvalue = ignite_haunt_value or TUNING.HAUNT_MEDLARGE
-                --inst.components.hauntable.cooldown_on_successful_haunt = false
-                --ret = true
-            --end
-        --end
-
-        return ret
-    end)
-end
-
-function MakeHauntableFreeze(inst, chance, cooldown, haunt_value)
-    if inst.components.hauntable == nil then
-        inst:AddComponent("hauntable")
+local function OnHauntFreeze(inst, haunter)
+    inst.components.hauntable.cooldown = TUNING.HAUNT_COOLDOWN_MEDIUM
+    if inst.components.freezable ~= nil and not inst.components.freezable:IsFrozen() and
+        math.random() <= TUNING.HAUNT_CHANCE_HALF then
+        inst.components.freezable:AddColdness(math.max(1, inst.components.freezable:ResolveResistance() - inst.components.freezable.coldness + 1))
+        inst.components.hauntable.hauntvalue = TUNING.HAUNT_MEDIUM
+        inst.components.hauntable.cooldown = TUNING.HAUNT_COOLDOWN_HUGE
+        return true
     end
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-        if inst.components.freezable ~= nil and
-            not inst.components.freezable:IsFrozen() and
-            math.random() <= (chance or TUNING.HAUNT_CHANCE_HALF) then
-            inst.components.freezable:AddColdness(math.max(1, inst.components.freezable:ResolveResistance() - inst.components.freezable.coldness + 1))
-            inst.components.hauntable.hauntvalue = haunt_value or TUNING.HAUNT_MEDIUM
-            inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_HUGE
-            return true
-        end
-        return false
-    end)
+    return false
 end
 
-function MakeHauntableIgnite(inst, chance, cooldown, haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        --#HAUNTFIX
-        --chance = chance or TUNING.HAUNT_CHANCE_VERYRARE
-        --if math.random() <= chance then
-            --if inst.components.burnable and not inst.components.burnable:IsBurning() then
-                --inst.components.burnable:Ignite()
-                --inst.components.hauntable.hauntvalue = haunt_value or TUNING.HAUNT_LARGE
-                --inst.components.hauntable.cooldown_on_successful_haunt = false
-                --return true
-            --end
-        --end
-        return false
-    end)
+function MakeHauntable(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_SMALL
+	hauntable:SetHauntValue(TUNING.HAUNT_TINY)
 end
 
-function MakeHauntableLaunchAndIgnite(inst, launchchance, ignitechance, speed, cooldown, launch_haunt_value, ignite_haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        launchchance = launchchance or TUNING.HAUNT_CHANCE_ALWAYS
-        if math.random() <= launchchance then
-            Launch(inst, haunter, speed or TUNING.LAUNCH_SPEED_SMALL)
-            inst.components.hauntable.hauntvalue = launch_haunt_value or TUNING.HAUNT_TINY
+function MakeHauntableLaunch(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_SMALL
+    hauntable:SetOnHauntFn(OnHauntLaunch)
+end
 
-			if inst.components.inventoryitem ~= nil and inst.components.inventoryitem.is_landed then
-				inst.components.inventoryitem:SetLanded(false, true)
-			end
+function MakeHauntableLaunchAndSmash(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_SMALL
+    hauntable:SetOnHauntFn(OnHauntLaunch)
+end
 
-            --#HAUNTFIX
-            --ignitechance = ignitechance or TUNING.HAUNT_CHANCE_VERYRARE
-            --if math.random() <= ignitechance then
-                --if inst.components.burnable and not inst.components.burnable:IsBurning() then
-                    --inst.components.burnable:Ignite()
-                    --inst.components.hauntable.hauntvalue = ignite_haunt_value or TUNING.HAUNT_MEDIUM
-                    --inst.components.hauntable.cooldown_on_successful_haunt = false
-                --end
-            --end
-            --return true
-        end
-        return false
-    end)
+function MakeHauntableWork(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_SMALL
+    hauntable:SetOnHauntFn(_hauntempty)
+end
+
+function MakeHauntableWorkAndIgnite(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_MEDIUM
+    hauntable:SetOnHauntFn(_hauntempty)
+end
+
+function MakeHauntableFreeze(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable:SetOnHauntFn(OnHauntFreeze)
+end
+
+function MakeHauntableIgnite(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_MEDIUM
+    hauntable:SetOnHauntFn(_hauntempty)
+end
+
+function MakeHauntableLaunchAndIgnite(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_SMALL
+    hauntable:SetOnHauntFn(OnHauntLaunch)
 end
 
 local function DoChangePrefab(inst, newprefab, haunter, nofx)
@@ -1252,23 +1166,41 @@ local function DoChangePrefab(inst, newprefab, haunter, nofx)
     end
 end
 
-function MakeHauntableChangePrefab(inst, newprefab, chance, haunt_value, nofx)
-    if newprefab == nil or (type(newprefab) == "table" and #newprefab <= 0) then
-        return
-    elseif inst.components.hauntable == nil then
-        inst:AddComponent("hauntable")
+local HAUNT_CHANGE_PREFAB_FNS_CACHE = {} -- [newprefab] = fn,
+local function GetOnHauntChangePrefab(newprefab)
+    if HAUNT_CHANGE_PREFAB_FNS_CACHE[newprefab] then
+        return HAUNT_CHANGE_PREFAB_FNS_CACHE[newprefab]
     end
-    inst.components.hauntable.cooldown_on_successful_haunt = false
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        if math.random() <= (chance or TUNING.HAUNT_CHANCE_HALF) then
-            DoChangePrefab(inst, newprefab, haunter, nofx)
-            inst.components.hauntable.hauntvalue = haunt_value or TUNING.HAUNT_SMALL
+    local fn = function(inst, haunter)
+        if math.random() <= TUNING.HAUNT_CHANCE_HALF then
+            DoChangePrefab(inst, newprefab, haunter)
+            inst.components.hauntable.hauntvalue = TUNING.HAUNT_SMALL
             return true
         end
         return false
-    end)
+    end
+    HAUNT_CHANGE_PREFAB_FNS_CACHE[newprefab] = fn
+    return fn
 end
 
+function MakeHauntableChangePrefab(inst, newprefab)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown_on_successful_haunt = false
+    if type(newprefab) == "string" then
+        hauntable:SetOnHauntFn(GetOnHauntChangePrefab(newprefab))
+    else
+        hauntable:SetOnHauntFn(function(inst, haunter)
+            if math.random() <= TUNING.HAUNT_CHANCE_HALF then
+                DoChangePrefab(inst, newprefab, haunter)
+                inst.components.hauntable.hauntvalue = TUNING.HAUNT_SMALL
+                return true
+            end
+            return false
+        end)
+    end
+end
+
+-- Unused by us.
 function MakeHauntableLaunchOrChangePrefab(inst, launchchance, prefabchance, speed, cooldown, newprefab, prefab_haunt_value, launch_haunt_value, nofx)
     if newprefab == nil or (type(newprefab) == "table" and #newprefab <= 0) then
         return
@@ -1291,96 +1223,43 @@ function MakeHauntableLaunchOrChangePrefab(inst, launchchance, prefabchance, spe
     end)
 end
 
-function MakeHauntablePerish(inst, perishpct, chance, cooldown, haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        --#HAUNTFIX
-        --chance = chance or TUNING.HAUNT_CHANCE_HALF
-        --if math.random() <= chance then
-            --if inst.components.perishable then
-                --inst.components.perishable:ReducePercent(perishpct or .3)
-                --inst.components.hauntable.hauntvalue = haunt_value or TUNING.HAUNT_MEDIUM
-                --return true
-            --end
-        --end
-        return false
-    end)
+function MakeHauntablePerish(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_SMALL
+    hauntable:SetOnHauntFn(_hauntempty)
 end
 
-function MakeHauntableLaunchAndPerish(inst, launchchance, perishchance, speed, perishpct, cooldown, launch_haunt_value, perish_haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        launchchance = launchchance or TUNING.HAUNT_CHANCE_ALWAYS
-        if math.random() <= launchchance then
-            Launch(inst, haunter, speed or TUNING.LAUNCH_SPEED_SMALL)
-            inst.components.hauntable.hauntvalue = launch_haunt_value or TUNING.HAUNT_TINY
-            inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-
-			if inst.components.inventoryitem ~= nil and inst.components.inventoryitem.is_landed then
-				inst.components.inventoryitem:SetLanded(false, true)
-			end
-
-            --#HAUNTFIX
-            --perishchance = perishchance or TUNING.HAUNT_CHANCE_OCCASIONAL
-            --if math.random() <= perishchance then
-                --if inst.components.perishable then
-                    --inst.components.perishable:ReducePercent(perishpct or .3)
-                    --inst.components.hauntable.hauntvalue = perish_haunt_value or TUNING.HAUNT_MEDIUM
-                    --inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-                --end
-            --end
-            return true
-        end
-        return false
-    end)
+function MakeHauntableLaunchAndPerish(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable:SetOnHauntFn(OnHauntLaunch)
 end
 
-function MakeHauntablePanic(inst, panictime, chance, cooldown, haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-	inst.components.hauntable.panicable = true
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        if inst.components.sleeper then -- Wake up, there's a ghost!
-            inst.components.sleeper:WakeUp()
-        end
+local function OnHauntPanic(inst, haunter)
+    if inst.components.sleeper then -- Wake up, there's a ghost!
+        inst.components.sleeper:WakeUp()
+    end
 
-        chance = chance or TUNING.HAUNT_CHANCE_ALWAYS
-        if math.random() <= chance then
-            inst.components.hauntable.panic = true
-            inst.components.hauntable.panictimer = panictime or TUNING.HAUNT_PANIC_TIME_SMALL
-            inst.components.hauntable.hauntvalue = haunt_value or TUNING.HAUNT_SMALL
-            return true
-        end
-        return false
-    end)
+    inst.components.hauntable.panic = true
+    inst.components.hauntable.panictimer = TUNING.HAUNT_PANIC_TIME_SMALL
+    inst.components.hauntable.hauntvalue = TUNING.HAUNT_SMALL
+    return true
 end
 
-function MakeHauntablePanicAndIgnite(inst, panictime, panicchance, ignitechance, cooldown, panic_haunt_value, ignite_haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-	inst.components.hauntable.panicable = true
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        panicchance = panicchance or TUNING.HAUNT_CHANCE_ALWAYS
-        if math.random() <= panicchance then
-            inst.components.hauntable.panic = true
-            inst.components.hauntable.panictimer = panictime or TUNING.HAUNT_PANIC_TIME_SMALL
-            inst.components.hauntable.hauntvalue = panic_haunt_value or TUNING.HAUNT_SMALL
-            --#HAUNTFIX
-            --ignitechance = ignitechance or TUNING.HAUNT_CHANCE_RARE
-            --if math.random() <= ignitechance then
-                --if inst.components.burnable and not inst.components.burnable:IsBurning() then
-                    --inst.components.burnable:Ignite()
-                    --inst.components.hauntable.hauntvalue = ignite_haunt_value or TUNING.HAUNT_MEDIUM
-                    --inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_HUGE
-                --end
-            --end
-            return true
-        end
-        return false
-    end)
+function MakeHauntablePanic(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+	hauntable.panicable = true
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_MEDIUM
+    hauntable:SetOnHauntFn(OnHauntPanic)
 end
 
+function MakeHauntablePanicAndIgnite(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+	hauntable.panicable = true
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_MEDIUM
+    hauntable:SetOnHauntFn(OnHauntPanic)
+end
+
+-- Do not use this. left in for mods
 function MakeHauntablePlayAnim(inst, anim, animloop, pushanim, animduration, endanim, endanimloop, soundevent, soundname, soundduration, chance, cooldown, haunt_value)
     if not anim then return end
 
@@ -1421,10 +1300,9 @@ end
 --V2C: NOT SAFE TO USE WITH CREATURE STATEGRAPHS
 function MakeHauntableGoToState(inst, state, chance, cooldown, haunt_value)
     if not (inst and inst.sg) or not state then return end
-
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
+    hauntable:SetOnHauntFn(function(inst, haunter)
         chance = chance or TUNING.HAUNT_CHANCE_ALWAYS
         if math.random() <= chance then
             inst.sg:GoToState(state)
@@ -1438,10 +1316,9 @@ end
 --V2C: NOT SAFE TO USE WITH CREATURE STATEGRAPHS
 function MakeHauntableGoToStateWithChanceFunction(inst, state, chancefn, cooldown, haunt_value)
     if not (inst and inst.sg) or not state then return end
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-
-    inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
+    hauntable:SetOnHauntFn(function(inst, haunter)
         local haunt_chance = (chancefn ~= nil and chancefn(inst)) or TUNING.HAUNT_CHANCE_ALWAYS
         if math.random() <= haunt_chance then
             inst.sg:GoToState(state)
@@ -1452,83 +1329,20 @@ function MakeHauntableGoToStateWithChanceFunction(inst, state, chancefn, cooldow
     end)
 end
 
-function MakeHauntableDropFirstItem(inst, chance, cooldown, haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-        --#HAUNTFIX
-        --chance = chance or TUNING.HAUNT_CHANCE_OCCASIONAL
-        --if math.random() <= chance then
-            --if inst.components.inventory then
-                --local item = inst.components.inventory:FindItem(function(item) return not item:HasTag("nosteal") end)
-                --if item then
-                    --local direction = Vector3(haunter.Transform:GetWorldPosition()) - Vector3(inst.Transform:GetWorldPosition() )
-                    --inst.components.inventory:DropItem(item, false, direction:GetNormalized())
-                    --inst.components.hauntable.hauntvalue = haunt_value or TUNING.HAUNT_MEDIUM
-                    --inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-                    --return true
-                --end
-            --end
-            --if inst.components.container then
-                --local item = inst.components.container:FindItem(function(item) return not item:HasTag("nosteal") end)
-                --if item then
-                    --inst.components.container:DropItem(item)
-                    --inst.components.hauntable.hauntvalue = haunt_value or TUNING.HAUNT_MEDIUM
-                    --inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-                    --return true
-                --end
-            --end
-        --end
-        return false
-    end)
+function MakeHauntableDropFirstItem(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable:SetOnHauntFn(_hauntempty)
 end
 
-function MakeHauntableLaunchAndDropFirstItem(inst, launchchance, dropchance, speed, cooldown, launch_haunt_value, drop_haunt_value)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        launchchance = launchchance or TUNING.HAUNT_CHANCE_ALWAYS
-        if math.random() <= launchchance then
-            Launch(inst, haunter, speed or TUNING.LAUNCH_SPEED_SMALL)
-            inst.components.hauntable.hauntvalue = launch_haunt_value or TUNING.HAUNT_TINY
-            inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_SMALL
-
-			if inst.components.inventoryitem ~= nil and inst.components.inventoryitem.is_landed then
-				inst.components.inventoryitem:SetLanded(false, true)
-			end
-
-            --#HAUNTFIX
-            --dropchance = dropchance or TUNING.HAUNT_CHANCE_OCCASIONAL
-            --if math.random() <= dropchance then
-                --if inst.components.inventory then
-                    --local item = inst.components.inventory:FindItem(function(item) return not item:HasTag("nosteal") end)
-                    --if item then
-                        --local direction = Vector3(haunter.Transform:GetWorldPosition()) - Vector3(inst.Transform:GetWorldPosition() )
-                        --inst.components.inventory:DropItem(item, false, direction:GetNormalized())
-                        --inst.components.hauntable.hauntvalue = drop_haunt_value or TUNING.HAUNT_MEDIUM
-                        --inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-                        --return true
-                    --end
-                --end
-                --if inst.components.container then
-                    --local item = inst.components.container:FindItem(function(item) return not item:HasTag("nosteal") end)
-                    --if item then
-                        --inst.components.container:DropItem(item)
-                        --inst.components.hauntable.hauntvalue = drop_haunt_value or TUNING.HAUNT_MEDIUM
-                        --inst.components.hauntable.cooldown = cooldown or TUNING.HAUNT_COOLDOWN_MEDIUM
-                        --return true
-                    --end
-                --end
-            --end
-            return true
-        end
-        return false
-    end)
+function MakeHauntableLaunchAndDropFirstItem(inst)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable:SetOnHauntFn(OnHauntLaunch)
 end
 
 function AddHauntableCustomReaction(inst, fn, secondrxn, ignoreinitialresult, ignoresecondaryresult)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    local onhaunt = inst.components.hauntable.onhaunt
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    local onhaunt = hauntable.onhaunt
+    hauntable:SetOnHauntFn(function(inst, haunter)
         local result = false
         if secondrxn then -- Custom reaction to come after any existing reactions (i.e. additional effects that are conditional on existing reactions)
             if onhaunt then
@@ -1552,30 +1366,9 @@ function AddHauntableCustomReaction(inst, fn, secondrxn, ignoreinitialresult, ig
 end
 
 function AddHauntableDropItemOrWork(inst)
-    if not inst.components.hauntable then inst:AddComponent("hauntable") end
-    inst.components.hauntable.cooldown = TUNING.HAUNT_COOLDOWN_SMALL
-    inst.components.hauntable:SetOnHauntFn(function(inst, haunter)
-        local ret = false
-        --#HAUNTFIX
-        --if math.random() <= TUNING.HAUNT_CHANCE_OCCASIONAL then
-            --if inst.components.container then
-                --local item = inst.components.container:FindItem(function(item) return not item:HasTag("nosteal") end)
-                --if item then
-                    --inst.components.container:DropItem(item)
-                    --inst.components.hauntable.hauntvalue = TUNING.HAUNT_MEDIUM
-                    --ret = true
-                --end
-            --end
-        --end
-        --if math.random() <= TUNING.HAUNT_CHANCE_VERYRARE then
-            --if inst.components.workable then
-                --inst.components.workable:WorkedBy(haunter, 1)
-                --inst.components.hauntable.hauntvalue = TUNING.HAUNT_MEDIUM
-                --ret = true
-            --end
-        --end
-        return ret
-    end)
+    local hauntable = inst.components.hauntable or inst:AddComponent("hauntable")
+    hauntable.cooldown = TUNING.HAUNT_COOLDOWN_SMALL
+    hauntable:SetOnHauntFn(_hauntempty)
 end
 
 --------------------------------------------------------------------------

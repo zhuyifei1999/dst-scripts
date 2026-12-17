@@ -207,6 +207,7 @@ return{
             QUEENBUSY = "Glurgh... why she gotta be so busy?",
             CARNIVALGAME_GOLFGAME_NOTREADY = "Glurph! What missing?!",
             KINGSTAFF_COOLDOWN = "Glurph! Stuck!", -- can't give it a new gem because it's on cooldown
+            WINTERSFEASTCANDLE_NOTIME = "Too late tonight! Try tomorrow more early night.", -- Keep in sync with SUSPENDED.
         },
         GIVE_TACKLESKETCH =
 		{
@@ -427,6 +428,8 @@ return{
 			MESSAGEBOTTLEMANAGER_NOT_FOUND = "Grrr, can't read! Too dark here!",--Likely trying to read messagebottle treasure map in caves
 
             STASH_MAP_NOT_FOUND = "Glurgh... can't read monkey scribbles.",-- Likely trying to read stash map  in world without stash                  
+
+            WHIRLPOOL_NOT_FOUND = "Map confused. Florp.", -- LIkely trying to read whirlpool scroll where the whirlpool doesn't exist.
         },
 		TELLSTORY =
 		{
@@ -1265,6 +1268,19 @@ return{
 	ANNOUNCE_STOMP_SHROUDEN = "Squish, squish, squish, florp!",
 
     ANNOUNCE_DREADSTONE_SPIKE_EXPLODING = "Sharp rocks hate moon brain!", -- exploding because of enlightenment.
+
+    -- Winter's Feast 2026
+
+    ANNOUNCE_ATTACH_BUFF_FREEZEATTACK = "Claws... cold?", -- players attack builds up freeze on enemy slightly when attacking
+    ANNOUNCE_DETACH_BUFF_FREEZEATTACK = "Claws warm.", -- it's worn off now.
+
+    ANNOUNCE_ARMOR_WINTERSFEASTBUG_RUNG = "Florp! Take that!",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_TOOMANYBUGS = "Glorph! Too much bugs!",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_UNDERGROUND = "Bell bugs don't like caves.", -- can't summon them underground.
+
+    ANNOUNCE_WINTERSFEASTCANDLE_EVENT_BEGIN = "What that?", -- the candle event is starting, the bugs are coming (they heard a bunch of jingling)
+
+	ANNOUNCE_CAN_ICESKATE = "Want to go skating. Now! Florp.",
 
 	BATTLECRY =
 	{
@@ -2217,6 +2233,7 @@ return{
         CHESSPIECE_WORMBOSS_SHADOW = "Night worm never full.",
         CHESSPIECE_CHARLIE_BOSS = "Is scary night lady little sad?",
         CHESSPIECE_SHROUDEN = "Crush you again, wicked eyeball!",
+        CHESSPIECE_WINTERSFEASTBUG = "Quiet bugs.",
 
         CHESSJUNK1 = "It all broken.",
         CHESSJUNK2 = "Didn't do it!!",
@@ -3459,6 +3476,7 @@ return{
         WINTER_FOOD7 = "Mmmmm...", --apple cider
         WINTER_FOOD8 = "This. Best. Thing. Ever.", --hot cocoa
         WINTER_FOOD9 = "Sluuuurrrrp!", --eggnog
+        WINTER_FOOD10 = "Juicy and sweet!", --chocolate orange
 
 		WINTERSFEASTOVEN =
 		{
@@ -6385,6 +6403,45 @@ return{
 		HALLOWEEN_ORNAMENT_8 = "Mine!! Me put on tree!", -- mummy merm
 		HALLOWEEN_ORNAMENT_9 = "Bitey Bunnyman for tree.", -- vampire bunnyman
 		HALLOWEEN_ORNAMENT_10 = "Bad doggy stay on tree!", -- hound batilisk
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE =
+        {
+            GENERIC = "Light for night game!",
+            UNLIT = "Florp! Where cheer?",
+            SUSPENDED = "Too late tonight! Try tomorrow more early night.", -- Keep in sync with WINTERSFEASTCANDLE_NOTIME.
+            CAVE = "Grr... Candle no work down here.",
+        },
+
+        WINTERSFEASTBUG =
+        {
+            GENERIC = "Stop it, bad bug!",
+            FRIENDLY = "Nice bug, nice bug!",
+        },
+
+        WINTERSFEASTBUG_SHELL = "Noisy bell wing.",
+        WINTERSFEASTSTOCKING =
+        {
+            GENERIC = "Where other sock?", -- empty stock, can have a hint to put it on tree
+            FULL = "My stuff!", -- full of something (could be nice, or could be bad)
+        },
+        WINTERSFEASTPOKER = "Hee-hee! Pokey pokey!",
+        WINTERSFEASTBUG_ORNAMENT = "Sounds nice.",
+        WINTERSFEASTBUG_BUGBELL = "Me ring it! Me best ringer!",
+        SINGINGSHELL_WINTERSFEASTBUG = "It ring for me!",
+        SINGINGSHELL_WINTERSFEASTBUG_ITEM = "It ring for me!",
+
+        HERMITCRABTEA_WINTERSFEAST = "Mmm, nice and cold.", -- winter exclusive tea that pearl sells, gives a buff to freeze enemies when attacking when drunk
+
+        ARMOR_WINTERSFEASTBUG = "Me be the biggest bell bug!",
+		ICESKATERHAT =
+		{
+			GENERIC = "Me be bad fishie too!",
+			BROKEN = "Need ice!",
+		},
+		ICESKATER_WFHAT = "Me best elf!",
+
+        MAPSCROLL_WHIRLPOOL = "Me know where big bad whirlpool! Florp!",
     },
 
     DESCRIBE_GENERIC = "What that?",

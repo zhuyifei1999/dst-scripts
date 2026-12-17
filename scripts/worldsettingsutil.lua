@@ -274,3 +274,51 @@ end
 ----------------------------------------------------------------------
 ----------------------------PICKABLE----------------------------------
 ----------------------------------------------------------------------
+
+local PERIODICSPAWNER_MAXTIME_TIMERNAME = "PeriodicSpawner_BaseTime"
+local function On_PeriodicSpawner_BaseTime_TimerFinished(inst)
+    local periodicspawner = inst.components.periodicspawner
+    if periodicspawner then
+        periodicspawner:DoSpawn()
+    end
+end
+
+local function Start_PeriodicSpawner_Spawn_Timer(inst, time)
+    -- inst.components.spawner.externaltimerfinished = false
+    inst.components.worldsettingstimer:StopTimer(PERIODICSPAWNER_MAXTIME_TIMERNAME)
+    inst.components.worldsettingstimer:StartTimer(PERIODICSPAWNER_MAXTIME_TIMERNAME, time)
+end
+
+local function Stop_PeriodicSpawner_Spawn_Timer(inst)
+    -- inst.components.spawner.externaltimerfinished = false
+    inst.components.worldsettingstimer:StopTimer(PERIODICSPAWNER_MAXTIME_TIMERNAME)
+end
+
+local function PeriodicSpawner_Spawn_Timer_Exists(inst)
+    return inst.components.worldsettingstimer:ActiveTimerExists(PERIODICSPAWNER_MAXTIME_TIMERNAME)
+end
+
+function WorldSettings_PeriodicSpawner_PreLoad(inst, data, basetime, variance)
+    if data and data.periodicspawner and data.periodicspawner.time ~= nil and not data.worldsettingstimer then
+        local maxspawntime = basetime + variance
+        data.worldsettingstimer = { timers = {} }
+        data.worldsettingstimer.timers[PERIODICSPAWNER_MAXTIME_TIMERNAME] = {
+            timeleft = math.min(data.periodicspawner.time, maxspawntime) / maxspawntime,
+            paused = false,
+            initial_time = 0,
+        }
+    end
+end
+
+function WorldSettings_PeriodicSpawner_RandomTimes(inst, basetime, variance, enabled)
+    local periodicspawner = inst.components.periodicspawner
+    local worldsettingstimer = inst.components.worldsettingstimer or inst:AddComponent("worldsettingstimer")
+    assert(worldsettingstimer, "WorldSettings_PeriodicSpawner_RandomTimes was called without a periodicspawner component")
+
+    periodicspawner.useexternaltimer = true
+    periodicspawner.spawntimerstart = Start_PeriodicSpawner_Spawn_Timer
+    periodicspawner.spawntimerstop = Stop_PeriodicSpawner_Spawn_Timer
+    periodicspawner.spawntimerexists = PeriodicSpawner_Spawn_Timer_Exists
+
+    worldsettingstimer:AddTimer(PERIODICSPAWNER_MAXTIME_TIMERNAME, basetime + variance, enabled, On_PeriodicSpawner_BaseTime_TimerFinished)
+end

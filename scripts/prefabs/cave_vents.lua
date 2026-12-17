@@ -389,8 +389,10 @@ local function rock_fn()
         return inst
     end
 
-    inst.scrapbook_anim = "full"
-	inst.scrapbook_hidesymbol = { "red_vents" }
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "full"
+	    inst.scrapbook_hidesymbol = { "red_vents" }
+    end
 
     inst.ventilation_type = VENT_TYPES.NONE
 

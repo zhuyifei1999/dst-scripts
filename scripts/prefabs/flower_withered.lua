@@ -31,7 +31,9 @@ local function fn()
         return inst
     end
 
-    inst.scrapbook_anim = "wf3"
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "wf3"
+    end
 
     inst.animname = "wf"..tostring(math.random(3))
     inst.AnimState:PlayAnimation(inst.animname)

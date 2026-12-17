@@ -207,6 +207,7 @@ return{
             QUEENBUSY = "She very busy! Maybe try later",
             CARNIVALGAME_GOLFGAME_NOTREADY = "Friend not finished",
             KINGSTAFF_COOLDOWN = "Nope. Stuck", -- can't give it a new gem because it's on cooldown
+            WINTERSFEASTCANDLE_NOTIME = "Too late. Try early night", -- Keep in sync with SUSPENDED.
         },
         GIVE_TACKLESKETCH =
 		{
@@ -427,6 +428,8 @@ return{
 			MESSAGEBOTTLEMANAGER_NOT_FOUND = "Not here",--Likely trying to read messagebottle treasure map in caves
 
             STASH_MAP_NOT_FOUND = "Hmmm... nothing?",-- Likely trying to read stash map  in world without stash                  
+
+            WHIRLPOOL_NOT_FOUND = "Map wrong", -- LIkely trying to read whirlpool scroll where the whirlpool doesn't exist.
         },
 		TELLSTORY =
 		{
@@ -1269,6 +1272,19 @@ return{
 	ANNOUNCE_STOMP_SHROUDEN = "Squish never friend",
 
     ANNOUNCE_DREADSTONE_SPIKE_EXPLODING = "Moon head make pointy rock BOOM!", -- exploding because of enlightenment.
+
+    -- Winter's Feast 2026
+
+    ANNOUNCE_ATTACH_BUFF_FREEZEATTACK = "Brrr...", -- players attack builds up freeze on enemy slightly when attacking
+    ANNOUNCE_DETACH_BUFF_FREEZEATTACK = "Brrr gone", -- it's worn off now.
+
+    ANNOUNCE_ARMOR_WINTERSFEASTBUG_RUNG = "Ring-ring-ring!",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_TOOMANYBUGS = "No more Hummy Bugs",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_UNDERGROUND = "No caves for Hummy Bugs", -- can't summon them underground.
+
+    ANNOUNCE_WINTERSFEASTCANDLE_EVENT_BEGIN = "Ring-ring-ring?", -- the candle event is starting, the bugs are coming (they heard a bunch of jingling)
+
+	ANNOUNCE_CAN_ICESKATE = "Want to icy dance",
 
 	BATTLECRY =
 	{
@@ -2221,6 +2237,7 @@ return{
         CHESSPIECE_WORMBOSS_SHADOW = "Much hungry!",
         CHESSPIECE_CHARLIE_BOSS = "Sad for lady",
         CHESSPIECE_SHROUDEN = "Never ever friend",
+        CHESSPIECE_WINTERSFEASTBUG = "Nice Hummy Bugs",
 
         CHESSJUNK1 = "Machine stuff",
         CHESSJUNK2 = "Lots of machine stuff",
@@ -3463,6 +3480,7 @@ return{
         WINTER_FOOD7 = "Haha! Friend made a drink!", --apple cider
         WINTER_FOOD8 = "Mmm... Makes belly warm", --hot cocoa
         WINTER_FOOD9 = "Makes belly full", --eggnog
+        WINTER_FOOD10 = "Mmm... Makes belly happy!", --chocolate orange
 
 		WINTERSFEASTOVEN =
 		{
@@ -6389,6 +6407,45 @@ return{
 		HALLOWEEN_ORNAMENT_8 = "Friend wants to hold it", -- mummy merm
 		HALLOWEEN_ORNAMENT_9 = "So little!", -- vampire bunnyman
 		HALLOWEEN_ORNAMENT_10 = "Oh. Not real", -- hound batilisk
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE =
+        {
+            GENERIC = "Bright for nighttime",
+            UNLIT = "Sad? Need cheer?",
+            SUSPENDED = "Too late. Try early night", -- Keep in sync with WINTERSFEASTCANDLE_NOTIME.
+            CAVE = "Light not bloom in cave",
+        },
+
+        WINTERSFEASTBUG =
+        {
+            GENERIC = "No, Hummy Bug!",
+            FRIENDLY = "Hello, Hummy Bug!",
+        },
+
+        WINTERSFEASTBUG_SHELL = "Ring no more, Hummy Bug",
+        WINTERSFEASTSTOCKING =
+        {
+            GENERIC = "Make friend pretty", -- empty stock, can have a hint to put it on tree
+            FULL = "Stuff inside!", -- full of something (could be nice, or could be bad)
+        },
+        WINTERSFEASTPOKER = "No no no no...",
+        WINTERSFEASTBUG_ORNAMENT = "Make friend pretty",
+        WINTERSFEASTBUG_BUGBELL = "Ring again!",
+        SINGINGSHELL_WINTERSFEASTBUG = "Sweet ring-ring",
+        SINGINGSHELL_WINTERSFEASTBUG_ITEM = "Sweet ring-ring",
+
+        HERMITCRABTEA_WINTERSFEAST = "Brrr drink", -- winter exclusive tea that pearl sells, gives a buff to freeze enemies when attacking when drunk
+
+        ARMOR_WINTERSFEASTBUG = "Thanks, Hummy Bug",
+		ICESKATERHAT =
+		{
+			GENERIC = "Nice hat, Icy Chomper!",
+			BROKEN = "Icy Chomper hat need icy",
+		},
+		ICESKATER_WFHAT = "Funny hat",
+
+        MAPSCROLL_WHIRLPOOL = "Found big swirl water!",
     },
 
     DESCRIBE_GENERIC = "Friend?",

@@ -184,11 +184,7 @@ local states=
         events =
         {
             EventHandler("unfreeze", function(inst)
-                if inst.sg.sg.states.hit then
-                    inst.sg:GoToState("hit")
-                else
-                    inst.sg:GoToState("idle")
-                end
+				inst.sg:GoToState(inst.sg:HasState("hit") and "hit" or "idle")
             end ),
         },
     },

@@ -95,7 +95,9 @@ local SPECIAL_EVENT_DEPS =
         {
             assets =
             {
-				Asset("ANIM", "anim/dst_menu_winter2025.zip"),
+				Asset("ANIM", "anim/dst_menu_winter2026.zip"),
+				Asset("SOUND", "sound/music_frontend_wintersfeast2026.fsb"),
+				Asset("PKGREF", "anim/dst_menu_winter2025.zip"),
 				Asset("PKGREF", "anim/dst_menu_meta5.zip"),
 				Asset("PKGREF", "anim/dst_menu_winter2024.zip"),
                 Asset("PKGREF", "anim/dst_menu_waxwell.zip"),

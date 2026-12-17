@@ -1,40 +1,52 @@
-local function FinalOffset1(inst)
-    inst.AnimState:SetFinalOffset(1)
+--------------------------------------------------------------------------
+--helpers for setting up fx definitions.
+--refs will be released at the end of the file.
+
+local Tint =
+{
+	BLACK = Vector3(0, 0, 0),
+}
+
+local _UNIFORM_SCALES = {}
+local function UniformScale(scale)
+	local ret = _UNIFORM_SCALES[scale]
+	if ret == nil then
+		ret = Vector3(scale, scale, scale)
+		_UNIFORM_SCALES[scale] = ret
+	end
+	return ret
 end
 
-local function FinalOffset2(inst)
-    inst.AnimState:SetFinalOffset(2)
+local fns =
+{
+	FinalOffset1 = function(inst) inst.AnimState:SetFinalOffset(1) end,
+	FinalOffset2 = function(inst) inst.AnimState:SetFinalOffset(2) end,
+	FinalOffset3 = function(inst) inst.AnimState:SetFinalOffset(3) end,
+	FinalOffsetNegative1 = function(inst) inst.AnimState:SetFinalOffset(-1) end,
+	FinalOffsetNegative2 = function(inst) inst.AnimState:SetFinalOffset(-2) end,
+	UsePointFiltering = function(inst) inst.AnimState:UsePointFiltering(true) end,
+	ResetPointFiltering = function(inst) inst.AnimState:UsePointFiltering(false) end,
+	GroundOrientation = function(inst)
+		inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
+		inst.AnimState:SetLayer(LAYER_BACKGROUND)
+	end,
+}
+
+--------------------------------------------------------------------------
+--helpers used dynamically.
+
+local function DetachFromParent(inst)
+	if inst.entity:GetParent() then
+		inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
+		inst.entity:SetParent(nil)
+	end
 end
 
-local function FinalOffset3(inst)
-    inst.AnimState:SetFinalOffset(3)
+local function ErodeAndRecycle(inst, erode_time)
+	ErodeCB(inst, erode_time, inst._pool.RecycleByObjContext, true)
 end
 
-local function FinalOffsetNegative1(inst)
-    inst.AnimState:SetFinalOffset(-1)
-end
-local function FinalOffsetNegative2(inst)
-    inst.AnimState:SetFinalOffset(-2)
-end
-
-local function UsePointFiltering(inst)
-	inst.AnimState:UsePointFiltering(true)
-end
-
-local function GroundOrientation(inst)
-    inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
-    inst.AnimState:SetLayer(LAYER_BACKGROUND)
-end
-
-local function Bloom(inst)
-    inst.AnimState:SetBloomEffectHandle("shaders/anim.ksh")
-    inst.AnimState:SetFinalOffset(1)
-end
-
-local function OceanTreeLeafFxFallUpdate(inst)
-    local x, y, z = inst.Transform:GetWorldPosition()
-    inst.Transform:SetPosition(x, y - inst.fall_speed * FRAMES, z)
-end
+--------------------------------------------------------------------------
 
 local fx =
 {
@@ -74,7 +86,7 @@ local fx =
         sound = "turnoftides/common/together/water/splash/bird",
         sound2 = "moonstorm/characters/wagstaff/thumper/steam",
         sounddelay2 = 2 * FRAMES,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "splash",
@@ -82,7 +94,7 @@ local fx =
         build = "splash",
         anim = "splash",
         sound = "turnoftides/common/together/water/splash/bird",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "ink_splash",
@@ -90,7 +102,7 @@ local fx =
         build = "squid_watershoot",
         anim = "splash",
         sound = "turnoftides/common/together/water/splash/bird",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "bile_splash",
@@ -98,7 +110,7 @@ local fx =
         build = "bird_bileshoot",
         anim = "splash",
         sound = "moonstorm/creatures/mutated_robin/bile_shoot_splash",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "frogsplash",
@@ -106,7 +118,7 @@ local fx =
         build = "splash",
         anim = "splash",
         sound = "dontstarve/frog/splash",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "waterballoon_splash",
@@ -120,14 +132,14 @@ local fx =
         bank = "balloon_pop",
         build = "balloon_pop",
         anim = "pop_low",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "balloon_pop_head",
         bank = "balloon_pop",
         build = "balloon_pop",
         anim = "pop_high",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "spat_splat_fx",
@@ -209,44 +221,46 @@ local fx =
         build = "sand_puff",
         anim = "forage_out",
         sound = "dontstarve/common/deathpoof",
-        transform = Vector3(1.5, 1.5, 1.5),
+		transform = UniformScale(1.5),
         fn = function(inst)
             inst.AnimState:SetFinalOffset(2)
             inst.AnimState:Hide("back")
         end,
+		onrecyclefn = function(inst)
+			inst.AnimState:Show("back")
+		end,
     },
     {
         name = "sand_puff_large_back",
         bank = "sand_puff",
         build = "sand_puff",
         anim = "forage_out",
-        transform = Vector3(1.5, 1.5, 1.5),
+		transform = UniformScale(1.5),
         fn = function(inst)
             inst.AnimState:Hide("front")
         end,
+		onrecyclefn = function(inst)
+			inst.AnimState:Show("front")
+		end,
     },
     {
         name = "charlie_snap",
         bank = "charliesnap",
         build = "charliesnap",
         anim = "snap",
-        tint = Vector3(0, 0, 0),
+		tint = Tint.BLACK,
         tintalpha = .7,
-        fn = function(inst)
-            inst.entity:AddSoundEmitter()
-            inst:DoTaskInTime(21 * FRAMES, function() inst.SoundEmitter:PlaySound("meta4/shadow_snap/snap") end)
-        end,
+		sound = "meta4/shadow_snap/snap",
+		sounddelay = 21 * FRAMES,
     },
     {
         name = "charlie_snap_solid",
         bank = "charliesnap",
         build = "charliesnap",
         anim = "snap",
-        tint = Vector3(0, 0, 0),
-        fn = function(inst)
-            inst.entity:AddSoundEmitter()
-            inst:DoTaskInTime(21 * FRAMES, function() inst.SoundEmitter:PlaySound("meta4/shadow_snap/snap") end)
-        end,
+		tint = Tint.BLACK,
+		sound = "meta4/shadow_snap/snap",
+		sounddelay = 21 * FRAMES,
     },
     {
         name = "shadow_puff",
@@ -254,11 +268,9 @@ local fx =
         build = "sand_puff",
         anim = "forage_out",
         sound = "dontstarve/common/deathpoof",
-        tint = Vector3(0, 0, 0),
+		tint = Tint.BLACK,
         tintalpha = .5,
-        fn = function(inst)
-            inst.AnimState:SetFinalOffset(2)
-        end,
+		fn = fns.FinalOffset2,
     },
     {
         name = "shadow_puff_solid",
@@ -266,10 +278,8 @@ local fx =
         build = "sand_puff",
         anim = "forage_out",
         sound = "dontstarve/common/deathpoof",
-        tint = Vector3(0, 0, 0),
-        fn = function(inst)
-            inst.AnimState:SetFinalOffset(2)
-        end,
+		tint = Tint.BLACK,
+		fn = fns.FinalOffset2,
     },
     {
         name = "shadow_puff_solid_large",
@@ -277,11 +287,9 @@ local fx =
         build = "sand_puff",
         anim = "forage_out",
         sound = "dontstarve/common/deathpoof",
-        transform = Vector3(1.5, 1.5, 1.5),
-        tint = Vector3(0, 0, 0),
-        fn = function(inst)
-            inst.AnimState:SetFinalOffset(2)
-        end,
+		transform = UniformScale(1.5),
+		tint = Tint.BLACK,
+		fn = fns.FinalOffset2,
     },
     {
         name = "shadow_puff_large_front",
@@ -289,32 +297,38 @@ local fx =
         build = "sand_puff",
         anim = "forage_out",
         sound = "dontstarve/common/deathpoof",
-        transform = Vector3(1.5, 1.5, 1.5),
-        tint = Vector3(0, 0, 0),
+		transform = UniformScale(1.5),
+		tint = Tint.BLACK,
         tintalpha = .5,
         fn = function(inst)
             inst.AnimState:SetFinalOffset(2)
             inst.AnimState:Hide("back")
         end,
+		onrecyclefn = function(inst)
+			inst.AnimState:Show("back")
+		end,
     },
     {
         name = "shadow_puff_large_back",
         bank = "sand_puff",
         build = "sand_puff",
         anim = "forage_out",
-        transform = Vector3(1.5, 1.5, 1.5),
-        tint = Vector3(0, 0, 0),
+		transform = UniformScale(1.5),
+		tint = Tint.BLACK,
         tintalpha = .5,
         fn = function(inst)
             inst.AnimState:Hide("front")
         end,
+		onrecyclefn = function(inst)
+			inst.AnimState:Show("front")
+		end,
     },
     {
         name = "dirt_puff",
         bank = "small_puff",
         build = "smoke_puff_small",
         anim = "puff",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
         --sound = "dontstarve/common/deathpoof",
     },
     {
@@ -498,7 +512,8 @@ local fx =
         build = "statue_ruins_fx",
         anim = "transform_nightmare",
         tintalpha = 0.6,
-		fn = UsePointFiltering,
+		fn = fns.UsePointFiltering,
+		onrecyclefn = fns.ResetPointFiltering,
     },
     {
         name = "statue_transition_2",
@@ -506,7 +521,7 @@ local fx =
         build = "die",
         anim = "small",
         sound = "dontstarve/common/deathpoof",
-        tint = Vector3(0, 0, 0),
+		tint = Tint.BLACK,
         tintalpha = 0.6,
     },
     {
@@ -515,7 +530,7 @@ local fx =
         build = "die",
         anim = "small",
         sound = "dontstarve/common/deathpoof",
-        tint = Vector3(0, 0, 0),
+		tint = Tint.BLACK,
         tintalpha = 1.0,
     },
     {
@@ -524,7 +539,7 @@ local fx =
         build = "attune_fx",
         anim = "attune_in",
         --sound = "dontstarve/maxwell/shadowmax_despawn",
-        tint = Vector3(0, 0, 0),
+		tint = Tint.BLACK,
         tintalpha = 0.6,
     },
     {
@@ -532,7 +547,7 @@ local fx =
         bank = "attune_fx",
         build = "attune_fx",
         anim = "attune_in",
-        tint = Vector3(0, 0, 0),
+		tint = Tint.BLACK,
         tintalpha = 0.8,
     },
     {
@@ -542,7 +557,8 @@ local fx =
         anim = "transform_nightmare",
         sound = "dontstarve/maxwell/shadowmax_despawn",
         tintalpha = 0.8,
-		fn = UsePointFiltering,
+		fn = fns.UsePointFiltering,
+		onrecyclefn = fns.ResetPointFiltering,
     },
     {
         name = "mole_move_fx",
@@ -566,7 +582,7 @@ local fx =
         build = "emote_fx",
         anim = "emote_fx",
         autorotate = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "tears",
@@ -574,7 +590,7 @@ local fx =
         build = "tears",
         anim = "tears_fx",
         autorotate = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "spawn_fx_tiny",
@@ -582,7 +598,7 @@ local fx =
         build = "puff_spawning",
         anim = "tiny",
         sound = "dontstarve/common/spawn/spawnportal_spawnplayer",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "spawn_fx_small",
@@ -590,7 +606,7 @@ local fx =
         build = "puff_spawning",
         anim = "small",
         sound = "dontstarve/common/spawn/spawnportal_spawnplayer",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "spawn_fx_medium",
@@ -598,7 +614,7 @@ local fx =
         build = "puff_spawning",
         anim = "medium",
         sound = "dontstarve/common/spawn/spawnportal_spawnplayer",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "spawn_fx_medium_static",
@@ -606,7 +622,7 @@ local fx =
         build = "puff_spawning",
         anim = "medium",
         sound = "dontstarve/common/spawn/spawnportal_spawnplayer",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
         update_while_paused = true
     },
 	{
@@ -615,10 +631,8 @@ local fx =
 		build = "pond_splash_fx",
 		anim = "pond_splash",
 		sound = "turnoftides/common/together/water/splash/medium",
-		fn = function(inst)
-			inst.Transform:SetScale(2, 2, 2)
-			inst.AnimState:SetFinalOffset(1)
-		end,
+		transform = UniformScale(2),
+		fn = fns.FinalOffset1,
 		update_while_paused = true,
 	},
     --[[{
@@ -689,7 +703,7 @@ local fx =
         anim = "shock",
         sound = "dontstarve_DLC001/common/shocked",
         autorotate = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "werebeaver_shock_fx",
@@ -698,7 +712,7 @@ local fx =
         anim = "werebeaver_shock",
         sound = "dontstarve_DLC001/common/shocked",
         autorotate = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "weremoose_shock_fx",
@@ -708,7 +722,7 @@ local fx =
         sound = "dontstarve_DLC001/common/shocked",
         eightfaced = true,
         autorotate = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "shock_arc_fx",
@@ -716,7 +730,7 @@ local fx =
         build = "shock_fx",
         anim = "arc",
         eightfaced = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "weregoose_shock_fx",
@@ -726,43 +740,28 @@ local fx =
         sound = "dontstarve_DLC001/common/shocked",
         eightfaced = true,
         autorotate = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "weregoose_feathers1",
         bank = "weregoose_fx",
         build = "weregoose_fx",
         anim = "trail1",
-        fn = function(inst)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
-        end,
+		fn = DetachFromParent,
     },
     {
         name = "weregoose_feathers2",
         bank = "weregoose_fx",
         build = "weregoose_fx",
         anim = "trail2",
-        fn = function(inst)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
-        end,
+		fn = DetachFromParent,
     },
     {
         name = "weregoose_feathers3",
         bank = "weregoose_fx",
         build = "weregoose_fx",
         anim = "trail3",
-        fn = function(inst)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
-        end,
+		fn = DetachFromParent,
     },
     {
         name = "weregoose_splash",
@@ -772,10 +771,7 @@ local fx =
         sound = "turnoftides/common/together/water/splash/bird",
         fn = function(inst)
             inst.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.EFFECT_TINT_AMOUNT)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
+			DetachFromParent(inst)
         end,
     },
     {
@@ -786,10 +782,7 @@ local fx =
         sound = "turnoftides/common/together/water/splash/bird",
         fn = function(inst)
             inst.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.EFFECT_TINT_AMOUNT)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
+			DetachFromParent(inst)
         end,
     },
     {
@@ -800,10 +793,7 @@ local fx =
         sound = "turnoftides/common/together/water/splash/bird",
         fn = function(inst)
             inst.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.EFFECT_TINT_AMOUNT)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
+			DetachFromParent(inst)
         end,
     },
     {
@@ -814,10 +804,7 @@ local fx =
         sound = "turnoftides/common/together/water/splash/bird",
         fn = function(inst)
             inst.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.EFFECT_TINT_AMOUNT)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
+			DetachFromParent(inst)
         end,
     },
     {
@@ -828,10 +815,7 @@ local fx =
         sound = "turnoftides/common/together/water/splash/bird",
         fn = function(inst)
             inst.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.EFFECT_TINT_AMOUNT)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
+			DetachFromParent(inst)
         end,
     },
     {
@@ -842,10 +826,7 @@ local fx =
         fn = function(inst)
             inst.AnimState:SetLayer(LAYER_WORLD_BACKGROUND)
             inst.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.EFFECT_TINT_AMOUNT)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
+			DetachFromParent(inst)
         end,
     },
     {
@@ -856,10 +837,7 @@ local fx =
         fn = function(inst)
             inst.AnimState:SetLayer(LAYER_WORLD_BACKGROUND)
             inst.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.EFFECT_TINT_AMOUNT)
-            if inst.entity:GetParent() ~= nil then
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
-            end
+			DetachFromParent(inst)
         end,
     },
     {
@@ -893,7 +871,7 @@ local fx =
         bloom = true,
         fourfaced = true,
         autorotate = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "ember_short_fx",
@@ -902,7 +880,10 @@ local fx =
         anim = "pre",
         bloom = true,
         animqueue = true,
-        fn = function(inst) inst.AnimState:PushAnimation("loop", false) inst.AnimState:PushAnimation("pst", false) end,
+		fn = function(inst)
+			inst.AnimState:PushAnimation("loop")
+			inst.AnimState:PushAnimation("pst", false)
+		end,
     },
     {
         name = "lavaarena_creature_teleport_smoke_fx_1",
@@ -927,18 +908,18 @@ local fx =
         bank = "lavaarena_shadow_lunge_fx",
         build = "lavaarena_shadow_lunge_fx",
         anim = "line",
-        transform = Vector3(1.25, 1.25, 1.25),
+		transform = UniformScale(1.25),
         eightfaced = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "shadowstrike_slash2_fx",
         bank = "lavaarena_shadow_lunge_fx",
         build = "lavaarena_shadow_lunge_fx",
         anim = "curve",
-        transform = Vector3(1.25, 1.25, 1.25),
+		transform = UniformScale(1.25),
         eightfaced = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "firesplash_fx",
@@ -977,8 +958,6 @@ local fx =
         sound = "dontstarve_DLC001/characters/wathgrithr/valhalla",
         sounddelay = .2,
     },
-
-
     {
         name = "battlesong_attach",
         bank = "fx_wathgrithr_buff",
@@ -997,7 +976,6 @@ local fx =
         build = "fx_wathgrithr_buff",
         anim = "detach",
     },
-
     {
         name = "battlesong_durability_fx",
         bank = "fx_wathgrithr_buff",
@@ -1106,6 +1084,9 @@ local fx =
         fn = function(inst)
             inst.AnimState:OverrideSymbol("were_fur01", "weregoose_fx", "were_fur01")
         end,
+		onrecyclefn = function(inst)
+			inst.AnimState:ClearOverrideSymbol("were_fur01")
+		end,
     },
     {
         name = "attune_out_fx",
@@ -1133,9 +1114,8 @@ local fx =
         bank = "beefalo_fx",
         build = "beefalo_fx",
         anim = "transform",
-        --#TODO: this one
         sound = "dontstarve/ghost/ghost_haunt",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "ghostflower_spirit1_fx",
@@ -1150,337 +1130,7 @@ local fx =
         build = "ghostflower",
         anim = "fx1",
         sound = "dontstarve/characters/wendy/small_ghost/wisp",
-
     },
-    {
-        name = "ghostlyelixir_slowregen_fx",
-        bank = "abigail_vial_fx",
-        build = "abigail_vial_fx",
-        anim = "buff_regen",
-        sound = "dontstarve/characters/wendy/abigail/buff/gen",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_fastregen_fx",
-        bank = "abigail_vial_fx",
-        build = "abigail_vial_fx",
-        anim = "buff_heal",
-        sound = "dontstarve/characters/wendy/abigail/buff/gen",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_shield_fx",
-        bank = "abigail_vial_fx",
-        build = "abigail_vial_fx",
-        anim = "buff_shield",
-        sound = "dontstarve/characters/wendy/abigail/buff/shield",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_attack_fx",
-        bank = "abigail_vial_fx",
-        build = "abigail_vial_fx",
-        anim = "buff_attack",
-        sound = "dontstarve/characters/wendy/abigail/buff/attack",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_speed_fx",
-        bank = "abigail_vial_fx",
-        build = "abigail_vial_fx",
-        anim = "buff_speed",
-        sound = "dontstarve/characters/wendy/abigail/buff/speed",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_retaliation_fx",
-        bank = "abigail_vial_fx",
-        build = "abigail_vial_fx",
-        anim = "buff_retaliation",
-        sound = "dontstarve/characters/wendy/abigail/buff/retaliation",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_revive_fx",
-        bank = "abigail_vial_fx",
-        build = "abigail_vial_fx",
-        anim = "buff_revive",
-        sound = "dontstarve/characters/wendy/abigail/buff/retaliation", -- TODO unique sound at some point?
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_shadow_fx",
-        bank = "abigail_vial_fx",
-        build = "abigail_vial_fx",
-        anim = "buff_shadow",
-        sound = "meta5/abigail/abigail_shadow_buff",
-        fn = FinalOffset3,
-    }, 
-    {
-        name = "ghostlyelixir_lunar_fx",
-        bank = "abigail_vial_fx",
-        build = "abigail_vial_fx",
-        anim = "buff_lunar",
-        sound = "meta5/abigail/abigail_lunar_buff",
-        fn = FinalOffset3,
-    },        
-    {
-        name = "ghostlyelixir_slowregen_dripfx",
-        bank = "abigail_buff_drip",
-        build = "abigail_vial_fx",
-        anim = "abigail_buff_drip",
-        fn = function(inst)
-	        inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_regen_02")
-		    inst.AnimState:SetFinalOffset(3)
-		end,
-    },
-    {
-        name = "ghostlyelixir_fastregen_dripfx",
-        bank = "abigail_buff_drip",
-        build = "abigail_vial_fx",
-        anim = "abigail_buff_drip",
-        fn = function(inst)
-	        inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_heal_02")
-		    inst.AnimState:SetFinalOffset(3)
-		end,
-    },
-    {
-        name = "ghostlyelixir_shield_dripfx",
-        bank = "abigail_buff_drip",
-        build = "abigail_vial_fx",
-        anim = "abigail_buff_drip",
-        fn = function(inst)
-	        inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_shield_02")
-		    inst.AnimState:SetFinalOffset(3)
-		end,
-    },
-    {
-        name = "ghostlyelixir_attack_dripfx",
-        bank = "abigail_buff_drip",
-        build = "abigail_vial_fx",
-        anim = "abigail_buff_drip",
-        fn = function(inst)
-	        inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_attack_02")
-		    inst.AnimState:SetFinalOffset(3)
-		end,
-    },
-    {
-        name = "ghostlyelixir_speed_dripfx",
-        bank = "abigail_buff_drip",
-        build = "abigail_vial_fx",
-        anim = "abigail_buff_drip",
-        fn = function(inst)
-	        inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_speed_02")
-		    inst.AnimState:SetFinalOffset(3)
-		end,
-    },
-    {
-        name = "ghostlyelixir_retaliation_dripfx",
-        bank = "abigail_buff_drip",
-        build = "abigail_vial_fx",
-        anim = "abigail_buff_drip",
-        fn = function(inst)
-	        inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_retaliation_02")
-		    inst.AnimState:SetFinalOffset(3)
-		end,
-    },
-    {
-        name = "ghostlyelixir_revive_dripfx",
-        bank = "abigail_buff_drip",
-        build = "abigail_vial_fx",
-        anim = "abigail_buff_drip",
-        fn = function(inst)
-	        inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_revive_02")
-		    inst.AnimState:SetFinalOffset(3)
-		end,
-    },
-    {
-        name = "ghostlyelixir_shadow_dripfx",
-        bank = "abigail_buff_drip",
-        build = "abigail_vial_fx",
-        anim = "abigail_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_shadow_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },
-    {
-        name = "ghostlyelixir_lunar_dripfx",
-        bank = "abigail_buff_drip",
-        build = "abigail_vial_fx",
-        anim = "abigail_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_lunar_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },        
-
--- PLAYER ELIXIR
-    {
-        name = "ghostlyelixir_player_slowregen_fx",
-        bank = "player_vial_fx",
-        build = "player_vial_fx",
-        anim = "buff_regen",
-        sound = "dontstarve/characters/wendy/abigail/buff/gen",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_player_fastregen_fx",
-        bank = "player_vial_fx",
-        build = "player_vial_fx",
-        anim = "buff_heal",
-        sound = "dontstarve/characters/wendy/abigail/buff/gen",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_player_shield_fx",
-        bank = "player_vial_fx",
-        build = "player_vial_fx",
-        anim = "buff_shield",
-        sound = "dontstarve/characters/wendy/abigail/buff/shield",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_player_attack_fx",
-        bank = "player_vial_fx",
-        build = "player_vial_fx",
-        anim = "buff_attack",
-        sound = "dontstarve/characters/wendy/abigail/buff/attack",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_player_speed_fx",
-        bank = "player_vial_fx",
-        build = "player_vial_fx",
-        anim = "buff_speed",
-        sound = "dontstarve/characters/wendy/abigail/buff/speed",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_player_retaliation_fx",
-        bank = "player_vial_fx",
-        build = "player_vial_fx",
-        anim = "buff_retaliation",
-        sound = "dontstarve/characters/wendy/abigail/buff/retaliation",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_player_revive_fx",
-        bank = "player_vial_fx",
-        build = "player_vial_fx",
-        anim = "buff_revive",
-        sound = "dontstarve/characters/wendy/abigail/buff/retaliation",
-        fn = FinalOffset3,
-    },
-    { -- NOTE: (Omar): This is unused.
-        name = "ghostlyelixir_player_shadow_fx",
-        bank = "player_vial_fx",
-        build = "player_vial_fx",
-        anim = "buff_shadow",
-        --sound = "dontstarve/characters/wendy/abigail/buff/shadow",
-        fn = FinalOffset3,
-    }, 
-    { -- NOTE: (Omar): This is unused.
-        name = "ghostlyelixir_player_lunar_fx",
-        bank = "player_vial_fx",
-        build = "player_vial_fx",
-        anim = "buff_lunar",
-        --sound = "dontstarve/characters/wendy/abigail/buff/lunar",
-        fn = FinalOffset3,
-    },
-    {
-        name = "ghostlyelixir_player_slowregen_dripfx",
-        bank = "player_elixir_buff_drip",
-        build = "player_vial_fx",
-        anim = "player_elixir_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_regen_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },
-    {
-        name = "ghostlyelixir_player_fastregen_dripfx",
-        bank = "player_elixir_buff_drip",
-        build = "player_vial_fx",
-        anim = "player_elixir_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_heal_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },
-    {
-        name = "ghostlyelixir_player_shield_dripfx",
-        bank = "player_elixir_buff_drip",
-        build = "player_vial_fx",
-        anim = "player_elixir_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_shield_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },
-    {
-        name = "ghostlyelixir_player_attack_dripfx",
-        bank = "player_elixir_buff_drip",
-        build = "player_vial_fx",
-        anim = "player_elixir_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_attack_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },
-    {
-        name = "ghostlyelixir_player_speed_dripfx",
-        bank = "player_elixir_buff_drip",
-        build = "player_vial_fx",
-        anim = "player_elixir_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_speed_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },
-    {
-        name = "ghostlyelixir_player_retaliation_dripfx",
-        bank = "player_elixir_buff_drip",
-        build = "player_vial_fx",
-        anim = "player_elixir_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_retaliation_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },
-    {
-        name = "ghostlyelixir_player_revive_dripfx",
-        bank = "player_elixir_buff_drip",
-        build = "player_vial_fx",
-        anim = "player_elixir_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_revive_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },
-    {
-        name = "ghostlyelixir_player_shadow_dripfx",
-        bank = "player_elixir_buff_drip",
-        build = "player_vial_fx",
-        anim = "player_elixir_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_shadow_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },
-    {
-        name = "ghostlyelixir_player_lunar_dripfx",
-        bank = "player_elixir_buff_drip",
-        build = "player_vial_fx",
-        anim = "player_elixir_buff_drip",
-        fn = function(inst)
-            inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", "fx_lunar_02")
-            inst.AnimState:SetFinalOffset(3)
-        end,
-    },        
-    --------
-
-
     {
         name = "disease_puff",
         bank = "flies",
@@ -1515,7 +1165,7 @@ local fx =
         build = "bee_poof",
         anim = "anim",
         sound = "dontstarve/common/deathpoof",
-        transform = Vector3(1.4, 1.4, 1.4),
+		transform = UniformScale(1.4),
         fn = function(inst)
             inst.AnimState:SetFinalOffset(1)
             inst.SoundEmitter:PlaySound("dontstarve/creatures/together/bee_queen/beeguard/puff", nil, .6)
@@ -1527,8 +1177,8 @@ local fx =
         build = "bee_poof",
         anim = "anim",
         sound = "dontstarve/common/deathpoof",
-        transform = Vector3(1.4, 1.4, 1.4),
-        fn = FinalOffset1,
+		transform = UniformScale(1.4),
+		fn = fns.FinalOffset1,
     },
     {
         name = "honey_splash",
@@ -1536,8 +1186,8 @@ local fx =
         build = "honey_splash",
         anim = "anim",
         nofaced = true,
-        transform = Vector3(1.4, 1.4, 1.4),
-        fn = FinalOffset1,
+		transform = UniformScale(1.4),
+		fn = fns.FinalOffset1,
     },
     {
         name = "bundle_unwrap",
@@ -1664,31 +1314,31 @@ local fx =
         bank = "sinkhole_spawn_fx",
         build = "sinkhole_spawn_fx",
         anim = "idle1",
-        transform = Vector3(0.75, 0.75, 0.75),
-        fn = function(inst) inst.entity:AddSoundEmitter():PlaySoundWithParams("dontstarve/creatures/together/antlion/sfx/ground_break", { size = 0.01 }) end,
+		transform = UniformScale(0.75),
+		fn = function(inst) inst.SoundEmitter:PlaySoundWithParams("dontstarve/creatures/together/antlion/sfx/ground_break", { size = 0.01 }) end,
     },
     {
         name = "sinkhole_warn_fx_2",
         bank = "sinkhole_spawn_fx",
         build = "sinkhole_spawn_fx",
         anim = "idle2",
-        transform = Vector3(0.75, 0.75, 0.75),
-        fn = function(inst) inst.entity:AddSoundEmitter():PlaySoundWithParams("dontstarve/creatures/together/antlion/sfx/ground_break", { size = 0.01 }) end,
+		transform = UniformScale(0.75),
+		fn = function(inst) inst.SoundEmitter:PlaySoundWithParams("dontstarve/creatures/together/antlion/sfx/ground_break", { size = 0.01 }) end,
     },
     {
         name = "sinkhole_warn_fx_3",
         bank = "sinkhole_spawn_fx",
         build = "sinkhole_spawn_fx",
         anim = "idle3",
-        transform = Vector3(0.75, 0.75, 0.75),
-        fn = function(inst) inst.entity:AddSoundEmitter():PlaySoundWithParams("dontstarve/creatures/together/antlion/sfx/ground_break", { size = 0.01 }) end,
+		transform = UniformScale(0.75),
+		fn = function(inst) inst.SoundEmitter:PlaySoundWithParams("dontstarve/creatures/together/antlion/sfx/ground_break", { size = 0.01 }) end,
     },
     {
         name = "cavein_debris",
         bank = "cavein_debris_fx",
         build = "cavein_debris_fx",
         anim = "anim",
-        fn = function(inst) inst.entity:AddSoundEmitter():PlaySoundWithParams("dontstarve/creatures/together/antlion/sfx/ground_break", { size = 0 }) end,
+		fn = function(inst) inst.SoundEmitter:PlaySoundWithParams("dontstarve/creatures/together/antlion/sfx/ground_break", { size = 0 }) end,
     },
     {
         name = "glass_fx",
@@ -1717,7 +1367,7 @@ local fx =
         build = "quagmire_portalspawn_fx",
         anim = "idle",
         sound = "dontstarve/quagmire/common/portal/spawn",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "quagmire_portal_playerdrip_fx",
@@ -1731,7 +1381,7 @@ local fx =
         build = "quagmire_portalspawn_fx",
         anim = "exit",
         sound = "dontstarve/creatures/pengull/splash",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "quagmire_salting_plate_fx",
@@ -1739,7 +1389,7 @@ local fx =
         build = "quagmire_salting_fx",
         anim = "plate",
         sound = "dontstarve/quagmire/common/cooking/salt_shake",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "quagmire_salting_bowl_fx",
@@ -1747,7 +1397,7 @@ local fx =
         build = "quagmire_salting_fx",
         anim = "bowl",
         sound = "dontstarve/quagmire/common/cooking/salt_shake",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "halloween_firepuff_1",
@@ -1756,7 +1406,7 @@ local fx =
         anim = "puff_1",
         bloom = true,
         sound = "dontstarve/common/fireAddFuel",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "halloween_firepuff_2",
@@ -1765,7 +1415,7 @@ local fx =
         anim = "puff_2",
         bloom = true,
         sound = "dontstarve/common/fireAddFuel",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "halloween_firepuff_3",
@@ -1774,7 +1424,7 @@ local fx =
         anim = "puff_3",
         bloom = true,
         sound = "dontstarve/common/fireAddFuel",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "halloween_firepuff_cold_1",
@@ -1783,7 +1433,7 @@ local fx =
         anim = "puff_1",
         bloom = true,
         sound = "dontstarve/common/fireAddFuel",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "halloween_firepuff_cold_2",
@@ -1792,7 +1442,7 @@ local fx =
         anim = "puff_2",
         bloom = true,
         sound = "dontstarve/common/fireAddFuel",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "halloween_firepuff_cold_3",
@@ -1801,7 +1451,7 @@ local fx =
         anim = "puff_3",
         bloom = true,
         sound = "dontstarve/common/fireAddFuel",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "halloween_moonpuff",
@@ -1810,7 +1460,7 @@ local fx =
         anim = "puff",
         bloom = true,
         sound = "dontstarve/common/fireAddFuel",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "mudpuddle_splash",
@@ -1818,14 +1468,14 @@ local fx =
         build = "mudsplash",
         anim = "anim",
         sound = "dontstarve/creatures/pengull/splash",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "slide_puff",
         bank = "fx_slidepuff",
         build = "slide_puff",
         anim = "anim",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "fx_boat_crackle",
@@ -1941,11 +1591,13 @@ local fx =
 		bank = "splash_weregoose_fx",
 		build = "splash_water_drop",
 		anim = "no_splash",
-		sound = "turnoftides/common/together/water/splash/bird",
 		fn = function(inst)
 			inst.AnimState:SetLayer(LAYER_WORLD_BACKGROUND)
 			inst.AnimState:SetDeltaTimeMultiplier(0.7)
-			inst.SoundEmitter:OverrideVolumeMultiplier(0.6)
+			inst.SoundEmitter:PlaySound("turnoftides/common/together/water/splash/bird", nil, 0.6)
+		end,
+		onrecyclefn = function(inst)
+			inst.AnimState:SetDeltaTimeMultiplier(1)
 		end,
 	},
 	{
@@ -1953,11 +1605,13 @@ local fx =
 		bank = "splash_weregoose_fx",
 		build = "splash_water_drop",
 		anim = "no_splash2",
-		sound = "turnoftides/common/together/water/splash/bird",
 		fn = function(inst)
 			inst.AnimState:SetLayer(LAYER_WORLD_BACKGROUND)
 			inst.AnimState:SetDeltaTimeMultiplier(0.7)
-			inst.SoundEmitter:OverrideVolumeMultiplier(0.6)
+			inst.SoundEmitter:PlaySound("turnoftides/common/together/water/splash/bird", nil, 0.6)
+		end,
+		onrecyclefn = function(inst)
+			inst.AnimState:SetDeltaTimeMultiplier(1)
 		end,
 	},
     {
@@ -1965,7 +1619,10 @@ local fx =
         bank = "water_puddle",
         build = "water_puddle",
         anim = "puddle",
-        fn = function(inst) inst.AnimState:SetLayer(LAYER_WORLD_BACKGROUND) inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround) end,
+		fn = function(inst)
+			inst.AnimState:SetLayer(LAYER_WORLD_BACKGROUND)
+			inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
+		end,
     },
     {
         name = "round_puff_fx_sm",
@@ -1973,7 +1630,7 @@ local fx =
         build = "round_puff_fx",
         anim = "puff_sm",
         sound = "dontstarve/characters/woodie/moose/hit",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "round_puff_fx_lg",
@@ -1981,7 +1638,7 @@ local fx =
         build = "round_puff_fx",
         anim = "puff_lg",
         sound = "dontstarve/characters/woodie/moose/hit",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "round_puff_fx_hi",
@@ -2008,7 +1665,7 @@ local fx =
         build = "pond_splash_fx",
         anim = "pond_splash",
         sound = "turnoftides/common/together/water/splash/small",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "splash_green",
@@ -2016,7 +1673,8 @@ local fx =
         build = "pond_splash_fx",
         anim = "pond_splash",
         sound = "turnoftides/common/together/water/splash/medium",
-        fn = function(inst) inst.Transform:SetScale(2,2,2) inst.AnimState:SetFinalOffset(1) end,
+		transform = UniformScale(2),
+		fn = fns.FinalOffset1,
     },
     {
         name = "splash_green_large",
@@ -2024,15 +1682,16 @@ local fx =
         build = "pond_splash_fx",
         anim = "pond_splash",
         sound = "turnoftides/common/together/water/splash/large",
-        fn = function(inst) inst.Transform:SetScale(4,4,4) inst.AnimState:SetFinalOffset(1) end,
+		transform = UniformScale(4),
+		fn = fns.FinalOffset1,
     },
     {
         name = "oceanwhirlportal_splash",
         bank = "merm_king_splash",
         build = "merm_king_splash",
         anim = "merm_king_splash",
+		tint = Vector3(0.5, 0.5, 1),
         fn = function(inst)
-            inst.AnimState:SetMultColour(0.5, 0.5, 1, 1)
             inst.AnimState:SetFinalOffset(1)
             inst.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.EFFECT_TINT_AMOUNT)
         end,
@@ -2056,35 +1715,35 @@ local fx =
         bank = "merm_king_splash",
         build = "merm_king_splash",
         anim = "merm_king_splash",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "merm_splash",
         bank = "merm_splash",
         build = "merm_splash",
         anim = "merm_splash",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "merm_spawn_fx",
         bank = "merm_spawn_fx",
         build = "merm_spawn_fx",
         anim = "splash",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "ink_puddle_land",
         bank = "squid_puddle",
         build = "squid_puddle",
         anim = "puddle_dry",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
     {
         name = "ink_puddle_water",
         bank = "squid_puddle",
         build = "squid_puddle",
         anim = "puddle_wet",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
 
     {
@@ -2092,16 +1751,15 @@ local fx =
         bank = "squid_puddle",
         build = "bird_puddle",
         anim = "puddle_dry",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
     {
         name = "bile_puddle_water",
         bank = "squid_puddle",
         build = "bird_puddle",
         anim = "puddle_wet",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
-
     {
         name = "flotsam_puddle",
         bank = "flotsam",
@@ -2123,11 +1781,10 @@ local fx =
         name = "winters_feast_depletefood",
         bank = "winters_feast_table_fx",
         build = "winters_feast_table_fx",
-        anim = "1",
+		anim = function() return tostring(math.random(5)) end,
 		bloom = true,
         fn = function(inst)
 			inst.AnimState:SetLightOverride(1)
-            inst.AnimState:PlayAnimation(math.random(1, 5))
             inst.AnimState:SetFinalOffset(3)
         end,
     },
@@ -2147,31 +1804,28 @@ local fx =
         bank = "lantern_boat",
         build = "yotc_lantern_boat",
         anim = "balloon_fly",
-        fn = function(inst)
-            inst.Transform:SetSixFaced()
-        end,
+		sixfaced = true,
     },
-
     {
         name = "crab_king_bubble1",
         bank = "Bubble_fx",
         build ="crab_king_bubble_fx",
         anim = "bubbles_1",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "crab_king_bubble2",
         bank = "Bubble_fx",
         build ="crab_king_bubble_fx",
         anim = "bubbles_2",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "crab_king_bubble3",
         bank = "Bubble_fx",
         build ="crab_king_bubble_fx",
         anim = "bubbles_3",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "crab_king_waterspout",
@@ -2179,35 +1833,37 @@ local fx =
         build ="crab_king_bubble_fx",
         anim = "waterspout",
         sound = "hookline_2/creatures/boss/crabking/waterspout",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "crab_king_shine",
         bank = "crab_king_shine",
         build ="crab_king_shine",
         anim = "shine",
-        fn = Bloom,
+		bloom = true,
+		fn = fns.FinalOffset1,
     },
     {
         name = "crab_king_icefx",
         bank = "deer_ice_flakes",
         build ="deer_ice_flakes",
         anim = "idle",
-        fn = Bloom,
+		bloom = true,
+		fn = fns.FinalOffset1,
     },
     {
         name = "crabking_ring_fx",
         bank = "crabking_ring_fx",
         build ="crabking_ring_fx",
         anim = "idle",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
     --[[{
         name = "mushroomsprout_glow",
         bank = "mushroomsprout_glow",
         build ="mushroomsprout_glow",
         anim = "mushroomsprout_glow",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },]]
     {
         name = "messagebottle_break_fx",
@@ -2215,7 +1871,7 @@ local fx =
         build ="bottle",
         anim = "break",
         sound = "dontstarve/creatures/monkey/poopsplat",
-		fn = FinalOffset2,
+		fn = fns.FinalOffset2,
     },
     {
         name = "messagebottle_bob_fx",
@@ -2274,14 +1930,14 @@ local fx =
         bank = "shadow_teleport",
         build = "shadow_teleport",
         anim = "portal_in",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
     {
         name = "shadow_teleport_out",
         bank = "shadow_teleport",
         build = "shadow_teleport",
         anim = "portal_out",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
     {
         name = "spore_moon_coughout",
@@ -2294,35 +1950,27 @@ local fx =
         bank = "archive_lockbox_player_fx",
         build = "archive_lockbox_player_fx",
         anim = "activation",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "moon_altar_link_fx",
         bank = "moon_altar_link_fx",
         build ="moon_altar_link_fx",
-        anim = "fx1",
-        fn = function(inst)
-            local rand = math.random()
-            if rand < 0.33 then
-                inst.AnimState:PlayAnimation("fx2")
-            elseif rand < 0.67 then
-                inst.AnimState:PlayAnimation("fx3")
-            end
-        end
+		anim = function() return "fx"..tostring(math.random(3)) end,
     },
     {
         name = "farm_plant_happy",
         bank = "farm_plant_happiness",
         build = "farm_plant_happiness",
         anim = "happy",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "farm_plant_unhappy",
         bank = "farm_plant_happiness",
         build = "farm_plant_happiness",
         anim = "unhappy",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "yotb_confetti",
@@ -2335,7 +1983,7 @@ local fx =
         bank = "carnival_confetti",
         build = "carnival_confetti",
         anim = "win",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
         sound = "summerevent/cannon/fire1",
     },
     {
@@ -2343,7 +1991,7 @@ local fx =
         bank = "carnival_sparkle",
         build = "carnival_sparkle",
         anim = "sparkle",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
         sound = "summerevent/cannon/fire2",
     },
     {
@@ -2351,7 +1999,7 @@ local fx =
         bank = "carnival_streamer",
         build = "carnival_streamer",
         anim = "streamer",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
         sound = "summerevent/cannon/fire3",
     },
     {
@@ -2359,21 +2007,21 @@ local fx =
         bank = "carnival_unwrap",
         build = "carnival_unwrap",
         anim = "unwrap",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "carnival_unwrap_fx_s2", -- yellow box
         bank = "carnival_unwrap",
         build = "carnival_unwrap",
         anim = "unwrap_yellow",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "carnival_unwrap_fx_s3", -- red box
         bank = "carnival_unwrap",
         build = "carnival_unwrap",
         anim = "unwrap_red",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "carnivalgame_shooting_projectile_fx",
@@ -2394,14 +2042,12 @@ local fx =
         build = "alterguardian_sinkhole",
         anim = "pre",
         animqueue = true,
+		eightfaced = true,
         fn = function(inst)
-            GroundOrientation(inst)
-            inst.Transform:SetEightFaced()
-
-            inst.AnimState:PushAnimation("idle", true)
-            inst:DoTaskInTime(60*FRAMES, function(i)
-                ErodeAway(i, 60*FRAMES)
-            end)
+			inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
+			inst.AnimState:SetLayer(LAYER_BACKGROUND)
+			inst.AnimState:PushAnimation("idle")
+			inst:DoTaskInTime(2, ErodeAndRecycle, 2)
         end,
     },
     {
@@ -2409,9 +2055,7 @@ local fx =
         bank = "moon_device_break",
         build = "moon_device_break",
         anim = "stage2_break",
-        fn = function(inst)
-            inst.Transform:SetEightFaced()
-        end,
+		eightfaced = true,
     },
     {
         name = "moon_device_break_stage3",
@@ -2424,7 +2068,7 @@ local fx =
         bank = "moonglass_charged",
         build = "moonglass_charged_tile",
         anim = "explosion",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
     {
         name = "moonstorm_glass_fx",
@@ -2440,7 +2084,7 @@ local fx =
         sound = "moonstorm/common/moonstorm/spark_attack",
         eightfaced = true,
         autorotate = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "alterguardian_phase1fallfx",
@@ -2459,18 +2103,14 @@ local fx =
         bank = "moon_altar_geyser",
         build = "moon_geyser",
         anim = "moonpulse",
-        fn = function(inst)
-            inst.AnimState:SetBloomEffectHandle("shaders/anim.ksh")
-        end,
+		bloom = true,
     },
     {
         name = "moonpulse2_fx",
         bank = "moon_altar_geyser",
         build = "moon_geyser",
         anim = "moonpulse2",
-        fn = function(inst)
-            inst.AnimState:SetBloomEffectHandle("shaders/anim.ksh")
-        end,
+		bloom = true,
     },
     {
         name = "alterguardian_phase3trappst",
@@ -2486,7 +2126,7 @@ local fx =
         build = "wanda_time_fx",
         anim = "younger_top",
         nofaced = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "oldager_become_younger_back_fx",
@@ -2494,7 +2134,7 @@ local fx =
         build = "wanda_time_fx",
         anim = "younger_bottom",
         nofaced = true,
-        fn = FinalOffsetNegative1,
+		fn = fns.FinalOffsetNegative1,
     },
     {
         name = "oldager_become_older_fx",
@@ -2502,16 +2142,15 @@ local fx =
         build = "wanda_time_fx",
         anim = "older",
         nofaced = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
-
     {
         name = "oldager_become_younger_front_fx_mount",
         bank = "wanda_time_fx_mount",
         build = "wanda_time_fx_mount",
         anim = "younger_top",
         nofaced = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "oldager_become_younger_back_fx_mount",
@@ -2519,7 +2158,7 @@ local fx =
         build = "wanda_time_fx_mount",
         anim = "younger_bottom",
         nofaced = true,
-        fn = FinalOffsetNegative1,
+		fn = fns.FinalOffsetNegative1,
     },
     {
         name = "oldager_become_older_fx_mount",
@@ -2527,16 +2166,15 @@ local fx =
         build = "wanda_time_fx_mount",
         anim = "older",
         nofaced = true,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
-
     {
         name = "wanda_attack_pocketwatch_old_fx",
         bank = "pocketwatch_weapon_fx",
         build = "pocketwatch_weapon_fx",
         anim = function() return "idle_big_"..math.random(3) end,
         sound = "wanda2/characters/wanda/watch/weapon/shadow_hit_old",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "wanda_attack_pocketwatch_normal_fx",
@@ -2544,7 +2182,7 @@ local fx =
         build = "pocketwatch_weapon_fx",
         anim = function() return "idle_med_"..math.random(3) end,
         sound = "wanda2/characters/wanda/watch/weapon/nightmare_FX",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "wanda_attack_shadowweapon_old_fx",
@@ -2563,16 +2201,15 @@ local fx =
         build = "pocketwatch_weapon_fx",
         anim = function() return "idle_med_"..math.random(3) end,
         sound = "wanda2/characters/wanda/watch/weapon/nightmare_FX",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
-
 	{
         name = "pocketwatch_heal_fx",
         bank = "pocketwatch_cast_fx",
         build = "pocketwatch_casting_fx",
         anim = "pocketwatch_heal_fx", --NOTE: 16 blank frames at the start for audio syncing
         --sound = "dontstarve/common/lava_arena/portal_player",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
         bloom = true,
     },
 	{
@@ -2581,20 +2218,18 @@ local fx =
         build = "pocketwatch_casting_fx_mount",
         anim = "pocketwatch_heal_fx", --NOTE: 16 blank frames at the start for audio syncing
         --sound = "dontstarve/common/lava_arena/portal_player",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
         bloom = true,
     },
-
 	{
         name = "pocketwatch_ground_fx",
         bank = "pocketwatch_cast_fx",
         build = "pocketwatch_casting_fx",
         anim = "pocketwatch_ground", --NOTE: 16 blank frames at the start for audio syncing
         --sound = "dontstarve/common/lava_arena/portal_player",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
         bloom = true,
     },
-
     {
         name = "spider_mutate_fx",
         bank = "mutate_fx",
@@ -2602,29 +2237,25 @@ local fx =
         anim = "mutate",
         nofaced = true,
     },
-
     {
         name = "spider_heal_fx",
         bank = "heal_fx",
         build = "spider_heal_fx",
         anim = "heal",
     },
-
     {
         name = "spider_heal_target_fx",
         bank = "heal_fx",
         build = "spider_heal_fx",
         anim = "heal_buff",
     },
-
     {
         name = "spider_heal_ground_fx",
         bank = "heal_fx",
         build = "spider_heal_fx",
         anim = "heal_aoe",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
-
     {
         name = "treegrowthsolution_use_fx",
         bank = "treegrowthsolution",
@@ -2639,10 +2270,23 @@ local fx =
         anim = "fall",
         fn = function(inst)
             local scale = 1 + 0.3 * math.random()
-            inst.Transform:SetScale(scale, scale, scale)
-            inst.fall_speed = 2.75 + 3.5 * math.random()
-            inst:DoPeriodicTask(FRAMES, OceanTreeLeafFxFallUpdate)
+			inst.AnimState:SetScale(scale, scale)
+			inst._leaffalltask = inst:StartThread(function()
+				local fall_delta = (2.75 + 3.5 * math.random()) * FRAMES
+				local x, y, z = inst.Transform:GetWorldPosition()
+				while true do
+					Yield()
+					y = y - fall_delta
+					inst.Transform:SetPosition(x, y, z)
+				end
+			end)
         end,
+		onrecyclefn = function(inst)
+			if inst._leaffalltask then
+				scheduler:KillTask(inst._leaffalltask)
+				inst._leaffalltask = nil
+			end
+		end,
     },
     {
         name = "oceantree_leaf_fx_chop",
@@ -2667,48 +2311,35 @@ local fx =
         build = "fx_wolfgang",
         anim = "idle",
         nofaced = true,
-        fn = FinalOffsetNegative1,
+		fn = fns.FinalOffsetNegative1,
     },
-
     {
         name = "minotaur_blood1",
         bank = "rook_rhino_blood_fx",
         build = "rook_rhino_blood_fx",
         anim = "blood1",
         sound = "ancientguardian_rework/minotaur2/blood_splurt_small",
-        nofaced = true,
-        fn = function(inst)
-            inst.AnimState:SetMultColour(1, 1, 1, .5)
-            inst.Transform:SetTwoFaced()
-        end,
+		twofaced = true,
+		tintalpha = 0.5,
     },
-
     {
         name = "minotaur_blood2",
         bank = "rook_rhino_blood_fx",
         build = "rook_rhino_blood_fx",
         anim = "blood2",
         sound = "ancientguardian_rework/minotaur2/blood_splurt_small",
-        nofaced = true,
-        fn = function(inst)
-            inst.AnimState:SetMultColour(1, 1, 1, .5)
-            inst.Transform:SetTwoFaced()
-        end,
+		twofaced = true,
+		tintalpha = 0.5,
     },
-
     {
         name = "minotaur_blood3",
         bank = "rook_rhino_blood_fx",
         build = "rook_rhino_blood_fx",
         anim = "blood3",
         sound = "ancientguardian_rework/minotaur2/blood_splurt_small",
-        nofaced = true,
-        fn = function(inst)
-            inst.AnimState:SetMultColour(1, 1, 1, .5)
-            inst.Transform:SetTwoFaced()
-        end,
+		twofaced = true,
+		tintalpha = 0.5,
     },
-
 	{	--Deprecated
         name = "wx78_heat_steam",
         bank = "wx_fx",
@@ -2719,12 +2350,9 @@ local fx =
         name = "wx78_musicbox_fx",
         bank = "wx_fx",
         build = "wx_fx",
-        anim = "music1",
+		anim = function() return "music"..tostring(math.random(4)) end,
         nofaced = true,
-        fn = function(inst)
-            inst.AnimState:PlayAnimation("music"..math.random(1, 4))
-            inst.AnimState:SetFinalOffset(1)
-        end,
+		fn = fns.FinalOffset1,
     },
     {
         name = "monkey_morphin_power_players_fx",
@@ -2732,7 +2360,7 @@ local fx =
         build = "cursed_fx",
         anim = "idle",
         sound = "monkeyisland/wonkycurse/curse_fx",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
         nofaced = true,
     },
     {
@@ -2740,35 +2368,31 @@ local fx =
         bank = "monkey_change_fx",
         build = "monkey_change_fx",
         anim = "deform_hit",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
         nofaced = true,
     },
     {
         name = "degrade_fx_grass",
         bank = "boat_grass",
         build = "boat_grass",
-        anim = "degrade_fx1",
+		anim = "degrade_fx1",
         animqueue = true,
+		transform = UniformScale(0.5),
         fn = function(inst)
-            inst.AnimState:SetScale(0.5,0.5,0.5)
             inst.AnimState:SetLayer(LAYER_BELOW_GROUND)
             inst.AnimState:SetSortOrder(ANIM_SORT_ORDER_BELOW_GROUND.BOAT_LIP)
-            inst.AnimState:SetFinalOffset(0)
-            inst.AnimState:PlayAnimation("degrade_fx"..math.random(1,3), true)
-            inst:DoTaskInTime(180*FRAMES, function(i)
-                ErodeAway(i, 60*FRAMES)
-            end)
+			inst.AnimState:PlayAnimation("degrade_fx"..tostring(math.random(3)), true)
+			inst:DoTaskInTime(6, ErodeAndRecycle, 2)
         end,
         nofaced = true,
     },
-
     {
         name = "boat_grass_erode",
         bank = "boat_grass",
         build = "boat_grass",
         anim = "erode",
+		transform = UniformScale(0.75),
         fn = function(inst)
-            inst.AnimState:SetScale(0.75,0.75,0.75)
             inst.AnimState:SetSortOrder(ANIM_SORT_ORDER.OCEAN_BOAT)
             inst.AnimState:SetFinalOffset(1)
             inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
@@ -2781,20 +2405,30 @@ local fx =
         bank = "boat_grass",
         build = "boat_grass",
         anim = "erode_water",
+		transform = UniformScale(0.75),
         fn = function(inst)
-            inst.AnimState:SetScale(0.75,0.75,0.75)
             inst.AnimState:SetSortOrder(ANIM_SORT_ORDER.OCEAN_BOAT)
             inst.AnimState:SetFinalOffset(1)
             inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
             inst.AnimState:SetLayer(LAYER_BACKGROUND)
-            local length = 18
-            local alpha = 1
-            local delta = 1 / length
-            local task = inst:DoPeriodicTask(0, function(inst)
-                alpha = math.max(0, alpha - delta)
-                inst.AnimState:SetMultColour(1, 1, 1, alpha)
-            end)
+			inst._fadetask = inst:StartThread(function()
+				local length = 18
+				local alpha = 1
+				local delta = 1 / length
+				for alpha = 1, 0, -delta do
+					inst.AnimState:SetMultColour(1, 1, 1, alpha)
+					Yield()
+				end
+				inst.AnimState:SetMultColour(1, 1, 1, 0)
+				inst._fadetask = nil
+			end)
         end,
+		onrecyclefn = function(inst)
+			if inst._fadetask then
+				scheduler:KillTask(inst._fadetask)
+				inst._fadetask = nil
+			end
+		end,
         nofaced = true,
     },
     {
@@ -2876,16 +2510,31 @@ local fx =
         anim = "crackle",
         sound = "turnoftides/common/together/boat/creak",
         fn = function(inst)
-            inst.entity:AddSoundEmitter()
-            inst.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage")
-            inst:DoTaskInTime(2*FRAMES, function(i) i.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", {intensity=0.1}) end)
-            inst:DoTaskInTime(14*FRAMES, function(i) i.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", {intensity=0.1}) end)
-            inst:DoTaskInTime(25*FRAMES, function(i) i.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", {intensity=0.1}) end)
-            inst:DoTaskInTime(29*FRAMES, function(i) i.SoundEmitter:PlaySound("monkeyisland/dock/damage") end)
-            inst:DoTaskInTime(33*FRAMES, function(i) i.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", {intensity=0.2}) end)
-            inst:DoTaskInTime(45*FRAMES, function(i) i.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", {intensity=0.2}) end)
-            inst:DoTaskInTime(52*FRAMES, function(i) i.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", {intensity=0.3}) end)
+			inst._soundtask = inst:StartThread(function()
+				inst.SoundEmitter:PlaySound("monkeyisland/dock/damage")
+				Sleep(2 * FRAMES) --frame 2
+				inst.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", { intensity = 0.1 })
+				Sleep((14 - 2) * FRAMES) --frame 14
+				inst.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", { intensity = 0.1 })
+				Sleep((25 - 14) * FRAMES) --frame 25
+				inst.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", { intensity = 0.1 })
+				Sleep((29 - 24) * FRAMES) --frame 29
+				inst.SoundEmitter:PlaySound("monkeyisland/dock/damage")
+				Sleep((33 - 29) * FRAMES) --frame 33
+				inst.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", { intensity = 0.2 })
+				Sleep((45 - 33) * FRAMES) --frame 45
+				inst.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", { intensity = 0.2 })
+				Sleep((52 - 45) * FRAMES) --frame 52
+				inst.SoundEmitter:PlaySoundWithParams("monkeyisland/dock/damage", { intensity = 0.1 })
+				inst._soundtask = nil
+			end)
         end,
+		onrecyclefn = function(inst)
+			if inst._soundtask then
+				scheduler:KillTask(inst._soundtask)
+				inst._soundtask = nil
+			end
+		end,
     },
     {
         name = "fx_dock_pop",
@@ -2894,7 +2543,6 @@ local fx =
         anim = "pop",
         sound = "monkeyisland/dock/break",
     },
-
     {
         name = "fx_grass_boat_fluff",
         bank = "fx_portal_items",
@@ -2902,7 +2550,6 @@ local fx =
         anim = "grass",
         --sound = "turnoftides/common/together/boat/sink",
     },
-
     {
         name = "palmcone_leaf_fx_tall",
         bank = "palmcone_leaf_fx_tall",
@@ -2921,7 +2568,6 @@ local fx =
         build = "palmcone_leaf_fx_short",
         anim = "chop",
     },
-
     {
         name =  "fx_book_moon",
         bank =  "fx_book_moon",
@@ -2929,7 +2575,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/moon",
     },
-
     {
         name =  "fx_book_moon_mount",
         bank =  "fx_book_moon",
@@ -2938,7 +2583,6 @@ local fx =
         sixfaced = true,
         sound = "wickerbottom_rework/book_spells/moon",
     },
-
     {
         name =  "fx_book_research_station",
         bank =  "fx_book_research_station",
@@ -2946,7 +2590,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/researchstation",
     },
-
     {
         name =  "fx_book_research_station_mount",
         bank =  "fx_book_research_station",
@@ -2955,7 +2598,6 @@ local fx =
         sixfaced = true,
         sound = "wickerbottom_rework/book_spells/researchstation",
     },
-
     {
         name =  "fx_book_temperature",
         bank =  "fx_book_temperature",
@@ -2963,7 +2605,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/temp",
     },
-
     {
         name =  "fx_book_temperature_mount",
         bank =  "fx_book_temperature",
@@ -2972,7 +2613,6 @@ local fx =
         sixfaced = true,
         sound = "wickerbottom_rework/book_spells/temp",
     },
-
     {
         name =  "fx_book_bees",
         bank =  "fx_book_bees",
@@ -2980,7 +2620,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/bees",
     },
-
     {
         name =  "fx_book_fire",
         bank =  "fx_book_fire",
@@ -2988,7 +2627,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/fire",
     },
-
     {
         name =  "fx_book_fire_mount",
         bank =  "fx_book_fire",
@@ -2997,7 +2635,6 @@ local fx =
         sixfaced = true,
         sound = "wickerbottom_rework/book_spells/fire",
     },
-
     {
         name =  "fx_book_light",
         bank =  "fx_book_light",
@@ -3005,7 +2642,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/light",
     },
-
     {
         name =  "fx_book_light_upgraded",
         bank =  "fx_book_light_upgraded",
@@ -3013,7 +2649,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/light_upgrade",
     },
-
     {
         name =  "fx_book_birds",
         bank =  "fx_book_birds",
@@ -3021,7 +2656,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/birds",
     },
-
     {
         name =  "fx_book_birds_mount",
         bank =  "fx_book_birds",
@@ -3030,7 +2664,6 @@ local fx =
         sixfaced = true,
         sound = "wickerbottom_rework/book_spells/birds",
     },
-
     {
         name =  "fx_book_sleep",
         bank =  "fx_book_sleep",
@@ -3038,7 +2671,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/sleep",
     },
-
     {
         name =  "fx_book_sleep_mount",
         bank =  "fx_book_sleep",
@@ -3047,7 +2679,6 @@ local fx =
         sixfaced = true,
         sound = "wickerbottom_rework/book_spells/sleep",
     },
-
     {
         name =  "fx_book_rain",
         bank =  "fx_book_rain",
@@ -3055,7 +2686,6 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/rain",
     },
-
     {
         name =  "fx_book_rain_mount",
         bank =  "fx_book_rain",
@@ -3064,7 +2694,6 @@ local fx =
         sixfaced = true,
         sound = "wickerbottom_rework/book_spells/rain",
     },
-
     {
         name =  "fx_book_fish",
         bank =  "fx_book_fish",
@@ -3072,28 +2701,37 @@ local fx =
         anim =  "play_fx",
         sound = "wickerbottom_rework/book_spells/fish",
         fn = function(inst)
-            GroundOrientation(inst)
-            --inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
+			inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
+			inst.AnimState:SetLayer(LAYER_BACKGROUND)
             inst.AnimState:SetSortOrder(ANIM_SORT_ORDER.OCEAN_BOAT_BUMPERS)
-            local length = 30
-            local alpha = 1
-            local delta = 1 / length
-            inst:DoPeriodicTask(0, function(i)
-                alpha = math.max(0, alpha - delta)
-                inst.AnimState:SetMultColour(1, 1, 1, alpha)
-            end, 0.75)
-        end
+			inst._fadetask = inst:StartThread(function()
+				Sleep(0.75)
+				local length = 30
+				local alpha = 1
+				local delta = 1 / length
+				for alpha = 1, 0, -delta do
+					inst.AnimState:SetMultColour(1, 1, 1, alpha)
+					Yield()
+				end
+				inst.AnimState:SetMultColour(1, 1, 1, 0)
+				inst._fadetask = nil
+			end)
+		end,
+		onrecyclefn = function(inst)
+			if inst._fadetask then
+				scheduler:KillTask(inst._fadetask)
+				inst._fadetask = nil
+			end
+		end,
     },
-
     {
         name =  "fence_rotator_fx",
         bank =  "fence_rotator_fx",
         build = "fence_rotator_fx",
         anim =  "idle",
         sound = "wickerbottom_rework/fence_rotator/use",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
-
     {
         name = "turf_smoke_fx",
         bank = "turf_smoke_fx",
@@ -3107,17 +2745,16 @@ local fx =
         build = "pull_smoke_fx",
         anim = "fx",
         sound = "lunarhail_event/gestalt/moonshard_smoke_pull",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
     {
         name = "pillowfight_confetti_fx",
         bank = "pillowfight_confetti",
         build = "pillowfight_confetti",
         anim = "out",
-        fn = FinalOffsetNegative1,
+		fn = fns.FinalOffsetNegative1,
         sound = "summerevent/cannon/fire1",
     },
-
     {
         name = "mining_crystal_fx",
         bank = "mining_crystal_fx",
@@ -3156,6 +2793,10 @@ local fx =
 			inst.AnimState:SetSymbolBloom("flame01")
 			inst.AnimState:SetSymbolLightOverride("flame01", 1)
 		end,
+		onrecyclefn = function(inst)
+			inst.AnimState:ClearSymbolBloom("flame01")
+			inst.AnimState:SetSymbolLightOverride("flame01", 0)
+		end,
 	},
     {
         name = "fused_shadeling_spawn_fx",
@@ -3169,10 +2810,8 @@ local fx =
         build = "mutate_fx",
         anim = "mutate",
         nofaced = true,
-        fn = function(inst)
-            inst.AnimState:SetMultColour(0, 0, 0, 1)
-            inst.AnimState:SetFinalOffset(1)
-        end,
+		tint = Tint.BLACK,
+		fn = fns.FinalOffset1,
     },
     {
         name = "wormwood_lunar_transformation_finish",
@@ -3181,7 +2820,7 @@ local fx =
         anim = "puff",
         bloom = true,
 		sound = "meta2/wormwood/animation_dropdown",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
 
 -------------------------------------------- WAGPUNK Steam
@@ -3191,10 +2830,7 @@ local fx =
         build = "wagpunk_fx",
         anim = "hat_powerup",
         sound = "rifts3/wagpunk_armor/upgrade",
-        fn = function(inst)
-            inst.Transform:SetFourFaced()
-            inst.AnimState:SetFinalOffset(3)
-        end,
+		fn = fns.FinalOffset3,
     },
     {
         name = "wagpunksteam_hat_down",
@@ -3202,10 +2838,7 @@ local fx =
         build = "wagpunk_fx",
         anim = "hat_powerdown",
         sound = "rifts3/wagpunk_armor/downgrade",
-        fn = function(inst)
-            inst.Transform:SetFourFaced()
-            inst.AnimState:SetFinalOffset(3)
-        end,
+		fn = fns.FinalOffset3,
     },
     {
         name = "wagpunksteam_armor_up",
@@ -3213,10 +2846,7 @@ local fx =
         build = "wagpunk_fx",
         anim = "armor_powerup",
         sound = "rifts3/wagpunk_armor/upgrade",
-        fn = function(inst)
-            inst.Transform:SetFourFaced()
-            inst.AnimState:SetFinalOffset(3)
-        end,
+		fn = fns.FinalOffset3,
     },
     {
         name = "wagpunksteam_armor_down",
@@ -3224,29 +2854,23 @@ local fx =
         build = "wagpunk_fx",
         anim = "armor_powerdown",
         sound = "rifts3/wagpunk_armor/downgrade",
-        fn = function(inst)
-            inst.Transform:SetFourFaced()
-            inst.AnimState:SetFinalOffset(3)
-        end,
+		fn = fns.FinalOffset3,
     },
-
     {
         name = "spell_fire_throw",
         bank = "fire_geyser",
         build = "fire_geyser_fx",
         anim = "pre",
     },
-
     {
         name = "willow_shadow_fire_explode",
         bank = "deer_fire_charge",
         build = "deer_fire_charge",
         anim = "blast",
         sound = "dontstarve/common/deathpoof",
-        tint = Vector3(0, 0, 0, 0.6),
-        fn = function(inst)
-            inst.Transform:SetScale(1.5,1.5,1.5)
-        end,
+		tint = Tint.BLACK,
+		tintalpha = 0.6,
+		transform = UniformScale(1.5),
     },
 
 ----------------------------------------------------------
@@ -3263,12 +2887,9 @@ local fx =
             inst.AnimState:SetSortOrder(ANIM_SORT_ORDER_BELOW_GROUND.BOAT_LIP)
             inst.AnimState:SetFinalOffset(0)
             inst.AnimState:PlayAnimation("degrade_fx"..math.random(1,4), true)
-            inst:DoTaskInTime(GetRandomWithVariance(10, 2), function(i)
-                ErodeAway(i, 3)
-            end)
+			inst:DoTaskInTime(GetRandomWithVariance(10, 2), ErodeAndRecycle, 3)
         end,
     },
-
     {
         name = "fx_ice_pop",
         bank = "fx_dock_crackleandpop",
@@ -3295,27 +2916,18 @@ local fx =
         build = "fx_plant_spray",
         anim  = "play_fx",
         sound = "qol1/wax_spray/effect",
-        fn    = function(inst)
-            inst.AnimState:SetFinalOffset(3)
-
-            local scale = 1.3
-            inst.AnimState:SetScale(scale, scale, scale)
-        end,
+		transform = UniformScale(1.3),
+		fn = fns.FinalOffset3,
     },
 	{
 		name = "junk_break_fx",
 		bank = "scrapball",
 		build = "scrapball",
-		anim = "scrap_destruction_1",
+		anim = function() return "scrap_destruction_"..tostring(math.random(3)) end,
 		sound = "qol1/daywalker_scrappy/pile_destroy",
 		fn = function(inst)
-			local rnd = math.random(6)
-			if rnd > 3 then
-				rnd = rnd - 3
+			if math.random() < 0.5 then
 				inst.AnimState:SetScale(-1, 1)
-			end
-			if rnd ~= 1 then
-				inst.AnimState:PlayAnimation("scrap_destruction_"..tostring(rnd))
 			end
 			inst.AnimState:SetFinalOffset(1)
 		end,
@@ -3326,10 +2938,10 @@ local fx =
         build = "cavein_dust_fx",
         anim = "dust_low",
         sound = "qol1/chest_upgrade/poof",
+		sound2 = "wolfgang1/mightygym/item_removed",
+		sounddelay2 = 6 * FRAMES,
         fn = function(inst)
-            inst.entity:AddSoundEmitter()
             local total_hide_frames = 6 -- NOTES(JBK): Keep in sync with treasurechest.lua! [CUHIDERFRAMES]
-            inst:DoTaskInTime(total_hide_frames * FRAMES, function(inst) inst.SoundEmitter:PlaySound("wolfgang1/mightygym/item_removed") end)
             inst.AnimState:SetFinalOffset(3)
             local gmin, gmax = 0.75, 1
             local bmin, bmax = 1, 0.6
@@ -3339,18 +2951,27 @@ local fx =
             local da = amax - amin
             local r, a = 0.5, 1
             inst.AnimState:SetMultColour(r, gmin, bmin, amin)
-            local t = 0
-            local length = 48
-            local task = inst:DoPeriodicTask(0, function(inst)
-                t = t + 1
-                local p = math.min(1, t / length)
-                local gc = dg * p + gmin
-                local bc = db * p + bmin
-                local ac = da * math.min(1, math.max(0, t - total_hide_frames) / length) + amin
-                inst.AnimState:SetMultColour(r, gc, bc, ac)
-            end)
-
+			inst._fadetask = inst:StartThread(function()
+				local length = 48
+				for t = 1, length + total_hide_frames - 1 do
+					Yield()
+					local p = math.min(1, t / length)
+					local gc = dg * p + gmin
+					local bc = db * p + bmin
+					local ac = da * math.max(0, (t - total_hide_frames) / length) + amin
+					inst.AnimState:SetMultColour(r, gc, bc, ac)
+				end
+				Yield()
+				inst.AnimState:SetMultColour(r, gmax, bmax, amax)
+				inst._fadetask = nil
+			end)
         end,
+		onrecyclefn = function(inst)
+			if inst._fadetask then
+				scheduler:KillTask(inst._fadetask)
+				inst._fadetask = nil
+			end
+		end,
     },
     {
         name = "chestupgrade_stacksize_taller_fx",
@@ -3358,11 +2979,11 @@ local fx =
         build = "cavein_dust_fx",
         anim = "dust_low",
         sound = "qol1/chest_upgrade/poof",
+		sound2 = "wolfgang1/mightygym/item_removed",
+		sounddelay2 = 6 * FRAMES,
+		transform = Vector3(1, 1.3, 1), -- NOTES(JBK): An even taller tall chest needs more cover.
         fn = function(inst)
-            inst.entity:AddSoundEmitter()
-            inst.AnimState:SetScale(1, 1.3) -- NOTES(JBK): An even taller tall chest needs more cover.
             local total_hide_frames = 6 -- NOTES(JBK): Keep in sync with treasurechest.lua! [CUHIDERFRAMES]
-            inst:DoTaskInTime(total_hide_frames * FRAMES, function(inst) inst.SoundEmitter:PlaySound("wolfgang1/mightygym/item_removed") end)
             inst.AnimState:SetFinalOffset(3)
             local gmin, gmax = 0.75, 1
             local bmin, bmax = 1, 0.6
@@ -3372,33 +2993,42 @@ local fx =
             local da = amax - amin
             local r, a = 0.5, 1
             inst.AnimState:SetMultColour(r, gmin, bmin, amin)
-            local t = 0
-            local length = 48
-            local task = inst:DoPeriodicTask(0, function(inst)
-                t = t + 1
-                local p = math.min(1, t / length)
-                local gc = dg * p + gmin
-                local bc = db * p + bmin
-                local ac = da * math.min(1, math.max(0, t - total_hide_frames) / length) + amin
-                inst.AnimState:SetMultColour(r, gc, bc, ac)
-            end)
-
+			inst._fadetask = inst:StartThread(function()
+				local length = 48
+				for t = 1, length + total_hide_frames - 1 do
+					Yield()
+					local p = math.min(1, t / length)
+					local gc = dg * p + gmin
+					local bc = db * p + bmin
+					local ac = da * math.max(0, (t - total_hide_frames) / length) + amin
+					inst.AnimState:SetMultColour(r, gc, bc, ac)
+				end
+				Yield()
+				inst.AnimState:SetMultColour(r, gmax, bmax, amax)
+				inst._fadetask = nil
+			end)
         end,
+		onrecyclefn = function(inst)
+			if inst._fadetask then
+				scheduler:KillTask(inst._fadetask)
+				inst._fadetask = nil
+			end
+		end,
     },
     {
         name = "repaired_kelp_timeout_fx",
         bank = "boat_repair_kelp_fx",
         build = "boat_repair_kelp_fx",
         anim = "break",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "boat_otterden_erode",
         bank = "boat_otterden",
         build = "boat_otterden",
         anim = "erode",
+		transform = UniformScale(0.75),
         fn = function(inst)
-            inst.AnimState:SetScale(0.75,0.75,0.75)
             inst.AnimState:SetSortOrder(ANIM_SORT_ORDER.OCEAN_BOAT)
             inst.AnimState:SetFinalOffset(1)
             inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
@@ -3411,20 +3041,30 @@ local fx =
         bank = "boat_otterden",
         build = "boat_otterden",
         anim = "erode_water",
+		transform = UniformScale(0.75),
         fn = function(inst)
-            inst.AnimState:SetScale(0.75,0.75,0.75)
             inst.AnimState:SetSortOrder(ANIM_SORT_ORDER.OCEAN_BOAT)
             inst.AnimState:SetFinalOffset(1)
             inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
             inst.AnimState:SetLayer(LAYER_BACKGROUND)
-            local length = 18
-            local alpha = 1
-            local delta = 1 / length
-            local task = inst:DoPeriodicTask(0, function(inst)
-                alpha = math.max(0, alpha - delta)
-                inst.AnimState:SetMultColour(1, 1, 1, alpha)
-            end)
+			inst._fadetask = inst:StartThread(function()
+				local length = 18
+				local alpha = 1
+				local delta = 1 / length
+				for alpha = 1, 0, -delta do
+					inst.AnimState:SetMultColour(1, 1, 1, alpha)
+					Yield()
+				end
+				inst.AnimState:SetMultColour(1, 1, 1, 0)
+				inst._fadetask = nil
+			end)
         end,
+		onrecyclefn = function(inst)
+			if inst._fadetask then
+				scheduler:KillTask(inst._fadetask)
+				inst._fadetask = nil
+			end
+		end,
         nofaced = true,
     },
     {
@@ -3432,8 +3072,8 @@ local fx =
         bank = "boat_repair_kelp_fx",
         build = "boat_repair_kelp_fx",
         anim = "break",
-        transform = Vector3(0.75, 0.75, 0.75),
-        fn = FinalOffsetNegative1,
+		transform = UniformScale(0.75),
+		fn = fns.FinalOffsetNegative1,
     },
     {
         name = "wurt_swamp_terraform_fx",
@@ -3447,10 +3087,8 @@ local fx =
         build = "merm_shadow_fx",
         anim = "spawn_poof",
         sound = "meta4/shadow_merm/spawn_poof",
-        fn = function(inst)
-            inst.AnimState:SetFinalOffset(1)
-            inst.AnimState:SetMultColour(1, 1, 1, .5)
-        end,
+		tintalpha = 0.5,
+		fn = fns.FinalOffset1,
     },
     {
         name = "shadow_merm_smacked_poof_fx",
@@ -3458,10 +3096,10 @@ local fx =
         build = "merm_shadow_fx",
         anim = "smacked_poof",
         sound = "meta4/shadow_merm/smacked_poof",
+		tintalpha = 0.5,
         fn = function(inst)
             inst.AnimState:SetFinalOffset(1)
             inst.AnimState:SetFrame(14)
-            inst.AnimState:SetMultColour(1, 1, 1, .5)
         end,
     },
     {
@@ -3470,7 +3108,7 @@ local fx =
         build = "wurt_splash_fx",
         anim = "watershield_small",
         sound = "meta4/wurt/water_shield",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "wurt_water_splash_2",
@@ -3478,7 +3116,7 @@ local fx =
         build = "wurt_splash_fx",
         anim = "watershield_medium",
         sound = "meta4/wurt/water_shield",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "wurt_water_splash_3",
@@ -3486,34 +3124,22 @@ local fx =
         build = "wurt_splash_fx",
         anim = "watershield_large",
         sound = "meta4/wurt/water_shield",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "wurt_terraformer_fx_shadow",
         bank = "cane_shadow_fx",
         build = "cane_shadow_fx",
-        anim = "shad1",
+		anim = function() return "shad"..tostring(math.random(3)) end,
         tintalpha = 0.5,
-        fn = function(inst)
-            inst.AnimState:PlayAnimation("shad"..math.random(3))
-        end,
     },
     {
         name = "wurt_terraformer_fx_lunar",
         bank = "moon_altar_link_fx",
         build ="moon_altar_link_fx",
-        anim = "fx1",
+		anim = function() return "fx"..tostring(math.random(3)) end,
         tintalpha = 0.5,
-        fn = function(inst)
-            inst.AnimState:SetScale(0.5,0.5,0.5)
-
-            local rand = math.random()
-            inst.AnimState:PlayAnimation(
-                (rand < 0.33 and "fx1")
-                or (rand < 0.67 and "fx2")
-                or "fx3"
-            )
-        end
+		transform = UniformScale(0.5),
     },
     {
         name = "fx_ice_crackle",
@@ -3521,30 +3147,31 @@ local fx =
         build = "fx_ice_crackleandpop",
         anim = "crackle",
         fn = function(inst)
-            inst.entity:AddSoundEmitter()
-            inst.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit")
-            inst:DoTaskInTime(2*FRAMES, function(i)
-                i.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", {intensity=0.1})
-            end)
-            inst:DoTaskInTime(14*FRAMES, function(i)
-                i.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", {intensity=0.1})
-            end)
-            inst:DoTaskInTime(25*FRAMES, function(i)
-                i.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", {intensity=0.1})
-            end)
-            inst:DoTaskInTime(29*FRAMES, function(i)
-                i.SoundEmitter:PlaySound("dontstarve_DLC001/common/iceboulder_hit")
-            end)
-            inst:DoTaskInTime(33*FRAMES, function(i)
-                i.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", {intensity=0.2})
-            end)
-            inst:DoTaskInTime(45*FRAMES, function(i)
-                i.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", {intensity=0.2})
-            end)
-            inst:DoTaskInTime(52*FRAMES, function(i)
-                i.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", {intensity=0.3})
-            end)
+			inst._soundtask = inst:StartThread(function()
+				inst.SoundEmitter:PlaySound("dontstarve_DLC001/common/iceboulder_hit")
+				Sleep(2 * FRAMES) --frame 2
+				inst.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", { intensity = 0.1 })
+				Sleep((14 - 2) * FRAMES) --frame 14
+				inst.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", { intensity = 0.1 })
+				Sleep((25 - 14) * FRAMES) --frame 25
+				inst.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", { intensity = 0.1 })
+				Sleep((29 - 24) * FRAMES) --frame 29
+				inst.SoundEmitter:PlaySound("dontstarve_DLC001/common/iceboulder_hit")
+				Sleep((33 - 29) * FRAMES) --frame 33
+				inst.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", { intensity = 0.2 })
+				Sleep((45 - 33) * FRAMES) --frame 45
+				inst.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", { intensity = 0.2 })
+				Sleep((52 - 45) * FRAMES) --frame 52
+				inst.SoundEmitter:PlaySoundWithParams("dontstarve_DLC001/common/iceboulder_hit", { intensity = 0.1 })
+				inst._soundtask = nil
+			end)
         end,
+		onrecyclefn = function(inst)
+			if inst._soundtask then
+				scheduler:KillTask(inst._soundtask)
+				inst._soundtask = nil
+			end
+		end,
     },
     {
         name = "beef_bell_shadow_cursefx",
@@ -3552,21 +3179,21 @@ local fx =
         build = "cowbell_shadow_cursefx",
         anim = "player_shadow",
         sound = "rifts4/beefalo_revive/player_debuff",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "fallingswish_clouds",
         bank = "fallingswish",
         build ="falling_swish",
         anim = "clouds",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "fallingswish_clouds_fast",
         bank = "fallingswish",
         build ="falling_swish",
         anim = "clouds_fast",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "fallingswish_lines",
@@ -3584,24 +3211,21 @@ local fx =
         build = "wortox_teleport_reviver_fx",
         anim = "reviver_teleport",
         sound = "meta5/wortox/ttheart_in_f31",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "wortox_teleport_reviver_bottom",
         bank = "wortox_teleport_reviver_fx",
         build = "wortox_teleport_reviver_fx",
         anim = "reviver_jumpout",
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "wortox_soul_spawn_fx",
         bank = "wortox_teleport_reviver_fx",
         build = "wortox_teleport_reviver_fx",
         anim = "soul_spawn_poof",
-        fn = function(inst)
-            inst.entity:AddSoundEmitter()
-            inst.SoundEmitter:PlaySound("dontstarve/characters/wortox/soul/hop_out")
-        end,
+		sound = "dontstarve/characters/wortox/soul/hop_out",
     },
     {
         name = "wortox_decoy_explode_fx",
@@ -3609,11 +3233,8 @@ local fx =
         build = "wortox_teleport_reviver_fx",
         anim = "decoy_laughsplode", -- Ha, ha, ha..
         nofaced = true,
-        fn = function(inst)
-            inst.entity:AddSoundEmitter()
-            inst.SoundEmitter:PlaySound("dontstarve/characters/wortox/soul/hop_out")
-            inst.AnimState:SetFinalOffset(1)
-        end,
+		sound = "dontstarve/characters/wortox/soul/hop_out",
+		fn = fns.FinalOffset1,
     },
     {
         name = "wortox_decoy_fizzle_fx",
@@ -3621,11 +3242,8 @@ local fx =
         build = "wortox_teleport_reviver_fx",
         anim = "decoy_deathfade",
         nofaced = true,
-        fn = function(inst)
-            inst.entity:AddSoundEmitter()
-            inst.SoundEmitter:PlaySound("dontstarve/characters/wortox/soul/hop_out")
-            inst.AnimState:SetFinalOffset(1)
-        end,
+		sound = "dontstarve/characters/wortox/soul/hop_out",
+		fn = fns.FinalOffset1,
     },
     {
         name = "wortox_decoy_expire_fx",
@@ -3633,11 +3251,8 @@ local fx =
         build = "wortox_teleport_reviver_fx",
         anim = "decoy_expirefade",
         nofaced = true,
-        fn = function(inst)
-            inst.entity:AddSoundEmitter()
-            inst.SoundEmitter:PlaySound("dontstarve/characters/wortox/soul/hop_out")
-            inst.AnimState:SetFinalOffset(1)
-        end,
+		sound = "dontstarve/characters/wortox/soul/hop_out",
+		fn = fns.FinalOffset1,
     },
     {
         name = "wortox_resist_fx",
@@ -3645,13 +3260,16 @@ local fx =
         build = "planar_resist_fx",
         anim = "deflect",
         sound = "dontstarve/characters/wortox/soul/hop_out",
+		tint = Tint.BLACK,
         fn = function(inst)
             local scale = .8 + math.random() * .4
             inst.AnimState:SetScale(math.random() < .5 and scale or -scale, scale)
             local WORTOX_LUNAR_OFFSET = 0.1
-            inst.AnimState:SetMultColour(0, 0, 0, 1)
             inst.AnimState:SetAddColour(154 / 255 + WORTOX_LUNAR_OFFSET, 23 / 255 + WORTOX_LUNAR_OFFSET, 19 / 255 + WORTOX_LUNAR_OFFSET, 0)
         end,
+		onrecyclefn = function(inst)
+			inst.AnimState:SetAddColour(0, 0, 0, 0)
+		end,
     },
     {
         name = "voidcloth_boomerang_launch_fx",
@@ -3671,9 +3289,9 @@ local fx =
         bank = "boomerang_voidcloth",
         build ="boomerang_voidcloth",
         anim = "impact_fx",
-        transform = Vector3(1.3, 1.3, 1.3),
+		transform = UniformScale(1.3),
         tintalpha = 0.85,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     },
     {
         name = "beefalo_reviving_lightning_fx",
@@ -3682,7 +3300,7 @@ local fx =
         anim = "revive_lightning",
         bloom = true,
         fn = function(inst)
-           inst.AnimState:SetLightOverride(0.7)
+			inst.AnimState:SetLightOverride(0.7)
             inst.AnimState:SetFinalOffset(1)
         end,
     },
@@ -3692,26 +3310,24 @@ local fx =
         build = "sand_puff",
         anim = "forage_out",
         sound = "rifts4/mimic/item_become_poof",
-        tint = Vector3(0, 0, 0),
+		tint = Tint.BLACK,
         tintalpha = .5,
-		fn = FinalOffset2,
+		fn = fns.FinalOffset2,
     },
 	{
 		name = "pumpkincarving_shatter_fx",
 		bank = "farm_plant_pumpkin",
 		build = "farm_plant_pumpkin",
 		anim = "fx_cut",
-		fn = function(inst)
-			inst.AnimState:SetFinalOffset(2)
-			inst.AnimState:SetScale(0.5, 0.5)
-		end,
+		transform = UniformScale(0.5),
+		fn = fns.FinalOffset2,
 	},
     {
         name = "snowball_shatter_fx",
         bank = "snowball",
         build = "snowball",
         anim = "fx_place",
-		fn = FinalOffset2,
+		fn = fns.FinalOffset2,
     },
     {
         name = "leafpile_spawn_fx",
@@ -3719,7 +3335,7 @@ local fx =
         build = "leafpile",
         anim = "leaves_fall",
         sound = "dontstarve_DLC001/fall/leaf_rustle_spawn_grow", -- TODO get a better sound from Andy (this one is so quiet, should be increased in general?)
-        fn = FinalOffset2,
+		fn = fns.FinalOffset2,
     },
     {
         name = "leafpile_shatter_fx",
@@ -3727,7 +3343,7 @@ local fx =
         build = "leafpile",
         anim = "leaves_shatter",
         sound = "dontstarve_DLC001/fall/leaf_rustle_sfx_os", -- TODO get a better sound from Andy
-        fn = FinalOffset2,
+		fn = fns.FinalOffset2,
     },
     {
         name = "leafpile_red_spawn_fx",
@@ -3735,7 +3351,7 @@ local fx =
         build = "leafpile_red_build",
         anim = "leaves_fall",
         sound = "dontstarve_DLC001/fall/leaf_rustle_spawn_grow", -- TODO get a better sound from Andy (this one is so quiet, should be increased in general?)
-        fn = FinalOffset2,
+		fn = fns.FinalOffset2,
     },
     {
         name = "leafpile_red_shatter_fx",
@@ -3743,7 +3359,7 @@ local fx =
         build = "leafpile_red_build",
         anim = "leaves_shatter",
         sound = "dontstarve_DLC001/fall/leaf_rustle_sfx_os", -- TODO get a better sound from Andy
-        fn = FinalOffset2,
+		fn = fns.FinalOffset2,
     },
     {
         name = "leafpile_yellow_spawn_fx",
@@ -3751,7 +3367,7 @@ local fx =
         build = "leafpile_yellow_build",
         anim = "leaves_fall",
         sound = "dontstarve_DLC001/fall/leaf_rustle_spawn_grow", -- TODO get a better sound from Andy (this one is so quiet, should be increased in general?)
-        fn = FinalOffset2,
+		fn = fns.FinalOffset2,
     },
     {
         name = "leafpile_yellow_shatter_fx",
@@ -3759,61 +3375,62 @@ local fx =
         build = "leafpile_yellow_build",
         anim = "leaves_shatter",
         sound = "dontstarve_DLC001/fall/leaf_rustle_sfx_os", -- TODO get a better sound from Andy
-        fn = FinalOffset2,
+		fn = fns.FinalOffset2,
     },
     {
         name = "shadowthrall_parasite_attach_poof_fx",
         bank = "shadow_thrall_parasite_transition_fx",
         build = "shadow_thrall_parasite_transition_fx",
         anim = "transition",
-        --sound = "hallowednights2024/thrall_parasite/possess_monster",
         fn = function(inst)
-           inst.entity:AddSoundEmitter()
-           inst.SoundEmitter:PlaySound("hallowednights2024/thrall_parasite/possess_monster","soundfx")
-           inst:DoTaskInTime(35*FRAMES, function() inst.SoundEmitter:KillSound("soundfx") end)
-        end,        
-    },    
-
+			inst.SoundEmitter:PlaySound("hallowednights2024/thrall_parasite/possess_monster", "soundfx")
+			inst._soundtask = inst:DoTaskInTime(35 * FRAMES, function(inst)
+				inst._soundtask = nil
+				inst.SoundEmitter:KillSound("soundfx")
+			end)
+		end,
+		onrecyclefn = function(inst)
+			if inst._soundtask then
+				inst._soundtask:Cancel()
+				inst._soundtask = nil
+				inst.SoundEmitter:KillSound("soundfx")
+			end
+		end,
+	},
     {
         name = "wendy_sanityaura_buff_on_fx",
         bank = "wendy_sanityaura_buff_fx",
         build = "wendy_sanityaura_buff_fx",
         anim = "on",
     },
-    
     {
         name = "wendy_sanityaura_buff_off_fx",
         bank = "wendy_sanityaura_buff_fx",
         build = "wendy_sanityaura_buff_fx",
         anim = "off",
-    },           
-
+	},
     {
         name = "abigail_attack_shadow_fx",
         bank = "abigail_attack_fx",
         build = "abigail_attack_fx",
         anim = "attack3_ground_pre",
         animqueue = true,
-        --sound = "hallowednights2024/thrall_parasite/possess_monster",
+		tint = Tint.BLACK,
         fn = function(inst)
-            inst.AnimState:PushAnimation("attack3_ground_loop",false)  
-            inst.AnimState:PushAnimation("attack3_ground_pst",false)
-            inst.AnimState:SetMultColour(0,0,0,1)
-
+			inst.AnimState:PushAnimation("attack3_ground_loop")
+			inst.AnimState:PushAnimation("attack3_ground_pst", false)
             inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
             inst.AnimState:SetLayer(LAYER_GROUND)
             inst.AnimState:SetSortOrder(1)
             inst.AnimState:SetFinalOffset(1)
-        end,        
+		end,
     },
-
     {
         name = "abigail_rising_twinkles_fx",
         bank = "abigail_rising_twinkles",
         build = "abigail_rising_twinkles",
         anim = "abigail_rising_twinkles",
     }, 
-
     {
         name = "abigail_gestalt_hit_fx",
         bank = "abigail_meta5_fx",
@@ -3867,7 +3484,7 @@ local fx =
 		bank = "slingshotammo",
 		build = "slingshotammo",
 		anim = "slingshot_aoe",
-		tint = Vector3(0, 0, 0),
+		tint = Tint.BLACK,
 		fn = function(inst)
 			inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
 			inst.AnimState:SetLayer(LAYER_BACKGROUND)
@@ -3900,6 +3517,9 @@ local fx =
 		fn = function(inst)
 			inst.AnimState:Hide("glow")
 		end,
+		onrecyclefn = function(inst)
+			inst.AnimState:Show("glow")
+		end,
 	},
 	{
 		name = "wagdrone_rolling_collide_med_fx",
@@ -3910,6 +3530,9 @@ local fx =
 		fn = function(inst)
 			inst.AnimState:Hide("glow")
 		end,
+		onrecyclefn = function(inst)
+			inst.AnimState:Show("glow")
+		end,
 	},
     {
         name = "hermitcrab_fx_small",
@@ -3917,7 +3540,7 @@ local fx =
         build = "hermitcrab_fx",
         anim = "hermitcrab_fx_small",
         sound = "rifts5/hermit_island/whirlpool_up_s",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "hermitcrab_fx_med",
@@ -3925,7 +3548,7 @@ local fx =
         build = "hermitcrab_fx",
         anim = "hermitcrab_fx_med",
         sound = "rifts5/hermit_island/whirlpool_up_m",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
     {
         name = "hermitcrab_fx_tall",
@@ -3933,7 +3556,7 @@ local fx =
         build = "hermitcrab_fx",
         anim = "hermitcrab_fx_tall",
         sound = "rifts5/hermit_island/whirlpool_up_l",
-        fn = FinalOffset3,
+		fn = fns.FinalOffset3,
     },
 	{
 		name = "missile_explosion_fx",
@@ -3984,7 +3607,7 @@ local fx =
 	        inst.AnimState:SetSortOrder(3)
 
             for i = 1, prng:RandInt(1, 5) do
-                inst.AnimState:PushAnimation("fire_loop", false)
+				inst.AnimState:PushAnimation("fire_loop")
             end
             inst.AnimState:PushAnimation("fire_pst", false)
 
@@ -4014,7 +3637,7 @@ local fx =
         bank = "charlie_basic",
         build = "charlie_basic",
         anim = "circle_spawn_fx_ground",
-        fn = GroundOrientation,
+		fn = fns.GroundOrientation,
     },
 	{
 		name = "atrium_portal_fx",
@@ -4023,10 +3646,9 @@ local fx =
 		anim = "activate",
         fn = function(inst)
             local parent = inst.entity:GetParent()
-            if parent and ThePlayer and ThePlayer == parent then
+			if parent and ThePlayer == parent then
                 ThePlayer:PushEvent("shroudensummoned")
-                inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-                inst.entity:SetParent(nil)
+				DetachFromParent(inst)
             end
         end,
 	},
@@ -4042,7 +3664,16 @@ local fx =
 			--inst.AnimState:SetSymbolLightOverride("cb_vine_red", 1)
 		end,
 	},
+    {
+		name = "armor_wintersfeastbug_hit",
+		bank = "wintersfeastbug_fx",
+		build = "wintersfeastbug_fx",
+		anim = "pop",
+        fn = fns.FinalOffset1,
+    },
 }
+
+--------------------------------------------------------------------------
 
 for cratersteamindex = 1, 4 do
     table.insert(fx, {
@@ -4050,7 +3681,7 @@ for cratersteamindex = 1, 4 do
         bank = "crater_steam",
         build = "crater_steam",
         anim = "steam"..cratersteamindex,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     })
 end
 
@@ -4060,10 +3691,11 @@ for slowsteamindex = 1, 5 do
         bank = "slow_steam",
         build = "slow_steam",
         anim = "steam"..slowsteamindex,
-        fn = FinalOffset1,
+		fn = fns.FinalOffset1,
     })
 end
 
+local _shadowshield_transform
 for j = 0, 3, 3 do
     for i = 1, 3 do
         table.insert(fx, {
@@ -4072,11 +3704,78 @@ for j = 0, 3, 3 do
             build = "stalker_shield",
             anim = "idle"..tostring(i),
             sound = "dontstarve/creatures/together/stalker/shield",
-            transform = j > 0 and Vector3(-1, 1, 1) or nil,
-            fn = FinalOffset2,
+			transform = _shadowshield_transform,
+			fn = fns.FinalOffset2,
         })
     end
+	_shadowshield_transform = _shadowshield_transform or Vector3(-1, 1, 1)
 end
+_shadowshield_transform = nil
+
+--------------------------------------------------------------------------
+
+local ELIXIRS =
+{
+	{ name = "slowregen",	anim = "buff_regen",	dripsym = "fx_regen_02",	sound = "dontstarve/characters/wendy/abigail/buff/gen" },
+	{ name = "fastregen",	anim = "buff_heal",		dripsym = "fx_heal_02",		sound = "dontstarve/characters/wendy/abigail/buff/gen" },
+	{ name = "shield" },
+	{ name = "attack" },
+	{ name = "speed" },
+	{ name = "retaliation" },
+	{ name = "revive",		sound = "dontstarve/characters/wendy/abigail/buff/retaliation" },
+	{ name = "shadow",		sound = "meta5/abigail/abigail_shadow_buff" },
+	{ name = "lunar",		sound = "meta5/abigail/abigail_lunar_buff" },
+}
+
+local function ClearFxSwap(inst)
+	inst.AnimState:ClearOverrideSymbol("fx_swap")
+end
+
+for _, v in ipairs(ELIXIRS) do
+	table.insert(fx, {
+		name = "ghostlyelixir_"..v.name.."_fx",
+		bank = "abigail_vial_fx",
+		build = "abigail_vial_fx",
+		anim = v.anim or ("buff_"..v.name),
+		sound = v.sound or ("dontstarve/characters/wendy/abigail/buff/"..v.name),
+		fn = fns.FinalOffset3,
+	})
+	table.insert(fx, {
+		name = "ghostlyelixir_"..v.name.."_dripfx",
+		bank = "abigail_buff_drip",
+		build = "abigail_vial_fx",
+		anim = "abigail_buff_drip",
+		fn = function(inst)
+			inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", v.dripsym or ("fx_"..v.name.."_02"))
+			inst.AnimState:SetFinalOffset(3)
+		end,
+		onrecyclefn = ClearFxSwap,
+	})
+	table.insert(fx, {
+		name = "ghostlyelixir_player_"..v.name.."_fx",
+		bank = "player_vial_fx",
+		build = "player_vial_fx",
+		anim = v.anim or ("buff_"..v.name),
+		sound = v.sound or ("dontstarve/characters/wendy/abigail/buff/"..v.name),
+		fn = fns.FinalOffset3,
+	})
+	table.insert(fx, {
+		name = "ghostlyelixir_player_"..v.name.."_dripfx",
+		bank = "player_elixir_buff_drip",
+		build = "player_vial_fx",
+		anim = "player_elixir_buff_drip",
+		fn = function(inst)
+			inst.AnimState:OverrideSymbol("fx_swap", "abigail_vial_fx", v.dripsym or ("fx_"..v.name.."_02"))
+			inst.AnimState:SetFinalOffset(3)
+		end,
+		onrecyclefn = ClearFxSwap,
+	})
+end
+
+ELIXIRS = nil
+ClearFxSwap = nil
+
+--------------------------------------------------------------------------
 
 local SHOT_TYPES =
 {
@@ -4130,8 +3829,18 @@ for _, shot_type in ipairs(SHOT_TYPES) do
 			end
 		    inst.AnimState:SetFinalOffset(3)
 		end,
+		onrecyclefn = function(inst)
+			if shot_type ~= "rock" then
+				inst.AnimState:ClearOverrideSymbol("rock")
+			end
+		end,
     })
 end
+
+SHOT_TYPES = nil
+SPECIFIC_HITFX_ANIM = nil
+
+--------------------------------------------------------------------------
 
 local FX_SIZES = { "tiny", "small", "med", "large" }
 local FX_HEIGHTS = { "_low", "", "_high" } -- "med" height has no identifier
@@ -4151,10 +3860,15 @@ for i, size in ipairs(FX_SIZES) do
             build = "warg_mutated_breath_fx",
             anim = "flame_puff_"..size..height,
             sound = sound,
-            fn = FinalOffset1,
+			fn = fns.FinalOffset1,
         })
     end
 end
+
+FX_SIZES = nil
+FX_HEIGHTS = nil
+
+--------------------------------------------------------------------------
 
 local WX78_SHIELD_ANIMS =
 {
@@ -4165,39 +3879,53 @@ local WX78_SHIELD_ANIMS =
     "full_to_empty",
     "half_to_empty",
 }
-local WX_SHIELD_COLOUR = { 243 / 255, 187 / 255, 6 / 255 } -- NOTES(OMAR): Keep in sync with widgets/healthbadge.lua:WX_SHIELD_COLOUR
+local WX_SHIELD_COLOUR = RGB(243, 187, 6) -- NOTES(OMAR): Keep in sync with widgets/healthbadge.lua:WX_SHIELD_COLOUR
 local function Wx78ShieldFn(inst)
     inst.AnimState:SetFinalOffset(1)
-    inst.AnimState:SetMultColour(WX_SHIELD_COLOUR[1], WX_SHIELD_COLOUR[2], WX_SHIELD_COLOUR[3], 1)
+	inst.AnimState:SetMultColour(unpack(WX_SHIELD_COLOUR))
 end
 
-local function Wx78ShieldSetNoParent(inst)
-    if inst.entity:GetParent() ~= nil then
-        inst.Transform:SetPosition(inst.Transform:GetWorldPosition())
-        inst.entity:SetParent(nil)
-    end
-end
-
-local DELAY_SHIELDFX_SET_NO_PARENT = 11 * FRAMES
 local function Wx78ShieldBreakFn(inst)
-    Wx78ShieldFn(inst)
-    inst:DoTaskInTime(DELAY_SHIELDFX_SET_NO_PARENT, Wx78ShieldSetNoParent)
+	inst.AnimState:SetFinalOffset(1)
+	inst.AnimState:SetMultColour(unpack(WX_SHIELD_COLOUR))
+	inst._detachtask = inst:DoTaskInTime(11 * FRAMES, DetachFromParent)
+end
+
+local function Wx78ShieldBreakRecycleFn(inst)
+	if inst._detachtask then
+		inst._detachtask:Cancel()
+		inst._detachtask = nil
+	end
 end
 
 for i, anim in ipairs(WX78_SHIELD_ANIMS) do
-    table.insert(fx, {
+	local def = {
         name = "wx78_shield_"..anim,
         bank = "wx78_shield_fx",
         build = "wx78_shield_fx",
         anim = anim,
         nofaced = true,
         -- sound = "rifts5/hermit_island/whirlpool_up_s",
-        fn = ((anim == "full_to_empty" or anim == "half_to_empty") and Wx78ShieldBreakFn or Wx78ShieldFn),
-    })
+	}
+	if anim == "full_to_empty" or anim == "half_to_empty" then
+		def.fn = Wx78ShieldBreakFn
+		def.onrecyclefn = Wx78ShieldBreakRecycleFn
+	else
+		def.fn = Wx78ShieldFn
+	end
+	table.insert(fx, def)
 end
 
-FinalOffset1 = nil
-FinalOffset2 = nil
-FinalOffset3 = nil
+WX78_SHIELD_ANIMS = nil
+Wx78ShieldFn = nil
+Wx78ShieldBreakFn = nil
+Wx78ShieldBreakRecycleFn = nil
+
+--------------------------------------------------------------------------
+
+Tint = nil
+_UNIFORM_SCALES = nil
+UniformScale = nil
+fns = nil
 
 return fx

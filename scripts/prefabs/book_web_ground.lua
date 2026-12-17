@@ -35,17 +35,17 @@ end
 
 local function fn()
     local inst = CreateEntity()
-    inst.entity:AddTransform()
-    inst.Transform:SetRotation(math.random(1, 360))
-    inst.Transform:SetScale(1.25, 1.25, 1.25)
 
+    inst.entity:AddTransform()
     inst.entity:AddAnimState()
     inst.entity:AddSoundEmitter()
     inst.entity:AddNetwork()
 
+    inst.Transform:SetScale(1.25, 1.25, 1.25)
+
     inst:AddTag("NOCLICK")
 
-    inst.AnimState:SetBank ("fx_book_web")
+    inst.AnimState:SetBank("fx_book_web")
     inst.AnimState:SetBuild("fx_book_web")
     inst.AnimState:PlayAnimation("spawn")
     inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
@@ -57,6 +57,8 @@ local function fn()
     if not TheWorld.ismastersim then
         return inst
     end
+
+    inst.Transform:SetRotation(math.random(360))
 
     inst:DoTaskInTime(TUNING.BOOK_WEB_GROUND_DURATION, Despawn)
     inst.persists = false

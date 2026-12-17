@@ -180,14 +180,14 @@ local function SetStage(inst, stage, source, snap_to_stage)
         end
         inst.MiniMapEntity:SetEnabled(true)
         ChangeToWaterObstaclePhysics(inst)
-        inst:PushEvent("on_landed")
+        inst.components.floater:OnLandedServer()
     else
         -- This will not get hit from early remove above.
         inst.AnimState:Hide("rock")
         inst.AnimState:Hide("snow")
         inst.MiniMapEntity:SetEnabled(false)
         RemovePhysicsColliders(inst)
-        inst:PushEvent("on_no_longer_landed")
+        inst.components.floater:OnNoLongerLandedServer()
     end
 end
 
@@ -322,7 +322,7 @@ local function fn()
 
     MakeSnowCoveredPristine(inst)
     MakeInventoryFloatable(inst, "large", nil, 0.85)
-    inst.components.floater.bob_percent = 0
+    inst.components.floater:SetIsObstacle()
 
     inst.name = STRINGS.NAMES.ROCK_ICE
     inst.no_wet_prefix = false

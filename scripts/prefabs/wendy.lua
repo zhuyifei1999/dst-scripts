@@ -224,6 +224,11 @@ local function ghostlybond_onrecall(inst, ghost, was_killed)
 		end
 	end
 
+    if inst.components.ghostlybond.ghost._undo_transparency_task then
+        inst.components.ghostlybond.ghost:UndoTransparency(true)
+        inst.components.ghostlybond.ghost._undo_transparency_task:Cancel()
+        inst.components.ghostlybond.ghost._undo_transparency_task = nil
+    end
 	inst.components.ghostlybond.ghost.sg:GoToState("dissipate")
 end
 

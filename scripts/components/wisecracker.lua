@@ -537,6 +537,36 @@ local Wisecracker = Class(function(self, inst)
         end
     end)
 
+	local lastringbugarmor
+	inst:ListenForEvent("ms_wintersfeastbugarmorring", function(inst)
+		local t = GetTime()
+		if (lastringbugarmor or -math.huge) + 45 < t then
+			lastringbugarmor = t
+			inst.components.talker:Say(GetString(inst, "ANNOUNCE_ARMOR_WINTERSFEASTBUG_RUNG"))
+		end
+	end)
+
+    inst:ListenForEvent("wintersfeastcandlebegin", function(inst, data)
+        inst.components.talker:Say(GetString(inst, "ANNOUNCE_WINTERSFEASTCANDLE_EVENT_BEGIN"))
+    end)
+
+	local announce_can_iceskate_task, last_announce_can_iceskate_t
+	local function announce_can_iceskate(inst)
+		announce_can_iceskate_task = nil
+		if inst.components.iceskater and inst.components.iceskater:IsEnabled() then
+			last_announce_can_iceskate_t = GetTime()
+			inst.components.talker:Say(GetString(inst, "ANNOUNCE_CAN_ICESKATE"))
+		end
+	end
+	inst:ListenForEvent("ms_announcecaniceskate", function(inst, force)
+		if force or (last_announce_can_iceskate_t or -15) + 15 < GetTime() then
+			if announce_can_iceskate_task then
+				announce_can_iceskate_task:Cancel()
+			end
+			announce_can_iceskate_task = inst:DoTaskInTime(0.5, announce_can_iceskate)
+		end
+	end)
+
     if TheNet:GetServerGameMode() == "quagmire" then
         event_server_data("quagmire", "components/wisecracker").AddQuagmireEventListeners(inst)
     end

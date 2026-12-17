@@ -17,6 +17,9 @@ local events=
 	CommonHandlers.OnKnockback(),
     CommonHandlers.OnAttack(),
     CommonHandlers.OnAttacked(),
+    CommonHandlers.OnSink(),
+    CommonHandlers.OnFallInVoid(),
+
     EventHandler("entershield", function(inst)
         if inst.components.health and not inst.components.health:IsDead() then
             inst.sg:GoToState("shield")
@@ -419,6 +422,9 @@ CommonStates.AddKnockbackStates(states,
 	knockback_onanimover = _dissolveonanimover,
 	knockbacklanded_onanimover = _dissolveonanimover,
 })
+
+CommonStates.AddSinkAndWashAshoreStates(states)
+CommonStates.AddVoidFallStates(states)
 
 CommonStates.AddInitState(states, "idle")
 CommonStates.AddCorpseStates(states)

@@ -40,6 +40,7 @@ local prefabs =
 	"vault_pillar_guard_piece_2",
 	"vault_pillar_guard_piece_3",
 	"chesspiece_vault_pillar_guard_sketch",
+	"winter_ornament_boss_vault_guard",
 }
 
 local prefabs_dormant =
@@ -87,6 +88,9 @@ local VAULT_LOOT_FINAL = --drops for the last guard in the vault key room
 {
 	"chesspiece_vault_pillar_guard_sketch",
 }
+if IsSpecialEventActive(SPECIAL_EVENTS.WINTERS_FEAST) then
+	table.insert(VAULT_LOOT_FINAL, "winter_ornament_boss_vault_guard")
+end
 
 --------------------------------------------------------------------------
 

@@ -255,17 +255,12 @@ local function fn()
 
     MakeInventoryFloatable(inst, "med", nil, 0.85)
     inst.components.floater:SetIsObstacle()
-    inst.components.floater.bob_percent = 0
 
     inst.entity:SetPristine()
 
     if not TheWorld.ismastersim then
         return inst
     end
-
-    inst.scrapbook_anim = "full"
-    inst.scrapbook_bank  = "salt_pillar2"
-    inst.scrapbook_build = "salt_pillar2"
 
     local land_time = (POPULATING and math.random()*5*FRAMES) or 0
     inst:DoTaskInTime(land_time, function(inst)
@@ -309,6 +304,9 @@ local function fn()
     inst:ListenForEvent("on_collide", OnCollide)
 
 	if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "full"
+        inst.scrapbook_bank  = "salt_pillar2"
+        inst.scrapbook_build = "salt_pillar2"
 		SetupStack(inst, 2)
 	elseif not POPULATING then -- Used for variety in debug spawned saltstacks
         SetupStack(inst)

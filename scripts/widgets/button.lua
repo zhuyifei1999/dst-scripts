@@ -93,6 +93,14 @@ function Button:OnControl(control, down)
 
 end
 
+function Button:Click()
+	if self:IsEnabled() and not self:IsSelected() then
+		if self.onclick then
+			self.onclick()
+		end
+	end
+end
+
 -- Will only run if the button is manually told to start updating: we don't want a bunch of unnecessarily updating widgets
 function Button:OnUpdate(dt)
 	if self.down and self.whiledown then

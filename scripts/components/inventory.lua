@@ -2158,6 +2158,9 @@ function Inventory:PutAllOfActiveItemInSlot(slot)
 end
 
 function Inventory:TakeActiveItemFromHalfOfSlot(slot)
+	if not self.isvisible then
+		return
+	end
     local item = self:GetItemInSlot(slot)
     if item ~= nil and
         self:GetActiveItem() == nil and
@@ -2172,6 +2175,9 @@ function Inventory:TakeActiveItemFromHalfOfSlot(slot)
 end
 
 function Inventory:TakeActiveItemFromCountOfSlot(slot, count)
+	if not self.isvisible then
+		return
+	end
     local item = self:GetItemInSlot(slot)
     if item ~= nil and
         self:GetActiveItem() == nil then
@@ -2193,6 +2199,9 @@ function Inventory:TakeActiveItemFromCountOfSlot(slot, count)
 end
 
 function Inventory:TakeActiveItemFromAllOfSlot(slot)
+	if not self.isvisible then
+		return
+	end
     local item = self:GetItemInSlot(slot)
     if item ~= nil and
         self:GetActiveItem() == nil then
@@ -2343,7 +2352,10 @@ function Inventory:ControllerUseItemOnSelfFromInvTile(item, actioncode, mod_name
         SetClientRequestedAction(actioncode, mod_name)
         if not (item.components.equippable ~= nil and item.components.equippable:IsEquipped()) then
             act = self.inst.components.playercontroller:GetItemSelfAction(item)
-        elseif self.maxslots > 0 and not (item:HasTag("heavy") or GetGameModeProperty("non_item_equips")) then
+		elseif self.maxslots > 0 and
+			not (item:HasTag("heavy") or GetGameModeProperty("non_item_equips")) and
+			not (self.inst.components.playeractionpicker and self.inst.components.playeractionpicker:IsBlockingAllActions())
+		then
             act = BufferedAction(self.inst, nil, ACTIONS.UNEQUIP, item)
         end
         ClearClientRequestedAction()
@@ -2416,7 +2428,10 @@ function Inventory:ControllerUseItemOnSceneFromInvTile(item, target, actioncode,
 end
 
 function Inventory:InspectItemFromInvTile(item)
-    if self:CanAccessItem(item) and item.components.inspectable ~= nil then
+	if self:CanAccessItem(item) and
+		item.components.inspectable and
+		not (self.inst.components.playeractionpicker and self.inst.components.playeractionpicker:IsBlockingAllActions())
+	then
         self.inst.components.locomotor:PushAction(BufferedAction(self.inst, nil, ACTIONS.LOOKAT, item), true)
     end
 end
@@ -2424,7 +2439,9 @@ end
 function Inventory:DropItemFromInvTile(item, single)
     if not self.inst.sg:HasStateTag("busy") and
         self:CanAccessItem(item) and
-        self.inst.components.playercontroller ~= nil then
+		self.inst.components.playercontroller and
+		not (self.inst.components.playeractionpicker and self.inst.components.playeractionpicker:IsBlockingAllActions())
+	then
 		local buffaction = BufferedAction(self.inst, nil, ACTIONS.DROP, item, self.inst.components.playercontroller:GetRemotePredictPositionExternal() or self.inst:GetPosition())
         buffaction.options.wholestack = not (single and item.components.stackable ~= nil and item.components.stackable:IsStack())
 		buffaction.options.instant = self.inst.sg ~= nil and self.inst.sg:HasStateTag("overridelocomote")
@@ -2436,6 +2453,7 @@ function Inventory:CastSpellBookFromInv(item, spell_id)
 	if self.inst.components.playercontroller and
 		not self.inst.components.playercontroller:IsBusy() and
 		(item == self.inst or self:CanAccessItem(item)) and
+		not (self.inst.components.playeractionpicker and self.inst.components.playeractionpicker:IsBlockingAllActions()) and
 		item.components.spellbook and (item == self.inst or item.components.spellbook:CanBeUsedBy(self.inst))
 	then
 		if spell_id ~= nil then
@@ -2453,8 +2471,9 @@ function Inventory:EquipActiveItem()
     local active_item = self:GetActiveItem()
     if active_item ~= nil and
         active_item.components.equippable ~= nil and
-        self:GetEquippedItem(active_item.components.equippable.equipslot) == nil then
-
+		self:GetEquippedItem(active_item.components.equippable.equipslot) == nil and
+		not (self.inst.components.playeractionpicker and self.inst.components.playeractionpicker:IsBlockingAllActions())
+	then
         self:Equip(active_item, true, active_item.components.equippable.equipslot)
     end
 end
@@ -2469,7 +2488,9 @@ function Inventory:EquipActionItem(item)
     end
     if item ~= nil and
         item.components.equippable ~= nil and
-        item.components.equippable.equipslot == EQUIPSLOTS.HANDS then
+		item.components.equippable.equipslot == EQUIPSLOTS.HANDS and
+		not (self.inst.components.playeractionpicker and self.inst.components.playeractionpicker:IsBlockingAllActions())
+	then
         if not item.components.equippable:IsEquipped() then
             if item.components.stackable ~= nil and item.components.stackable.stacksize > 1 and not item.components.equippable.equipstack then
                 local stack = item.components.stackable:Get(item.components.stackable.stacksize - 1)
@@ -2487,17 +2508,22 @@ function Inventory:SwapEquipWithActiveItem()
     local active_item = self:GetActiveItem()
     if active_item ~= nil and
         active_item.components.equippable ~= nil and
-        self:GetEquippedItem(active_item.components.equippable.equipslot) ~= nil then
-
+		self:GetEquippedItem(active_item.components.equippable.equipslot) ~= nil and
+		not (self.inst.components.playeractionpicker and self.inst.components.playeractionpicker:IsBlockingAllActions())
+	then
         self:Equip(active_item, true, active_item.components.equippable.equipslot)
     end
 end
 
 function Inventory:TakeActiveItemFromEquipSlot(eslot)
+	if not self.isvisible then
+		return
+	end
     local item = self:GetEquippedItem(eslot)
     if item ~= nil and
-        self:GetActiveItem() == nil then
-
+		self:GetActiveItem() == nil and
+		not (self.inst.components.playeractionpicker and self.inst.components.playeractionpicker:IsBlockingAllActions())
+	then
         if self.maxslots > 0 then
             self:SelectActiveItemFromEquipSlot(eslot)
         else

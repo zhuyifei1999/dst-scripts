@@ -237,16 +237,7 @@ local states =
                     inst.SoundEmitter:PlaySound("turnoftides/common/together/water/swim/walk_water_med")
 
                     -- Spawn a wake opposite of our movement direction
-                    local wake = SpawnPrefab("boat_water_fx")
-                    local rotation = inst.Transform:GetRotation() - 180
-                    local reverse_rot = rotation - math.floor(rotation/360)*360
-
-                    local theta = reverse_rot * DEGREES
-                    local pos = inst:GetPosition() + (Vector3(math.cos(theta), 0, -math.sin(theta)) * 0.5)
-
-                    wake.Transform:SetPosition(pos:Get())
-                    wake.Transform:SetRotation(reverse_rot - 90)
-                    wake.AnimState:SetScale(0.7, 0.7)
+					inst:PushWaterFx()
                 end
             end),
         },

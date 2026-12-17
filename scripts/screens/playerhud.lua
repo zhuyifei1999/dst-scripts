@@ -1417,6 +1417,7 @@ end
 function PlayerHud:InspectSelf()
     if self:IsVisible() and
 		self.owner.components.playercontroller:IsEnabled() and
+		not (self.owner.components.playeractionpicker and self.owner.components.playeractionpicker:IsBlockingAllActions()) and
 		not self.dronezapover.shown
 	then
         local client_obj = TheNet:GetClientTableForUser(self.owner.userid)
@@ -1426,6 +1427,7 @@ function PlayerHud:InspectSelf()
             return true
         end
     end
+	return false
 end
 
 function PlayerHud:OnControl(control, down)
@@ -1502,12 +1504,12 @@ function PlayerHud:OnControl(control, down)
 		end
         return true
 	elseif control == CONTROL_CRAFTING_PINLEFT then
-		if self.controls ~= nil and self.controls.craftingmenu ~= nil and self.controls.craftingmenu.pinbar ~= nil then
+		if self.controls and self.controls.craftingshown and self.controls.craftingmenu and self.controls.craftingmenu.pinbar then
 			self.controls.craftingmenu.pinbar:GoToPrevPage()
 			return true
 		end
 	elseif control == CONTROL_CRAFTING_PINRIGHT then
-		if self.controls ~= nil and self.controls.craftingmenu ~= nil and self.controls.craftingmenu.pinbar ~= nil then
+		if self.controls and self.controls.craftingshown and self.controls.craftingmenu and self.controls.craftingmenu.pinbar then
 			self.controls.craftingmenu.pinbar:GoToNextPage()
 			return true
 		end
