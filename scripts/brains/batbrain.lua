@@ -178,7 +178,7 @@ local function AcidBatAction(inst)
 end
 
 local function GetWanderPos(inst)
-    inst.components.knownlocations:GetLocation("home")
+    return inst.components.knownlocations:GetLocation("home")
 end
 
 function BatBrain:OnStart()

@@ -11,7 +11,7 @@ local prefabs =
 }
 
 local function _dbg_print(...)
-	print("[w_radio.lua]:", ...)
+	--print("[w_radio.lua]:", ...)
 end
 
 local function _DecodePart(hex, partnum)

@@ -59,6 +59,8 @@ local prefabs =
     "chesspiece_crabking_sketch",
     "winter_ornament_boss_crabking",
     "winter_ornament_boss_crabkingpearl",
+
+    "mapscroll_crabking",
 }
 
 local geyserprefabs =

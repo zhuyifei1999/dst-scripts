@@ -284,7 +284,10 @@ end
 
 local function OnHit(inst, attacker, target)
     local x, y, z = inst.Transform:GetWorldPosition()
-    if not TheWorld.Map:IsVisualGroundAtPoint(x,y,z) and not TheWorld.Map:GetPlatformAtPoint(x,z) then
+	if inst.dropbottleonhit then
+		SpawnPrefab("messagebottle").Transform:SetPosition(x, y, z)
+		inst:Remove()
+    elseif not TheWorld.Map:IsVisualGroundAtPoint(x,y,z) and not TheWorld.Map:GetPlatformAtPoint(x,z) then
     	SpawnPrefab("splash_green_small").Transform:SetPosition(x,y,z)
 		inst.components.inventoryitem.canbepickedup = false
 

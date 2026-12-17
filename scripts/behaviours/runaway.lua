@@ -1,7 +1,7 @@
 --V2C: -hunterfn is used with FindEntities
 --     -gethunterfn just returns the hunter
 
-RunAway = Class(BehaviourNode, function(self, inst, hunterparams, see_dist, safe_dist, fn, runhome, fix_overhang, walk_instead, safe_point_fn)
+RunAway = Class(BehaviourNode, function(self, inst, hunterparams, see_dist, safe_dist, shouldrunfn, runhome, fix_overhang, walk_instead, safe_point_fn)
     BehaviourNode._ctor(self, "RunAway")
     self.safe_dist = safe_dist
     self.see_dist = see_dist
@@ -20,7 +20,7 @@ RunAway = Class(BehaviourNode, function(self, inst, hunterparams, see_dist, safe
     end
     self.inst = inst
     self.runshomewhenchased = runhome
-    self.shouldrunfn = fn
+    self.shouldrunfn = shouldrunfn
 	self.fix_overhang = fix_overhang -- this will put the point check back on land if self.inst is stepping on the ocean overhang part of the land
     self.walk_instead = walk_instead
 	self.safe_point_fn = safe_point_fn

@@ -1078,15 +1078,13 @@ local MUSIC_MODULE_DATA =
     activatefn = music_activate,
     deactivatefn = music_deactivate,
 
-    scannable_prefabs = { "crabking", },
-    extra_prefabs = {
-        "wx78_musicbox_fx",
-    }
+    extra_prefabs = { "wx78_musicbox_fx", }
 }
 table.insert(module_definitions, MUSIC_MODULE_DATA)
 
 AddCreatureScanDataDefinition("crabking", "music", 8)
 AddCreatureScanDataDefinition("hermitcrab", "music", 4)
+AddCreatureScanDataDefinition("wintersfeastbug", "music", 2)
 
 ---------------------------------------------------------------
 

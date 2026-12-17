@@ -21,7 +21,7 @@ function SelfStacker:CanSelfStack()
     (self.inst.components.burnable == nil or not self.inst.components.burnable:IsBurning()) and
 	(self.inst.components.stackable and not self.inst.components.stackable:IsFull()) and
 	(self.inst.components.inventoryitem and not self.inst.components.inventoryitem:IsHeld()) and
-	(self.ignoremovingfast or Vector3(self.inst.Physics:GetVelocity()):LengthSq() < 1) and not
+	(self.ignoremovingfast or Vec3Util_LengthSq(self.inst.Physics:GetVelocity()) < 1) and not
 	self.stackpartner
 end
 
@@ -61,6 +61,10 @@ function SelfStacker:DoStack()
 	end
 end
 
+local function DoStack(inst, self)
+    self:DoStack()
+end
+
 function SelfStacker:OnEntityWake()
 	self.stackpartner = nil
 	if self:CanSelfStack() then
@@ -68,7 +72,7 @@ function SelfStacker:OnEntityWake()
             self.stacktask:Cancel()
             self.stacktask = nil
         end
-		self.stacktask = self.inst:DoTaskInTime(math.random() * .1, function() self:DoStack() end)
+		self.stacktask = self.inst:DoTaskInTime(math.random() * .1, DoStack, self)
 	end
 end
 

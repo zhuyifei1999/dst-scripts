@@ -103,6 +103,7 @@ local function SetGraveSaveData(inst, savedata)
     inst:RemoveComponent("gravedigger")
 
     inst:AddComponent("deployable")
+    inst.components.deployable:SetDeployMode(DEPLOYMODE.CUSTOM)
     inst.components.deployable.ondeploy = OnDeployed
 
     SetPlacerNetVars(inst)
@@ -161,6 +162,13 @@ end
 
 ---------------------------------------------------------------------------------------------------
 
+local function CanDeployFn(inst, pt, mouseover, deployer, rot)
+    if TheWorld.Map:GetPlatformAtPoint(pt.x, pt.y, pt.z) ~= nil then
+        return false
+    end
+    return TheWorld.Map:CanDeployAtPoint(pt, inst, mouseover)
+end
+
 local function fn()
     local inst = CreateEntity()
 
@@ -183,6 +191,8 @@ local function fn()
         graveid = net_tinybyte(inst.GUID, "graveurn._placer_netvars.graveid"),
         ismounddug = net_bool(inst.GUID, "graveurn._placer_netvars.ismounddug"),
     }
+
+    inst._custom_candeploy_fn = CanDeployFn
 
     inst.entity:SetPristine()
 

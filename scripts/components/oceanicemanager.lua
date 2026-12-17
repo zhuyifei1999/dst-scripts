@@ -76,12 +76,14 @@ local function destroy_ice_at_point(world, dx, dz, oceanicemanager, data)
     -- HACK for stopping the ice breaking until better plan is implimented
     local sharkboimanager = world.components.sharkboimanager
     if sharkboimanager ~= nil and sharkboimanager.arena ~= nil then
-        local sharkboi = sharkboimanager.arena.sharkboi
-        if sharkboi ~= nil then
-            if sharkboi:GetDistanceSqToPoint(dx, 0, dz) < 4 * 4 then
-                sharkboimanager:PauseArenaShrinking_Hack()
-                world:DoTaskInTime((70 + math.random(0, 10))*FRAMES, destroy_ice_at_point, dx, dz, oceanicemanager, data)
-                return
+        local sharkbois = sharkboimanager.arena.sharkbois
+        if sharkbois ~= nil then
+            for sharkboi, _ in pairs(sharkbois) do
+                if sharkboi:GetDistanceSqToPoint(dx, 0, dz) < 4 * 4 then
+                    sharkboimanager:PauseArenaShrinking_Hack()
+                    world:DoTaskInTime((70 + math.random(0, 10))*FRAMES, destroy_ice_at_point, dx, dz, oceanicemanager, data)
+                    return
+                end
             end
         end
     end
@@ -141,9 +143,9 @@ function self:FixupFloaterObjects(x, z, tile_radius_plus_overhang, is_ocean_tile
         if floaterobject.components.floater then
             local fx, fy, fz = floaterobject.Transform:GetWorldPosition()
             if is_ocean_tile or _map:IsOceanTileAtPoint(fx, fy, fz) then
-                floaterobject:PushEvent("on_landed")
+                floaterobject.components.floater:OnLandedServer()
             else
-                floaterobject:PushEvent("on_no_longer_landed")
+                floaterobject.components.floater:OnNoLongerLandedServer()
             end
         end
     end
@@ -319,14 +321,16 @@ function self:DestroyIceAtPoint(x, y, z, data)
         local entities_near_ice = TheSim:FindEntities(x, 0, z, tile_radius_plus_overhang, nil, IGNORE_ICE_DROWNING_ONREMOVE_TAGS)
         for _, ent in ipairs(entities_near_ice) do
             if ent ~= icefloe and ent:IsValid() then
-                local radius = icefloe ~= nil and icefloe.components.walkableplatform.platform_radius - .25 or nil -- Reduce it a bit to make sure we don't clip out.
-    
+                local radius = icefloe ~= nil and icefloe.components.walkableplatform.platform_radius - ent:GetPhysicsRadius(0) or nil -- Reduce it a bit to make sure we don't clip out.
+
                 if icefloe ~= nil and icefloe:GetDistanceSqToInst(ent) < (radius*radius) then
                     -- Do nothing, we're in the ice floe!
-
-                elseif icefloe ~= nil and ent:HasTag("player") and not _map:IsVisualGroundAtPoint(ent.Transform:GetWorldPosition()) and not ent:GetCurrentPlatform() then
+                    ent:PushEvent("enteredicefloe")
+                    if ent:IsValid() then -- could have been removed from enteredicefloe
+                        icefloe.components.walkableplatform:AddEntityToPlatform(ent)
+                    end
+                elseif icefloe ~= nil and radius > 0 and ent.isplayer and not _map:IsVisualGroundAtPoint(ent.Transform:GetWorldPosition()) and not ent:GetCurrentPlatform() then
                     -- Save ent if it's a player, put it in the ice floe!
-
                     local pt = ent:GetPositionAdjacentTo(icefloe, radius)
 
                     if ent.Physics ~= nil then
@@ -334,6 +338,8 @@ function self:DestroyIceAtPoint(x, y, z, data)
                     else
                         ent.Transform:SetPosition(pt:Get())
                     end
+
+                    icefloe.components.walkableplatform:AddEntityToPlatform(ent)
                 else
                     local has_drownable = (ent.components.drownable ~= nil)
                     local shore_point = (has_drownable and Vector3(FindRandomPointOnShoreFromOcean(x, y, z)))
@@ -363,9 +369,7 @@ function self:DestroyIceAtPoint(x, y, z, data)
         -- Throw out some loot for presentation.
         SpawnPrefab("fx_ice_pop").Transform:SetPosition(dx, 0, dz)
 
-        toss_debris("ice", dx, dz)
-
-        if math.random() > 0.40 then
+        if math.random() < 0.20 then
             toss_debris("ice", dx, dz)
         end
 

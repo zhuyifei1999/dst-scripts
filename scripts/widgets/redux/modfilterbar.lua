@@ -112,25 +112,7 @@ function ModFilterBar:AddModStatusFilter(text_fmt, enabled_tex, disabled_tex, bo
 end
 
 
-local search_match = function( search, str )
-    search = search:gsub(" ", "")
-    str = str:gsub(" ", "")
 
-    --Simple find in strings for multi word search
-    if string.find( str, search, 1, true ) ~= nil then
-        return true
-    end
-    local sub_len = string.len(search)
-
-    if sub_len > 3 then
-        if do_search_subwords( search, str, sub_len, 1 ) then return true end
-
-        --Try again with 1 fewer character
-        if do_search_subwords( search, str, sub_len - 1, 1 ) then return true end
-    end
-
-    return false
-end
 
 function ModFilterBar:AddSearch()
     local searchbox = Widget("search")

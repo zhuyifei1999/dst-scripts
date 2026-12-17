@@ -162,7 +162,6 @@ local function fn()
     end
 
     inst:AddComponent("pickable")
-    --inst.components.pickable.picksound = "dontstarve/wilson/harvest_berries"
     inst.components.pickable:SetUp("tallbirdegg", nil)
     inst.components.pickable.onpickedfn = onpicked
     inst.components.pickable.onregenfn = onregrow
@@ -175,12 +174,17 @@ local function fn()
     inst:AddComponent("childspawner")
     inst.components.childspawner.childname = "tallbird"
     inst.components.childspawner.spawnoffscreen = true
-    inst.components.childspawner:SetRegenPeriod(5*16*TUNING.SEG_TIME)
-    inst.components.childspawner:SetSpawnPeriod(0)
+    inst.components.childspawner:SetRegenPeriod(TUNING.TALLBIRDNEST_REGEN_PERIOD)
+    inst.components.childspawner:SetSpawnPeriod(TUNING.TALLBIRDNEST_SPAWN_PERIOD)
     inst.components.childspawner:SetSpawnedFn(onvacate)
-    inst.components.childspawner:SetMaxChildren(1)
+    inst.components.childspawner:SetMaxChildren(TUNING.TALLBIRDNEST_MAX_CHILDREN)
     inst.components.childspawner:StartSpawning()
     -------------------
+    WorldSettings_ChildSpawner_SpawnPeriod(inst, TUNING.TALLBIRDNEST_SPAWN_PERIOD, TUNING.TALLBIRDNEST_ENABLED)
+    WorldSettings_ChildSpawner_RegenPeriod(inst, TUNING.TALLBIRDNEST_REGEN_PERIOD, TUNING.TALLBIRDNEST_ENABLED)
+    if not TUNING.TALLBIRDNEST_ENABLED then
+        inst.components.childspawner.childreninside = 0
+    end
 
     inst:AddComponent("inspectable")
     inst:AddComponent("hauntable")

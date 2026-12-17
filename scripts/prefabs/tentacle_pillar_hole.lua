@@ -143,7 +143,6 @@ local function fn()
     inst.entity:SetAABB(60, 20)
 
     inst:AddTag("tentacle_pillar")
-    inst:AddTag("rocky")
     inst:AddTag("wet")
 
     --trader, alltrader (from trader component) added to pristine state for optimization

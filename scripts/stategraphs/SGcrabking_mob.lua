@@ -104,7 +104,7 @@ local events =
                 if wants_to_move then
                     inst.sg:GoToState("premoving")
                 else
-                    inst.sg:GoToState("idle")
+                    inst.sg:GoToState("idle", "walk_pst")
                 end
             end
         end

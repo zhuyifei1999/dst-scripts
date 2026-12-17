@@ -507,6 +507,7 @@ local states=
 		events =
 		{
 			EventHandler("joust_collide", function(inst)
+				inst.sg.statemem.stopping = true
 				inst.sg:GoToState("joust_collide")
 			end),
 		},

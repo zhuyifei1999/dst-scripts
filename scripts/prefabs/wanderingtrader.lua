@@ -11,7 +11,7 @@ local FORGETABLE_RECIPES = {} -- Recipes that do not have a limit flag will be f
 local WARES = {
     STARTER = { -- NOTES(JBK): This is what is given to the shopkeep at the start of a new world in addition to a roll.
         {
-            ["gears"] = {recipe = "wanderingtradershop_gears", min = 1, max = 1, limit = 1,},
+            ["gears"] = {recipe = "wanderingtradershop_gears", min = 1, max = 1, limit = 2,},
         },
     },
     ALWAYS = { -- Make sure there is at least one trade that has min = 1 in this table.
@@ -21,13 +21,19 @@ local WARES = {
     },
     RANDOM_UNCOMMONS = {
         {
-            ["gears"] = {recipe = "wanderingtradershop_gears", min = 1, max = 1, limit = 1,},
+            ["gears"] = {recipe = "wanderingtradershop_gears", min = 1, max = 1, limit = 2,},
         },
         {
-            ["pigskin"] = {recipe = "wanderingtradershop_pigskin", min = 1, max = 2,},
+            ["goldnugget"] = {recipe = "wanderingtradershop_goldnugget", min = 1, max = 4,},
         },
         {
-            ["livinglog"] = {recipe = "wanderingtradershop_livinglog", min = 1, max = 1,},
+            ["pigskin"] = {recipe = "wanderingtradershop_pigskin", min = 1, max = 3,},
+        },
+        {
+            ["livinglog"] = {recipe = "wanderingtradershop_livinglog", min = 1, max = 2,},
+        },
+        {
+            ["tallbirdegg"] = {recipe = "wanderingtradershop_tallbirdegg", min = 1, max = 1,},
         },
     },
     RANDOM_RARES = {
@@ -36,6 +42,9 @@ local WARES = {
         },
         {
             ["bluegem"] = {recipe = "wanderingtradershop_bluegem", min = 1, max = 1,},
+        },
+        {
+            ["mandrake"] = {recipe = "wanderingtradershop_mandrake", min = 1, max = 1,},
         },
     },
     SEASONAL = {
@@ -485,7 +494,7 @@ local function fn()
 
     MakeCharacterPhysics(inst, 100, 0.5)
 
-    inst.DynamicShadow:SetSize(1, .75)
+    inst.DynamicShadow:SetSize(2, .75)
     inst.Transform:SetFourFaced()
 
     inst.AnimState:SetBank("wanderingtrader")

@@ -14,6 +14,7 @@ local foodinfo =
     {food=FOODTYPE.VEGGIE,  health=2,     hunger=0,  sanity=1, treeornament=false, floater={"small", 0.93}, temperature = TUNING.HOT_FOOD_BONUS_TEMP, temperatureduration = TUNING.FOOD_TEMP_LONG, tags = {"fooddrink"}}, -- hot apple cider
     {food=FOODTYPE.GOODIES, health=1,     hunger=0,  sanity=2, treeornament=false, floater={"small", 0.55}, temperature = TUNING.HOT_FOOD_BONUS_TEMP, temperatureduration = TUNING.FOOD_TEMP_LONG, tags = {"fooddrink"}}, -- hot coco
     {food=FOODTYPE.MEAT,    health=0,     hunger=3,  sanity=0, treeornament=false, floater={"small", 0.45}, temperature = TUNING.COLD_FOOD_BONUS_TEMP, temperatureduration = TUNING.FOOD_TEMP_LONG, tags = {"fooddrink"}}, -- eggnog
+    {food=FOODTYPE.VEGGIE,  health=1,     hunger=2,  sanity=2, treeornament=true, floater={"small", 0.8}}, -- chocolate orange
 }
 
 assert(#foodinfo == NUM_WINTERFOOD)
@@ -32,7 +33,6 @@ local function MakeFood(num)
         inst.AnimState:SetBank("winter_ornaments")
         inst.AnimState:SetBuild("winter_ornaments")
         inst.AnimState:PlayAnimation("food"..tostring(num))
-        inst.scrapbook_anim = "food"..tostring(num)
 
         inst:AddTag("cattoy")
         inst:AddTag("wintersfeastfood")
@@ -62,6 +62,10 @@ local function MakeFood(num)
             return inst
         end
 
+        if CREATING_SCRAPBOOK_DATA then
+            inst.scrapbook_anim = "food"..tostring(num)
+        end
+
         inst:AddComponent("edible")
         inst.components.edible.foodtype = foodinfo[num].food
         inst.components.edible.hungervalue = foodinfo[num].hunger
@@ -76,6 +80,7 @@ local function MakeFood(num)
         inst:AddComponent("tradable")
         inst:AddComponent("inspectable")
         inst:AddComponent("inventoryitem")
+        inst:AddComponent("selfstacker")
 
         MakeHauntableLaunch(inst)
 
@@ -105,4 +110,5 @@ FOODTYPE.MEAT winter_food9
 FOODTYPE.VEGGIE winter_food4
 FOODTYPE.VEGGIE winter_food6
 FOODTYPE.VEGGIE winter_food7
+FOODTYPE.VEGGIE winter_food10
 ]]

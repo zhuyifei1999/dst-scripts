@@ -4,6 +4,7 @@ local Heater = Class(function(self, inst)
     self.heatfn = nil
 	self.equippedheat = nil
 	self.equippedheatfn = nil
+	--self.equippedheataffectsinventory = nil
 	self.carriedheat = nil
 	self.carriedheatfn = nil
 	self.carriedheatmultiplier = 1

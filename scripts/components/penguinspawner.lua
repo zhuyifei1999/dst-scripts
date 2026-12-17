@@ -49,6 +49,11 @@ local function FindLandNextToWater( playerpos, waterpos )
     local test = function(offset)
         local run_point = waterpos + offset
 
+        local tileid = ground.Map:GetTileAtPoint(run_point.x, 0, run_point.z)
+        if (TileGroupManager:IsTemporaryTile(tileid) and tileid ~= WORLD_TILES.FARMING_SOIL) then
+            return false
+        end
+
         -- TODO: Also test for suitability - trees or too many objects
         return ground.Map:IsAboveGroundAtPoint(run_point:Get()) and
             ground.Pathfinder:IsClear(

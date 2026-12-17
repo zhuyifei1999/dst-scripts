@@ -1,12 +1,7 @@
 
 local function ontendable(self)
-	if self.tendable then
-        self.inst:AddTag("tendable_farmplant")
-	else
-        self.inst:RemoveTag("tendable_farmplant")
-    end
+	self.inst:AddOrRemoveTag("tendable_farmplant", self.tendable)
 end
-
 
 local FarmPlantTendable = Class(function(self, inst)
     self.inst = inst

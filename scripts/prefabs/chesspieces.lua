@@ -67,6 +67,7 @@ local PIECES =
     {name="wormboss_shadow",     moonevent=false,    gymweight=4},
     {name="charlie_boss",        moonevent=false,    gymweight=4},
     {name="shrouden",            moonevent=false,    gymweight=4},
+    {name="wintersfeastbug",     moonevent=false,    gymweight=4},
 }
 
 local MOON_EVENT_RADIUS = 12

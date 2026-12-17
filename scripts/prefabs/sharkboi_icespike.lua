@@ -20,7 +20,7 @@ SetSharedLootTable("sharkboi_icespike", {
 })
 
 SetSharedLootTable("sharkboi_icespike_low", {
-	{ "ice", 0.25 },
+	{ "ice", 0.15 },
 })
 
 --------------------------------------------------------------------------
@@ -172,7 +172,7 @@ end
 
 local function OnWork(inst, worker, workleft)
 	if workleft <= 0 then
-		if worker and (worker:HasTag("groundspike") or worker:HasTag("shark")) then
+		if worker and worker:HasAnyTag("groundspike", "shark") then
 			inst.components.lootdropper:SetChanceLootTable("sharkboi_icespike_low")
 			inst.SoundEmitter:PlaySound("meta3/sharkboi/ice_spike_break")
 		else
@@ -192,6 +192,7 @@ local function OnWork(inst, worker, workleft)
 		if math.random() < 0.5 then
 			inst.AnimState:SetScale(-1, 1)
 		end
+		inst.OnEntitySleep = inst.Remove
 		inst:ListenForEvent("animqueueover", inst.Remove)
 	else
 		RefreshWorkLevel(inst, workleft)
@@ -376,7 +377,11 @@ local function EndTask(inst, flip)
 	inst[taskname]:Cancel()
 	inst[taskname] = nil
 	if not (inst.task_R or inst.task_L) then
-		inst:Remove()
+		if inst.pool then
+			inst.pool:Recycle(inst)
+		else
+			inst:Remove()
+		end
 	end
 end
 
@@ -456,15 +461,7 @@ local function DoSpawnSpike(inst, data, variations, targets, flip)
 	end
 end
 
-local function tunnelfn()
-	local inst = CreateEntity()
-
-	inst:AddTag("CLASSIFIED")
-	--[[Non-networked entity]]
-	inst.persists = false
-
-	inst.entity:AddTransform()
-
+local function tunnel_RestartFx(inst)
 	local targets = {}
 
 	inst.task_R = inst:DoPeriodicTask(SPAWN_PERIOD, DoSpawnSpike, 0, {
@@ -482,6 +479,32 @@ local function tunnelfn()
 		next_drift_change = math.random(2, 3),
 		next_sfx = math.floor(SFX_PERIOD / 2),
 	}, GenerateVariationsPool(), targets, true)
+end
+
+local function tunnel_StopFx(inst)
+	if inst.task_R then
+		inst.task_R:Cancel()
+		inst.task_R = nil
+	end
+	if inst.task_L then
+		inst.task_L:Cancel()
+		inst.task_L = nil
+	end
+end
+
+local function tunnelfn()
+	local inst = CreateEntity()
+
+	inst:AddTag("CLASSIFIED")
+	--[[Non-networked entity]]
+	inst.persists = false
+
+	inst.entity:AddTransform()
+
+	inst.RestartFx = tunnel_RestartFx
+	inst.StopFx = tunnel_StopFx
+
+	inst:RestartFx()
 
 	return inst
 end

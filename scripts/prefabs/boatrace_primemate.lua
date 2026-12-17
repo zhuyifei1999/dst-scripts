@@ -29,10 +29,6 @@ local prefabs =
 
 local brain = require "brains/boatrace_primematebrain"
 
-local function CLIENT_OnTalk(inst)--, script)
-    inst.SoundEmitter:PlaySound("monkeyisland/primemate/speak")
-end
-
 local function path_is_blocked(inst, target)
     local ix, iy, iz = inst.Transform:GetWorldPosition()
     local tx, ty, tz = target.Transform:GetWorldPosition()
@@ -200,9 +196,9 @@ local function fn()
     talker.font = TALKINGFONT
     talker.offset = Vector3(0, -400, 0)
     talker:MakeChatter()
-    talker.ontalk = CLIENT_OnTalk
 
     inst.entity:SetPristine()
+
     if not TheWorld.ismastersim then
         return inst
     end

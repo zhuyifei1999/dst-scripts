@@ -205,12 +205,17 @@ local ItemTile = Class(Widget, function(self, invitem)
                 end
             end, ThePlayer)
     end
-	self.inst:ListenForEvent("inventoryitem_updatetooltip",
-		function(invitem)
-			if self.focus and not TheInput:ControllerAttached() then
-				self:UpdateTooltip()
-			end
-		end, invitem)
+
+	local function _updatetooltip()
+		if self.focus and not TheInput:ControllerAttached() then
+			self:UpdateTooltip()
+		end
+	end
+
+	self.inst:ListenForEvent("inventoryitem_updatetooltip", _updatetooltip, invitem)
+	self.inst:ListenForEvent("refreshcrafting", _updatetooltip, ThePlayer)
+	self.inst:ListenForEvent("blockallactions", _updatetooltip, ThePlayer)
+
     self.inst:ListenForEvent("serverpauseddirty",
         function(invitem)
             if self.focus and not TheInput:ControllerAttached() then
@@ -218,19 +223,11 @@ local ItemTile = Class(Widget, function(self, invitem)
             end
         end,
     TheWorld)
-    self.inst:ListenForEvent("refreshcrafting",
-        function(invitem)
-            if self.focus and not TheInput:ControllerAttached() then
-                self:UpdateTooltip()
-            end
-        end,
-    ThePlayer)
-        self.inst:ListenForEvent("inventoryitem_updatespecifictooltip",
-            function(player, data)
-                if self.focus and not TheInput:ControllerAttached() and invitem.prefab == data.prefab then
-                    self:UpdateTooltip()
-                end
-            end, ThePlayer)
+	self.inst:ListenForEvent("inventoryitem_updatespecifictooltip", function(player, data)
+		if self.focus and not TheInput:ControllerAttached() and invitem.prefab == data.prefab then
+			self:UpdateTooltip()
+		end
+	end, ThePlayer)
     self.inst:ListenForEvent("item_buff_changed",
         function(player, data)
             self:HandleBuffFX(invitem, true, data)
@@ -472,7 +469,9 @@ function ItemTile:GetDescriptionString()
                 if not (self.item.replica.equippable ~= nil and self.item.replica.equippable:IsEquipped()) then
                     --self.namedisp:SetHAlign(ANCHOR_LEFT)
                     if TheInput:IsControlPressed(CONTROL_FORCE_INSPECT) then
-                        str = str.."\n"..TheInput:GetLocalizedControl(TheInput:GetControllerID(), CONTROL_PRIMARY)..": "..STRINGS.INSPECTMOD
+						if not actionpicker:IsBlockingAllActions() then
+							str = str.."\n"..TheInput:GetLocalizedControl(TheInput:GetControllerID(), CONTROL_PRIMARY)..": "..STRINGS.INSPECTMOD
+						end
                     else
 						local stack_mod = TheInput:IsControlPressed(CONTROL_FORCE_STACK)
 						if stack_mod then

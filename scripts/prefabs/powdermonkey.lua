@@ -249,7 +249,7 @@ local function fn()
     talker.font = TALKINGFONT
     talker.offset = Vector3(0, -400, 0)
     talker:MakeChatter()
-    talker.ontalk = ontalk
+
 
     inst.speech_override_fn = speech_override_fn
 
@@ -257,6 +257,8 @@ local function fn()
     if not TheWorld.ismastersim then
         return inst
     end
+
+    talker.ontalk = ontalk
 
     --inst.scrapbook_hide = {"ARM_carry"}
     inst.scrapbook_bb_y_extra = 25

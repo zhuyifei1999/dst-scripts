@@ -175,12 +175,7 @@ local function OverrideUnreelRateFn(inst, rod)
 end
 
 local function OnSetRod(inst, rod)
-	if rod ~= nil then
-		inst:AddTag("scarytooceanprey")
-	else
-		inst:RemoveTag("scarytooceanprey")
-	end
-
+	inst:AddOrRemoveTag("scarytooceanprey", rod ~= nil)
 	SpawnPrefab("splash").Transform:SetPosition(inst.Transform:GetWorldPosition())
 end
 

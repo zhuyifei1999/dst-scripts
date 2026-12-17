@@ -57,76 +57,135 @@ function Perishable:OnRemoveEntity()
 	self:StopPerishing()
 end
 
+function Perishable:CalcModifier_Internal(owner, ambient_temperature)
+	local modifier = 1
+
+	if owner then
+		local frozen = self.inst:HasTag("frozen")
+		local fridge, checkequip
+		local preserver = owner.components.preserver
+		if preserver then
+			modifier = preserver:GetPerishRateMultiplier(self.inst) or modifier
+
+			--if we're cooling the same (or better) than a fridge, then consider us a fridge
+			fridge =
+				modifier <= TUNING.PERISH_FRIDGE_MULT and
+				owner.components.heater ~= nil and
+				owner.components.heater:IsEndothermic()
+
+			--if we're already warming, then don't need to further check equipped heat
+			checkequip =
+				fridge or
+				not (	modifier > 0 and
+						owner.components.heater and
+						owner.components.heater:IsExothermic()
+					)
+		elseif owner:HasTag("fridge") then
+			fridge = true
+			checkequip = false --ignore equipped heat
+		else
+			fridge = false
+			checkequip = true --check if equipped heat provides fridge cooling
+		end
+
+		if checkequip and owner.components.inventory then
+			for _, v in pairs(owner.components.inventory.equipslots) do
+				if v ~= self.inst and v.components.heater and v.components.heater.equippedheataffectsinventory then
+					local heat, carriedmult = v.components.heater:GetEquippedHeat()
+					if heat then
+						if v.components.heater:IsExothermic() then
+							if heat * carriedmult > 0 then
+								fridge = false
+								break
+							end
+						elseif v.components.heater:IsEndothermic() and heat * carriedmult <= 0 then
+							fridge = true
+						end
+					end
+				end
+			end
+		end
+
+		--fridge cooling special interaction with "frozen" items
+		if fridge then
+			modifier = math.min(modifier,
+				frozen and not owner:HasAnyTag("nocool", "lowcool") and
+				TUNING.PERISH_COLD_FROZEN_MULT or
+				TUNING.PERISH_FRIDGE_MULT
+			)
+		end
+
+		--keep legacy behaviour: skip the following checks if we had preserver component or "fridge" tag
+		if preserver == nil and checkequip then
+			if owner:HasTag("foodpreserver") then
+				modifier = math.min(modifier, TUNING.PERISH_FOOD_PRESERVER_MULT)
+			elseif owner:HasTag("cage") and self.inst:HasTag("small_livestock") then
+				modifier = math.min(modifier, TUNING.PERISH_CAGE_MULT)
+			end
+		end
+
+		if owner:HasTag("spoiler") then
+			modifier = modifier * TUNING.PERISH_GROUND_MULT
+		end
+	else
+		modifier = TUNING.PERISH_GROUND_MULT
+	end
+
+	if self.inst:GetIsWet() and not self.ignorewentness then
+		modifier = modifier * TUNING.PERISH_WET_MULT
+	end
+
+	if ambient_temperature < 0 then
+		if self.inst:HasTag("frozen") and not self.frozenfiremult then
+			modifier = math.min(modifier, TUNING.PERISH_COLD_FROZEN_MULT)
+		else
+			modifier = modifier * TUNING.PERISH_WINTER_MULT
+		end
+	end
+
+	if self.frozenfiremult then
+		modifier = modifier * TUNING.PERISH_FROZEN_FIRE_MULT
+	end
+
+	if ambient_temperature > TUNING.OVERHEAT_TEMP then
+		modifier = modifier * TUNING.PERISH_SUMMER_MULT
+	end
+
+	return modifier * self.localPerishMultiplyer * TUNING.PERISH_GLOBAL_MULT
+end
+
+function Perishable:CalcModifier()
+	local owner =
+		(self.inst.components.inventoryitem and self.inst.components.inventoryitem.owner) or
+		(self.inst.components.occupier and self.inst.components.occupier:GetOwner())
+	local ambient_temperature = owner and owner:HasTag("pocketdimension_container") and TheWorld.state.temperature or GetLocalTemperature(owner or self.inst)
+
+	return self:CalcModifier_Internal(owner, ambient_temperature)
+end
+
 local function Update(inst, dt)
 	local self = inst.components.perishable
     if self ~= nil then
 		dt = self.start_dt or dt or (10 + math.random()*FRAMES*8)
 		self.start_dt = nil
 
-        local additional_decay = 0
-		local modifier = 1
-		local owner = inst.components.inventoryitem and inst.components.inventoryitem.owner or nil
-        if not owner and inst.components.occupier then
-            owner = inst.components.occupier:GetOwner()
-        end
+		local owner =
+			(inst.components.inventoryitem and inst.components.inventoryitem.owner) or
+			(inst.components.occupier and inst.components.occupier:GetOwner())
+		local ambient_temperature = owner and owner:HasTag("pocketdimension_container") and TheWorld.state.temperature or GetLocalTemperature(owner or self.inst)
 
-        local pos = owner ~= nil and owner:GetPosition() or self.inst:GetPosition()
-        local inside_pocket_container = owner ~= nil and owner:HasTag("pocketdimension_container")
-    
-        local ambient_temperature = inside_pocket_container and TheWorld.state.temperature or GetTemperatureAtXZ(pos.x, pos.z)
-
-		if owner then
-			if owner.components.preserver ~= nil then
-				modifier = owner.components.preserver:GetPerishRateMultiplier(inst) or modifier
-			elseif owner:HasTag("fridge") then
-				if inst:HasTag("frozen") and not owner:HasAnyTag("nocool", "lowcool") then
-					modifier = TUNING.PERISH_COLD_FROZEN_MULT
-				else
-					modifier = TUNING.PERISH_FRIDGE_MULT
-				end
-            elseif owner:HasTag("foodpreserver") then
-                modifier = TUNING.PERISH_FOOD_PRESERVER_MULT
-			elseif owner:HasTag("cage") and inst:HasTag("small_livestock") then
-                modifier = TUNING.PERISH_CAGE_MULT
-            end
-
-			if owner:HasTag("spoiler") then
-				modifier = modifier * TUNING.PERISH_GROUND_MULT
-			end
-		else
-			modifier = TUNING.PERISH_GROUND_MULT
-			if TheWorld.state.isacidraining and inst.components.rainimmunity == nil and TheWorld.Map:CanPointHaveAcidRain(pos.x, 0, pos.z) then
-                local rate = (inst.components.moisture and inst.components.moisture:_GetMoistureRateAssumingRain() or TheWorld.state.precipitationrate)
-                local percent_to_reduce = rate * TUNING.ACIDRAIN_PERISHABLE_ROT_PERCENT * dt
-
-                local perish_time = (self.perishtime and self.perishtime > 0 and self.perishtime or 0)
-                additional_decay = perish_time * percent_to_reduce
-            end
+		local modifier = self:CalcModifier_Internal(owner, ambient_temperature)
+		local additional_decay = 0
+		if owner == nil and
+			TheWorld.state.isacidraining and
+			inst.components.rainimmunity == nil and
+			TheWorld.Map:CanPointHaveAcidRain(inst.Transform:GetWorldPosition()) and
+			(self.perishtime or 0) > 0
+		then
+			local rate = inst.components.moisture and inst.components.moisture:_GetMoistureRateAssumingRain() or TheWorld.state.precipitationrate
+			local percent_to_reduce = rate * TUNING.ACIDRAIN_PERISHABLE_ROT_PERCENT * dt
+			additional_decay = self.perishtime * percent_to_reduce
 		end
-
-		if inst:GetIsWet() and not self.ignorewentness then
-			modifier = modifier * TUNING.PERISH_WET_MULT
-		end
-
-		if ambient_temperature < 0 then
-			if inst:HasTag("frozen") and not self.frozenfiremult then
-				modifier = TUNING.PERISH_COLD_FROZEN_MULT
-			else
-				modifier = modifier * TUNING.PERISH_WINTER_MULT
-			end
-		end
-
-		if self.frozenfiremult then
-			modifier = modifier * TUNING.PERISH_FROZEN_FIRE_MULT
-		end
-
-		if ambient_temperature > TUNING.OVERHEAT_TEMP then
-			modifier = modifier * TUNING.PERISH_SUMMER_MULT
-		end
-
-        modifier = modifier * self.localPerishMultiplyer
-
-		modifier = modifier * TUNING.PERISH_GLOBAL_MULT
 
 		local old_val = self.perishremainingtime
 		if self.perishremainingtime then

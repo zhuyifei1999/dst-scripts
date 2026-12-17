@@ -410,7 +410,9 @@ local Controls = Class(Widget, function(self, owner)
 
     self.dismounthintdelay = 0
     self.craftingandinventoryshown = false
-	self.craftingshown = true
+	self.craftingshown = true --legacy, accessed externally, possibly by mods; expected to mean whether it's actually visible or not
+	self.craftingshown_toggle = true --internally replaced "self.craftingshown" with this
+	self.craftingactionsblocked = false --used by playeractionpicker's BlockAllActionsFilter
 
     self:SetHUDSize()
 
@@ -441,29 +443,37 @@ function Controls:ShowStatusNumbers()
 end
 
 function Controls:ManageToast(toast, remove)
-    local collapse = false
-    for i,spot in ipairs(self.toastlocations) do
-        if remove then
-            if spot.toast == toast then
-                spot.toast = nil
-            end
-            collapse = true
-        else
-            if not spot.toast then                
-               spot.toast = toast 
-               spot.toast:SetPosition(spot.pos.x,spot.pos.y,spot.pos.z)
-               break
-            end
-        end
-
-        if collapse then
-            if self.toastlocations[i+1] and self.toastlocations[i+1].toast then
-                spot.toast = self.toastlocations[i+1].toast
-                self.toastlocations[i+1].toast = nil
-                spot.toast:SetPosition(spot.pos.x,spot.pos.y,spot.pos.z)
-            end
-        end
-    end
+	if remove then
+		for i, spot in ipairs(self.toastlocations) do
+			if spot.toast == toast then
+				--collapse remaining
+				for i1 = i + 1, #self.toastlocations do
+					local spot1 = self.toastlocations[i1]
+					spot.toast = spot1.toast
+					if spot.toast then
+						local from = spot.toast:GetPosition()
+						local to = spot.pos
+						if from ~= to then
+							spot.toast:MoveTo(from, to, 0.3)
+						end
+					end
+					spot = spot1
+				end
+				spot.toast = nil
+				break
+			end
+		end
+	else
+		for i, spot in ipairs(self.toastlocations) do
+			if spot.toast == toast then
+				break
+			elseif spot.toast == nil then
+				spot.toast = toast 
+				toast:SetPosition(spot.pos:Get())
+				break
+			end
+		end
+	end
 end
 
 function Controls:HideStatusNumbers()
@@ -1019,31 +1029,56 @@ end
 
 function Controls:DoShowCrafting_Internal()
 	if not GetGameModeProperty("no_crafting") then
+		self.craftingshown = true
 		self.craftingmenu:Show()
 	end
 end
 
 function Controls:DoHideCrafting_Internal()
 	self.owner.HUD:CloseCrafting(true)
+	self.craftingshown = false
 	self.craftingmenu:Hide()
 end
 
 function Controls:ShowCrafting()
-	if not self.craftingshown then
-		self.craftingshown = true
-		if self.craftingandinventoryshown then
+	if not self.craftingshown_toggle then
+		self.craftingshown_toggle = true
+		if self.craftingandinventoryshown and not self.craftingactionsblocked then
 			self:DoShowCrafting_Internal()
 		end
 	end
 end
 
 function Controls:HideCrafting()
-	if self.craftingshown then
-		self.craftingshown = false
-		if self.craftingandinventoryshown then
+	if self.craftingshown_toggle then
+		self.craftingshown_toggle = false
+		if self.craftingandinventoryshown and not self.craftingactionsblocked then
 			self:DoHideCrafting_Internal()
 		end
 		self.inv:OnCraftingHidden()
+	end
+end
+
+function Controls:BlockCraftingActions(block)
+	if block then
+		if not self.craftingactionsblocked then
+			self.craftingactionsblocked = true
+			if self.craftingandinventoryshown then
+				if self.craftingshown_toggle then
+					self:DoHideCrafting_Internal()
+				end
+				self:TriggerToggleCrafting(true)
+			end
+			self.inv:OnCraftingHidden()
+		end
+	elseif self.craftingactionsblocked then
+		self.craftingactionsblocked = false
+		if self.craftingandinventoryshown then
+			if self.craftingshown_toggle then
+				self:DoShowCrafting_Internal()
+			end
+			self:TriggerToggleCrafting(false)
+		end
 	end
 end
 
@@ -1051,7 +1086,7 @@ end
 function Controls:ShowCraftingAndInventory()
     if not self.craftingandinventoryshown then
         self.craftingandinventoryshown = true
-		if self.craftingshown then
+		if self.craftingshown_toggle and not self.craftingactionsblocked then
 			self:DoShowCrafting_Internal()
 		end
         self.inv:Show()
@@ -1060,12 +1095,9 @@ function Controls:ShowCraftingAndInventory()
         if self.secondary_status and self.secondary_status.side_inv then
             self.secondary_status.side_inv:Show()
         end
-		for i, v in ipairs(self.toastitems) do
-			v:ToggleCrafting(false)
+		if not self.craftingactionsblocked then
+			self:TriggerToggleCrafting(false)
 		end
-        if self.status.ToggleCrafting ~= nil then
-            self.status:ToggleCrafting(false)
-        end
     end
 end
 
@@ -1073,7 +1105,7 @@ function Controls:HideCraftingAndInventory()
     if self.craftingandinventoryshown then
         self.inv:CloseControllerInventory()
         self.craftingandinventoryshown = false
-		if self.craftingshown then
+		if self.craftingshown_toggle and not self.craftingactionsblocked then
 			self:DoHideCrafting_Internal()
 		end
         self.inv:Hide()
@@ -1082,14 +1114,20 @@ function Controls:HideCraftingAndInventory()
         if self.secondary_status and self.secondary_status.side_inv then
             self.secondary_status.side_inv:Hide()
         end
-		for i, v in ipairs(self.toastitems) do
-			v:ToggleCrafting(true)
+		if not self.craftingactionsblocked then
+			self:TriggerToggleCrafting(true)
 		end
-        if self.status.ToggleCrafting ~= nil then
-            self.status:ToggleCrafting(true)
-        end
 		self.spellwheel:Close()
     end
+end
+
+function Controls:TriggerToggleCrafting(hide)
+	for _, v in ipairs(self.toastitems) do
+		v:ToggleCrafting(hide)
+	end
+	if self.status.ToggleCrafting then
+		self.status:ToggleCrafting(hide)
+	end
 end
 
 function Controls:BuildEmoteWheel(character_name, emote_groups)

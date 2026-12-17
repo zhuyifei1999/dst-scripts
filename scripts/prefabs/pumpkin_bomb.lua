@@ -215,13 +215,13 @@ local function CreatePumpkinChunk()
 	return inst
 end
 
-
 local function CreateSplash() -- cant spawn "splash" because is networked entity
 	local inst = CreateEntity()
 
 	--[[Non-networked entity]]
 	inst.entity:AddTransform()
 	inst.entity:AddAnimState()
+	inst.entity:AddSoundEmitter()
 
 	inst:AddTag("FX")
 
@@ -233,11 +233,11 @@ local function CreateSplash() -- cant spawn "splash" because is networked entity
 	return inst
 end
 
-local function fx_TestChunkFloat(inst, parentfx)
+local function fx_TestChunkFloat(inst)
 	if ShouldEntitySink(inst, true) then
 		local splash = CreateSplash()
 		splash.Transform:SetPosition(inst.Transform:GetWorldPosition())
-		parentfx.SoundEmitter:PlaySound("turnoftides/common/together/water/splash/bird")
+		splash.SoundEmitter:PlaySound("turnoftides/common/together/water/splash/bird")
 
     	inst.front_fx = SpawnPrefab("float_fx_front")
 		inst.front_fx.entity:SetParent(inst.entity)
@@ -283,7 +283,7 @@ local function fx_TossChunks(inst)
 		chunk.Physics:SetVel(speed * cos_theta, 4 + prng:Rand() * 3, -speed * sin_theta)
 		local var = table.remove(vars, prng:RandInt(#vars))
 		chunk.AnimState:PlayAnimation("debris_0"..tostring(var))
-		chunk:DoTaskInTime((12 + prng:RandInt(0, 2)) * FRAMES, fx_TestChunkFloat, inst)
+		chunk:DoTaskInTime((12 + prng:RandInt(0, 2)) * FRAMES, fx_TestChunkFloat)
 		chunk:DoTaskInTime(1.5 + prng:Rand() * .25, fx_DoErode)
 	end
 end
@@ -308,7 +308,10 @@ local function fxfn()
 	inst.AnimState:SetBuild("pumpkin_bomb")
 	inst.AnimState:PlayAnimation("used")
 
-	inst.OnEntityWake = fx_OnEntityWake
+	--Dedicated server does not need to spawn the local fx
+	if not TheNet:IsDedicated() then
+		inst.OnEntityWake = fx_OnEntityWake
+	end
 
 	inst.entity:SetPristine()
 
@@ -317,7 +320,6 @@ local function fxfn()
 	end
 
 	inst:DoTaskInTime(0, PlayExplodeSound)
-
 	inst:ListenForEvent("animover", inst.Remove)
 	inst.persists = false
 

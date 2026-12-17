@@ -67,6 +67,9 @@ local function MakeTea(data)
     {
         "messagebottleempty",
     }
+    if data.buff then
+        table.insert(prefabs, data.buff)
+    end
 
     local sanityvalue = data.sanityvalue or 0
     local healthvalue = data.healthvalue or TUNING.HEALING_TINY

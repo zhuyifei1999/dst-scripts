@@ -32,27 +32,10 @@ local SCIENCE_STAGES =
 	{ time = BASE_STAGE_COOK_TIME, anim = "cooking_loop", fire_anim = "cooking_loop_fire"},
 }
 
-local FOOD_PREFABS =
-{
-	"berrysauce",
-    "bibingka",
-	"cabbagerolls",
-    "festivefish",
-	"gravy",
-	"latkes",
-	"lutefisk",
-	"mulleddrink",
-	"panettone",
-    "pavlova",
-    "pickledherring",
-	"polishcookie",
-	"pumpkinpie",
-	"roastturkey",
-	"stuffing",
-	"sweetpotato",
-	"tamales",
-	"tourtiere",
-}
+local FOOD_PREFABS = {}
+for prefabname, _ in orderedPairs(fooddef.foods) do
+    table.insert(FOOD_PREFABS, prefabname)
+end
 
 local WINTERS_FEAST_COOKED_FOODS = {}
 for _,v in ipairs(FOOD_PREFABS) do

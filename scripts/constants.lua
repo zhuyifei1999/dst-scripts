@@ -855,7 +855,7 @@ SPECIAL_EVENTS =
     YOTS = "year_of_the_snake",
     YOTH = "year_of_the_knight",
 }
-WORLD_SPECIAL_EVENT = SPECIAL_EVENTS.NONE
+WORLD_SPECIAL_EVENT = SPECIAL_EVENTS.WINTERS_FEAST
 WORLD_EXTRA_EVENTS = {}
 
 FESTIVAL_EVENTS =
@@ -916,8 +916,8 @@ SPECIAL_EVENT_MUSIC =
     --winter's feast carol
     [SPECIAL_EVENTS.WINTERS_FEAST] =
     {
-		bank = "music_frontend_wintersfeast2025.fsb",
-		sound = "dontstarve/music/music_FE_winterfeast2025",
+		bank = "music_frontend_wintersfeast2026.fsb",
+		sound = "dontstarve/music/music_FE_wintersfeast2026",
     },
 
     --year of the gobbler
@@ -1233,7 +1233,7 @@ PICKUPSOUNDS = {
 NUM_HALLOWEENCANDY = 14
 NUM_HALLOWEEN_ORNAMENTS = 10
 NUM_HALLOWEEN_PUMPKINCARVERS = 3
-NUM_WINTERFOOD = 9
+NUM_WINTERFOOD = 10
 
 SANITY_MODE_INSANITY = 0
 SANITY_MODE_LUNACY = 1
@@ -1659,9 +1659,8 @@ ROAD_PARAMETERS =
 	WIDTH_JITTER_SCALE=1,
 }
 
-function RGB(r, g, b)
-    return { r / 255, g / 255, b / 255, 1 }
-end
+function RGB(r, g, b) return { r / 255, g / 255, b / 255, 1 } end
+function RGBA(r, g, b, a) return { r / 255, g / 255, b / 255, a / 255 } end
 
 BGCOLOURS =
 {

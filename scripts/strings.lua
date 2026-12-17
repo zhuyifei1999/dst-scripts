@@ -553,6 +553,7 @@ STRINGS =
             GENERIC = "Open",
             CLOSE = "Close",
             DECORATE = "Decorate",
+            STOPDECORATE = "Stop Decorating",
         },
         TOGGLE_DEPLOY_MODE =
         {
@@ -806,7 +807,11 @@ STRINGS =
             CONSTRUCT = "Add Material",
         },
         WRAPBUNDLE = "Wrap",
-        UNWRAP = "Unwrap",
+        UNWRAP =
+        {
+            GENERIC = "Unwrap",
+            STOCKING = "Empty",
+        },
         PEEKBUNDLE = "Peek",
         CONSTRUCT =
         {
@@ -2536,6 +2541,7 @@ STRINGS =
         CHESSPIECE_WORMBOSS_SHADOW = "Blighted Great Depths Worm Figure",
         CHESSPIECE_CHARLIE_BOSS = "Shrouded Queen Figure",
         CHESSPIECE_SHROUDEN = "Umbral Abomination Figure",
+        CHESSPIECE_WINTERSFEASTBUG = "Bell Hum Bug Figure",
 
         CHESSPIECE_PAWN_BUILDER = "Pawn Figure",
         CHESSPIECE_ROOK_BUILDER = "Rook Figure",
@@ -2588,6 +2594,7 @@ STRINGS =
         CHESSPIECE_WORMBOSS_SHADOW_BUILDER = "Blighted Great Depths Worm Figure",
         CHESSPIECE_CHARLIE_BOSS_BUILDER = "Shrouded Queen Figure",
         CHESSPIECE_SHROUDEN_BUILDER = "Umbral Abomination Figure",
+        CHESSPIECE_WINTERSFEASTBUG_BUILDER = "Bell Hum Bug Figure",
 
         CHESSPIECE_BUTTERFLY_SKETCH = "Moon Moth Figure Sketch",
         CHESSPIECE_ANCHOR_SKETCH = "Anchor Figure Sketch",
@@ -2617,6 +2624,7 @@ STRINGS =
         CHESSPIECE_WORMBOSS_SHADOW_SKETCH = "Blighted Great Depths Worm Figure Sketch",
         CHESSPIECE_CHARLIE_BOSS_SKETCH = "Shrouded Queen Figure Sketch",
         CHESSPIECE_SHROUDEN_SKETCH = "Umbral Abomination Figure Sketch",
+        CHESSPIECE_WINTERSFEASTBUG_SKETCH = "Bell Hum Bug Figure Sketch",
 
         SHADOW_ROOK = "Shadow Rook",
         SHADOW_KNIGHT = "Shadow Knight",
@@ -2751,6 +2759,7 @@ STRINGS =
         WINTER_FOOD7 = "Apple Cider",
         WINTER_FOOD8 = "Hot Cocoa",
         WINTER_FOOD9 = "Heavenly Eggnog",
+        WINTER_FOOD10 = "Candied Choc'Orange",
 
 		--Dishes are not final - let these be for now
 		WINTERSFEASTOVEN = "Masonry Oven",
@@ -4562,7 +4571,7 @@ STRINGS =
 		MEATRACK_HERMIT_MULTI = "Large Drying Rack",
 		MEATRACK_HERMIT_ABANDONED = "Seaside Debris",
 		HERMITHOUSE_ORNAMENT = "Wind Charm",
-		HERMITHOUSE_LAUNDRY_SOCKS = "Stockings",
+		HERMITHOUSE_LAUNDRY_SOCKS = "Pearl's Stockings",
 		HERMITHOUSE_LAUNDRY_SHORTS = "Bloomers",
 		HERMIT_CHAIR_ROCKING = "Driftwood Rocker",
 
@@ -4808,6 +4817,29 @@ STRINGS =
 		HALLOWEEN_ORNAMENT_8 = "Mermummy Decoration", -- mummy merm
 		HALLOWEEN_ORNAMENT_9 = "Vamphare Decoration", -- vampire bunnyman
 		HALLOWEEN_ORNAMENT_10 = "Hound Batilisk Decoration", -- hound batilisk
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE = "Winter's Feast Candle",
+        WINTERSFEASTBUG = "Bell Hum Bug",
+        WINTERSFEASTBUG_SHELL = "Chimetin",
+        WINTERSFEASTBUG_BUGBELL = "Humdinger",
+        ARMOR_WINTERSFEASTBUG = "Chiming Armor",
+        SINGINGSHELL_WINTERSFEASTBUG = "Wingding",
+        SINGINGSHELL_WINTERSFEASTBUG_ITEM = "Wingding",
+        WINTERSFEASTSTOCKING = "Stocking",
+        WINTERSFEASTPOKER = "Fire Poker",
+        WINTERSFEASTBUG_ORNAMENT = "Jingle Shells",
+        HERMITCRABTEA_WINTERSFEAST = "Holiday Cheer Tea",
+		ICESKATERHAT = "Frosted Fin Cap",
+		ICESKATERHAT_BROKEN = "Fin Cap",
+		ICESKATER_WFHAT = "Elf Cap",
+
+        MAPSCROLL_WHIRLPOOL = "Map of Dangerous Giant Whirlpool",
+
+        -- for scrapbook
+        MAPSCROLL_PIRATE = "Map Scroll",
+        MAPSCROLL_SHARKBOI = "Map Scroll",
+        MAPSCROLL_CRABKING = "Map Scroll",
 	},
 
     NAME_DETAIL_EXTENTION =
@@ -5260,6 +5292,7 @@ STRINGS =
         CHESSPIECE_WORMBOSS_SHADOW_BUILDER = "To commemorate being swallowed by an abyss.",
         CHESSPIECE_CHARLIE_BOSS_BUILDER = "It really captures her essences.",
         CHESSPIECE_SHROUDEN_BUILDER = "It's a little evil.",
+        CHESSPIECE_WINTERSFEASTBUG_BUILDER = "All the charm, none of the chime.",
 
         CHESSPIECE_BUTTERFLY_SKETCH = "A sculpture sketch of a Moon Moth.",
         CHESSPIECE_ANCHOR_SKETCH = "A sculpture sketch of an anchor.",
@@ -5957,17 +5990,24 @@ STRINGS =
         GRAVEURN = "Transport a soul to a new location.",
 
         -- Rifts 5
+        -- Wandering Trader
         GEARS = "Cogs for your contraptions.",
-        TWIGS = "A single twig can make all the difference.",
+        GOLDNUGGET = "Shiny and useful.",
         CUTGRASS = "The fiberous strands bind together.",
+        TWIGS = "A single twig can make all the difference.",
         FLINT = "Naturally sharp and dressed for the occasion.",
         CUTREEDS = "Tubular.",
+        -- Uncommon
         PIGSKIN = "Thick and stretchable hide.",
+        WANDERINGTRADERSHOP_LIVINGLOG = "Life wood be a scream...", --NOTE (Omar): regular Living log recipe description doesn't work in the context of wandering trader! so here's a new one
+        TALLBIRDEGG = "Has the potential for short lived friendship.",
+        -- Rare
         REDGEM = "Retains the color of red.",
         BLUEGEM = "Bears the color of blue.",
+        MANDRAKE = "It ran out of meeps.",
+        -- Special
         MOONGLASS = "A fragment from the Moon.",
 
-        WANDERINGTRADERSHOP_LIVINGLOG = "Life wood be a scream...", --NOTE (Omar): regular Living log recipe description doesn't work in the context of wandering trader! so here's a new one
 
         GESTALT_CAGE = "Combined pseudo and science for catching certain entities.",
         WAGPUNK_FLOOR_KIT = "Make the Ocean smaller! Permanently. Restrictions apply.",
@@ -6099,6 +6139,16 @@ STRINGS =
 
         -- Halloween 2026
         WITCHBROOM = "Less cackling, more sweeping!",
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE = "Winter's Feast feels forlorn without a festive, flickering flame.",
+        WINTERSFEASTSTOCKING = "A slightly smelly seasonal stocking for stuffing with surprises.", -- this recipe gives 4 stockings
+        WINTERSFEASTBUG_ORNAMENT = "Let this pretty ornament be a warning to all pests who try to ruin Winter's Feast!",
+        WINTERSFEASTBUG_BUGBELL = "Ring the bell and they'll just hum right along!",
+        ARMOR_WINTERSFEASTBUG = "Now getting your bell rung will be a good thing!",
+        SINGINGSHELL_WINTERSFEASTBUG_ITEM = "Let the chitinous chimes charm you!",
+
+        HERMITCRABTEA_WINTERSFEAST = "Spread the cheer and chill of Winter's Feast to your foes!",
     },
 
     -- MAXWELL_TEST = {"Say pal, you don't look so good.", "You better find something to eat before night comes!"},
@@ -6957,6 +7007,8 @@ STRINGS =
 	SHARKBOI_TALK_ATTEMPT_TRADE = {"INTERESTIN', REEL INTERESTIN'.","WHAT WE GOT HERE?","LET'S SEA WHATCHA GOT.","WHATCHA FISHIN' FOR?","HOPE YOUSE AIN'T WASTIN' MY TIME.","BETTER NOT BE NO RAW DEAL.","I DON'T WANT NO BAIT N' SWITCH.","OKAY, YOU REELED ME IN. WHATCHA GOT?"},
 	SHARKBOI_ACCEPT_OCEANFISH = {"NOW, THAT IS A BEAUTIFUL FISH."},
 	SHARKBOI_ACCEPT_BIG_OCEANFISH = {"HOLY MACKEREL, THAT'S A BIG ONE."},
+    SHARKBOI_HINT_ICESKATERHAT = {"HEY CHUM, I MIGHT GOT SOMETHIN' SPECIAL JUST FOR YOUSE..."},
+    SHARKBOI_GIVE_ICESKATERHAT = {"TAKE THIS. YOUSE AND ME, WE'RE FAMILY NOW."},
 	SHARKBOI_REFUSE_NOT_OCEANFISH = {"IF IT AIN'T A FISH FROM THE OCEAN, I DON'T WANT IT."},
 	SHARKBOI_REFUSE_TOO_SMALL = {"DON'T INSULT ME WITH THIS PUNY THING. GIMME A BIG ONE."},
 	SHARKBOI_REFUSE_EMPTY = {"AIN'T GOT NO MORE. I'M CLEANED OUT."},
@@ -9429,7 +9481,7 @@ STRINGS.SHARKBOINAMES =
 {
 	"Steve",
 	"Ronnie",
-	"Finn",
+    "Fin",
 	"Stace",
 	"Tiffany",
 	"Gary",
@@ -10410,6 +10462,7 @@ STRINGS.UI =
         -- Guideline 0118 prohibits directly prompting a purchase: these must state that
         -- the upgrade exists, never tell the player to buy it.
         SWITCH2_UPGRADE = "Nintendo Switch 2 Edition",
+        SWITCH2_UPGRADE_AVAILABLE = "Available Now!",
         TOOLTIP_SWITCH2_UPGRADE = "The Nintendo Switch 2 Edition upgrade pack is available in Nintendo eShop",
 
 
@@ -11059,6 +11112,7 @@ STRINGS.UI =
 		HUD = "HUD",
         CONTROLS = "Controls",
         LANGUAGES = "Languages",
+        CONTROLLER = "Controller",
         LANG_TITLE = "Language Options",
         LANG_BODY_STEAM = "Your Steam interface is set to a language other than English, would you like to view language options?",
         MOD_LANGUAGES_TITLE = "Steam Workshop Collections",
@@ -11255,6 +11309,7 @@ STRINGS.UI =
             ADVANCED = "Modify advanced features of the game and user interface",
 			HUD = "Modify features of the user interface",
             CONTROLS = "Rebind which input does which in-game action",
+            CONTROLLER = "Controller options",
             LANGUAGES = "Select display language",
             CONTROLS_CONSOLE = "Check which control does which in-game action",
             MORE = "View additional options",
@@ -11298,7 +11353,7 @@ STRINGS.UI =
             CRASHREPORTS = "After a crash, offer to send a crash dump and the log to Klei so we can fix it. Turn this off and you will never be asked.",
             LOADING_TIPS = "Learn more about the lore and the gameplay of Don't Starve while your world loads.",
 			TARGETLOCKING = "Focus on one target at a time.",
-			RENDERQUALITY = "Performance lowers the world's render resolution when the GPU is under load to keep the framerate smooth (the interface stays sharp); Quality always renders at full resolution.",
+			RENDERQUALITY = "The \"Performance\" value keeps high frame rates while \"Quality\" keeps the image sharp.",
 			PROMOTIONS = "Display store promotions in the main menus.",
             AXISALIGNEDPLACEMENT = "Structures and other deployables will automatically lock to a grid for making buildings look structured.",
             AXISALIGNEDPLACEMENTINTERVALS = "This sets how big the grid is between each, measured in common units such as Wall width or Tile width.",
@@ -12544,6 +12599,17 @@ STRINGS.UI =
 
         BAT_BOSS = "Hound Batilisks",
         ROCKY_BOSS = "Rock Masters",
+
+        LIGHTNINGGOAT_SETTING = "Volt Goats",
+        GHOSTS = "Ghosts",
+        SHADOWTHRALL_CENTIPEDE = "Mega Blight",
+        CAVE_VENT_MITE = "Geothermites",
+        SHADOWTHRALL_PARASITES = "Void Masques",
+        INK_BLIGHTS = "Ink Blight Events",
+        GELBLOBS = "Ickers",
+        TALLBIRDS_SETTING = "Tallbirds",
+        BUZZARD_SETTING = "Buzzards",
+        LUNARTHRALL_PLANTS = "Deadly Brightshade Waves",
 		-- End of world customization strings
     },
 
@@ -14443,6 +14509,11 @@ STRINGS.UI =
         PACK_SAVINGS = "-{savings}%",
         SALE_TXT = "-{sale_percent}%\nSale!",
 
+        CONTENTS_VALUE = "Contents value",
+        BUNDLE_DISCOUNT = "Bundle discount ({discount}%)",
+        SALE_DISCOUNT = "Sale discount ({discount}%)",
+        TOTAL_DISCOUNT = "Total discount ({discount}%)",
+
         EXPIRE_DAYS_TXT = "Offer expires in {days} days!",
         EXPIRE_DAY_TXT = "Offer expires in 1 day!",
         EXPIRE_HOURS_TXT = "Offer expires in {hours} hours!",
@@ -14454,11 +14525,17 @@ STRINGS.UI =
         PACK_SHORT_DESC = "Includes {total_items} skins!",
         MEGAPACK_SHORT_DESC = "Includes {total_sets} skin sets! {total_items} total skins!",
 
+        ITEM_OWNED = "Already owned. Worth {spools} Spools.",
+        ITEM_OWNED_NO_UNRAVEL = "Already owned. Cannot be unraveled.",
+
         INFO_BTN = "?",
         PURCHASE_BTN = "Buy Now",
         PURCHASE_GIFT = "Gift to a Friend",
         PURCHASE_CLOSE = "Close",
         PURCHASE_VIEW_CONTENTS = "View Contents",
+
+        PURCHASE_CONTENTS_TITLE = "Contents",
+        PURCHASE_CONTENTS_COUNT = "{total_items} skins",
 
 		GIFT_RECEIVED_TITLE = "You got a chest!",
 		GIFT_RECEIVED_BODY = "Open it to receive your curios.",
@@ -14466,17 +14543,25 @@ STRINGS.UI =
         PURCHASE_GIFT_INFO_TITLE = "Purchase Gift",
         PURCHASE_GIFT_INFO_BODY = "To purchase the {pack_name} as a gift for your friend, click on \"Add to Cart\", then \"Purchase as a gift\".",
 
-        FILTERS = "Filters",
+        SURVIVORS_MENU_TITLE = "Unlockable Survivors",
+        SURVIVORS_MENU_BODY = "Select a survivor to view bundles that unlock them.",
 
         OWNED_FILTER = "Owned:",
-        TYPE_FILTER = "Type:",
-        DISCOUNT_FILTER = "Discount:",
+        SURVIVOR_FILTER = "Survivor:",
+        ITEM_FILTER = "Item:",
+        COLLECTION_FILTER = "Collection:",
+        SORT_FILTER = "Sort:",
         FILTER_ALL = "All",
+        FILTER_SORT_RECENT = "Recent",
+        FILTER_SORT_PRICE_ASC = "Lower Price",
+        FILTER_SORT_DISCOUNT_DESC = "Higher Discount",
         FILTER_NEW = "New",
         FILTER_UNOWNED = "Unowned",
         FILTER_ITEMS = "Belongings",
         FILTER_BUNDLE = "Bundles",
         FILTER_SALE = "Sales",
+        FILTER_SURVIVORS = "Unlockable Survivors",
+        FILTER_SHOW_ALL = "Show all options",
 
         EMPTY_AFTER_FILTER = "There are currently no chests for sale that match your filter criteria.",
         STORE_UNAVAILABLE = "The store is currently unavailable. Please try again later.",
@@ -14502,10 +14587,8 @@ STRINGS.UI =
         CURRENCY_NEEDED = "You require {currency_needed} Bolts for the {chest_name}",
         CURRENCY_OK = "You have the required Bolts for the {chest_name}",
 
-        VIEW_CURRENCY = "View Bolt Chests",
-        VIEW_REGULAR = "View Chests",
-
         OK = "OK",
+        RESET_FILTERS = "Reset",
     },
 
     ITEM_SERVER =
@@ -17261,6 +17344,34 @@ STRINGS.KITCOON_NAMING =
 		"Armello",
         "Dineide",
     },
+}
+
+STRINGS.SKINTYPES = {
+    FALLBACK = "Applied to something in a future update",
+    item = "",
+    beef_body = "Beefalo body item",
+    beef_feet = "Beefalo foot item",
+    beef_head = "Beefalo head item",
+    beef_horn = "Beefalo horn item",
+    beef_tail = "Beefalo tail item",
+    body = "Wearable body item",
+    emoji = "",
+    emote = "",
+    feet = "Wearable foot item",
+    hand = "Wearable hand item",
+    base = "",
+    idleanimations = "",
+    legs = "Wearable leg item",
+    loading = "",
+    mysterybox = "",
+    purchase = "",
+    playerportrait = "Profile portrait background",
+    cup = "",
+    profileflair = "Profile icon",
+    box = "",
+    wilson_beard = "Reskins Wilson's beard",
+    webber_beard = "Reskins Webber's beard",
+    unlockable_survivor = "Unlocks {survivor}",
 }
 
 STRINGS.MAPRECORDER =

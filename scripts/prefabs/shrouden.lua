@@ -27,6 +27,7 @@ local prefabs =
 	"dreadstone",
 	"voidcloth",
 	"chesspiece_shrouden_sketch",
+	"winter_ornament_boss_shrouden",
 }
 
 SetSharedLootTable("shrouden",

@@ -571,6 +571,9 @@ local prefabs =
     -- Halloween 2026
     -- leafpilemanager
     "leafpile",
+
+    -- Winter's Feast 2026
+    "sharkboi_arena_shadow",
 }
 
 local FISH_DATA = require("prefabs/oceanfishdef")

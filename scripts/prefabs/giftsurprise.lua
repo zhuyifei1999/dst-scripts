@@ -6,6 +6,7 @@
 --			SpawnPrefab("giftsurprise"),
 --			SpawnPrefab("giftsurprise"), --filler so we get large gift size
 --		})
+-- "giftsurprisenojiggle" is a special case for when the player is to not know there is a creature in the gift and should be used with direct intent.
 
 local function OnWrapped(inst, data)
 	if data and data.bundle and data.bundle.MakeJiggle then
@@ -74,4 +75,40 @@ local function fn()
 	return inst
 end
 
-return Prefab("giftsurprise", fn)
+
+
+local function SetCreatureSurprise_nojiggle(inst, prefab)
+    inst.creature = prefab
+    inst.components.inventoryitem:SetOnDroppedFn(nil)
+    inst:ListenForEvent("unwrappeditem", OnUnwrapped)
+    return inst
+end
+
+local function fn_nojiggle()
+    local inst = CreateEntity()
+
+    inst.entity:AddTransform()
+    inst.entity:AddNetwork()
+
+    inst:SetPrefabNameOverride("giftsurprise")
+
+    inst.entity:SetPristine()
+
+    if not TheWorld.ismastersim then
+        return inst
+    end
+
+    inst:AddComponent("inventoryitem")
+    inst.components.inventoryitem.canbepickedup = false
+    inst.components.inventoryitem:SetOnDroppedFn(inst.Remove)
+
+    inst.SetCreatureSurprise = SetCreatureSurprise_nojiggle
+    inst.OnSave = OnSave
+    inst.OnLoad = OnLoad
+    inst.OnLoadPostPass = OnLoadPostPass
+
+    return inst
+end
+
+return Prefab("giftsurprise", fn),
+    Prefab("giftsurprisenojiggle", fn_nojiggle)

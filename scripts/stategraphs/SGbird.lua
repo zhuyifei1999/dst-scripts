@@ -75,30 +75,6 @@ local events =
         inst.sg:GoToState("swoop_attack_in", data.target)
     end),
 
-    --FIXME probably no more locomotion when new behaviour of bird is in
-    EventHandler("locomote", function(inst)
-        --NOTE: Locomote behaviour for the mutated bird, it's probably fine to have this event listener for all, but just in case.
-        if inst:HasTag("bird_mutant_rift") and not inst.sg:HasAnyStateTag("sleeping", "busy", "flight") then
-            local is_moving = inst.sg:HasStateTag("moving")
-            local wants_to_move = inst.components.locomotor:WantsToMoveForward()
-            if is_moving ~= wants_to_move then
-                inst.sg:GoToState(wants_to_move and "hop" or "idle")
-            end
-
-            --[[
-            local is_idling = inst.sg:HasStateTag("idle")
-
-            local should_move = inst.components.locomotor:WantsToMoveForward()
-
-            if is_moving and not should_move then
-                inst.sg:GoToState("mutated_glide_pst")
-            elseif (is_idling and should_move) or (is_moving and should_move ) then
-                inst.sg:GoToState("mutated_glide_pre")
-            end
-            ]]
-        end
-    end),
-
 	-- Corpse handlers
 	CommonHandlers.OnCorpseChomped(),
 }

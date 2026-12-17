@@ -1,7 +1,6 @@
 local Embarker = Class(function(self, inst)
     self.inst = inst
     self.embarkable = nil
-    self.start_x, self.start_y, self.start_z = self.inst.Transform:GetWorldPosition()
     self.embark_speed = 10
     self.last_embark_x = nil
     self.last_embark_z = nil

@@ -83,7 +83,6 @@ local states =
             else
                 inst.AnimState:PlayAnimation("idle", true)
             end
-            inst.SoundEmitter:PlaySound("monkeyisland/powdermonkey/idle")
         end,
 
         events =
@@ -230,7 +229,6 @@ local states =
             inst.Physics:Stop()
 
             inst.AnimState:PlayAnimation("victory")
-            inst.SoundEmitter:PlaySound("monkeyisland/powdermonkey/victory")
 
             local say_script = (data and data.say)
                 or STRINGS["MONKEY_BATTLECRY_VICTORY_CHEER"][math.random(#STRINGS["MONKEY_BATTLECRY_VICTORY_CHEER"])]
@@ -382,8 +380,6 @@ local states =
             inst.Physics:Stop()
             inst.components.locomotor:Stop()
             inst.components.locomotor:EnableGroundSpeedMultiplier(false)
-
-            inst.SoundEmitter:PlaySound("monkeyisland/primemate/dive")
         end,
 
         timeline =
@@ -506,13 +502,6 @@ CommonStates.AddSleepStates(states,
     {
         TimeEvent(FRAMES, function(inst)
             inst.SoundEmitter:PlaySound("monkeyisland/powdermonkey/sleep_lp", "sleep_lp") 
-        end),
-    },
-
-    endtimeline =
-    {
-        TimeEvent(FRAMES, function(inst)
-            inst.SoundEmitter:PlaySound("monkeyisland/powdermonkey/sleep_pst") 
         end),
     },
 },{

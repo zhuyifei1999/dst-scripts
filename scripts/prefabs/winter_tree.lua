@@ -278,10 +278,22 @@ end
 
 local function RefreshDecor(inst, item)
 	local slot = inst.components.container:GetItemSlot(item)
-	if slot and inst.ornamentfx[slot] then
-		inst.ornamentfx[slot]:Remove()
-		inst.ornamentfx[slot] = AttachFxToSlot(inst, slot, item:CloneAsFx())
-	end
+    if not slot then
+        return
+    end
+
+    if item:HasTag("hermithouse_ornament") then
+        if inst.ornamentfx[slot] then
+	    	inst.ornamentfx[slot]:Remove()
+	    	inst.ornamentfx[slot] = AttachFxToSlot(inst, slot, item:CloneAsFx())
+	    end
+    elseif item.winter_ornamentid then
+		if item.ornamentlighton ~= nil then
+			UpdateLights(inst, item)
+		else
+			inst.AnimState:OverrideSymbol("plain"..slot, item.winter_ornament_build or "winter_ornaments", item.winter_ornamentid)
+		end
+    end
 end
 
 -------------------------------------------------------------------------------
@@ -293,6 +305,7 @@ local random_gift1 =
     gears = 1,
     compass = .3,
     sewing_kit = .2,
+    beeswax = 1,
 
     --gems
     redgem = .2,
@@ -313,6 +326,7 @@ local random_gift2 =
 {
     gears = .2,
     moonrocknugget = .2,
+    beeswax = .2,
 
     --gems
     redgem = .1,
@@ -397,8 +411,18 @@ local function dogifting(inst)
                 if player.components.wintertreegiftable ~= nil and player.components.wintertreegiftable:GetDaysSinceLastGift() >= 4 then
 					player.components.wintertreegiftable:OnGiftGiven()
                     loot = GetNiceWinterTreeGiftLoot(fully_decorated)
+                    inst.components.container:ForEachItem(function(item)
+                        if item:HasTag("winter_stocking") and item.MakeNiceLoot then
+                            item:MakeNiceLoot(fully_decorated)
+                        end
+                    end)
                 else
                     loot = GetNaughtyWinterTreeGiftLoot()
+                    inst.components.container:ForEachItem(function(item)
+                        if item:HasTag("winter_stocking") and item.MakeNaughtyLoot then
+                            item:MakeNaughtyLoot()
+                        end
+                    end)
                 end
 
                 local items = {}

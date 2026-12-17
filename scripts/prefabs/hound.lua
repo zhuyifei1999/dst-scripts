@@ -610,8 +610,9 @@ local function fncommon(bank, build, morphlist, custombrain, tag, data)
     return inst
 end
 
+local DEFAULT_MORPHLIST = { "firehound", "icehound" }
 local function fndefault()
-    local inst = fncommon("hound", "hound_ocean", { "firehound", "icehound" }, nil, nil, {amphibious = true, canlunarmutate = true})
+    local inst = fncommon("hound", "hound_ocean", DEFAULT_MORPHLIST, nil, nil, {amphibious = true, canlunarmutate = true})
 
     if not TheWorld.ismastersim then
         return inst
@@ -643,8 +644,9 @@ local function DoFireExplosion(inst, data)
     end
 end
 
+local FIRE_MORPHLIST = { "hound", "icehound" }
 local function fnfire()
-    local inst = fncommon("hound", "hound_red_ocean", { "hound", "icehound" }, nil, nil, {amphibious = true})
+    local inst = fncommon("hound", "hound_red_ocean", FIRE_MORPHLIST, nil, nil, {amphibious = true})
 
     if not TheWorld.ismastersim then
         return inst
@@ -688,8 +690,9 @@ local function DoIceExplosion(inst, data)
     inst.SoundEmitter:PlaySound("dontstarve/creatures/hound/icehound_explo")
 end
 
+local COLD_MORPHLIST = { "firehound", "hound" }
 local function fncold()
-    local inst = fncommon("hound", "hound_ice_ocean", { "firehound", "hound" }, nil, nil, {amphibious = true})
+    local inst = fncommon("hound", "hound_ice_ocean", COLD_MORPHLIST, nil, nil, {amphibious = true})
 
     if not TheWorld.ismastersim then
         return inst

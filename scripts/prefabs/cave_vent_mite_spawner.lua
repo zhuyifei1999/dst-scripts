@@ -15,7 +15,7 @@ local function OnMiteSpawned(inst, gnome)
 end
 
 local function DoSpawnTest(inst)
-    if not inst.components.childspawner:CanSpawn() then
+    if not inst.components.childspawner:CanSpawn() or not TUNING.CAVE_MITE_ENABLED then
         if inst._PeriodicSpawnTesting ~= nil then
             inst._PeriodicSpawnTesting:Cancel()
             inst._PeriodicSpawnTesting = nil
@@ -71,7 +71,6 @@ local TEST_FREQUENCY = 10
 local function StartTesting(inst)
     if inst._PeriodicSpawnTesting ~= nil then
         inst._PeriodicSpawnTesting:Cancel()
-        inst._PeriodicSpawnTesting = nil
     end
     inst._PeriodicSpawnTesting = inst:DoPeriodicTask(TEST_FREQUENCY, DoSpawnTest)
 end

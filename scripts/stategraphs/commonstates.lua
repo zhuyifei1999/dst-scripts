@@ -1269,7 +1269,7 @@ end
 
 --------------------------------------------------------------------------
 local function onunfreeze(inst)
-    inst.sg:GoToState(inst.sg.sg.states.hit ~= nil and "hit" or "idle")
+    inst.sg:GoToState(inst.sg:HasState("hit") and "hit" or "idle")
 end
 
 local function onthaw(inst)
@@ -2251,9 +2251,13 @@ CommonStates.AddSinkAndWashAshoreStates = function(states, anims, timelines, fns
 				inst.components.drownable:TakeDrowningDamage()
 			end
 
-			local x, y, z = inst.Transform:GetWorldPosition()
-			SpawnPrefab("washashore_puddle_fx").Transform:SetPosition(x, y, z)
-			SpawnPrefab("splash_green").Transform:SetPosition(x, y, z)
+			local x, _, z = inst.Transform:GetWorldPosition()
+			SpawnPrefab("washashore_puddle_fx").Transform:SetPosition(x, 0, z)
+			SpawnPrefab("splash_green").Transform:SetPosition(x, 0, z)
+
+			if fns.washashore_onenter then
+				fns.washashore_onenter(inst)
+			end
         end,
 
 		timeline = timelines.washashore,
@@ -2268,6 +2272,10 @@ CommonStates.AddSinkAndWashAshoreStates = function(states, anims, timelines, fns
         },
 
         onexit = function(inst)
+			if fns.washashore_onexit then
+				fns.washashore_onexit(inst)
+			end
+
 			inst:RestartBrain("washed_ashore")
         end,
 	})
@@ -2306,12 +2314,7 @@ local function DoVoidFall(inst, skip_vfx)
     end
 end
 
-CommonStates.AddVoidFallStates = function(states, anims, timelines, fns, data)
-	anims = anims or {}
-	timelines = timelines or {}
-	fns = fns or {}
-    data = data or {}
-
+CommonStates.AddVoidFallStates = function(states, anims, timelines, fns, options)
     table.insert(states, State{
         name = "abyss_fall",
 		tags = { "busy", "nopredict", "nomorph", "falling", "nointerrupt", "nosleep" },
@@ -2338,23 +2341,26 @@ CommonStates.AddVoidFallStates = function(states, anims, timelines, fns, data)
 			inst:StopBrain("abyss_fall")
 
 			local skip_anim = data ~= nil and data.noanim
-			if anims.fallinvoid ~= nil and not skip_anim then
+			if not skip_anim and anims and anims.fallinvoid then
 				inst.sg.statemem.has_anim = true
 	            inst.AnimState:PlayAnimation(anims.fallinvoid)
                 -- TODO(JBK): Add inst.AnimState:SetLayer(LAYER_BELOW_GROUND) and inst.AnimState:SetLayer(LAYER_WORLD) timing if overriding the animation.
 			else
-				DoVoidFall(inst, skip_anim)
+				DoVoidFall(inst, options and options.skip_vfx or skip_anim)
 			end
 
+			if fns and fns.fallinvoid_onenter then
+				fns.fallinvoid_onenter(inst)
+			end
         end,
 
-		timeline = timelines.fallinvoid,
+		timeline = timelines and timelines.fallinvoid,
 
         events =
         {
             EventHandler("animover", function(inst)
                 if inst.sg.statemem.has_anim and inst.AnimState:AnimDone() then
-					DoVoidFall(inst, data.skip_vfx)
+					DoVoidFall(inst, options and options.skip_vfx)
 				end
             end),
 
@@ -2391,11 +2397,11 @@ CommonStates.AddVoidFallStates = function(states, anims, timelines, fns, data)
 				inst.components.combat:DropTarget()
 			end
 
-            if fns.abyss_fall_onenter ~= nil then
-
-            end
-
 			inst:RestartBrain("abyss_fall")
+
+			if fns and fns.fallinvoid_onexit then
+				fns.fallinvoid_onexit(inst)
+			end
         end,
     })
 
@@ -2405,7 +2411,7 @@ CommonStates.AddVoidFallStates = function(states, anims, timelines, fns, data)
 
         onenter = function(inst)
             inst.components.locomotor:Stop()
-            if type(anims.voiddrop) == "table" then
+			if anims and type(anims.voiddrop) == "table" then
                 for i, v in ipairs(anims.voiddrop) do
                     if i == 1 then
                         inst.AnimState:PlayAnimation(v)
@@ -2413,7 +2419,7 @@ CommonStates.AddVoidFallStates = function(states, anims, timelines, fns, data)
                         inst.AnimState:PushAnimation(v, false)
                     end
                 end
-            elseif anims.voiddrop ~= nil then
+			elseif anims and anims.voiddrop then
                 inst.AnimState:PlayAnimation(anims.voiddrop)
             else
                 inst.AnimState:PlayAnimation("sleep_loop")
@@ -2422,11 +2428,17 @@ CommonStates.AddVoidFallStates = function(states, anims, timelines, fns, data)
 
 			inst:StopBrain("abyss_drop")
 
-            local x, y, z = inst.Transform:GetWorldPosition()
-            SpawnPrefab("fallingswish_clouds_fast").Transform:SetPosition(x, y, z)
+			if not (options and options.skip_vfx) then
+				local x, y, z = inst.Transform:GetWorldPosition()
+				SpawnPrefab("fallingswish_clouds_fast").Transform:SetPosition(x, y, z)
+			end
+
+			if fns and fns.voiddrop_onenter then
+				fns.voiddrop_onenter(inst)
+			end
         end,
 
-		timeline = timelines.voiddrop,
+		timeline = timelines and timelines.voiddrop,
 
         events =
         {
@@ -2439,6 +2451,10 @@ CommonStates.AddVoidFallStates = function(states, anims, timelines, fns, data)
 
         onexit = function(inst)
 			inst:RestartBrain("abyss_drop")
+
+			if fns and fns.voiddrop_onexit then
+				fns.voiddrop_onexit(inst)
+			end
         end,
 	})
 end
@@ -3105,12 +3121,12 @@ end
 --------------------------------------------------------
 -- Knockback
 
-local function onknockback(inst, data)
+local function try_knockback_onevent(inst, data, ongotostatefn)
 	--if using a shared SG then set sg.mem.noknockback = true
-	if not (inst.components.health and inst.components.health:IsDead() or
-			inst.sg:HasAnyStateTag("nointerrupt", "noknockback") or
+	if not (inst.sg:HasAnyStateTag("nointerrupt", "noknockback") or
 			inst.sg.mem.noknockback)
 	then
+        local state = nil
 		local swimming = inst:HasTag("swimming")
 		if inst.sg:HasState("knockbacklanded") and
 			(	data.forcelanded or
@@ -3119,12 +3135,27 @@ local function onknockback(inst, data)
 				(inst.components.inventory and inst.components.inventory:EquipHasTag("heavyarmor"))
 			)
 		then
-			inst.sg:GoToState("knockbacklanded", data)
+            state = "knockbacklanded"
 		elseif inst.sg:HasState("knockback") and not swimming then
-			inst.sg:GoToState("knockback", data)
+            state = "knockback"
 		end
+
+        if state ~= nil then
+            if ongotostatefn then
+	        	ongotostatefn(inst)
+	        end
+            inst.sg:GoToState(state, data)
+        end
 	end
 end
+
+local function onknockback(inst, data)
+	if not (inst.components.health and inst.components.health:IsDead()) then
+		try_knockback_onevent(inst, data)
+	end
+end
+
+CommonHandlers.TryKnockbackOnEvent = try_knockback_onevent
 
 CommonHandlers.OnKnockback = function()
 	return EventHandler("knockback", onknockback)
@@ -3209,7 +3240,7 @@ CommonStates.AddKnockbackStates = function(states, timelines, anims, fns, speedm
 
 		onenter = function(inst, data)
 			inst.components.locomotor:StopMoving()
-			inst.AnimState:PlayAnimation(anims and anims.knockback or "knockback")
+			inst.AnimState:PlayAnimation(anims and FunctionOrValue(anims.knockback, inst) or "knockback")
 
 			local speed = 0
 			local x, z
@@ -3346,7 +3377,7 @@ CommonStates.AddKnockbackStates = function(states, timelines, anims, fns, speedm
 
 		onenter = function(inst, data)
 			inst.components.locomotor:StopMoving()
-			inst.AnimState:PlayAnimation(anims and anims.knockbacklanded or "hit")
+			inst.AnimState:PlayAnimation(anims and FunctionOrValue(anims.knockbacklanded, inst) or "hit")
 
 			local speed = 0
 			if data and data.radius and data.knocker and data.knocker:IsValid() then

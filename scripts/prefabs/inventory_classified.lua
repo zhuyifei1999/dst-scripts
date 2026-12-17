@@ -879,7 +879,9 @@ local function SwapActiveItemWithSlot(inst, slot)
 end
 
 local function TryNonNetworkedAction(inst, act, item)
-	if act == ACTIONS.RUMMAGE then
+	--V2C: -This never worked before because we were passing in buffered action instead of action.
+	--     -Now that's fixed, but even on server, open/close backpack was not an instant action.
+	--[[if act == ACTIONS.RUMMAGE then
 		local overflow = GetOverflowContainer(inst)
 		if overflow ~= nil and overflow.inst == item then
 			if overflow:IsOpenedBy(inst._parent) then
@@ -889,7 +891,7 @@ local function TryNonNetworkedAction(inst, act, item)
 			end
 			return true
 		end
-	elseif act == ACTIONS.CLOSESPELLBOOK then
+	else]]if act == ACTIONS.CLOSESPELLBOOK then
 		if inst._parent.HUD ~= nil and inst._parent.HUD:GetCurrentOpenSpellBook() == item then
 			inst._parent.HUD:CloseSpellWheel()
 		end
@@ -901,9 +903,7 @@ end
 local function UseItemFromInvTile(inst, item)
     if not IsBusy(inst) and
         inst._parent ~= nil and
-        not inst._parent:HasTag("busy") and
-        not (inst._parent.sg ~= nil and
-            inst._parent.sg:HasStateTag("busy")) and
+		not (inst._parent.sg and inst._parent.sg:HasStateTag("busy") or inst._parent:HasTag("busy")) and
         inst._parent.components.playeractionpicker ~= nil and
         inst._parent.components.playercontroller ~= nil then
         local actions = inst._activeitem ~= nil and
@@ -915,7 +915,7 @@ local function UseItemFromInvTile(inst, item)
             inst._parent.components.playercontroller:PullUpMap(maptarget, act.action)
             return
         end
-		if act ~= nil and not TryNonNetworkedAction(inst, act, item) then
+		if act and not TryNonNetworkedAction(inst, act.action, item) then
 			inst._parent.components.playercontroller:RemoteUseItemFromInvTile(act, item)
         end
     end
@@ -924,9 +924,7 @@ end
 local function ControllerUseItemOnItemFromInvTile(inst, item, active_item)
     if not IsBusy(inst) and
         inst._parent ~= nil and
-        not inst._parent:HasTag("busy") and
-        not (inst._parent.sg ~= nil and
-            inst._parent.sg:HasStateTag("busy")) and
+		not (inst._parent.sg and inst._parent.sg:HasStateTag("busy") or inst._parent:HasTag("busy")) and
         inst._parent.components.playercontroller ~= nil then
         local act = inst._parent.components.playercontroller:GetItemUseAction(active_item, item)
         local maptarget = inst._parent.components.playercontroller:GetMapTarget(act)
@@ -950,14 +948,15 @@ end
 local function ControllerUseItemOnSelfFromInvTile(inst, item)
     if not IsBusy(inst) and
         inst._parent ~= nil and
-        not inst._parent:HasTag("busy") and
-        not (inst._parent.sg ~= nil and
-            inst._parent.sg:HasStateTag("busy")) and
+		not (inst._parent.sg and inst._parent.sg:HasStateTag("busy") or inst._parent:HasTag("busy")) and
         inst._parent.components.playercontroller ~= nil then
         local act = nil
         if not (item.replica.equippable ~= nil and item.replica.equippable:IsEquipped()) then
             act = inst._parent.components.playercontroller:GetItemSelfAction(item)
-        elseif #inst._items > 0 and not item:HasTag("heavy") then
+		elseif #inst._items > 0 and
+			not item:HasTag("heavy") and
+			not (inst._parent.components.playeractionpicker and inst._parent.components.playeractionpicker:IsBlockingAllActions())
+		then
             act = BufferedAction(inst._parent, nil, ACTIONS.UNEQUIP, item)
         end
 
@@ -975,9 +974,7 @@ end
 local function ControllerUseItemOnSceneFromInvTile(inst, item)
     if not IsBusy(inst) and
         inst._parent ~= nil and
-        not inst._parent:HasTag("busy") and
-        not (inst._parent.sg ~= nil and
-            inst._parent.sg:HasStateTag("busy")) and
+		not (inst._parent.sg and inst._parent.sg:HasStateTag("busy") or inst._parent:HasTag("busy")) and
         inst._parent.components.playercontroller ~= nil then
         local act = nil
         if item.replica.equippable ~= nil and item.replica.equippable:IsEquipped() then
@@ -1005,7 +1002,9 @@ local function InspectItemFromInvTile(inst, item)
     if not IsBusy(inst) and
         inst._parent ~= nil and
         inst._parent.components.playercontroller ~= nil and
-        item:HasTag("inspectable") then
+		item:HasTag("inspectable") and
+		not (inst._parent.components.playeractionpicker and inst._parent.components.playeractionpicker:IsBlockingAllActions())
+	then
         inst._parent.components.playercontroller:RemoteInspectItemFromInvTile(item)
     end
 end
@@ -1013,10 +1012,10 @@ end
 local function DropItemFromInvTile(inst, item, single)
     if not IsBusy(inst) and
         inst._parent ~= nil and
-        not inst._parent:HasTag("busy") and
-        not (inst._parent.sg ~= nil and
-            inst._parent.sg:HasStateTag("busy")) and
-        inst._parent.components.playercontroller ~= nil then
+		not (inst._parent.sg and inst._parent.sg:HasStateTag("busy") or inst._parent:HasTag("busy")) and
+		inst._parent.components.playercontroller and
+		not (inst._parent.components.playeractionpicker and inst._parent.components.playeractionpicker:IsBlockingAllActions())
+	then
         inst._parent.components.playercontroller:RemoteDropItemFromInvTile(item, single)
     end
 end
@@ -1026,6 +1025,7 @@ local function CastSpellBookFromInv(inst, item)
 		inst._parent ~= nil and
 		inst._parent.components.playercontroller and
 		not inst._parent.components.playercontroller:IsBusy() and
+		not (inst._parent.components.playeractionpicker and inst._parent.components.playeractionpicker:IsBlockingAllActions()) and
 		item.components.spellbook
 	then
 		inst._parent.components.playercontroller:RemoteCastSpellBookFromInv(item, item.components.spellbook:GetSelectedSpell(), item.components.spellbook:GetSpellAction())
@@ -1042,11 +1042,15 @@ local function EquipActiveItem(inst)
 end
 
 local function EquipActionItem(inst, item)
-    if not IsBusy(inst)
-        and (inst._activeitem == item
-            or (inst._parent ~= nil and
-                inst._parent.components.playercontroller ~= nil and
-                inst._parent.components.playercontroller:GetCursorInventoryObject() == item)) then
+	if not IsBusy(inst) and
+		(	inst._activeitem == item or
+			(	inst._parent and
+				inst._parent.components.playercontroller and
+				inst._parent.components.playercontroller:GetCursorInventoryObject() == item
+			)
+		) and
+		not (inst._parent.components.playeractionpicker and inst._parent.components.playeractionpicker:IsBlockingAllActions())
+	then
         local eslot = item.replica.equippable:EquipSlot()
         local takeequip = SlotEquip(inst:GetEquippedItem(eslot), eslot)
         local giveitem = SlotEquip(item, eslot)
@@ -1074,7 +1078,9 @@ local function EquipActionItem(inst, item)
 end
 
 local function SwapEquipWithActiveItem(inst)
-    if not IsBusy(inst) and inst._activeitem ~= nil then
+	if not IsBusy(inst) and inst._activeitem and
+		not (inst._parent.components.playeractionpicker and inst._parent.components.playeractionpicker:IsBlockingAllActions())
+	then
         local eslot = inst._activeitem.replica.equippable:EquipSlot()
         local item = inst:GetEquippedItem(eslot)
         if item ~= nil then
@@ -1092,7 +1098,9 @@ local function SwapEquipWithActiveItem(inst)
 end
 
 local function TakeActiveItemFromEquipSlot(inst, eslot)
-    if not IsBusy(inst) and inst._activeitem == nil then
+	if not IsBusy(inst) and inst._activeitem == nil and
+		not (inst._parent.components.playeractionpicker and inst._parent.components.playeractionpicker:IsBlockingAllActions())
+	then
         local item = inst:GetEquippedItem(eslot)
         if item ~= nil then
             if item.replica.inventoryitem ~= nil and item.replica.inventoryitem:CanGoInContainer() then

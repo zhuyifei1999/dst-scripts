@@ -11,6 +11,9 @@ local HungerBadge = Class(Badge, function(self, owner)
     self.hungerarrow:SetClickable(false)
     self.hungerarrow:GetAnimState():AnimateWhilePaused(false)
 
+	self.inst:ListenForEvent("starticeskating", function() self.iceskating = true end, owner)
+	self.inst:ListenForEvent("stopiceskating", function() self.iceskating = nil end, owner)
+
     self:StartUpdating()
 end)
 
@@ -29,7 +32,8 @@ function HungerBadge:OnUpdate(dt)
 				gain = true
 			end
 
-			if self.owner:HasAnyTag("sleeping", "swimming_floater", "wonkey_run", "gallop_run") or
+			if self.iceskating or
+				self.owner:HasAnyTag("sleeping", "swimming_floater", "wonkey_run", "gallop_run") or
 				(self.owner.sg and self.owner.sg:HasAnyStateTag("floating_predict_move", "monkey_predict_run", "gallop_predict_run"))
 			then
 				drain = true

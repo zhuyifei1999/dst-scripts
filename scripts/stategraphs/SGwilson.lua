@@ -371,13 +371,18 @@ end
 
 local function ToggleOffPhysicsExceptWorld(inst)
 	inst.sg.statemem.isphysicstoggle = true
-	inst.Physics:SetCollisionMask(COLLISION.WORLD)
+	inst.Physics:SetCollisionMask(
+		inst.components.iceskater and
+		inst.components.iceskater:IsPhysicsWorldLimitsDisabled() and
+		COLLISION.GROUND or COLLISION.WORLD)
 end
 
 local function ToggleOnPhysics(inst)
     inst.sg.statemem.isphysicstoggle = nil
 	inst.Physics:SetCollisionMask(
-		COLLISION.WORLD,
+		inst.components.iceskater and
+		inst.components.iceskater:IsPhysicsWorldLimitsDisabled() and
+		COLLISION.GROUND or COLLISION.WORLD,
 		COLLISION.OBSTACLES,
 		COLLISION.SMALLOBSTACLES,
 		COLLISION.CHARACTERS,
@@ -497,19 +502,25 @@ local function ConfigureRunState(inst)
 		inst.sg.statemem.teetering = true
     elseif inst:HasTag("groggy") then
         inst.sg.statemem.groggy = true
-    elseif inst:IsCarefulWalking() and not inventory:EquipHasTag("flyingbroom") then
+	elseif inst.components.iceskater and inst.components.iceskater:IsSkating() then
+		inst.sg.statemem.iceskating = true
+		inst.sg:AddStateTag("noslip")
+	elseif inventory:EquipHasTag("flyingbroom") then
+		inst.sg.statemem.flyingbroom = true
+		inst.sg:AddStateTag("noslip")
+	elseif inst:IsCarefulWalking() then
         inst.sg.statemem.careful = true
 		inst.sg:AddStateTag("noslip")
+	elseif inventory:EquipHasTag("gallopstick") then
+		inst.sg.statemem.galloping = true
     else
         inst.sg.statemem.normal = true
         inst.sg.statemem.normalwonkey = inst:HasTag("wonkey") or nil
-        inst.sg.statemem.normalgalloping = inventory:EquipHasTag("gallopstick") or nil
-        inst.sg.statemem.normalflyingbroom = inventory:EquipHasTag("flyingbroom") or nil
+	end
 
-        if not inst.sg.statemem.normalgalloping then
-            inst.sg.mem.gallop_lastrotation = nil
-            inst.sg.mem.gallop_rotation_tracker = nil
-        end
+	if not inst.sg.statemem.galloping then
+		inst.sg.mem.gallop_lastrotation = nil
+		inst.sg.mem.gallop_rotation_tracker = nil
     end
 end
 
@@ -895,17 +906,11 @@ local function ConfigureWitchBroomFlying(inst, enable)
         if inst.components.carefulwalker then
             inst.components.carefulwalker:Enable(false)
         end
-        local nonslipgrituser = inst.components.nonslipgrituser or inst:AddComponent("nonslipgrituser")
-        nonslipgrituser:AddSource(inst)
 	else
 		inst:RemoveTag("notraptrigger")
 		inst.components.locomotor:EnableGroundSpeedMultiplier(true)
         if inst.components.carefulwalker then
             inst.components.carefulwalker:Enable(true)
-        end
-        local nonslipgrituser = inst.components.nonslipgrituser
-        if nonslipgrituser then
-            nonslipgrituser:RemoveSource(inst)
         end
 	end
 end
@@ -1286,6 +1291,7 @@ local actionhandlers =
             if action.invobject ~= nil then
                 return (action.invobject:HasTag("flute") and "play_flute")
                     or (action.invobject:HasTag("horn") and "play_horn")
+                    or (action.invobject:HasTag("bell2") and "use_beef_bell")
                     or (action.invobject:HasTag("bell") and "play_bell")
                     or (action.invobject:HasTag("whistle") and "play_whistle")
                     or nil
@@ -4334,15 +4340,13 @@ local states =
             end
 
             if pushanim then
-                for k, v in pairs(anims) do
-                    inst.AnimState:PushAnimation(v, k == #anims)
+				for _, v in ipairs(anims) do
+					inst.AnimState:PushAnimation(v)
                 end
             else
                 inst.AnimState:PlayAnimation(anims[1], #anims == 1)
-                for k, v in pairs(anims) do
-                    if k > 1 then
-                        inst.AnimState:PushAnimation(v, k == #anims)
-                    end
+				for i = 2, #anims do
+					inst.AnimState:PushAnimation(anims[i])
                 end
             end
 
@@ -11302,10 +11306,10 @@ local states =
 			--goose footsteps should always be light
 			inst.sg.mem.footsteps = (inst.sg.statemem.goose or inst.sg.statemem.goosegroggy) and 4 or 0
 
-            if inst.sg.statemem.normalflyingbroom then
+			if inst.sg.statemem.flyingbroom then
                 inst.sg:GoToState("run_flyingbroom_start")
                 return
-            elseif inst.sg.statemem.normalgalloping then
+			elseif inst.sg.statemem.galloping then
                 if inst.components.locomotor:GetTimeMoving() >= TUNING.YOTH_KNIGHTSTICK_TIME_TO_GALLOP then
 					inst.sg:GoToState("run_gallop", { --resuming after brief stop from changing directions, or resuming prediction after running into obstacle
                         lastrotation = inst.sg.mem.gallop_lastrotation,
@@ -11313,6 +11317,12 @@ local states =
                     })
 					return
 				end
+			elseif inst.sg.statemem.iceskating then
+				if inst.sg.lasttags["iceskating_skidding"] then
+					inst.sg:AddStateTag("iceskating_skidding")
+				end
+				inst.sg:GoToState("run_iceskating_start")
+				return
 			elseif inst.sg.statemem.normalwonkey then
 				if inst.components.locomotor:GetTimeMoving() >= TUNING.WONKEY_TIME_TO_RUN then
 					inst.sg:GoToState("run_monkey") --resuming after brief stop from changing directions, or resuming prediction after running into obstacle
@@ -11429,6 +11439,13 @@ local states =
 
         onenter = function(inst)
             ConfigureRunState(inst)
+			if inst.sg.statemem.flyingbroom then
+				inst.sg:GoToState("run_flyingbroom_start")
+				return
+			elseif inst.sg.statemem.iceskating then
+				inst.sg:GoToState("run_iceskating")
+				return
+			end
             inst.components.locomotor:RunForward()
 
             local anim = GetRunStateAnim(inst)
@@ -11446,12 +11463,7 @@ local states =
         end,
 
         onupdate = function(inst)
-            if inst.sg.statemem.normalflyingbroom then
-                if not inst.sg.statemem.channelcast then
-                    inst.sg:GoToState("run_flyingbroom_start")
-                    return
-                end
-            elseif inst.sg.statemem.normalgalloping then
+			if inst.sg.statemem.galloping then
                 if not inst.sg.statemem.channelcast and inst.components.locomotor:GetTimeMoving() >= TUNING.YOTH_KNIGHTSTICK_TIME_TO_GALLOP then
 					inst.sg:GoToState("run_gallop_start")
 					return
@@ -11749,6 +11761,11 @@ local states =
                     inst.sg:GoToState("run")
                 end
             end),
+			EventHandler("starticeskating", function(inst)
+				if inst.sg.statemem.normal then
+					inst.sg:GoToState("run_iceskating")
+				end
+			end),
         },
 
         ontimeout = function(inst)
@@ -11762,6 +11779,13 @@ local states =
 
         onenter = function(inst)
             ConfigureRunState(inst)
+			if inst.sg.statemem.iceskating then
+				if inst.sg.lasttags["iceskating_skidding"] then
+					inst.sg:AddStateTag("iceskating_skidding")
+				end
+				inst.sg:GoToState("run_iceskating_stop")
+				return
+			end
             inst.components.locomotor:Stop()
 			local anim = GetRunStateAnim(inst)
 			if anim == "teeter" then
@@ -11770,24 +11794,28 @@ local states =
 				end
 				inst.sg:GoToState("idle", true)
 				return
-			elseif anim == "run_woby" and inst.sg.lasttags and inst.sg.lasttags["sprint_woby"] then
-				anim = "sprint_woby"
-				inst.SoundEmitter:PlaySound("dontstarve/characters/walter/woby/big/chuff", nil, nil, true)
-            elseif anim == "run" and inst.sg.lasttags and inst.sg.lasttags["monkey"] then
-                anim = "run_monkey"
-                inst.sg.statemem.monkeyrunning = true
-                inst.Transform:SetPredictedSixFaced()
-            elseif anim == "run" and inst.sg.lasttags and inst.sg.lasttags["galloping"] then
-                anim = "run_gallop"
-            elseif anim == "run" and inst.sg.lasttags and inst.sg.lasttags["flyingonbroom"] then
-                anim = "run_witchbroom"
+			elseif anim == "run_woby" then
+				if inst.sg.lasttags["sprint_woby"] then
+					anim = "sprint_woby"
+					inst.SoundEmitter:PlaySound("dontstarve/characters/walter/woby/big/chuff", nil, nil, true)
+				end
+			elseif anim == "run" then
+				if inst.sg.lasttags["monkey"] then
+					anim = "run_monkey"
+					inst.sg.statemem.monkeyrunning = true
+					inst.Transform:SetPredictedSixFaced()
+				elseif inst.sg.lasttags["galloping"] then
+					anim = "run_gallop"
+				elseif inst.sg.lasttags["flyingonbroom"] then
+					anim = "run_witchbroom"
+				end
             end
 			inst.AnimState:PlayAnimation(anim.."_pst")
 
             if inst.sg.statemem.moose or inst.sg.statemem.moosegroggy then
                 PlayMooseFootstep(inst, .6, true)
                 DoFoleySounds(inst)
-            elseif inst.sg.statemem.normalgalloping then
+			elseif inst.sg.statemem.galloping then
                 inst.SoundEmitter:PlaySound("dontstarve/movement/run_horseshoes", nil, nil, true)
                 PlayFootstep(inst, 0.5, true)
                 DoFoleySounds(inst)
@@ -11869,9 +11897,14 @@ local states =
                     inst.sg:GoToState("run")
                 end
             end),
+			EventHandler("starticeskating", function(inst)
+				inst.sg:GoToState("run_iceskating")
+			end),
             EventHandler("animover", function(inst)
-                inst.sg.statemem.monkeyrunning = true
-                inst.sg:GoToState("run_monkey")
+				if inst.AnimState:AnimDone() then
+					inst.sg.statemem.monkeyrunning = true
+					inst.sg:GoToState("run_monkey")
+				end
             end),
         },
 
@@ -11943,6 +11976,9 @@ local states =
                     inst.sg:GoToState("run")
                 end
             end),
+			EventHandler("starticeskating", function(inst)
+				inst.sg:GoToState("run_iceskating")
+			end),
         },
 
         ontimeout = function(inst)
@@ -12092,7 +12128,7 @@ local states =
 
         onenter = function(inst)
             ConfigureRunState(inst)
-            if not inst.sg.statemem.normalgalloping then
+			if not inst.sg.statemem.galloping then
                 inst.sg:GoToState("run")
                 return
             end
@@ -12135,6 +12171,9 @@ local states =
                     inst.sg:GoToState("run")
                 end
             end),
+			EventHandler("starticeskating", function(inst)
+				inst.sg:GoToState("run_iceskating")
+			end),
             EventHandler("animover", function(inst)
                 inst.sg:GoToState("run_gallop")
             end),
@@ -12147,7 +12186,7 @@ local states =
 
         onenter = function(inst, data)
             ConfigureRunState(inst)
-            if not inst.sg.statemem.normalgalloping then
+			if not inst.sg.statemem.galloping then
                 inst.sg:GoToState("run")
                 return
             end
@@ -12240,10 +12279,13 @@ local states =
                     inst.sg:GoToState("run")
                 end
             end),
+			EventHandler("starticeskating", function(inst)
+				inst.sg:GoToState("run_iceskating")
+			end),
         },
 
         ontimeout = function(inst)
-            inst.sg.statemem.galloping = true
+			inst.sg.statemem.not_interrupted = true
             inst.sg:GoToState("run_gallop", {
                 lastrotation = inst.sg.statemem.lastrotation,
                 rotation_tracker = inst.sg.statemem.rotation_tracker,
@@ -12251,7 +12293,7 @@ local states =
         end,
 
         onexit = function(inst)
-            if not inst.sg.statemem.galloping then
+			if not inst.sg.statemem.not_interrupted then
 				inst.components.playerspeedmult:RemoveCappedPredictedSpeedMult("gallop_run")
                 inst.components.hunger.burnratemodifiers:RemoveModifier(inst, "gallop_run")
 				inst:RemoveTag("gallop_run")
@@ -13311,8 +13353,8 @@ local states =
 
         timeline =
         {
+			FrameEvent(72, function(inst) inst.SoundEmitter:PlaySound("turnoftides/common/together/water/splash/medium") end),
             TimeEvent(75 * FRAMES, function(inst)
-				inst.SoundEmitter:PlaySound("turnoftides/common/together/water/splash/medium")
 				if inst.sg.statemem.float then
 					local floater = FindPlayerFloater(inst)
 					if floater then
@@ -13383,6 +13425,18 @@ local states =
         end,
     },
 
+	State{
+		name = "sink_fast_from_falling",
+		onenter = function(inst, data)
+			inst.sg:GoToState("sink_fast", data)
+			if inst.sg.currentstate.name == "sink_fast" then
+				local dt = 10 * FRAMES
+				inst.AnimState:SetTime(inst.AnimState:GetCurrentAnimationTime() + dt)
+				inst.sg:FastForward(dt)
+			end
+		end,
+	},
+
     State{
         name = "sink_fast",
         tags = { "busy", "nopredict", "nomorph", "drowning", "nointerrupt" },
@@ -13419,6 +13473,7 @@ local states =
 
         timeline =
         {
+			FrameEvent(12, function(inst) inst.SoundEmitter:PlaySound("turnoftides/common/together/water/splash/medium") end),
             TimeEvent(14 * FRAMES, function(inst)
                 inst.AnimState:Show("float_front")
                 inst.AnimState:Show("float_back")
@@ -13714,6 +13769,18 @@ local states =
             end),
         },
     },
+
+	State{
+		name = "abyss_fall_from_falling",
+		onenter = function(inst, teleport_pt)
+			inst.sg:GoToState("abyss_fall", teleport_pt)
+			if inst.sg.currentstate.name == "abyss_fall" then
+				local dt = 20 * FRAMES
+				inst.AnimState:SetTime(inst.AnimState:GetCurrentAnimationTime() + dt)
+				inst.sg:FastForward(dt)
+			end
+		end,
+	},
 
 	State{
 		name = "abyss_fall",
@@ -14471,6 +14538,18 @@ local states =
                 inst.SoundEmitter:PlaySound("dontstarve/movement/bodyfall_dirt")
             end),
 			FrameEvent(10, function(inst)
+				local drownable = inst.components.drownable
+				if drownable then
+					local fallingreason = drownable:GetFallingReason()
+					if fallingreason == FALLINGREASON.OCEAN then
+						inst.sg:GoToState("sink_fast_from_falling")
+						return
+					elseif fallingreason == FALLINGREASON.VOID then
+						inst.sg:GoToState("abyss_fall_from_falling")
+						return
+					end
+				end
+
 				inst.sg.statemem.landed = true
 				inst.sg:RemoveStateTag("nointerrupt")
 				inst.sg:RemoveStateTag("jumping")
@@ -15526,13 +15605,7 @@ local states =
             end),
             TimeEvent(86 * FRAMES, function(inst)
                 inst.sg.statemem.physicsrestored = true
-				inst.Physics:SetCollisionMask(
-					COLLISION.WORLD,
-					COLLISION.OBSTACLES,
-					COLLISION.SMALLOBSTACLES,
-					COLLISION.CHARACTERS,
-					COLLISION.GIANTS
-				)
+				ToggleOnPhysics(inst)
 
                 inst.AnimState:PlayAnimation("corpse_revive")
                 if inst.sg.statemem.fade ~= nil then
@@ -15585,13 +15658,7 @@ local states =
             inst.components.colouradder:PopColour("corpse_rebirth")
 
             if not inst.sg.statemem.physicsrestored then
-				inst.Physics:SetCollisionMask(
-					COLLISION.WORLD,
-					COLLISION.OBSTACLES,
-					COLLISION.SMALLOBSTACLES,
-					COLLISION.CHARACTERS,
-					COLLISION.GIANTS
-				)
+				ToggleOnPhysics(inst)
             end
 
             SerializeUserSession(inst)
@@ -19794,7 +19861,19 @@ local states =
             TimeEvent(8 * FRAMES, function(inst)
                 inst.SoundEmitter:PlaySound("dontstarve/movement/bodyfall_dirt")
             end),
-			FrameEvent(11, function(inst)
+			FrameEvent(10, function(inst)
+				local drownable = inst.components.drownable
+				if drownable then
+					local fallingreason = drownable:GetFallingReason()
+					if fallingreason == FALLINGREASON.OCEAN then
+						inst.sg:GoToState("sink_fast_from_falling")
+						return
+					elseif fallingreason == FALLINGREASON.VOID then
+						inst.sg:GoToState("abyss_fall_from_falling")
+						return
+					end
+				end
+
 				inst.sg:AddStateTag("lyingdown")
 			end),
 			FrameEvent(20 + 13, function(inst)
@@ -28834,7 +28913,7 @@ local states =
 
         onenter = function(inst)
             ConfigureRunState(inst)
-            if not inst.sg.statemem.normalflyingbroom then
+			if not inst.sg.statemem.flyingbroom then
                 inst.sg:GoToState("run")
                 return
             end
@@ -28870,8 +28949,13 @@ local states =
                     inst.sg:GoToState("run")
                 end
             end),
+			EventHandler("starticeskating", function(inst)
+				inst.sg:GoToState("run_iceskating_start")
+			end),
             EventHandler("animover", function(inst)
-                inst.sg:GoToState("run_flyingbroom")
+				if inst.AnimState:AnimDone() then
+					inst.sg:GoToState("run_flyingbroom")
+				end
             end),
         },
     },
@@ -28882,7 +28966,7 @@ local states =
 
         onenter = function(inst, data)
             ConfigureRunState(inst)
-            if not inst.sg.statemem.normalflyingbroom then
+			if not inst.sg.statemem.flyingbroom then
                 inst.sg:GoToState("run")
                 return
             end
@@ -28939,15 +29023,18 @@ local states =
                     inst.sg:GoToState("run")
                 end
             end),
+			EventHandler("starticeskating", function(inst)
+				inst.sg:GoToState("run_iceskating_start")
+			end),
         },
 
         ontimeout = function(inst)
-            inst.sg.statemem.flyingbroom = true
+			inst.sg.statemem.not_interrupted = true
             inst.sg:GoToState("run_flyingbroom")
         end,
 
         onexit = function(inst)
-            if not inst.sg.statemem.flyingbroom then
+			if not inst.sg.statemem.not_interrupted then
                 ConfigureWitchBroomFlying(inst, false)
                 inst.SoundEmitter:KillSound("witchbroom_lp")
                 inst.SoundEmitter:KillSound("witchbroom_rustle_lp")
@@ -28955,6 +29042,389 @@ local states =
         end,
     },
 
+	-- Winter's Feast 2026
+
+	State{
+		name = "run_iceskating_start",
+		tags = { "moving", "running", "canrotate", "iceskating", "autopredict" },
+
+		onenter = function(inst)
+			ConfigureRunState(inst)
+			if not inst.sg.statemem.iceskating then
+				inst.sg:GoToState("run")
+				return
+			end
+			inst.components.locomotor:RunForward()
+
+			if inst.sg.lasttags["iceskating_skidding"] then
+				inst.sg:AddStateTag("iceskating_skidding")
+				if inst.AnimState:IsCurrentAnimation("skate_ice_stop_r") or
+					inst.AnimState:IsCurrentAnimation("skate_ice_stop_l")
+				then
+					inst.sg.statemem.skidding = true
+					return
+				elseif inst.AnimState:IsCurrentAnimation("skate_ice_stop_m") then
+					inst.Transform:SetPredictedEightFaced()
+					inst.sg.statemem.skidding = true
+					return
+				elseif inst.AnimState:IsCurrentAnimation("skate_ice_pst") or
+					inst.AnimState:IsCurrentAnimation("skate_ice_idle")
+				then
+					return
+				end
+			end
+
+			inst.AnimState:PlayAnimation(inst.sg.laststate.name == "run_iceskating_skid" and "skate_ice_stop_to_loop" or "skate_ice_pre")
+		end,
+
+		timeline =
+		{
+			FrameEvent(2, function(inst)
+				if inst.sg:HasStateTag("iceskating_skidding") then
+					inst.sg:RemoveStateTag("iceskating_skidding")
+					if inst.sg.statemem.skidding then
+						inst.sg.statemem.skidding = nil
+						inst.Transform:ClearPredictedFacingModel()
+						inst.AnimState:PlayAnimation("skate_ice_stop_to_loop")
+					else
+						inst.AnimState:PlayAnimation("skate_ice_pre")
+					end
+					inst.AnimState:SetTime(inst.sg:GetTimeInState())
+				end
+			end),
+			FrameEvent(3, DoFoleySounds),
+		},
+
+		onupdate = function(inst)--, dt)
+			if not (inst.components.iceskater and inst.components.iceskater:IsSkating()) then
+				inst.sg:GoToState("run")
+				return
+			end
+			inst.components.locomotor:RunForward()
+		end,
+
+		events =
+		{
+			EventHandler("iceskating_skid", function(inst, data)
+				if data and data.skidside then
+					inst.sg:GoToState("run_iceskating_skid", data.skidside)
+				elseif inst.sg:HasStateTag("iceskating_skidding") then
+					inst.sg:RemoveStateTag("iceskating_skidding")
+					if inst.sg.statemem.skidding then
+						inst.sg.statemem.skidding = nil
+						inst.Transform:ClearPredictedFacingModel()
+						inst.AnimState:PlayAnimation("skate_ice_stop_to_loop")
+					else
+						inst.AnimState:PlayAnimation("skate_ice_pre")
+					end
+					inst.AnimState:SetTime(inst.sg:GetTimeInState())
+				end
+			end),
+			EventHandler("gogglevision", function(inst, data)
+				if not data.enabled and inst:IsInAnyStormOrCloud() then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("stormlevel", function(inst, data)
+				if data.level >= TUNING.SANDSTORM_FULL_LEVEL and not inst.components.playervision:HasGoggleVision() then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("miasmalevel", function(inst, data)
+				if data.level >= 1 and not inst.components.playervision:HasGoggleVision() then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("carefulwalking", function(inst, data)
+				if data.careful then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("animover", function(inst)
+				if inst.AnimState:AnimDone() then
+					inst.sg:GoToState("run_iceskating")
+				end
+			end),
+		},
+
+		onexit = function(inst)
+			if inst.sg.statemem.skidding then
+				inst.Transform:ClearPredictedFacingModel()
+			end
+		end,
+	},
+
+	State{
+		name = "run_iceskating",
+		tags = { "moving", "running", "canrotate", "iceskating", "autopredict" },
+
+		onenter = function(inst)
+			ConfigureRunState(inst)
+			if not inst.sg.statemem.iceskating then
+				inst.sg:GoToState("run")
+				return
+			elseif not inst.AnimState:IsCurrentAnimation("skate_ice_loop") then
+				inst.AnimState:PlayAnimation("skate_ice_loop", true)
+			end
+			inst.components.locomotor:RunForward()
+			inst.sg:SetTimeout(inst.AnimState:GetCurrentAnimationLength())
+		end,
+
+		timeline =
+		{
+			FrameEvent(1, function(inst) inst:PushEvent("iceskating_sfx", "skate1") end),
+			FrameEvent(15, DoFoleySounds),
+			FrameEvent(23, function(inst) inst:PushEvent("iceskating_sfx", "skate2") end),
+			FrameEvent(37, DoFoleySounds),
+		},
+
+		onupdate = function(inst)--, dt)
+			if not (inst.components.iceskater and inst.components.iceskater:IsSkating()) then
+				inst.sg:GoToState("run")
+				return
+			end
+			inst.components.locomotor:RunForward()
+		end,
+
+		events =
+		{
+			EventHandler("iceskating_skid", function(inst, data)
+				if data and data.skidside then
+					inst.sg:GoToState("run_iceskating_skid", data.skidside)
+				end
+			end),
+			EventHandler("gogglevision", function(inst, data)
+				if not data.enabled and inst:IsInAnyStormOrCloud() then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("stormlevel", function(inst, data)
+				if data.level >= TUNING.SANDSTORM_FULL_LEVEL and not inst.components.playervision:HasGoggleVision() then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("miasmalevel", function(inst, data)
+				if data.level >= 1 and not inst.components.playervision:HasGoggleVision() then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("carefulwalking", function(inst, data)
+				if data.careful then
+					inst.sg:GoToState("run")
+				end
+			end),
+		},
+
+		ontimeout = function(inst)
+			inst.sg:GoToState("run_iceskating")
+		end,
+
+		onexit = function(inst)
+			if inst.sg.statemem.accel_t then
+				inst.components.playerspeedmult:RemovePredictedSpeedMult("iceskating_accel")
+			end
+		end,
+	},
+
+	State{
+		name = "run_iceskating_skid",
+		tags = { "moving", "running", "canrotate", "iceskating", "iceskating_skidding", "autopredict" },
+
+		onenter = function(inst, skidside)
+			ConfigureRunState(inst)
+			if not inst.sg.statemem.iceskating then
+				inst.sg:GoToState("run")
+				return
+			end
+
+			inst.components.locomotor:RunForward()
+
+			inst.sg.statemem.skidside = skidside or "m"
+			local anim = "skate_ice_stop_"..inst.sg.statemem.skidside
+
+			if inst.sg:InNewState() and inst.sg.lasttags["iceskating_skidding"] then
+				inst.sg.statemem.nosound = true
+				if inst.AnimState:IsCurrentAnimation("skate_ice_pst") or
+					inst.AnimState:IsCurrentAnimation("skate_ice_loop")
+				then
+					return
+				elseif inst.AnimState:IsCurrentAnimation(anim) then
+					if inst.sg.statemem.skidside == "m" then
+						inst.Transform:SetPredictedEightFaced()
+					end
+					return
+				end
+			end
+			if inst.sg.statemem.skidside == "m" then
+				inst.Transform:SetPredictedEightFaced()
+			end
+			inst.AnimState:PlayAnimation(anim)
+		end,
+
+		timeline =
+		{
+			FrameEvent(0, function(inst)
+				if not inst.sg.statemem.nosound then
+					inst:PushEvent("iceskating_sfx", "skid")
+					DoFoleySounds(inst)
+				end
+			end),
+		},
+
+		onupdate = function(inst)--, dt)
+			if not (inst.components.iceskater and inst.components.iceskater:IsSkating()) then
+				inst.sg:GoToState("run")
+				return
+			end
+			inst.components.locomotor:RunForward()
+		end,
+
+		events =
+		{
+			EventHandler("iceskating_skid", function(inst, data)
+				local skidside = data and data.skidside
+				if skidside == nil then
+					inst.sg:RemoveStateTag("iceskating_skidding")
+					inst.sg:GoToState("run_iceskating_start")
+				elseif skidside ~= inst.sg.statemem.skidside then
+					inst.sg:GoToState("run_iceskating_skid", skidside)
+				end
+			end),
+			EventHandler("gogglevision", function(inst, data)
+				if not data.enabled and inst:IsInAnyStormOrCloud() then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("stormlevel", function(inst, data)
+				if data.level >= TUNING.SANDSTORM_FULL_LEVEL and not inst.components.playervision:HasGoggleVision() then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("miasmalevel", function(inst, data)
+				if data.level >= 1 and not inst.components.playervision:HasGoggleVision() then
+					inst.sg:GoToState("run")
+				end
+			end),
+			EventHandler("carefulwalking", function(inst, data)
+				if data.careful then
+					inst.sg:GoToState("run")
+				end
+			end),
+		},
+
+		onexit = function(inst)
+			if inst.sg.statemem.skidside == "m" then
+				inst.Transform:ClearPredictedFacingModel()
+			end
+		end,
+	},
+
+	State{
+		name = "run_iceskating_stop",
+		tags = { "canrotate", "iceskating", "idle", "autopredict" },
+
+		onenter = function(inst)
+			ConfigureRunState(inst)
+			if not inst.sg.statemem.iceskating then
+				inst.sg:GoToState("run_stop")
+				return
+			end
+
+			inst.components.locomotor:Stop()
+
+			if inst.sg.lasttags["iceskating_skidding"] then
+				inst.sg:AddStateTag("iceskating_skidding")
+			end
+
+			if not inst.sg:InNewState() then
+				inst.sg.statemem.softsound = true
+			elseif inst.AnimState:AnimDone() or not inst.sg:HasStateTag("iceskating_skidding") then
+				if inst.AnimState:IsCurrentAnimation("skate_ice_stop_r") or
+					inst.AnimState:IsCurrentAnimation("skate_ice_stop_l") or
+					inst.AnimState:IsCurrentAnimation("skate_ice_stop_m")
+				then
+					inst.sg.statemem.softsound = true
+				end
+			elseif inst.AnimState:IsCurrentAnimation("skate_ice_stop_r") or
+				inst.AnimState:IsCurrentAnimation("skate_ice_stop_l")
+			then
+				inst.sg.statemem.skidding = true
+				inst.sg.statemem.nosound = true
+				return
+			elseif inst.AnimState:IsCurrentAnimation("skate_ice_stop_m") then
+				inst.Transform:SetPredictedEightFaced()
+				inst.sg.statemem.skidding = true
+				inst.sg.statemem.nosound = true
+				return
+			elseif inst.AnimState:IsCurrentAnimation("skate_ice_pst") or
+				inst.AnimState:IsCurrentAnimation("skate_ice_idle")
+			then
+				inst.sg.statemem.nosound = true
+				return
+			end
+
+			inst.AnimState:PlayAnimation("skate_ice_pst")
+			inst.AnimState:PushAnimation("skate_ice_idle")
+		end,
+
+		timeline =
+		{
+			FrameEvent(0, function(inst)
+				if inst.sg.statemem.softsound then
+					inst.SoundEmitter:PlaySound("dontstarve/wilson/ice_skate", nil, 0.3, true)
+				elseif not inst.sg.statemem.nosound then
+					inst:PushEvent("iceskating_sfx", "stop")
+				end
+			end),
+		},
+
+		onupdate = function(inst)--, dt)
+			if not (inst.components.iceskater and inst.components.iceskater:IsSkating()) then
+				inst.sg:GoToState("run_stop")
+			end
+		end,
+
+		events =
+		{
+			EventHandler("iceskating_skid", function(inst, data)
+				if inst.sg.statemem.skidding and not (data and data.skidside) then
+					inst.sg:RemoveStateTag("iceskating_skidding")
+					inst.sg:GoToState("run_iceskating_stop")
+				end
+			end),
+			EventHandler("animover", function(inst)
+				if inst.sg.statemem.skidding and inst.AnimState:AnimDone() then
+					inst.sg:GoToState("run_iceskating_stop")
+				end
+			end),
+			EventHandler("gogglevision", function(inst, data)
+				if not data.enabled and inst:IsInAnyStormOrCloud() then
+					inst.sg:GoToState("run_stop")
+				end
+			end),
+			EventHandler("stormlevel", function(inst, data)
+				if data.level >= TUNING.SANDSTORM_FULL_LEVEL and not inst.components.playervision:HasGoggleVision() then
+					inst.sg:GoToState("run_stop")
+				end
+			end),
+			EventHandler("miasmalevel", function(inst, data)
+				if data.level >= 1 and not inst.components.playervision:HasGoggleVision() then
+					inst.sg:GoToState("run_stop")
+				end
+			end),
+			EventHandler("carefulwalking", function(inst, data)
+				if data.careful then
+					inst.sg:GoToState("run_stop")
+				end
+			end),
+		},
+
+		onexit = function(inst)
+			if inst.sg.statemem.skidding then
+				inst.Transform:ClearPredictedFacingModel()
+			end
+		end,
+	},
 }
 
 local hop_timelines =

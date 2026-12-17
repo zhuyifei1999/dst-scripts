@@ -221,16 +221,24 @@ local function fire_portal_event(inst)
     local portal_event_spawns = {
         "cutgrass",
         "cutgrass",
-        "dug_bananabush",
-        "dug_monkeytail",
-        "palmcone_seed",
-        "palmcone_seed",
-        "powder_monkey",
         "rocks",
         "rocks",
         "twigs",
         "twigs",
     }
+    if TUNING.MONKEYISLAND_PORTAL_BANANABUSHWEIGHT > 0 then
+        table.insert(portal_event_spawns, "dug_bananabush")
+    end
+    if TUNING.MONKEYISLAND_PORTAL_MONKEYTAILWEIGHT > 0 then
+        table.insert(portal_event_spawns, "dug_monkeytail")
+    end
+    if TUNING.MONKEYISLAND_PORTAL_PALMCONE_SEEDWEIGHT > 0 then
+        table.insert(portal_event_spawns, "palmcone_seed")
+        table.insert(portal_event_spawns, "palmcone_seed")
+    end
+    if TUNING.MONKEYISLAND_PORTAL_POWDERMONKEYWEIGHT > 0 then
+        table.insert(portal_event_spawns, "powder_monkey")
+    end
     shuffleArray(portal_event_spawns)
 
     -- Being explicit that we want to reference i after the loop, so we can

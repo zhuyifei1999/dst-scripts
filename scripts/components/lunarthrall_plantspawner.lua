@@ -1,10 +1,6 @@
 
 local SCREEN_DIST_SQ = PLAYER_CAMERA_SEE_DISTANCE_SQ
 
-local TIME_UNIT = TUNING.SEG_TIME*8
-
-local PERIODIC_TIME = TUNING.TOTAL_DAY_TIME *2
-
 local EXISTING_PLANT_SPACE = 30
 
 local function getrifts()
@@ -39,7 +35,7 @@ local function SpawnThralls()
         --print("self.waves_to_release",self.waves_to_release)
         self.currentrift.SoundEmitter:PlaySound("monkeyisland/portal/buildup_burst")
         self.inst:DoTaskInTime(4,function()
-            
+
             if self._nextspawn then
                 self._nextspawn:Cancel()
                 self._nextspawn = nil
@@ -62,83 +58,86 @@ local function SpawnThralls()
                 end
 
                 -- find herd to infest
-                local plants = {}
+                if TUNING.LUNARTHRALL_PLANT_WAVES_ENABLED then
+                    local plants = {}
 
-                local herd = self:FindHerd()
+                    local herd = self:FindHerd()
 
-                if not herd then
-                    -- MAYBE FIND SOME WILD PLANTS?
-                    local patch = self:FindWildPatch()
-                    if patch and #patch > 0 then
-                        for i,member in ipairs(patch)do
-                            table.insert(plants,member)
+                    if not herd then
+                        -- MAYBE FIND SOME WILD PLANTS?
+                        local patch = self:FindWildPatch()
+                        if patch and #patch > 0 then
+                            for i,member in ipairs(patch)do
+                                table.insert(plants,member)
+                            end
+                        else
+                            --"NOTHING FOUND THIS TIME"
+                            return
                         end
                     else
-                        --"NOTHING FOUND THIS TIME"
-                        return
-                    end
-                else
-                    --"ALL PLANTS IN HERD"
-                    for member, bool in pairs(herd.components.herd.members)do
-                        table.insert(plants,member)
-                    end
-                end
-
-                local targets = {}
-                local SPACE = 2.5
-                local MAX_SPACE = 8
-                local number_spawned = 0
-               
-                while #plants > 0 and number_spawned < 3 do
-                    local random = math.random(1,#plants)
-                    local plant = plants[random]
-                    if plant then
-
-                        local eligable = true
-
-                        if eligable then
-                            if self.targetedplants[plant.GUID] then
-                                eligable = false
-                            end
+                        --"ALL PLANTS IN HERD"
+                        for member, bool in pairs(herd.components.herd.members)do
+                            table.insert(plants,member)
                         end
+                    end
 
-                        if eligable then
-                            -- NO EXISTING PLANTS TOO CLOSE.
-                            local x,y,z = plant.Transform:GetWorldPosition()
-                            local ents = TheSim:FindEntities(x,y,z, EXISTING_PLANT_SPACE, PLANT_MUST)
-                            if #ents > 0 then
-                                eligable = false
-                            end
-                        end
+                    local targets = {}
+                    local SPACE = TUNING.LUNARTHRALL_PLANT_MIN_SPACE
+                    local MAX_SPACE = TUNING.LUNARTHRALL_PLANT_MAX_SPACE
+                    local number_spawned = 0
 
-                        if eligable and #targets > 0 then
-                            -- NO TARGETED PLANTS ARE TOO CLOSE.
-                            for t,target in ipairs(targets)do
-                                if target:GetDistanceSqToInst(plant) < SPACE*SPACE then
+
+                    while #plants > 0 and number_spawned < TUNING.LUNARTHRALL_PLANT_WAVES_PLANT_COUNT do
+                        local random = math.random(1,#plants)
+                        local plant = plants[random]
+                        if plant then
+
+                            local eligable = true
+
+                            if eligable then
+                                if self.targetedplants[plant.GUID] then
                                     eligable = false
                                 end
                             end
 
-                            -- FIND PLACE CLOSEISH TO TARGETED PLANTS.
-                            for t,target in ipairs(targets)do
-                                if target:GetDistanceSqToInst(plant) > MAX_SPACE*MAX_SPACE then
+                            if eligable and not TUNING.LUNARTHRALL_PLANT_WAVES_CANSPAWNTOOTHERPLANT then
+                                -- NO EXISTING PLANTS TOO CLOSE.
+                                local x,y,z = plant.Transform:GetWorldPosition()
+                                local ents = TheSim:FindEntities(x,y,z, EXISTING_PLANT_SPACE, PLANT_MUST)
+                                if #ents > 0 then
                                     eligable = false
                                 end
                             end
-                        end
 
-                        if eligable then
-                            number_spawned = number_spawned + 1
-                            table.insert(targets,plant)
-                            self.targetedplants[plant.GUID] = true
+                            if eligable and #targets > 0 then
+                                -- NO TARGETED PLANTS ARE TOO CLOSE.
+                                for t,target in ipairs(targets)do
+                                    if target:GetDistanceSqToInst(plant) < SPACE*SPACE then
+                                        eligable = false
+                                    end
+                                end
+
+                                -- FIND PLACE CLOSEISH TO TARGETED PLANTS.
+                                for t,target in ipairs(targets)do
+                                    if target:GetDistanceSqToInst(plant) > MAX_SPACE*MAX_SPACE then
+                                        eligable = false
+                                    end
+                                end
+                            end
+
+                            if eligable then
+                                number_spawned = number_spawned + 1
+                                table.insert(targets,plant)
+                                self.targetedplants[plant.GUID] = true
+                            end
                         end
+                        table.remove(plants,random)
                     end
-                    table.remove(plants,random)
-                end
 
-                for i,target  in ipairs(targets)do
-                    local task = self.inst:DoTaskInTime(math.random()*2, releasethrall, target)
-                    self.spawntasks[task] = true
+                    for i,target  in ipairs(targets)do
+                        local task = self.inst:DoTaskInTime(math.random()*2, releasethrall, target)
+                        self.spawntasks[task] = true
+                    end
                 end
             end
         end)
@@ -150,34 +149,31 @@ local function setTimeForPoralRelease()
     local self = TheWorld.components.lunarthrall_plantspawner
     local rifts = getrifts()
     if rifts then
-        self._nextspawn = self.inst:DoTaskInTime(TIME_UNIT + (math.random()*TIME_UNIT) - (TIME_UNIT/2),  SpawnThralls )
+        local timeunit = TUNING.LUNARTHRALL_PLANT_WAVES_SPAWN_RANDOMVAR
+        self._nextspawn = self.inst:DoTaskInTime(timeunit + (math.random()*timeunit) - (timeunit/2), SpawnThralls)
 
-    
         if self._spawntask then
             self._spawntask:Cancel()
             self._spawntask = nil
         end
-          
-        self._spawntask = self.inst:DoTaskInTime(PERIODIC_TIME, setTimeForPoralRelease)
+
+        self._spawntask = self.inst:DoTaskInTime(TUNING.LUNARTHRALL_PLANT_WAVES_PERIOD, setTimeForPoralRelease)
     end
 end
 
 
 local function OnLunarRiftReachedMaxSize(source, rift)
-    --print("MAX SIZE REACHED")
-
     local self = TheWorld.components.lunarthrall_plantspawner
     if not self.currentrift then
         self.currentrift = rift
     end
     if not self.waves_to_release then
-        self.waves_to_release = 3 + math.random(1,3)
-    end    
+        self.waves_to_release = TUNING.LUNARTHRALL_PLANT_WAVES_TO_RELEASE_BASE + math.random(TUNING.LUNARTHRALL_PLANT_WAVES_TO_RELEASE_VAR)
+    end
     if not self._spawntask then
-        self._spawntask = self.inst:DoTaskInTime(PERIODIC_TIME, setTimeForPoralRelease)
+        self._spawntask = self.inst:DoTaskInTime(TUNING.LUNARTHRALL_PLANT_WAVES_PERIOD, setTimeForPoralRelease)
     end
     setTimeForPoralRelease()
-    
 end
 
 local function herdremoved(plantherd)
@@ -203,12 +199,12 @@ local function OnLunarPortalRemoved(source, portal)
             self._spawntask:Cancel()
             self._spawntask = nil
         end
-    
+
         if self._nextspawn then
             self._nextspawn:Cancel()
             self._nextspawn = nil
         end
-        
+
         self.waves_to_release = nil
         self.currentrift = nil
     end
@@ -335,7 +331,6 @@ local function caninfest(target)
 end
 
 local PLANTS_MUST = {"plant", "lunarplant_target"}
-local HUSK_MUST = {"lunarthrall_plant"}
 function Lunarthrall_plantspawner:FindWildPatch()
     local tries = {}
     
@@ -379,8 +374,7 @@ function Lunarthrall_plantspawner:FindHerd()
         local count = 0
         for member, i in pairs(herd.components.herd.members) do
             local pt = Vector3(member.Transform:GetWorldPosition())
-            local ents = TheSim:FindEntities(pt.x,pt.y,pt.z, EXISTING_PLANT_SPACE, HUSK_MUST)
-            if #ents <= 0 then
+            if TUNING.LUNARTHRALL_PLANT_WAVES_CANSPAWNTOOTHERPLANT or (TheSim:CountEntities(pt.x,pt.y,pt.z, EXISTING_PLANT_SPACE, PLANT_MUST) <= 0) then
                 if not member.lunarthrall_plant and
                     (not member.components.witherable or not member.components.witherable:IsWithered()) then
                     count = count +1
@@ -401,8 +395,6 @@ function Lunarthrall_plantspawner:FindHerd()
 end
 
 function Lunarthrall_plantspawner:FindPlant()
-    local plant = nil
-
     local choices = {}
 
     for i, herd in ipairs(self.plantherds)do
@@ -415,25 +407,21 @@ function Lunarthrall_plantspawner:FindPlant()
     end
 
     if #choices > 0 then
-        local plant = choices[math.random(1,#choices)]
-        return plant
+        return choices[math.random(1,#choices)]
     end
 end
 
-
 function Lunarthrall_plantspawner:InvadeTarget(target)
-
     if target and target:IsValid() then
         local x, y, z = target.Transform:GetWorldPosition()
         local visible = IsAnyPlayerInRangeSq(x, y, z, SCREEN_DIST_SQ)
-       
+
         if visible then
             self:SpawnGestalt(target) -- spawn gestalt to invate on screen
         else
             self:SpawnPlant(target)--Invade Plant offscreen
         end
     end
-
 end
 
 function Lunarthrall_plantspawner:OnSave()
@@ -460,7 +448,7 @@ end
 function Lunarthrall_plantspawner:LoadPostPass(newents, data)
     if data and data.currentrift then
         self.currentrift = newents[data.currentrift] and newents[data.currentrift].entity or nil
-    end    
+    end
     if self._spawntask then
         self._spawntask:Cancel()
         self._spawntask = nil

@@ -1,4 +1,3 @@
-
 local BLINK_PERIOD = 1.2
 
 local NUM_BASIC_ORNAMENT = 12
@@ -185,10 +184,8 @@ local function MakeOrnament(ornamentid, overridename, lightdata, build, float_sc
             inst:AddTag("lightbattery")
 
             inst.AnimState:PlayAnimation(tostring(ornamentid).."_on")
-            inst.scrapbook_anim = tostring(ornamentid).."_on"
         else
             inst.AnimState:PlayAnimation(tostring(ornamentid))
-            inst.scrapbook_anim = tostring(ornamentid)
         end
 
         MakeInventoryFloatable(inst, nil, .075, float_scale)
@@ -199,8 +196,12 @@ local function MakeOrnament(ornamentid, overridename, lightdata, build, float_sc
             return inst
         end
 
-        inst.scrapbook_specialinfo = "WINTERTREE_ORNAMENT"
-        inst.scrapbook_build = build
+        if CREATING_SCRAPBOOK_DATA then
+            inst.scrapbook_specialinfo = "WINTERTREE_ORNAMENT"
+            inst.scrapbook_build = build
+            local ornamentstr = tostring(ornamentid)
+            inst.scrapbook_anim = (lightdata and ornamentstr.."_on") or ornamentstr
+        end
 
         inst:AddComponent("inspectable")
         inst:AddComponent("inventoryitem")
@@ -305,6 +306,13 @@ local ornament =
     MakeOrnament("boss_celestialrevenant","winter_ornamentboss", nil, "winter_ornaments2025", .55),
     MakeOrnament("boss_warbot",           "winter_ornamentboss", nil, "winter_ornaments2025", .75),
     MakeOrnament("boss_celestialscion",   "winter_ornamentboss", nil, "winter_ornaments2025", 1.2),
+
+    MakeOrnament("boss_vault_guard",        "winter_ornamentboss", nil, "winter_ornaments2026", 1.2),
+    MakeOrnament("boss_shadow_worm",        "winter_ornamentboss", nil, "winter_ornaments2026", 1.2),
+    MakeOrnament("boss_shadow_rocky",       "winter_ornamentboss", nil, "winter_ornaments2026", 1.2),
+    MakeOrnament("boss_shadow_houndbat",    "winter_ornamentboss", nil, "winter_ornaments2026", 1.2),
+    MakeOrnament("boss_charlie",            "winter_ornamentboss", nil, "winter_ornaments2026", 1.0),
+    MakeOrnament("boss_shrouden",           "winter_ornamentboss", nil, "winter_ornaments2026", 1.3),
 }
 
 for i = 1, NUM_BASIC_ORNAMENT do

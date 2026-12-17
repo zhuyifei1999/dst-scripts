@@ -2475,3 +2475,55 @@ function IsStalkerCorruptable(inst, corrupter)
     return (inst.sg and inst.sg:HasState("stalker_corruption_pre") and inst.sg.mem.canstalkercorrupt)
         or (inst.CanStalkerCorrupt and inst:CanStalkerCorrupt(corrupter)) -- batbosscave
 end
+
+--------------------------------------------------------------------------
+--replicating client-safe drownable:IsOverWater() checks, with ice tile checks added.
+--NOTE: platfrom check excluded; do inst:GetPlatform() b4 calling this so we don't to
+--      run platform check using coordinates here.
+--returns: (bool)isoceanorice, (bool)isice
+function IsOceanOrIceAtPoint(x, y, z)
+	local map = TheWorld.Map
+	local tx, ty = map:GetTileXYAtPoint(x, y, z)
+	local tile = map:GetTile(tx, ty)
+	if tile == WORLD_TILES.OCEAN_ICE then
+		return true, true
+	end
+
+	local isocean = TileGroupManager:IsOceanTile(tile)
+	if not (isocean or TileGroupManager:IsInvalidTile(tile)) then --for ocean/void, we need to do visual ground check
+		return false, false
+	elseif map:IsVisualGroundAtPoint(x, y, z) then
+		local cx, _, cz = map:GetTileCenterPoint(tx, ty)
+		if cx == x and cz == z then
+			return false, false
+		end
+
+		local txa, txb
+		if x > cx then
+			txa, txb = tx, tx + 1
+		elseif x < cx then
+			txa, txb = tx - 1, tx
+		else
+			txa, txb = tx, tx
+		end
+
+		local tya, tyb
+		if z > cz then
+			tya, tyb = ty, ty + 1
+		elseif z < cz then
+			tya, tyb = ty - 1, ty
+		else
+			tya, tyb = ty, ty
+		end
+
+		for tx1 = txa, txb do
+			for ty1 = tya, tyb do
+				if map:GetTile(tx1, ty1) == WORLD_TILES.OCEAN_ICE then
+					return true, true
+				end
+			end
+		end
+		return false, false
+	end
+	return isocean and map:IsInMapBounds(x, y, z), false
+end

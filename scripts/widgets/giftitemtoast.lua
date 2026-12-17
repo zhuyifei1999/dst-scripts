@@ -72,18 +72,18 @@ function GiftItemToast:UpdateElements()
             self.opened = true
             last_click_time = 0
 
+			self.root:CancelMoveTo()
             local to = Vector3(0, down_pos, 0)
 
-            -- We don't need to move if we're already in position
-            if from ~= to then
-                if self.do_instant then
-                    self.do_instant = false
+			if self.do_instant or from == to then
+				self.do_instant = false
+				if from ~= to then
                     self.root:SetPosition(to)
-                    if self.opened and self.tab_gift.enabled then
-                        self:OnClickEnabled()
-                    end
-                    return
-                end
+				end
+				if self.tab_gift.enabled then
+					self:OnClickEnabled()
+				end
+			else -- We don't need to move if we're already in position
                 TheFrontEnd:GetSound():PlaySound("dontstarve/HUD/Together_HUD/skin_drop_slide_gift_DOWN")
                 self.root:MoveTo(from, to, 1.0,
                     function()
@@ -97,12 +97,15 @@ function GiftItemToast:UpdateElements()
         end
     elseif self.opened then
         self.opened = false
+		self.root:CancelMoveTo()
         local to = Vector3(0, 0, 0)
         if from ~= to then
             if self:IsVisible() then
                 TheFrontEnd:GetSound():PlaySound("dontstarve/HUD/Together_HUD/skin_drop_slide_gift_UP")
             end
             self.root:MoveTo(from, to, 0.5, function() self.controls:ManageToast(self,true) end)
+		else
+			self.controls:ManageToast(self, true)
         end
         self:UpdateControllerHelp()
     end

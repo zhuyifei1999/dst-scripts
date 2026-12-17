@@ -331,6 +331,11 @@ return
 			"legs_pj_grey",
 			"bedroll_furry_quilt_grey",
 		},
+		{
+			"body_pj_polkadot_blue_agean",
+			"legs_pj_polkadot_blue_agean",
+			"bedroll_furry_quilt_polkadot_blue_agean",
+		},
 	},
 	emote_tiphat =
 	{

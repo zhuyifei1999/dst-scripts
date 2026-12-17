@@ -843,6 +843,10 @@ CommonStates.AddCombatStates(states,{
         TimeEvent(0 * FRAMES, function(inst) inst.SoundEmitter:PlaySound("hookline_2/creatures/boss/crabking/hit",nil,.5) end),
         SoundFrameEvent(5, "hookline_2/creatures/boss/crabking/hit"),
         TimeEvent(26 * FRAMES, function(inst)
+                local whirlpoolmap = SpawnPrefab("mapscroll_crabking")
+                whirlpoolmap:MakeWhirlpoolScroll()
+                inst.components.lootdropper:FlingItem(whirlpoolmap)
+
                 if inst.gemcount.pearl >= 1 then
                     local crown = SpawnPrefab("moon_altar_crown")
                     local pos = Vector3(inst.Transform:GetWorldPosition())

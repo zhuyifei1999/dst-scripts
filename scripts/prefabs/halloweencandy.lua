@@ -64,10 +64,10 @@ local function MakeCandy(num)
         inst:AddComponent("tradable")
         inst:AddComponent("inspectable")
         inst:AddComponent("inventoryitem")
+        inst:AddComponent("selfstacker")
+        inst:AddComponent("bait")
 
         MakeHauntableLaunch(inst)
-
-        inst:AddComponent("bait")
 
         return inst
     end

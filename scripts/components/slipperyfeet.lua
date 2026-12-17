@@ -115,7 +115,11 @@ function SlipperyFeet:GetSlipperyAndNearbyEnts()
 end
 
 local function OnNewState(inst)
-	inst.components.slipperyfeet:SetAccumulating_Internal(inst.sg:HasAnyStateTag("running", "spinning") and not inst.sg:HasStateTag("noslip"))
+	inst.components.slipperyfeet:SetAccumulating_Internal(
+		inst.sg:HasAnyStateTag("running", "spinning") and
+		not inst.sg:HasStateTag("noslip") and
+		not (inst.components.inventory and inst.components.inventory:EquipHasTag("noslip"))
+	)
 end
 
 function SlipperyFeet:Start_Internal()

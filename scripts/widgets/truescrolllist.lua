@@ -37,8 +37,10 @@ local TrueScrollList = Class(Widget, function(self, context, create_widgets_fn, 
 
     -- Scroll-region-sized spanning image to ensure we don't lose focus
     -- due to gaps between widgets.
-    self.bg = self:AddChild(Image("images/ui.xml", "blank.tex"))
+    self.bg = self:AddChild(Image("images/ui.xml", "white.tex"))
     self.bg:ScaleToSize(scissor_width, scissor_height)
+	self.bg:SetTint(1,1,1,0)
+	-- self.bg:SetTint(1,0,1,0.5)
 
 	self.scissored_root = self:AddChild(Widget("scissored_root"))
     self.scissored_root:SetScissor(scissor_x, scissor_y, scissor_width, scissor_height)
@@ -66,9 +68,11 @@ local TrueScrollList = Class(Widget, function(self, context, create_widgets_fn, 
 
    	--self.repeat_time = (TheInput:ControllerAttached() and SCROLL_REPEAT_TIME) or MOUSE_SCROLL_REPEAT_TIME
 
+    self.start_pos = 1
     self.current_scroll_pos = 1
 	self.target_scroll_pos = 1
 	self.end_pos = 1
+	self.end_scroll_offset = 0
     -- The row of widgets, not the item row! (Never more than visible_rows.)
     self.focused_widget_row = 1
 
@@ -94,6 +98,13 @@ local TrueScrollList = Class(Widget, function(self, context, create_widgets_fn, 
 
     self:StartUpdating()
 end)
+
+function TrueScrollList:SetScrollPadding(start_pad_rows, end_pad_rows)
+	self.start_pos = 1 - (start_pad_rows or 0)
+	self.end_scroll_offset = end_pad_rows or 0
+	self.current_scroll_pos = self.start_pos
+	self.target_scroll_pos = self.start_pos
+end
 
 function TrueScrollList:DebugDraw_AddSection(dbui, panel)
     TrueScrollList._base.DebugDraw_AddSection(self, dbui, panel)
@@ -256,7 +267,7 @@ function TrueScrollList:DoDragScroll()
         local end_y = marker.y
 
         local scroll_value = math.clamp( (TheFrontEnd.lasty - end_y)/(start_y - end_y), 0, 1 )
-        self.current_scroll_pos = Lerp( scroll_value, 1, self.end_pos )
+        self.current_scroll_pos = self.end_pos - scroll_value * (self.end_pos - self.start_pos)
         self.target_scroll_pos = self.current_scroll_pos
 
     else
@@ -275,9 +286,9 @@ end
 function TrueScrollList:SetItemsData(items)
 	self.items = items or {}
    	self.total_rows = math.max(1, math.ceil(#self.items/self.widgets_per_row))
-	self.end_pos = self.total_rows - self.visible_rows + self.end_offset
+	self.end_pos = self.total_rows - self.visible_rows + self.end_offset + self.end_scroll_offset
 
-	if self.end_pos < 1 then self.end_pos = 1 end --clamp a tiny item set to be at the start position
+	if self.end_pos < self.start_pos then self.end_pos = self.start_pos end --clamp a tiny item set to be at the start position
 
     local focused_item_index = self.focused_widget_index + self.displayed_start_index
     if self.focus and #self.items > 0 and not self.items[focused_item_index] then
@@ -327,10 +338,10 @@ function TrueScrollList:OnUpdate(dt)
     local last_scroll_pos = self.current_scroll_pos
 	self.current_scroll_pos = math.abs(self.current_scroll_pos - self.target_scroll_pos) > 0.01 and Lerp(self.current_scroll_pos, self.target_scroll_pos, 0.25) or self.target_scroll_pos
 
-	if self.current_scroll_pos < 1 then
+	if self.current_scroll_pos < self.start_pos then
 		--print("hit the start")
-		self.current_scroll_pos = 1
-		self.target_scroll_pos = 1
+		self.current_scroll_pos = self.start_pos
+		self.target_scroll_pos = self.start_pos
 	end
 	if self.current_scroll_pos > self.end_pos then
 		--print("hit the end" )
@@ -349,8 +360,8 @@ function TrueScrollList:OnUpdate(dt)
 end
 
 function TrueScrollList:ResetScroll()
-	self.current_scroll_pos = 1
-	self.target_scroll_pos = 1
+	self.current_scroll_pos = self.start_pos
+	self.target_scroll_pos = self.start_pos
     self:RefreshView()
 end
 
@@ -360,7 +371,7 @@ end
 
 -- Snaps scroll to put the item with input index at the top of the view (if possible).
 function TrueScrollList:ScrollToDataIndex(index)
-   	local target_row = Clamp(math.ceil(index/self.widgets_per_row) - self.visible_rows + 1, 1, self.end_pos)
+   	local target_row = Clamp(math.ceil(index/self.widgets_per_row) - self.visible_rows + 1, self.start_pos, self.end_pos)
 
     self.current_scroll_pos = target_row
     self.target_scroll_pos = target_row
@@ -411,11 +422,11 @@ function TrueScrollList:OnWidgetFocus(focused_widget)
 end
 
 function TrueScrollList:CanScroll()
-	return self.end_pos > 1
+	return self.end_pos > self.start_pos
 end
 
 function TrueScrollList:GetPositionScale()
-	return (self.current_scroll_pos - 1) / (self.end_pos - 1)
+	return (self.current_scroll_pos - self.start_pos) / (self.end_pos - self.start_pos)
 end
 
 function TrueScrollList:GetSlideStart()

@@ -188,9 +188,11 @@ local function BasePile(style)
         return inst
     end
 
-    inst.scrapbook_deps = { "bishop_nightmare", "rook_nightmare", "knight_nightmare" }
-    inst.scrapbook_anim = "idle1"
-    inst.scrapbook_speechname = "chessjunk1"
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_deps = { "bishop_nightmare", "rook_nightmare", "knight_nightmare" }
+        inst.scrapbook_anim = "idle1"
+        inst.scrapbook_speechname = "chessjunk1"
+    end
 
     inst:AddComponent("inspectable")
 

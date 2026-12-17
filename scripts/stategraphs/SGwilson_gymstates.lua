@@ -11,9 +11,9 @@ local function getfull(inst)
 end
 
 local function exitgym(inst)
-    local gym = inst.components.strongman.gym 
+    local gym = inst.components.strongman.gym
     if gym then
-        gym.components.mightygym:CharacterExitGym(inst)
+        gym.components.mightygym:CharacterExitGym(inst, true)
     end
 end
 

@@ -170,8 +170,6 @@ local function fn()
     inst.components.reticule.ispassableatallpoints = true
 	inst.components.reticule.validfn = ReticuleValidFn
 
-    inst.scrapbook_subcat = "tool"
-
     inst.entity:SetPristine()
 
     if not TheWorld.ismastersim then

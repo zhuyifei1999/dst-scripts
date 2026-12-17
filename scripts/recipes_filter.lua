@@ -376,7 +376,13 @@ CRAFTING_FILTERS.SPECIAL_EVENT.recipes =
 	"wintersfeastoven",
 	"table_winters_feast",
 	"winter_treestand",
+    "wintersfeastcandle",
 	"giftwrap",
+	"wintersfeaststocking",
+	"wintersfeastbug_ornament",
+	"armor_wintersfeastbug",
+	"singingshell_wintersfeastbug_item",
+	"wintersfeastbug_bugbell",
 
 	"madscience_lab",
 	"candybag",
@@ -531,6 +537,8 @@ CRAFTING_FILTERS.CRAFTING_STATION.recipes =
   	"hermitcrabtea_tillweed_3",
   	"hermitcrabtea_forgetmelots_3",
 
+	"hermitcrabtea_wintersfeast",
+
     -- SHELLWEAVER
     "shellweaver_messagebottleempty",
     "shellweaver_icestaff2",
@@ -549,6 +557,7 @@ CRAFTING_FILTERS.CRAFTING_STATION.recipes =
 
     -- Wandering Trader
     "wanderingtradershop_gears",
+    "wanderingtradershop_goldnugget",
     "wanderingtradershop_cutgrass",
     "wanderingtradershop_twigs",
     "wanderingtradershop_flint",
@@ -556,9 +565,11 @@ CRAFTING_FILTERS.CRAFTING_STATION.recipes =
     --  Uncommon
     "wanderingtradershop_pigskin",
     "wanderingtradershop_livinglog",
+    "wanderingtradershop_tallbirdegg",
     --  Rare
     "wanderingtradershop_redgem",
     "wanderingtradershop_bluegem",
+    "wanderingtradershop_mandrake",
     --  Special
     "wanderingtradershop_moonglass",
 
@@ -653,6 +664,7 @@ CRAFTING_FILTERS.CRAFTING_STATION.recipes =
 	"chesspiece_wormboss_shadow_builder",
 	"chesspiece_charlie_boss_builder",
 	"chesspiece_shrouden_builder",
+	"chesspiece_wintersfeastbug_builder",
 
 	-- wintersfeastoven
 	"wintercooking_berrysauce",
@@ -904,6 +916,7 @@ CRAFTING_FILTERS.TOOLS.recipes =
     "gestalt_cage",
 	"razor",
 	"compass",
+	"minifan",
 	"walking_stick",
 	"cane",
 	"witchbroom",
@@ -928,6 +941,8 @@ CRAFTING_FILTERS.TOOLS.recipes =
 	"archive_resonator_item",
 
 	"reskin_tool",
+
+	"wintersfeastbug_bugbell",
 
 	"pocketwatch_dismantler",
 	"balloons_empty",
@@ -1058,6 +1073,8 @@ CRAFTING_FILTERS.WEAPONS.recipes =
 
 CRAFTING_FILTERS.ARMOUR.recipes =
 {
+	"armor_wintersfeastbug",
+
 	"wx78module_shielding",
 
 	"armorgrass",
@@ -1093,7 +1110,6 @@ CRAFTING_FILTERS.CLOTHING.recipes =
 	"icepack",
 	"onemanband",
 	"armorslurper",
-	"minifan",
 	"grass_umbrella",
 	"umbrella",
 	"winona_telebrella",
@@ -1324,6 +1340,7 @@ CRAFTING_FILTERS.STRUCTURES.recipes =
 	"wintersfeastoven",
 	"table_winters_feast",
 	"winter_treestand",
+    "wintersfeastcandle",
 	"madscience_lab",
 	"perdshrine",
 	"wargshrine",
@@ -1577,6 +1594,9 @@ CRAFTING_FILTERS.RAIN.recipes =
 CRAFTING_FILTERS.DECOR.recipes =
 {
 	"winter_treestand",
+	"wintersfeaststocking",
+	"wintersfeastbug_ornament",
+	"singingshell_wintersfeastbug_item",
 
 	"sculptingtable",
 	"turfcraftingstation",

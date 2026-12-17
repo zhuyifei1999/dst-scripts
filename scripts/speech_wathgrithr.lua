@@ -207,6 +207,7 @@ return{
             QUEENBUSY = "Something else hath caught her attention.",
             CARNIVALGAME_GOLFGAME_NOTREADY = "This arena awaiteth its completion!",
             KINGSTAFF_COOLDOWN = "'Tis stuck fast!", -- can't give it a new gem because it's on cooldown
+            WINTERSFEASTCANDLE_NOTIME = "Too late this eve! I shall begin earlier tomorrow night!", -- Keep in sync with SUSPENDED.
         },
         GIVE_TACKLESKETCH =
 		{
@@ -427,6 +428,8 @@ return{
 			MESSAGEBOTTLEMANAGER_NOT_FOUND = "This is nary the time nor place.",--Likely trying to read messagebottle treasure map in caves
 
             STASH_MAP_NOT_FOUND = "'Tis a map with no directions.",-- Likely trying to read stash map  in world without stash                  
+
+            WHIRLPOOL_NOT_FOUND = "Cursed map shall lead me astray.", -- LIkely trying to read whirlpool scroll where the whirlpool doesn't exist.
         },
 		TELLSTORY =
 		{
@@ -1265,6 +1268,19 @@ return{
 	ANNOUNCE_STOMP_SHROUDEN = "Mine enemy is trampled into utter disgrace!",
 
     ANNOUNCE_DREADSTONE_SPIKE_EXPLODING = "A warrior's enlightenment shall shatter these rocks!", -- exploding because of enlightenment.
+
+    -- Winter's Feast 2026
+
+    ANNOUNCE_ATTACH_BUFF_FREEZEATTACK = "I feel the breath of Ymir on mine hands.", -- players attack builds up freeze on enemy slightly when attacking
+    ANNOUNCE_DETACH_BUFF_FREEZEATTACK = "Ymir's breath has left mine hands.", -- it's worn off now.
+
+    ANNOUNCE_ARMOR_WINTERSFEASTBUG_RUNG = "Mine armor shall make thine ears ring!",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_TOOMANYBUGS = "No more shall come.",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_UNDERGROUND = "The clamorous ones durst not venture below!", -- can't summon them underground.
+
+    ANNOUNCE_WINTERSFEASTCANDLE_EVENT_BEGIN = "Whatever cometh heraldeth its arrival!", -- the candle event is starting, the bugs are coming (they heard a bunch of jingling)
+
+	ANNOUNCE_CAN_ICESKATE = "I yearn to glide upon the frozen battlefield!",
 
 	BATTLECRY =
 	{
@@ -2217,6 +2233,7 @@ return{
         CHESSPIECE_WORMBOSS_SHADOW = "I relished slaying this dark behemoth!",
         CHESSPIECE_CHARLIE_BOSS = "Never shall I forget thee, Lady of Shadows.",
         CHESSPIECE_SHROUDEN = "The accursed one deserverth no tribute!",
+        CHESSPIECE_WINTERSFEASTBUG = "The clamorous ones...",
 
         CHESSJUNK1 = "It's only a pile of fallen warriors.",
         CHESSJUNK2 = "More fallen mechanical warriors.",
@@ -3459,6 +3476,7 @@ return{
         WINTER_FOOD7 = "Something so foul shall never pass my lips!", --apple cider
         WINTER_FOOD8 = "Warms the soul.", --hot cocoa
         WINTER_FOOD9 = "Imbibable eggs!", --eggnog
+        WINTER_FOOD10 = "Foul union!", --chocolate orange
 
 		WINTERSFEASTOVEN =
 		{
@@ -6377,7 +6395,7 @@ return{
         PUMPKIN_BOMB = "A gourd of glorious destruction!", -- heavy and does knockback on its explosion, sends out pumpkin chunks on explode
         WITCHBROOM =
         {
-            GENERIC = "A mighty weapon to vanquish to filth of this world!", -- normal version
+            GENERIC = "A mighty weapon to vanquish the filth of this world!", -- normal version
             LIVING = "Mayhap I shall ride it into battle!"
         },
 
@@ -6385,6 +6403,45 @@ return{
 		HALLOWEEN_ORNAMENT_8 = "I shall affix thee to a sturdy branch.", -- mummy merm
 		HALLOWEEN_ORNAMENT_9 = "A fearsome sight!", -- vampire bunnyman
 		HALLOWEEN_ORNAMENT_10 = "I shall hang it high, for all to see!", -- hound batilisk
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE =
+        {
+            GENERIC = "In darkness, I shall stand watch o'er thy flame!",
+            UNLIT = "'Tis only cheer that shall breathe life into thee.",
+            SUSPENDED = "Too late this eve! I shall begin earlier tomorrow night!", -- Keep in sync with WINTERSFEASTCANDLE_NOTIME.
+            CAVE = "Alas, the flame will not answer my call here!",
+        },
+
+        WINTERSFEASTBUG =
+        {
+            GENERIC = "Thou shalt not extinguish mine festive flame!",
+            FRIENDLY = "Once foe, now friend!",
+        },
+
+        WINTERSFEASTBUG_SHELL = "The noisy remains of a joyless pest!",
+        WINTERSFEASTSTOCKING =
+        {
+            GENERIC = "A Yule stocking for the Yuletide tree!", -- empty stock, can have a hint to put it on tree
+            FULL = "A bountiful Yule stocking!", -- full of something (could be nice, or could be bad)
+        },
+        WINTERSFEASTPOKER = "Hot iron for this warrior's hand!",
+        WINTERSFEASTBUG_ORNAMENT = "Nothing is more festive than decorating with the remains of mine foes.",
+        WINTERSFEASTBUG_BUGBELL = "Now I shall ring the bells of war!",
+        SINGINGSHELL_WINTERSFEASTBUG = "{note}... It shall herald the arrival of a great warrior!",
+        SINGINGSHELL_WINTERSFEASTBUG_ITEM = "It shall herald the arrival of a great warrior!",
+
+        HERMITCRABTEA_WINTERSFEAST = "A warrior takes her drink ice cold!", -- winter exclusive tea that pearl sells, gives a buff to freeze enemies when attacking when drunk
+
+        ARMOR_WINTERSFEASTBUG = "Now I shall plague the battlefield!",
+		ICESKATERHAT =
+		{
+			GENERIC = "'Tis fashioned after a cold-water warrior!",
+			BROKEN = "'Tis ice that grants it its power!",
+		},
+		ICESKATER_WFHAT = "An elven cap of Yueltide cheer!",
+
+        MAPSCROLL_WHIRLPOOL = "Into the deadly whirlpool I shall sail!",
     },
 
     DESCRIBE_GENERIC = "It is an artifact of this realm.",

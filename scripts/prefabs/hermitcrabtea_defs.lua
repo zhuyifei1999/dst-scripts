@@ -56,6 +56,15 @@ local TEA_DEFS =
         --
         sanityvalue = TUNING.SANITY_MEDLARGE,
     },
+    {
+        name = "wintersfeast",
+        buff = "hermitcrabtea_wintersfeast_buff",
+        --
+        temperaturedelta = TUNING.HERMITCRAB_WINTERSFEASTTEA_BONUS_TEMP,
+        temperatureduration = TUNING.HERMITCRAB_WINTERSFEASTTEA_DURATION,
+        sanityvalue = TUNING.SANITY_MEDLARGE,
+        healthvalue = TUNING.HEALING_MED,
+    }
 }
 
 ---------------------
@@ -127,6 +136,25 @@ local function MoonBlossom_OnAttacked(inst, data)
     end
 end
 
+-- wintersfeast
+
+local function WintersFeast_OnHitOther(inst, data)
+	if not (data and data.from_doattack) then
+		return
+	end
+
+    if (inst.components.health == nil or not inst.components.health:IsDead()) then
+        local target = data.target
+        if target and target ~= inst and target:IsValid() and target.components.freezable then
+            target.components.freezable:AddColdness(TUNING.HERMITCRAB_WINTERSFEASTTEA_COLDNESSONATTACK, TUNING.HERMITCRAB_WINTERSFEASTTEA_FREEZETIME)
+            target.components.freezable:SpawnShatterFX()
+            if inst.components.temperature then
+                inst.components.temperature:DoDelta(TUNING.HERMITCRAB_WINTERSFEASTTEA_TEMPERATUREONATTACK)
+            end
+        end
+    end
+end
+
 local BUFF_DEFS =
 {
     {
@@ -181,38 +209,6 @@ local BUFF_DEFS =
     },
 
     {
-        name = "succulent_picked",
-        --
-        onattachedfn = function(inst)
-
-        end,
-
-        onextendedfn = function(inst)
-
-        end,
-
-        ondetachedfn = function(inst)
-
-        end,
-    },
-
-    {
-        name = "firenettles",
-        --
-        onattachedfn = function(inst)
-
-        end,
-
-        onextendedfn = function(inst)
-
-        end,
-
-        ondetachedfn = function(inst)
-
-        end,
-    },
-
-    {
         name = "tillweed",
         duration = TUNING.HERMITCRAB_TILLWEEDTEA_DURATION,
         --
@@ -252,6 +248,60 @@ local BUFF_DEFS =
             inst.task = inst:DoPeriodicTask(TUNING.HERMITCRAB_FORGETMELOTTEA_TICK_RATE, ForgetMeLots_OnTick, nil, target)
         end,
     },
+
+    {
+        name = "wintersfeast",
+        duration = TUNING.HERMITCRAB_WINTERSFEASTTEA_DURATION,
+        --
+        onattachedfn = function(inst, target)
+            if target:HasTag("fridge") then
+            	inst._ownerwasfridge = true
+            else
+            	target:AddTag("fridge")
+            end
+            local frostybreather = target.components.frostybreather
+            if frostybreather then
+                if frostybreather.forced_breath then
+                    inst._ownerwasforcedbreath = true
+                else
+                    frostybreather:ForceBreathOn()
+                end
+            end
+            target:ListenForEvent("onhitother", WintersFeast_OnHitOther)
+            target:PushEvent("foodbuffattached", {
+                buff = "ANNOUNCE_ATTACH_BUFF_FREEZEATTACK",
+                priority = 3,
+            })
+        end,
+
+        onextendedfn = function(inst, target)
+            target:PushEvent("foodbuffattached", {
+                buff = "ANNOUNCE_ATTACH_BUFF_FREEZEATTACK",
+                priority = 3,
+            })
+        end,
+
+        ondetachedfn = function(inst, target)
+            if inst._ownerwasfridge then
+				inst._ownerwasfridge = nil
+			else
+				target:RemoveTag("fridge")
+			end
+            local frostybreather = target.components.frostybreather
+            if frostybreather then
+                if inst._ownerwasforcedbreath then
+			    	inst._ownerwasforcedbreath = nil
+			    else
+			    	frostybreather:ForceBreathOff()
+			    end
+            end
+            target:RemoveEventCallback("onhitother", WintersFeast_OnHitOther)
+            target:PushEvent("foodbuffdetached", {
+                buff = "ANNOUNCE_DETACH_BUFF_FREEZEATTACK",
+                priority = 3,
+            })
+        end,
+    }
 }
 
 --[[ Omar: For searching
@@ -263,15 +313,15 @@ hermitcrabtea_firenettles
 hermitcrabtea_tillweed
 hermitcrabtea_moon_tree_blossom
 hermitcrabtea_forgetmelots
+hermitcrabtea_wintersfeast
 
 hermitcrabtea_petals_buff
 hermitcrabtea_petals_evil_buff
 hermitcrabtea_foliage_buff
-hermitcrabtea_succulent_picked_buff
-hermitcrabtea_firenettles_buff
 hermitcrabtea_tillweed_buff
 hermitcrabtea_moon_tree_blossom_buff
 hermitcrabtea_forgetmelots_buff
+hermitcrabtea_wintersfeast_buff
 ]]
 return {
     teas = TEA_DEFS,

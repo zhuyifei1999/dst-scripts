@@ -240,6 +240,7 @@ function HitBox:DebugDraw()
 
 	local debugrender = self.owner.DebugRender or self.owner.entity:AddDebugRender()
 	debugrender:Flush()
+	debugrender:SetLineWidth(.03)
 
 	self:SetWorldTransformFromEntity(self.owner)
 

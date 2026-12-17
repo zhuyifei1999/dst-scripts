@@ -452,7 +452,7 @@ end
 
 local function OnLoad(inst, data, ents)
     -- Deprecated, kept for old saves
-    inst.looted = data.looted
+    inst.looted = data ~= nil and data.looted or nil
     if inst.looted then
         inst:SetDeathLootLevel(1)
         if inst.components.health:IsDead() then

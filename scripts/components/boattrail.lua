@@ -1,16 +1,70 @@
-local function OnSleep(inst)
-    inst:StopUpdatingComponent(inst.components.boattrail)
+require("util/pool")
+
+local _fxpool
+local _numinstances = 0
+local _clearpooltask
+
+local function _fxpool_createfn()
+	local fx = CreateEntity()
+
+	fx:AddTag("FX")
+	fx:AddTag("NOBLOCK")
+	fx:AddTag("ignorewalkableplatforms")
+	--[[Non-networked entity]]
+	--fx.entity:SetCanSleep(false) --uses ClientSleepableEntityPool
+	fx.persists = false
+
+	fx.entity:AddTransform()
+	fx.entity:AddAnimState()
+
+	fx.AnimState:SetBank("boat_water_fx")
+	fx.AnimState:SetBuild("boat_water_fx2")
+	fx.AnimState:SetSortOrder(ANIM_SORT_ORDER_BELOW_GROUND.BOAT_TRAIL)
+	fx.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
+	fx.AnimState:SetLayer(LAYER_BELOW_GROUND)
+	fx.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.EFFECT_TINT_AMOUNT)
+
+	fx:AddComponent("boattrailmover")
+
+	fx:ListenForEvent("animover", _fxpool.RecycleByObjContext)
+
+	return fx
 end
 
-local function OnWake(inst)
-    local x, y, z = inst.Transform:GetWorldPosition()
+local function _fxpool_recyclefn(fx)
+	fx.components.boattrailmover:Stop()
+end
 
-    local boat_trail = inst.components.boattrail
-    boat_trail.total_distance_traveled = 0
-    boat_trail.last_x = x
-    boat_trail.last_z = z
+local function _fxpool_clear()
+	_clearpooltask = nil
+	_fxpool:Clear()
+end
 
-    inst:StartUpdatingComponent(boat_trail)
+local function RegisterInstance(cmp)
+	if _clearpooltask then
+		_clearpooltask:Cancel()
+		_clearpooltask = nil
+	elseif _fxpool == nil then
+		_fxpool = ClientSleepableEntityPool(
+			_fxpool_createfn,
+			nil, --restartfn
+			nil, --getfn
+			_fxpool_recyclefn
+		)
+	end
+	_numinstances = _numinstances + 1
+end
+
+local function UnregisterInstance(cmp)
+	if not cmp._already_unregistered then
+		cmp._already_unregistered = true
+		assert(_numinstances > 0)
+		_numinstances = _numinstances - 1
+
+		if _numinstances <= 0 and _clearpooltask == nil then
+			_clearpooltask = TheWorld:DoTaskInTime(60, _fxpool_clear)
+		end
+	end
 end
 
 local BoatTrail = Class(function(self, inst)
@@ -20,25 +74,38 @@ local BoatTrail = Class(function(self, inst)
     self.effect_spawn_rate = 1
     self.radius = 3
     self.scale_x = 1
+    self.scale_y = 1
     self.scale_z = 1
 
-    inst:ListenForEvent("entitysleep", OnSleep)
-    inst:ListenForEvent("entitywake", OnWake)
+	RegisterInstance(self)
 end)
+
+BoatTrail.OnRemoveFromEntity = UnregisterInstance
+BoatTrail.OnRemoveEntity = UnregisterInstance
+
+function BoatTrail:OnEntitySleep()
+    self.inst:StopUpdatingComponent(self)
+end
+
+function BoatTrail:OnEntityWake()
+    local x, y, z = self.inst.Transform:GetWorldPosition()
+    self.total_distance_traveled = 0
+    self.last_x = x
+    self.last_z = z
+    self.inst:StartUpdatingComponent(self)
+end
 
 local ANIMS = { "idle_loop_1", "idle_loop_2", "idle_loop_3" }
 function BoatTrail:SpawnEffectPrefab(x, y, z, dir_x, dir_z)
-    local fx = SpawnPrefab("boat_water_fx")
+	local fx = _fxpool:Get()
 
     fx.Transform:SetPosition(x - dir_x * self.radius, y, z - dir_z * self.radius)
-    fx.Transform:SetScale(self.scale_x, 1, self.scale_z)
+    fx.Transform:SetScale(self.scale_x, self.scale_y, self.scale_z)
 
     self.anim_idx = (self.anim_idx + (math.random() > 0.5 and 1 or -1)) % #ANIMS
     fx.AnimState:PlayAnimation(ANIMS[self.anim_idx + 1])
 
-    if fx.components.boattrailmover ~= nil then
-        fx.components.boattrailmover:Setup(dir_x, dir_z, 0.5, -0.125)
-    end
+	fx.components.boattrailmover:Setup(dir_x, dir_z, 0.5, -0.125)
 end
 
 function BoatTrail:OnUpdate(dt)
@@ -56,7 +123,6 @@ function BoatTrail:OnUpdate(dt)
 
     if total_distance_traveled > self.effect_spawn_rate then
         self:SpawnEffectPrefab(x, y, z, nx, nz)
-
         total_distance_traveled = total_distance_traveled - self.effect_spawn_rate
     end
 

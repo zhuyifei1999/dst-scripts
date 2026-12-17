@@ -1,7 +1,6 @@
 local assets =
 {
     Asset("ANIM", "anim/houndwhistle.zip"),
-    Asset("ANIM", "anim/houndwhistle_water.zip"),
 }
 
 local function TryAddFollower(leader, follower)
@@ -26,7 +25,7 @@ end
 
 local function HearHoundWhistle(inst, musician, instrument)
     if musician.components.leader ~= nil and
-        (inst:HasTag("hound") or inst:HasTag("warg")) and
+        inst:HasAnyTag("hound", "warg") and
 		not inst:HasTag("lunar_aligned") and
         not (inst.sg ~= nil and inst.sg:HasStateTag("statue")) then
         if inst.components.combat ~= nil and inst.components.combat:HasTarget() then

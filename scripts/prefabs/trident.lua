@@ -59,6 +59,10 @@ local function launch_away(inst, position)
     local ix, iy, iz = inst.Transform:GetWorldPosition()
     inst.Physics:Teleport(ix, iy + INITIAL_LAUNCH_HEIGHT, iz)
 
+    if inst.components.inventoryitem then
+        DeactivateInventoryItemBeforeLaunch(inst)
+    end
+
     local px, py, pz = position:Get()
     local angle = (180 - inst:GetAngleToPoint(px, py, pz)) * DEGREES
     local sina, cosa = math.sin(angle), math.cos(angle)

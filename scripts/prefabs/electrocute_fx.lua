@@ -64,7 +64,7 @@ local function DoFork(inst, target, x, y, z, r, data)
 				v:IsValid() and
 				not (	v.sg:HasStateTag("noelectrocute") or
 						v:IsInLimbo() or
-						IsEntityDead(inst) or
+						IsEntityDead(v) or
 						(attacker_combat and attacker_combat:IsAlly(v)) or
 						CommonHandlers.ElectrocuteRecoveryDelay(v)
 					)

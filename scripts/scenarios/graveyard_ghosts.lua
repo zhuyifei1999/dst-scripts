@@ -18,12 +18,14 @@ local function SpawnGhostsOnGraves(graves, scenariorunner, player)
         end
 	end
 
-	for k,v in pairs(graves) do
-		if v then
-			local pt = Vector3(v.Transform:GetWorldPosition())
-			local ghost = SpawnPrefab("ghost")
-			ghost.Transform:SetPosition(pt.x, pt.y, pt.z)
-			ghost:DoTaskInTime(1, settarget, player)
+	if TUNING.GHOST_ENABLED then
+		for k,v in pairs(graves) do
+			if v then
+				local pt = Vector3(v.Transform:GetWorldPosition())
+				local ghost = SpawnPrefab("ghost")
+				ghost.Transform:SetPosition(pt.x, pt.y, pt.z)
+				ghost:DoTaskInTime(1, settarget, player)
+			end
 		end
 	end
 	scenariorunner:ClearScenario()

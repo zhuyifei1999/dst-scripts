@@ -17,6 +17,10 @@ function BoatTrailMover:Setup(dir_x, dir_z, velocity, acceleration)
     self.inst:StartUpdatingComponent(self)
 end
 
+function BoatTrailMover:Stop()
+	self.inst:StopUpdatingComponent(self)
+end
+
 function BoatTrailMover:OnUpdate(dt)
 	self.track_boat_time = self.track_boat_time - dt
 

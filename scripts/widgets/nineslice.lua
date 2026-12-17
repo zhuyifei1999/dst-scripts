@@ -64,6 +64,15 @@ local NineSlice = Class(Widget, function(self, atlas, top_left, top_center, top_
     bottom_center = bottom_center or "bottom.tex"
     bottom_right = bottom_right or "bottomright.tex"
 
+    self.top_left = CreateSubElement(self, atlas, top_left, ANCHOR_LEFT, ANCHOR_TOP)
+    self.top_center = CreateSubElement(self, atlas, top_center, ANCHOR_MIDDLE, ANCHOR_TOP)
+    self.top_right = CreateSubElement(self, atlas, top_right, ANCHOR_RIGHT, ANCHOR_TOP)
+    self.mid_left = CreateSubElement(self, atlas, mid_left, ANCHOR_LEFT, ANCHOR_MIDDLE)
+    self.mid_right = CreateSubElement(self, atlas, mid_right, ANCHOR_RIGHT, ANCHOR_MIDDLE)
+    self.bottom_left = CreateSubElement(self, atlas, bottom_left, ANCHOR_LEFT, ANCHOR_BOTTOM)
+    self.bottom_center = CreateSubElement(self, atlas, bottom_center, ANCHOR_MIDDLE, ANCHOR_BOTTOM)
+    self.bottom_right = CreateSubElement(self, atlas, bottom_right, ANCHOR_RIGHT, ANCHOR_BOTTOM)
+
     self.atlas = atlas
 
     -- The mid_center element is treated as the actual "widget" for sizing and alignment, the other
@@ -75,16 +84,16 @@ local NineSlice = Class(Widget, function(self, atlas, top_left, top_center, top_
     end
 
     self.elements = {
-        CreateSubElement(self, atlas, top_left, ANCHOR_LEFT, ANCHOR_TOP),
-        CreateSubElement(self, atlas, top_center, ANCHOR_MIDDLE, ANCHOR_TOP),
-        CreateSubElement(self, atlas, top_right, ANCHOR_RIGHT, ANCHOR_TOP),
+        self.top_left,
+        self.top_center,
+        self.top_right,
 
-        CreateSubElement(self, atlas, mid_left, ANCHOR_LEFT, ANCHOR_MIDDLE),
-        CreateSubElement(self, atlas, mid_right, ANCHOR_RIGHT, ANCHOR_MIDDLE),
+        self.mid_left,
+        self.mid_right,
 
-        CreateSubElement(self, atlas, bottom_left, ANCHOR_LEFT, ANCHOR_BOTTOM),
-        CreateSubElement(self, atlas, bottom_center, ANCHOR_MIDDLE, ANCHOR_BOTTOM),
-        CreateSubElement(self, atlas, bottom_right, ANCHOR_RIGHT, ANCHOR_BOTTOM),
+        self.bottom_left,
+        self.bottom_center,
+        self.bottom_right,
     }
 
     if self.mid_center ~= nil then

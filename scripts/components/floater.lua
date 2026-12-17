@@ -1,30 +1,43 @@
+local function OnLandedServer(inst)
+    inst.components.floater:OnLandedServer()
+end
+
+local function OnNoLongerLandedServer(inst)
+    inst.components.floater:OnNoLongerLandedServer()
+end
+
+local function OnLandedDirty(inst)
+    local self = inst.components.floater
+    if self._is_landed:value() then
+        self:OnLandedClient()
+    else
+        self:OnNoLongerLandedClient()
+    end
+end
+
+local function OnErodeTimeDirty(inst)
+    local self = inst.components.floater
+    local erode_time = self._erode_time:value()
+    if self.front_fx ~= nil then
+        ErodeAway(self.front_fx, erode_time)
+    end
+    if self.back_fx ~= nil then
+        ErodeAway(self.back_fx, erode_time)
+    end
+end
+
 local Floater = Class(function(self, inst)
     self.inst = inst
 
     self.ismastersim = TheNet:GetIsMasterSimulation()
     if self.ismastersim then
-        self.inst:ListenForEvent("on_landed", function() self:OnLandedServer() end)
-        self.inst:ListenForEvent("on_no_longer_landed", function() self:OnNoLongerLandedServer() end)
-        self.inst:ListenForEvent("onremove", function() self:OnNoLongerLandedServer() end)
+        self.inst:ListenForEvent("on_landed", OnLandedServer)
+        self.inst:ListenForEvent("on_no_longer_landed", OnNoLongerLandedServer)
     end
 
     if not TheNet:IsDedicated() then
-        self.inst:ListenForEvent("landeddirty", function()
-            if self._is_landed:value() then
-                self:OnLandedClient()
-            else
-                self:OnNoLongerLandedClient()
-            end
-        end)
-        self.inst:ListenForEvent("erodetimedirty", function()
-            local erode_time = self._erode_time:value()
-            if self.front_fx ~= nil then
-                ErodeAway(self.front_fx, erode_time)
-            end
-            if self.back_fx ~= nil then
-                ErodeAway(self.back_fx, erode_time)
-            end
-        end)
+        self.inst:ListenForEvent("landeddirty", OnLandedDirty)
+        self.inst:ListenForEvent("erodetimedirty", OnErodeTimeDirty)
     end
 
     self.size = "small"
@@ -32,7 +45,6 @@ local Floater = Class(function(self, inst)
     self.xscale = 1.0
     self.yscale = 1.0
     self.zscale = 1.0
-    self.should_parent_effect = true
     self.do_bank_swap = false
     self.float_index = 1
     self.swap_data = nil
@@ -44,8 +56,20 @@ local Floater = Class(function(self, inst)
     self._erode_time = net_float(inst.GUID, "floater._erode_time", "erodetimedirty")
 end)
 
-function Floater:SetIsObstacle(bool)
-	self.is_obstable = bool ~= false
+function Floater:OnRemoveEntity()
+    if self.ismastersim then
+        self:OnNoLongerLandedServer()
+    end
+end
+
+function Floater:SetIsObstacle()
+	self.is_obstable = true
+    self.splash = false
+    self.bob_percent = 0
+    if self.ismastersim then
+        self.inst:RemoveEventCallback("on_landed", OnLandedServer)
+        self.inst:RemoveEventCallback("on_no_longer_landed", OnNoLongerLandedServer)
+    end
 end
 
 --small/med/large
@@ -97,22 +121,13 @@ function Floater:SetSwapData(swap_data)
 end
 
 function Floater:ShouldShowEffect()
-	local pos_x, pos_y, pos_z = self.inst.Transform:GetWorldPosition()
-
-	return
-        TheWorld.Map:IsOceanAtPoint(pos_x, 0, pos_z, nil, self.is_obstable) and
-        not TheWorld.Map:IsVisualGroundAtPoint(pos_x, 0, pos_z)
+	local x, y, z = self.inst.Transform:GetWorldPosition()
+    return TheWorld.Map:IsOceanAtPoint(x, 0, z, nil)
 end
 
 function Floater:AttachEffect(effect)
-    if self.should_parent_effect then
-        effect.entity:SetParent(self.inst.entity)
-        effect.Transform:SetPosition(0, self.vert_offset or 0, 0)
-    else
-        local my_x, my_y, my_z = self.inst.Transform:GetWorldPosition()
-        effect.Transform:SetPosition(my_x, my_y + (self.vert_offset or 0), my_z)
-    end
-
+    effect.entity:SetParent(self.inst.entity)
+    effect.Transform:SetPosition(0, self.vert_offset or 0, 0)
     effect.Transform:SetScale(self.xscale, self.yscale, self.zscale)
 end
 
@@ -162,9 +177,11 @@ function Floater:OnLandedServer()
             end
         end
 
-        if self.splash and (not self.inst.components.inventoryitem or not self.inst.components.inventoryitem:IsHeld()) then
-            local splash = SpawnPrefab(hotsplash and "hot_splash" or "splash")
-            splash.Transform:SetPosition(self.inst.Transform:GetWorldPosition())
+        if self.splash and not self.inst:IsAsleep() then
+            if (not self.inst.components.inventoryitem or not self.inst.components.inventoryitem:IsHeld()) then
+                local splash = SpawnPrefab(hotsplash and "hot_splash" or "splash")
+                splash.Transform:SetPosition(self.inst.Transform:GetWorldPosition())
+            end
         end
 
         self.inst:PushEvent("floater_startfloating")

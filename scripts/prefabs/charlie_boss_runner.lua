@@ -121,8 +121,10 @@ local function fn()
 		return inst
 	end
 
-    inst.scrapbook_hidehealth = true
-	inst.scrapbook_anim = "scrapbook"
+	if CREATING_SCRAPBOOK_DATA then
+    	inst.scrapbook_hidehealth = true
+		inst.scrapbook_anim = "scrapbook"
+	end
 
 	if TARGET_MUST_TAGS == nil then
 		TARGET_MUST_TAGS = { "_combat", "_health" }

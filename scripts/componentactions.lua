@@ -296,9 +296,12 @@ local COMPONENT_ACTIONS =
             elseif not inst:HasTag("burnt")
                 and inst.replica.container:CanBeOpened()
                 and doer.replica.inventory ~= nil
-                and (not inst:HasTag("oceantrawler") or not inst:HasTag("trawler_lowered"))
-                and not (doer.replica.rider ~= nil and doer.replica.rider:IsRiding()) then
-                table.insert(actions, ACTIONS.RUMMAGE)
+				and not inst:HasAllTags("oceantrawler", "trawler_lowered")
+			then
+				local rider = doer.replica.rider
+				if not (rider and rider:IsRiding()) then
+					table.insert(actions, ACTIONS.RUMMAGE)
+				end
             end
         end,
 
@@ -306,16 +309,22 @@ local COMPONENT_ACTIONS =
             if inst.components.container_proxy:CanBeOpened() and
                 not inst:HasTag("burnt") and
                 doer.replica.inventory ~= nil
-                and not (doer.replica.rider ~= nil and doer.replica.rider:IsRiding()) then
-                table.insert(actions, ACTIONS.RUMMAGE)
+			then
+				local rider = doer.replica.rider
+				if not (rider and rider:IsRiding()) then
+					table.insert(actions, ACTIONS.RUMMAGE)
+				end
             end
         end,
 
         container_transform = function(inst, doer, actions, right)
             if not inst:HasTag("burnt")
                 and doer.replica.inventory ~= nil
-                and not (doer.replica.rider ~= nil and doer.replica.rider:IsRiding()) then
-                table.insert(actions, ACTIONS.RUMMAGE)
+			then
+				local rider = doer.replica.rider
+				if not (rider and rider:IsRiding()) then
+					table.insert(actions, ACTIONS.RUMMAGE)
+				end
             end
         end,
 

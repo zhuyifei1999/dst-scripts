@@ -88,34 +88,34 @@ local function KeepTarget(inst, target)
     end
 end
 
+local function IsValidTarget(guy, inst)
+	return not (	guy:HasAnyTag("shark", "sharkdisguise") or
+					inst.components.timer:TimerExists("calmtime") or
+					TheWorld.Map:IsVisualGroundAtPoint(guy.Transform:GetWorldPosition())
+				)
+		and inst.components.combat:CanTarget(guy)
+end
+
 local function Retarget(inst)
-    return FindEntity(
-                inst,
-                TUNING.SHARK.TARGET_DIST,
-                function(guy)
-                    local x,y,z = guy.Transform:GetWorldPosition()
-                    if not guy:HasTag("shark") and not inst.components.timer:TimerExists("calmtime") and not TheWorld.Map:IsVisualGroundAtPoint(x,y,z) then
-                        return inst.components.combat:CanTarget(guy)
-                    end
-                end
-            )
-        or nil
+	return FindEntity(inst, TUNING.SHARK.TARGET_DIST, IsValidTarget)
+end
+
+local function IsShark(dude)
+	return not (dude.components.health and dude.components.health:IsDead()) and dude:HasTag("shark")
 end
 
 local function OnAttacked(inst, data)
-    inst.components.combat:SetTarget(data.attacker)
-    inst.components.combat:ShareTarget(data.attacker, SHARE_TARGET_DIST,
-        function(dude)
-            return not (dude.components.health ~= nil and dude.components.health:IsDead()) and dude:HasTag("shark")
-        end, 5)
-    inst.components.timer:StopTimer("calmtime")
+	if data and data.attacker then
+		inst.components.combat:SetTarget(data.attacker)
+		inst.components.combat:ShareTarget(data.attacker, SHARE_TARGET_DIST, IsShark, 5)
+	end
+	inst.components.timer:StopTimer("calmtime")
 end
 
 local function OnAttackOther(inst, data)
-    inst.components.combat:ShareTarget(data.target, SHARE_TARGET_DIST,
-        function(dude)
-            return not (dude.components.health ~= nil and dude.components.health:IsDead()) and dude:HasTag("shark")
-        end, 5)
+	if data and data.target then
+		inst.components.combat:ShareTarget(data.target, SHARE_TARGET_DIST, IsShark, 5)
+	end
 end
 
 local function removefood(inst,target)

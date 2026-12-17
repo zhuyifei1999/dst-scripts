@@ -323,10 +323,10 @@ local function MakeCawnivalBanner(self, banner_root, uianim)
 end
 
 local function MakeHallowedNightsBanner(self, banner_root, uianim)
-	--_MakeGenericBanner(uianim, "dst_menu_halloween2")
+	-- _MakeGenericBanner(uianim, "dst_menu_halloween2")
 
 	--2024
-	--_MakeGenericBanner(uianim, "dst_menu_halloween3")
+	-- _MakeGenericBanner(uianim, "dst_menu_halloween3")
 
 	--2025
 	-- _MakeGenericBanner(uianim, "dst_menu_halloween4")
@@ -337,10 +337,13 @@ end
 
 local function MakeWintersFeastBanner(self, banner_root, uianim)
 	--2024
-	--_MakeGenericBanner(uianim, "dst_menu_winter2024")
+	-- _MakeGenericBanner(uianim, "dst_menu_winter2024")
 
 	--2025
-	_MakeGenericBanner(uianim, "dst_menu_winter2025")
+	-- _MakeGenericBanner(uianim, "dst_menu_winter2025")
+
+	--2026
+	_MakeGenericBanner(uianim, "dst_menu_winter2026")
 end
 
 --------------------------------------------------------------------------

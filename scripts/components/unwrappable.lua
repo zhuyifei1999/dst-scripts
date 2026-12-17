@@ -1,9 +1,5 @@
 local function oncanbeunwrapped(self, canbeunwrapped)
-    if canbeunwrapped then
-        self.inst:AddTag("unwrappable")
-    else
-        self.inst:RemoveTag("unwrappable")
-    end
+    self.inst:AddOrRemoveTag("unwrappable", canbeunwrapped)
 end
 
 local Unwrappable = Class(function(self, inst)

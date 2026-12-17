@@ -145,7 +145,6 @@ local function commonfn(isplanted)
     inst.AnimState:SetBank("flowers")
     inst.AnimState:SetBuild("flowers")
     inst.AnimState:SetRayTestOnBB(true)
-    inst.scrapbook_anim = "f1"
 
 	inst:SetDeploySmartRadius(DEPLOYSPACING_RADIUS[DEPLOYSPACING.LESS] / 2) --butterfly deployspacing/2
 
@@ -162,6 +161,10 @@ local function commonfn(isplanted)
         inst:ListenForEvent("isrosedirty", inst.OnIsRoseDirty)
 
         return inst
+    end
+
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "f1"
     end
 
     inst:AddComponent("inspectable")

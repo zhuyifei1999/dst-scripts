@@ -49,6 +49,13 @@ end
 --------------------------------------------------------------------------
 
 local WANDER_TIMES = { minwaittime = 0, randwaittime = 0 }
+local RUNAWAY_FROM_PLAYER_PARAMS =
+{
+	getfn = function(inst)
+		local x, y, z = inst.Transform:GetWorldPosition()
+		return FindClosestPlayer(x, y, z)
+	end,
+}
 
 local UPDATE_RATE = 0.1
 function GestaltBrain:OnStart()
@@ -68,7 +75,7 @@ function GestaltBrain:OnStart()
 				RunAway(self.inst, SHADOW_TAGS, AVOID_SHADOW_DIST, AVOID_SHADOW_STOP, onrunaway),
 				WhileNode( function() return self.inst.behaviour_level == 1 end, "level1",
 					PriorityNode({
-						RunAway(self.inst, "player", L1_AVOID_PLAYER_DIST, L1_AVOID_PLAYER_STOP),
+						RunAway(self.inst, RUNAWAY_FROM_PLAYER_PARAMS, L1_AVOID_PLAYER_DIST, L1_AVOID_PLAYER_STOP),
 					}, UPDATE_RATE)),
 
 				WhileNode( function() return self.inst.behaviour_level == 2 end, "level2",
@@ -77,7 +84,7 @@ function GestaltBrain:OnStart()
 						WhileNode( function() return self.inst.components.combat.target ~= nil end, "aggressive",
 							StandAndAttack(self.inst, nil, L3_ATTACK_CHASE_TIME)),
 						IfNode(function() return self.inst.components.combat:InCooldown() end, "combat_pst",
-							RunAway(self.inst, "player", L2_AVOID_PLAYER_DIST, L2_AVOID_PLAYER_STOP)),
+							RunAway(self.inst, RUNAWAY_FROM_PLAYER_PARAMS, L2_AVOID_PLAYER_DIST, L2_AVOID_PLAYER_STOP)),
 					}, UPDATE_RATE)),
 
 				WhileNode( function() return self.inst.behaviour_level == 3 end, "level3",
@@ -85,7 +92,7 @@ function GestaltBrain:OnStart()
 						possess_chassis_node,
 						ChaseAndAttack(self.inst, L3_ATTACK_CHASE_TIME, L3_ATTACK_CHASE_DIST, nil, nil, true),
 						IfNode(function() return self.inst.components.combat:InCooldown() end, "combat_pst",
-							RunAway(self.inst, "player", L2_AVOID_PLAYER_DIST, L2_AVOID_PLAYER_STOP)),
+							RunAway(self.inst, RUNAWAY_FROM_PLAYER_PARAMS, L2_AVOID_PLAYER_DIST, L2_AVOID_PLAYER_STOP)),
 					}, UPDATE_RATE)),
 
 				RunAway(self.inst, "brightmare", BRIGHTMARE_AVOID_DIST, BRIGHTMARE_AVOID_STOP),

@@ -210,6 +210,11 @@ local TRIGGERED_DANGER_MUSIC =
 		"", --silence, (no mix)
 	},
 
+    wintersfeastcandle =
+    {
+        "dontstarve/music/music_epicfight_humbugswarm",
+    },
+
     default =
     {
         "dontstarve/music/music_epicfight_ruins",
@@ -238,6 +243,7 @@ local BUSYTHEMES = {
     BOATRACE = 18,
 	BALATRO = 19,
     STAGEPLAY_CONFESSION = 20,
+	ICESKATING = 21,
 }
 
 --------------------------------------------------------------------------
@@ -545,6 +551,14 @@ local function StartBalatroMusic(player)
 	StartBusyTheme(player, BUSYTHEMES.BALATRO, "dontstarve/music/music_balatro", 2)
 end
 
+local function StartIceSkatingMusic(player)
+	if _dangertask or _pirates_near then
+		return
+	end
+
+	StartBusyTheme(player, BUSYTHEMES.ICESKATING, "dontstarve/music/music_skating", 2)
+end
+
 local function ExtendBusy()
     if _busytask ~= nil then
         _extendtime = math.max(_extendtime, GetTime() + 10)
@@ -774,6 +788,7 @@ local function StartPlayerListeners(player)
     inst:ListenForEvent("playboatracemusic", StartBoatRaceMusic, player)
 	inst:ListenForEvent("playbalatromusic", StartBalatroMusic, player)
 	inst:ListenForEvent("wx_performedspinaction", Wx_CheckSpinAction, player)
+	inst:ListenForEvent("playiceskatingmusic", StartIceSkatingMusic, player)
 end
 
 local function StopPlayerListeners(player)
@@ -799,6 +814,7 @@ local function StopPlayerListeners(player)
     inst:RemoveEventCallback("playboatracemusic", StartBoatRaceMusic, player)
 	inst:RemoveEventCallback("playbalatromusic", StartBalatroMusic, player)
 	inst:RemoveEventCallback("wx_performedspinaction", Wx_CheckSpinAction, player)
+	inst:RemoveEventCallback("playiceskatingmusic", StartIceSkatingMusic, player)
 end
 
 local function OnPhase(inst, phase)

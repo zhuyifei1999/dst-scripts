@@ -56,7 +56,7 @@ local function on_unfreeze(inst)
     elseif not has_target and inst._stage == 3 then
         inst.sg:GoToState("switch_to_bud")
     else
-        inst.sg:GoToState(inst.sg.sg.states.hit ~= nil and "hit" or "idle")
+        inst.sg:GoToState(inst.sg:HasState("hit") and "hit" or "idle")
     end
 end
 

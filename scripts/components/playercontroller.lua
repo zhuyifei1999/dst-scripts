@@ -86,6 +86,9 @@ local PlayerController = Class(function(self, inst)
     --remote control variables
     self.remote_vector = Vector3()
 	self.remote_predict_dir = nil
+	self.remote_predict_drift_dir = nil
+	self.remote_predict_drift_vx = nil
+	self.remote_predict_drift_vz = nil
 	self.remote_predict_stop_tick = nil --used when server detected no more movement (NOTE: could be client running up against obstacle)
 	self.remote_predict_stop_notified = nil --server received explicit notification that client has stopped moving
 	self.client_last_predict_walk = { tick = nil, direct = false }
@@ -1335,6 +1338,7 @@ function PlayerController:DoControllerAttackButton(target)
 				self.directwalking or
 				self.inst:HasAnyTag("playerghost", "weregoose") or
 				(self.classified and self.classified.inmightygym:value() > 0) or
+				self.inst.components.playeractionpicker:IsBlockingAllActions() or
 				GetGameModeProperty("no_air_attack")
 
 			if not no_air_attack then
@@ -1607,6 +1611,9 @@ function PlayerController:HasAOETargeting()
 end
 
 function PlayerController:TryAOETargeting()
+	if self.inst.components.playeractionpicker:IsBlockingAllActions() then
+		return false
+	end
     local item = self.inst.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
     if item ~= nil and item.components.aoetargeting ~= nil and item.components.aoetargeting:IsEnabled() then
 		if not item.components.aoetargeting.allowriding then
@@ -1657,6 +1664,9 @@ local function _CalcAOEChargingStartingRotation(self)
 end
 
 function PlayerController:TryAOECharging(force_rotation, iscontroller)
+	if self.inst.components.playeractionpicker:IsBlockingAllActions() then
+		return false
+	end
 	local item = self.inst.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
 	if item and item.components.aoecharging and item.components.aoecharging:IsEnabled() and not self:IsBusy() then
 		if not item.components.aoecharging.allowriding then
@@ -1789,7 +1799,8 @@ local REGISTERED_FIND_ATTACK_TARGET_TAGS = TheSim:RegisterFindTags({ "_combat" }
 
 function PlayerController:GetAttackTarget(force_attack, force_target, isretarget, use_remote_predict)
 	if self.inst:HasAnyTag("playerghost", "weregoose") or
-		(self.classified and self.classified.inmightygym:value() > 0)
+		(self.classified and self.classified.inmightygym:value() > 0) or
+		self.inst.components.playeractionpicker:IsBlockingAllActions()
 	then
         return
     end
@@ -2068,16 +2079,12 @@ end
 
 function PlayerController:IsDoingOrWorking()
     if self.inst.sg == nil then
-        return self.inst:HasTag("doing")
-            or self.inst:HasTag("working")
+		return self.inst:HasAnyTag("doing", "working")
     elseif not self.ismastersim and self.inst:HasTag("autopredict") then
-        return self.inst.sg:HasStateTag("doing")
-            or self.inst.sg:HasStateTag("working")
+		return self.inst.sg:HasAnyStateTag("doing", "working")
     end
-    return self.inst.sg:HasStateTag("doing")
-        or self.inst.sg:HasStateTag("working")
-        or self.inst:HasTag("doing")
-        or self.inst:HasTag("working")
+	return self.inst.sg:HasAnyStateTag("doing", "working")
+		or self.inst:HasAnyTag("doing", "working")
 end
 
 local TARGET_EXCLUDE_TAGS = { "FX", "NOCLICK", "DECOR", "INLIMBO", "stealth" }
@@ -2114,6 +2121,10 @@ function PlayerController:GetActionButtonAction(force_target)
             return buffaction
         end
 		--(usedefault and buffaction == nil) ==> fallthrough
+	end
+
+	if self.inst.components.playeractionpicker:IsBlockingAllActions() then
+		return
 	end
 
 	local inventory = self.inst.replica.inventory
@@ -2363,8 +2374,9 @@ function PlayerController:GetInspectButtonAction(target)
     return target ~= nil and
         target:HasTag("inspectable") and
         (self.inst.CanExamine == nil or self.inst:CanExamine()) and
-        (self.inst.sg == nil or self.inst.sg:HasStateTag("moving") or self.inst.sg:HasStateTag("idle") or self.inst.sg:HasStateTag("channeling")) and
-        (self.inst:HasTag("moving") or self.inst:HasTag("idle") or self.inst:HasTag("channeling")) and
+		(self.inst.sg == nil or self.inst.sg:HasAnyStateTag("moving", "idle", "channeling")) and
+		self.inst:HasAnyTag("moving", "idle", "channeling") and
+		not self.inst.components.playeractionpicker:IsBlockingAllActions() and
         BufferedAction(self.inst, target, ACTIONS.LOOKAT) or
         nil
 end
@@ -2476,7 +2488,7 @@ end
 
 function PlayerController:DoCharacterCommandWheelButton()
 	local isenabled, ishudblocking = self:IsEnabled()
-	if not (isenabled or ishudblocking) then
+	if not (isenabled or ishudblocking) or self.inst.components.playeractionpicker:IsBlockingAllActions() then
 		return
 	end
 
@@ -2888,8 +2900,9 @@ function PlayerController:OnUpdate(dt)
 				self.placer == nil and
 				placer_item ~= nil and
 				placer_item.replica.inventoryitem ~= nil and
-				placer_item.replica.inventoryitem:IsDeployable(self.inst) then
-
+				placer_item.replica.inventoryitem:IsDeployable(self.inst) and
+				not self.inst.components.playeractionpicker:IsBlockingAllActions()
+			then
 				local placer_name = placer_item.replica.inventoryitem:GetDeployPlacerName()
 				local placer_skin = placer_item.AnimState:GetSkinBuild() --hack that relies on the build name to match the linked skinname
                 if placer_skin == "" then
@@ -2905,9 +2918,8 @@ function PlayerController:OnUpdate(dt)
 						placer:SetBuilder(self.inst, nil, placer_item)
 						placer.testfn = function(pt)
 							local mouseover = (not placer:IsAxisAlignedPlacement()) and TheInput:GetWorldEntityUnderMouse() or nil
-							return placer_item:IsValid() and
-								placer_item.replica.inventoryitem ~= nil and
-								placer_item.replica.inventoryitem:CanDeploy(pt, mouseover, self.inst, self.deployplacer.Transform:GetRotation()),
+							local inventoryitem = placer_item:IsValid() and placer_item.replica.inventoryitem or nil
+							return inventoryitem ~= nil and inventoryitem:CanDeploy(pt, mouseover, self.inst, self.deployplacer.Transform:GetRotation()),
 								(mouseover ~= nil and not mouseover:HasTag("walkableplatform") and not mouseover:HasTag("walkableperipheral") and not mouseover:HasTag("ignoremouseover")) or TheInput:GetHUDEntityUnderMouse() ~= nil
 						end
 						placer:OnUpdate(0) --so that our position is accurate on the first frame
@@ -2918,7 +2930,7 @@ function PlayerController:OnUpdate(dt)
 			end
 
 			local terraform = false
-			local hideactionreticuleoverride = false
+			local hideactionreticuleoverride = self.inst.components.playeractionpicker:IsBlockingAllActions()
 			local terraform_action = nil
 			if controller_mode then
 				local lmb, rmb = self:GetGroundUseAction()
@@ -2926,7 +2938,7 @@ function PlayerController:OnUpdate(dt)
 					terraform = rmb.action.tile_placer ~= nil
 					terraform_action = terraform and rmb.action or nil
 					--hide reticule if not a point action (ie. STOPUSINGMAGICTOOL)
-					hideactionreticuleoverride = rmb.pos == nil
+					hideactionreticuleoverride = hideactionreticuleoverride or rmb.pos == nil
 				end
 				--If reticule is from special action, hide it when other actions are available
 				if not hideactionreticuleoverride and self.reticule ~= nil and self.reticule.inst == self.inst then
@@ -3187,7 +3199,11 @@ end
 
 local function UpdateControllerAttackTarget(self, dt, x, y, z, dirx, dirz)
 	local inventory = self.inst.replica.inventory
-	if inventory:IsHeavyLifting() or inventory:IsFloaterHeld() or self.inst:HasTag("playerghost") then
+	if inventory:IsHeavyLifting() or
+		inventory:IsFloaterHeld() or
+		self.inst.components.playeractionpicker:IsBlockingAllActions() or
+		self.inst:HasTag("playerghost")
+	then
         self.controller_attack_target = nil
         self.controller_attack_target_ally_cd = nil
 
@@ -3607,7 +3623,9 @@ function PlayerController:UpdateControllerTargets(dt)
 	if self:IsAOETargeting() or
 		self.inst:HasTag("sitting_on_chair") or
 		(self.inst:HasTag("weregoose") and not self.inst:HasTag("playerghost")) or
-		(self.classified and self.classified.inmightygym:value() > 0) then
+		(self.classified and self.classified.inmightygym:value() > 0) or
+		self.inst.components.playeractionpicker:IsBlockingAllActions()
+	then
         self.controller_target = nil
         self.controller_target_age = 0
         self.controller_attack_target = nil
@@ -3707,6 +3725,12 @@ end
 
 function PlayerController:ClearRemotePredictData(force_reset_timer)
 	self.remote_predict_dir = nil
+	self.remote_predict_drift_dir = nil
+	if self.locomotor then
+		self.locomotor:ResetRemotePredictDriftSpeed()
+	end
+	self.remote_predict_drift_vx = nil
+	self.remote_predict_drift_vz = nil
 	self.remote_predict_stop_tick = nil
 	if self.remote_predict_stop_notified then
 		self.remote_predict_stop_notified = nil
@@ -3818,7 +3842,29 @@ function PlayerController:OnRemotePredictWalking(x, z, isdirectwalking, isstart,
 				self.locomotor:CancelPredictMoveTimer()
 			end
 		end
+		self.remote_predict_drift_dir = nil
+		self.locomotor:ResetRemotePredictDriftSpeed()
+		self.remote_predict_drift_vx = nil
+		self.remote_predict_drift_vz = nil
     end
+end
+
+function PlayerController:OnRemoteDriftFacing(dir, vx, vz)
+	if self.ismastersim and self.remote_predicting then
+		--assert(self.remote_predict_drift_dir == nil)
+		if not self.remote_authority and vx then
+			local spdsq = vx * vx + vz * vz
+			local runspeed = self.locomotor:GetRunSpeed()
+			if spdsq > runspeed * runspeed + 0.001 then
+				print("Remote drift velocity exceeded runspeed")
+				return
+			end
+		end
+		self.remote_predict_drift_dir = dir
+		self.locomotor:ResetRemotePredictDriftSpeed()
+		self.remote_predict_drift_vx = vx
+		self.remote_predict_drift_vz = vz
+	end
 end
 
 function PlayerController:OnRemotePredictOverrideLocomote(dir)
@@ -3927,6 +3973,14 @@ function PlayerController:RemotePredictWalking(x, z, isstart, overridemovetime, 
     if self.remote_vector.x ~= x or self.remote_vector.z ~= z or (self.remote_vector.y ~= y and self.remote_vector.y ~= 0) then
 		local platform, pos_x, pos_z = self:GetPlatformRelativePosition(x, z)
 		SendRPCToServer(RPC.PredictWalking, pos_x, pos_z, self.directwalking, isstart, platform, platform ~= nil, overridemovetime, isstop)
+		if self.locomotor then
+			local vx, vz
+			if self.locomotor.predict_drift then
+				local _
+				vx, _, vz = self.inst.Physics:GetVelocity()
+			end
+			SendRPCToServer(RPC.DriftFacing, self.inst.Transform:GetRotation(), vx, vz)
+		end
         self.remote_vector.x = x
         self.remote_vector.y = y
         self.remote_vector.z = z
@@ -4012,7 +4066,10 @@ function PlayerController:DoPredictWalking(dt)
 		if pt then
             local x0, y0, z0 = self.inst.Transform:GetWorldPosition()
             local distancetotargetsq = distsq(pt.x, pt.z, x0, z0)
-			local stopdistancesq = self.inst.sg:HasStateTag("floating") and 0.0001 or 0.05
+			local stopdistancesq =
+				(self.remote_predict_drift_dir and 0.0001) or
+				(self.inst.sg:HasStateTag("floating") and 0.0001) or
+				0.05
 
 			if pt.y == 5 and (
 				self.locomotor.bufferedaction ~= nil or
@@ -4034,7 +4091,7 @@ function PlayerController:DoPredictWalking(dt)
                 self.inst:ClearBufferedAction()
             end
 
-			local dir = math.atan2(z0 - pt.z, pt.x - x0) * RADIANS
+			local dir = self.remote_predict_drift_dir or math.atan2(z0 - pt.z, pt.x - x0) * RADIANS
             if distancetotargetsq > stopdistancesq then
 				self.locomotor:RunInDirection(dir)
 				self.remote_predict_dir = dir
@@ -4098,7 +4155,10 @@ function PlayerController:DoPredictWalking(dt)
 		elseif self.remote_predict_stop_tick then
 			local x1, z1 = self:GetRemotePredictStopXZ()
 			if x1 then
-				if self.inst.sg:HasAnyStateTag("idle", "floating") and self.inst:GetDistanceSqToPoint(x1, 0, z1) <= PREDICT_STOP_ERROR_DISTANCE_SQ then
+				if self.inst.sg:HasAnyStateTag("idle", "floating") and
+					self.inst:GetDistanceSqToPoint(x1, 0, z1) <= PREDICT_STOP_ERROR_DISTANCE_SQ and
+					not self.locomotor:IsDrifting()
+				then
 					--FIXME(JBK): Boat handling.
 					--FIXED(V2C): Remote predict position now resolves platform relative positions from client.
 					self.inst.Transform:SetPosition(x1, 0, z1)
@@ -4781,8 +4841,14 @@ function PlayerController:OnLeftClick(down)
 		end
 
 		if act == nil then
-			act = self:GetLeftMouseAction() or BufferedAction(self.inst, nil, ACTIONS.WALKTO, nil, position)
-			if act and act.action ~= ACTIONS.WALKTO and act.action ~= ACTIONS.LOOKAT then
+			act = self:GetLeftMouseAction()
+			if act == nil then
+				local actionfilter = self.inst.components.playeractionpicker.actionfilter
+				if actionfilter and not actionfilter(self.inst, ACTIONS.WALKTO) then
+					return
+				end
+				act = BufferedAction(self.inst, nil, ACTIONS.WALKTO, nil, position)
+			elseif act.action ~= ACTIONS.WALKTO and act.action ~= ACTIONS.LOOKAT then
 				self.startdoubleclicktime = nil
 			end
 		end
@@ -5752,6 +5818,10 @@ end
 
 function PlayerController:RemoteBufferedAction(buffaction)
 	if self.classified and self.classified.iscontrollerenabled:value() then
+		--V2C: Added for iceskater_fx client prediction, needing to trigger an
+		--     event BEFORE the action RPC is sent in buffaction.preview_cb().
+		self.inst:PushEvent("pre_remotebufferedaction", buffaction)
+
 		if self.client_last_predict_walk.tick then
 			local x, y, z = self.inst.Transform:GetWorldPosition() --V2C: not GetPredictionPosition()
 			--V2C: Physics:Stop() fixed to stop at last sim position; no need to correct local position anymore

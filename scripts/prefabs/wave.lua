@@ -124,6 +124,7 @@ local function med_fn()
         inst.components.boattrail.effect_spawn_rate = 2.5
         inst.components.boattrail.radius = 1
         inst.components.boattrail.scale_x = 0.75
+        inst.components.boattrail.scale_y = 0.75
         inst.components.boattrail.scale_z = 0.75
     end
 

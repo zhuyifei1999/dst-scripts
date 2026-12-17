@@ -40,7 +40,13 @@ end
 
 local function OnRiftAddedToPool(inst, data)
     if inst.components.shadowparasitemanager ~= nil then
-        inst.components.shadowparasitemanager:OnRiftAddedToPool()
+        inst.components.shadowparasitemanager:OnRiftAddedToPool(data)
+    end
+end
+
+local function OnRiftRemovedFromPool(inst, data)
+    if inst.components.shadowparasitemanager ~= nil then
+        inst.components.shadowparasitemanager:OnRiftRemovedFromPool(data)
     end
 end
 
@@ -88,6 +94,7 @@ local ShadowParasiteManager = Class(function(self, inst)
     self.inst:ListenForEvent("ms_playerjoined",    OnPlayerJoined   )
     self.inst:ListenForEvent("ms_playerleft",      OnPlayerLeft     )
     self.inst:ListenForEvent("ms_riftaddedtopool", OnRiftAddedToPool)
+    self.inst:ListenForEvent("ms_riftremovedfrompool", OnRiftRemovedFromPool)
 end)
 
 --------------------------------------------------------------------------------------------------------------
@@ -183,7 +190,7 @@ function ShadowParasiteManager:SpawnParasiteWaveForPlayer(player, joining)
 
     local pt = player:GetPosition()
 
-    local num = 5 + math.random(3)
+    local num = TUNING.SHADOWTHRALL_PARASITE_WAVE_CREATURE_MIN + math.random(TUNING.SHADOWTHRALL_PARASITE_WAVE_CREATURE_VAR)
     for i=1, num do
         local offset = FindWalkableOffset(pt, math.random()*TWOPI, PLAYER_CAMERA_SEE_DISTANCE+(math.random()*12), 16, nil, nil, IsValidSpawnPoint)
 
@@ -205,12 +212,24 @@ function ShadowParasiteManager:SpawnParasiteWaveForPlayer(player, joining)
     end
 end
 
-function ShadowParasiteManager:OnRiftAddedToPool()
+function ShadowParasiteManager:OnRiftAddedToPool(data)
     if POPULATING then
         return -- Rifts added during loading don't count!
     end
 
-    self.num_waves = self.num_waves + 1
+    if not (TheWorld.components.riftspawner and TheWorld.components.riftspawner:RiftIsShadowAffinity(data.rift)) then
+        return -- Only shadow rifts count
+    end
+
+    self.num_waves = self.num_waves + TUNING.SHADOWTHRALL_PARASITE_WAVES_PER_RIFT
+end
+
+function ShadowParasiteManager:OnRiftRemovedFromPool(data)
+    if not (TheWorld.components.riftspawner and TheWorld.components.riftspawner:RiftIsShadowAffinity(data.rift)) then
+        return -- Only shadow rifts count
+    end
+
+    self.num_waves = 0
 end
 
 function ShadowParasiteManager:GetShadowRift()
@@ -344,6 +363,10 @@ function ShadowParasiteManager:OverrideBlobSpawn(player)
         return false -- All creatures are disabled in world settings...
     end
 
+    if not TUNING.SHADOWTHRALL_PARASITE_WAVE_ENABLED then
+        return false
+    end
+
     if self.num_waves > 0 and TryLuckRoll(player, TUNING.SHADOWTHRALL_PARASITE_BLOBOVERRIDE, LuckFormulas.ParasiteOverrideBlob) then
         self._targetplayers[player] = true
 
@@ -448,6 +471,7 @@ function ShadowParasiteManager:OnRemoveFromEntity()
     self.inst:RemoveEventCallback("ms_playerjoined",    OnPlayerJoined   )
     self.inst:RemoveEventCallback("ms_playerleft",      OnPlayerLeft     )
     self.inst:RemoveEventCallback("ms_riftaddedtopool", OnRiftAddedToPool)
+    self.inst:RemoveEventCallback("ms_riftremovedfrompool", OnRiftRemovedFromPool)
 
     if self._talktask ~= nil then
         self._talktask:Cancel()

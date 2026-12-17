@@ -2140,6 +2140,38 @@ local PREFABS =
 
     ["turf_vent"] = true, -- this one was missed.
 
+    -- [[ Winter's Feast 2026 ]]
+
+    -- these were missed from last year
+    ["winter_ornament_boss_celestialrevenant"] = true,
+    ["winter_ornament_boss_warbot"] = true,
+    ["winter_ornament_boss_celestialscion"] = true,
+
+    ["wintersfeastbug"] = true,
+    ["wintersfeastbug_shell"] = true,
+    ["wintersfeastcandle"] = true,
+    ["wintersfeaststocking"] = true,
+    ["wintersfeastbug_ornament"] = true,
+    ["armor_wintersfeastbug"] = true,
+    ["wintersfeastbug_bugbell"] = true,
+    ["chesspiece_wintersfeastbug"] = true,
+    ["iceskater_wfhat"] = true,
+
+    ["winter_ornament_boss_vault_guard"] = true,
+    ["winter_ornament_boss_shadow_worm"] = true,
+    ["winter_ornament_boss_shadow_rocky"] = true,
+    ["winter_ornament_boss_shadow_houndbat"] = true,
+    ["winter_ornament_boss_charlie"] = true,
+    ["winter_ornament_boss_shrouden"] = true,
+
+    ["winter_food10"] = true,
+
+    ["iceskaterhat"] = true,
+
+    ["mapscroll_sharkboi"] = true,
+    ["mapscroll_crabking"] = true,
+    ["mapscroll_pirate"] = true,
+
     -----------------------------------------------
 
     --["archive_switch"] = true, proxy for archive_switch_base

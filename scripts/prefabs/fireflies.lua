@@ -181,8 +181,6 @@ local function fn()
     inst.Light:Enable(false)
     inst.Light:EnableClientModulation(true)
 
-    inst.scrapbook_anim ="swarm_loop"
-
     inst.AnimState:SetBloomEffectHandle("shaders/anim.ksh")
 
     inst.AnimState:SetBank("fireflies")
@@ -205,6 +203,10 @@ local function fn()
         inst:ListenForEvent("onfaderatedirty", OnFadeRateDirty)
 
         return inst
+    end
+
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "swarm_loop"
     end
 
     inst:AddComponent("playerprox")

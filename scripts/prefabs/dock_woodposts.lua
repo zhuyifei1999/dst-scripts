@@ -74,11 +74,14 @@ local function fn()
     inst.scrapbook_inspectonseen = true
 
     inst.entity:SetPristine()
+
     if not TheWorld.ismastersim then
         return inst
     end
 
-    inst.scrapbook_anim = "idle3"
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "idle3"
+    end
 
     ---------------------------------------------------------------
     inst:AddComponent("lootdropper")

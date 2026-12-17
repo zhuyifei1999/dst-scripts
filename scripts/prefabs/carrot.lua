@@ -28,7 +28,9 @@ local function fn()
         return inst
     end
 
-    inst.scrapbook_anim = "planted"
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_anim = "planted"
+    end
 
     inst:AddComponent("inspectable")
 
@@ -36,7 +38,6 @@ local function fn()
     inst.components.pickable.picksound = "dontstarve/wilson/pickup_plants"
     inst.components.pickable:SetUp("carrot", 10)
 	inst.components.pickable.remove_when_picked = true -- Triggers onremove event.
-
     inst.components.pickable.quickpick = true
 
     MakeSmallBurnable(inst)
@@ -49,9 +50,7 @@ local function fn()
     inst:AddComponent("hauntable")
     inst.components.hauntable:SetHauntValue(TUNING.HAUNT_TINY)
 
-
-
     return inst
 end
 
-return Prefab("carrot_planted", fn, assets)
+return Prefab("carrot_planted", fn, assets, prefabs)

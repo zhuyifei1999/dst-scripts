@@ -510,7 +510,6 @@ local function OnInitHallowedNights(inst)
     end
 end
 
-local SCRAPBOOK_HIDE_LAYERS = { "hat", "ARM_carry", "HAIR_HAT" }
 
 local DIET = { FOODTYPE.VEGGIE, FOODTYPE.RAW }
 
@@ -570,7 +569,9 @@ local function fn()
         return inst
     end
 
-	inst.scrapbook_hide = SCRAPBOOK_HIDE_LAYERS
+    if CREATING_SCRAPBOOK_DATA then
+	    inst.scrapbook_hide = { "hat", "ARM_carry", "HAIR_HAT" }
+    end
 
     --Remove these tags so that they can be added properly when replicating components below
     inst:RemoveTag("_named")

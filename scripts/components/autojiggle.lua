@@ -9,14 +9,36 @@ local AutoJiggle = Class(function(self, inst)
 	self.frozenanims = { "frozen", "frozen_loop_pst" }
 	self.hitanims = { "hit", "shock_loop" }
 	self.electrocuteanims = { "shock", "shock_loop" }
+	self.iceskidanims = { "skate_ice_stop_r", "skate_ice_stop_l", "skate_ice_stop_m" }
+	self.iceskating = false
+
+	self._onstarticeskating = function() self.iceskating = true end
+	self._onstopiceskating = function() self.iceskating = false end
 end)
 
+function AutoJiggle:OnRemoveFromEntity()
+	if self.owner then
+		self.inst:RemoveEventCallback("starticeskating", self._onstarticeskating, self.owner)
+		self.inst:RemoveEventCallback("stopiceskating", self._onstopiceskating, self.owner)
+	end
+end
+
 function AutoJiggle:SetOwner(owner)
-	self.owner = owner
-	if owner == nil then
-		self:OnEntitySleep()
-	elseif not (self.inst.sleepstatepending or self.inst:IsAsleep()) then
-		self:OnEntityWake()
+	if self.owner ~= owner then
+		if self.owner then
+			self.inst:RemoveEventCallback("starticeskating", self._onstarticeskating, self.owner)
+			self.inst:RemoveEventCallback("stopiceskating", self._onstopiceskating, self.owner)
+		end
+		self.owner = owner
+		if owner then
+			self.inst:ListenForEvent("starticeskating", self._onstarticeskating, owner)
+			self.inst:ListenForEvent("stopiceskating", self._onstopiceskating, owner)
+			if not (self.inst.sleepstatepending or self.inst:IsAsleep()) then
+				self:OnEntityWake()
+			end
+		else
+			self:OnEntitySleep()
+		end
 	end
 end
 
@@ -50,6 +72,8 @@ function AutoJiggle:OnEntitySleep()
 		self._wasmoving = nil
 		self._wasrunning = nil
 		self._wasnopredict = nil
+		self._wasflyingbroom = nil
+		self._wasiceskating = nil
 		self.inst:StopUpdatingComponent(self)
 	end
 end
@@ -60,6 +84,8 @@ function AutoJiggle:OnEntityWake()
 		self._wasmoving = false
 		self._wasrunning = false
 		self._wasnopredict = false
+		self._wasflyingbroom = false
+		self._wasiceskating = false
 		self.inst:StartUpdatingComponent(self)
 		self:OnUpdate(0)
 	end
@@ -76,15 +102,59 @@ end
 
 function AutoJiggle:OnUpdate(dt)
 	local moving, running, nopredict
+	local flyingbroom, iceskating, forceoneshot = false, false, false
 	if self.owner.sg then
 		moving = self.owner.sg:HasStateTag("moving")
 	else
 		moving = self.owner:HasTag("moving")
 	end
 	if moving then
-		--only check for walk vs run if it's a "character" or "companion"
-		--players always running
-		running = self.inst.isplayer or not self.inst:HasAnyTag("character", "companion") or self:OwnerMatchesAnimSet(self.runanims)
+		if self.owner.isplayer then
+			if self.iceskating then
+				if self.owner.AnimState:IsCurrentAnimation("skate_ice_pre") then
+					iceskating = true
+					if dt > 0 and self.owner.AnimState:GetCurrentAnimationFrame() == self.owner.AnimState:GetCurrentAnimationNumFrames() - 2 then
+						forceoneshot = true
+					end
+				else
+					if self.owner.AnimState:IsCurrentAnimation("skate_ice_loop") then
+						iceskating = true
+						if dt > 0 then
+							local frame = self.owner.AnimState:GetCurrentAnimationFrame()
+							if frame == 20 or frame == 42 then
+								forceoneshot = true
+							end
+						end
+					elseif self.owner.AnimState:IsCurrentAnimation("skate_ice_stop_to_loop") then
+						iceskating = true
+						if dt > 0 and self.owner.AnimState:GetCurrentAnimationFrame() == self.owner.AnimState:GetCurrentAnimationNumFrames() - 4 then
+							forceoneshot = true
+						end
+					elseif self:OwnerMatchesAnimSet(self.iceskidanims) then
+						iceskating = true
+						if dt > 0 and self.owner.AnimState:GetCurrentAnimationFrame() == 1 then
+							forceoneshot = true
+						end
+					end
+					--NOTE: this case specifically excluded for "skate_ice_pre"
+					if iceskating and not self._wasiceskating then
+						forceoneshot = true
+					end
+				end
+			elseif self.owner.AnimState:IsCurrentAnimation("run_witchbroom_pre") then
+				flyingbroom = true
+			elseif self.owner.AnimState:IsCurrentAnimation("run_witchbroom_loop") then
+				flyingbroom = true
+				if dt > 0 and self.owner.AnimState:GetCurrentAnimationFrame() == 2 then
+					forceoneshot = true
+				end
+			end
+			--players don't have "walk"
+			running = not (flyingbroom or iceskating)
+		else
+			--only check for walk vs run if it's a "character" or "companion"
+			running = not self.owner:HasAnyTag("character", "companion") or self:OwnerMatchesAnimSet(self.runanims)
+		end
 		nopredict = false
 	elseif self:OwnerMatchesAnimSet(self.electrocuteanims) then
 		--use running loop when electrocuted
@@ -108,8 +178,14 @@ function AutoJiggle:OnUpdate(dt)
 				self.onjiggleloopfn(self.inst)
 			end
 		end
+	elseif flyingbroom or iceskating then
+		if forceoneshot and self.onjiggleoneshotfn then
+			self.onjiggleoneshotfn(self.inst)
+		end
 	elseif self._wasrunning or --stopped running
 		(self._wasmoving and not moving) or --stopped walking
+		self._wasflyingbroom or
+		self._wasiceskating or
 		(nopredict and not self._wasnopredict) --hit?
 	then
 		if self.onjiggleoneshotfn then
@@ -120,6 +196,8 @@ function AutoJiggle:OnUpdate(dt)
 	self._wasmoving = moving
 	self._wasrunning = running
 	self._wasnopredict = nopredict
+	self._wasflyingbroom = flyingbroom
+	self._wasiceskating = iceskating
 end
 
 return AutoJiggle

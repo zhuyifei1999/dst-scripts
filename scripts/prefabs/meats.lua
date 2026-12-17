@@ -101,8 +101,8 @@ local quagmire_prefabs =
     "quagmire_cookedsmallmeat",
 }
 
-local function AddMonsterMeatChange(inst, prefab)
-    AddHauntableCustomReaction(inst, function(inst, haunter)
+local function MakeMonsterMeatChangeFn(prefab)
+    return function(inst, haunter)
         if math.random() <= TUNING.HAUNT_CHANCE_OCCASIONAL then
             local x, y, z = inst.Transform:GetWorldPosition()
             SpawnPrefab("small_puff").Transform:SetPosition(x, y, z)
@@ -128,8 +128,12 @@ local function AddMonsterMeatChange(inst, prefab)
             return true
         end
         return false
-    end, false, true, false)
+    end
 end
+
+local MonsterMeatMorph = MakeMonsterMeatChangeFn("monstermeat")
+local CookedMonsterMeatMorph = MakeMonsterMeatChangeFn("cookedmonstermeat")
+local DriedMonsterMeatMorph = MakeMonsterMeatChangeFn("monstermeat_dried")
 
 local function OnSpawnedFromHaunt(inst, data)
     Launch(inst, data.haunter, TUNING.LAUNCH_SPEED_SMALL)
@@ -354,7 +358,7 @@ local function cooked()
 
     inst.components.floater:SetVerticalOffset(0.05)
 
-    AddMonsterMeatChange(inst, "cookedmonstermeat")
+    AddHauntableCustomReaction(inst, CookedMonsterMeatMorph, false, true, false)
 
     if TheNet:GetServerGameMode() == "quagmire" then
         event_server_data("quagmire", "prefabs/meats").master_postinit_cooked(inst)
@@ -375,7 +379,7 @@ local function driedmeat()
     inst.components.edible.sanityvalue = TUNING.SANITY_MED
     inst.components.perishable:SetPerishTime(TUNING.PERISH_PRESERVED)
 
-    AddMonsterMeatChange(inst, "monstermeat_dried")
+    AddHauntableCustomReaction(inst, DriedMonsterMeatMorph, false, true, false)
 
     return inst
 end
@@ -395,7 +399,7 @@ local function raw()
 
     inst.components.floater:SetVerticalOffset(0.05)
 
-    AddMonsterMeatChange(inst, "monstermeat")
+    AddHauntableCustomReaction(inst, MonsterMeatMorph, false, true, false)
 
     if TheNet:GetServerGameMode() == "quagmire" then
         event_server_data("quagmire", "prefabs/meats").master_postinit_raw(inst)

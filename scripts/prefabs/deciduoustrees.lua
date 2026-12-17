@@ -1316,10 +1316,7 @@ local function makefn(build, stage, data)
 
         inst:SetPrefabName(GetBuild(inst).prefab_name)
 
-        inst.scrapbook_specialinfo = "TREE"
-        inst.scrapbook_overridedata={"swap_leaves", "tree_leaf_green_build", "swap_leaves"}
         inst.scrapbook_proxy = "deciduoustree_tall"
-        inst.scrapbook_speechname = inst.prefab
 
         MakeSnowCoveredPristine(inst)
 
@@ -1330,6 +1327,12 @@ local function makefn(build, stage, data)
 
         if not TheWorld.ismastersim then
             return inst
+        end
+
+        if CREATING_SCRAPBOOK_DATA then
+            inst.scrapbook_specialinfo = "TREE"
+            inst.scrapbook_overridedata = {"swap_leaves", "tree_leaf_green_build", "swap_leaves" }
+            inst.scrapbook_speechname = inst.prefab
         end
 
         --Remove these tags so that they can be added properly when replicating components below

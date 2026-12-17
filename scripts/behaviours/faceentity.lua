@@ -32,10 +32,10 @@ function FaceEntity:Visit()
 
     if self.status == RUNNING then
         --uhhhh....
-        if self.inst.sg:HasStateTag("idle") and not self.inst.sg:HasStateTag("alert") and self.inst.sg.sg.states.alert then
+        if self.inst.sg:HasStateTag("idle") and not self.inst.sg:HasStateTag("alert") then
             if self.customalert and self.inst.sg.currentstate.name ~= self.customalert then
                 self.inst.sg:GoToState(self.customalert)
-            elseif self.inst.sg.currentstate.name ~= "alert" then
+            elseif self.inst.sg:HasState("alert") and self.inst.sg.currentstate.name ~= "alert" then
                 self.inst.sg:GoToState("alert")
             end
         end

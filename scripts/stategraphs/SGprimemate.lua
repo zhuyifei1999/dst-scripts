@@ -72,7 +72,6 @@ local states =
             else
                 inst.AnimState:PlayAnimation("idle_loop", true)
             end
-            inst.SoundEmitter:PlaySound("monkeyisland/primemate/idle")
         end,
 
         events=
@@ -317,13 +316,6 @@ CommonStates.AddSleepStates(states,
     {
         TimeEvent(1*FRAMES, function(inst)
             inst.SoundEmitter:PlaySound("monkeyisland/powdermonkey/sleep_lp", "sleep_lp")
-        end),
-    },
-
-    endtimeline =
-    {
-        TimeEvent(1*FRAMES, function(inst)
-            inst.SoundEmitter:PlaySound("monkeyisland/powdermonkey/sleep_pst")
         end),
     },
 },{

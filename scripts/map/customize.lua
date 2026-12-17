@@ -5,6 +5,7 @@ local Levels = require("map/levels")
 
 local frequency_descriptions
 local worldgen_frequency_descriptions
+local worldgen_frequency_nolittle_descriptions -- for things like walrus camp, since it doesnt make sense to have little and less than 1
 if IsNotConsole() then
 	frequency_descriptions = {
 		{ text = STRINGS.UI.SANDBOXMENU.SLIDENEVER, data = "never" },
@@ -17,6 +18,14 @@ if IsNotConsole() then
 		{ text = STRINGS.UI.SANDBOXMENU.SLIDENEVER, data = "never" },
 		{ text = STRINGS.UI.SANDBOXMENU.SLIDERARE, data = "rare" },
 		{ text = STRINGS.UI.SANDBOXMENU.SLIDEUNCOMMON, data = "uncommon" },
+		{ text = STRINGS.UI.SANDBOXMENU.SLIDEDEFAULT, data = "default" },
+		{ text = STRINGS.UI.SANDBOXMENU.SLIDEOFTEN, data = "often" },
+		{ text = STRINGS.UI.SANDBOXMENU.SLIDEMOSTLY, data = "mostly" },
+		{ text = STRINGS.UI.SANDBOXMENU.SLIDEALWAYS, data = "always" },
+		{ text = STRINGS.UI.SANDBOXMENU.SLIDEINSANE, data = "insane" },
+	}
+	worldgen_frequency_nolittle_descriptions = {
+		{ text = STRINGS.UI.SANDBOXMENU.SLIDENEVER, data = "never" },
 		{ text = STRINGS.UI.SANDBOXMENU.SLIDEDEFAULT, data = "default" },
 		{ text = STRINGS.UI.SANDBOXMENU.SLIDEOFTEN, data = "often" },
 		{ text = STRINGS.UI.SANDBOXMENU.SLIDEMOSTLY, data = "mostly" },
@@ -39,6 +48,14 @@ else
 --		{ text = STRINGS.UI.SANDBOXMENU.SLIDEOFTEN, data = "often" },
 --		{ text = STRINGS.UI.SANDBOXMENU.SLIDEMOSTLY, data = "mostly" },
 --		{ text = STRINGS.UI.SANDBOXMENU.SLIDEALWAYS, data = "always" },
+	}
+	worldgen_frequency_nolittle_descriptions = {
+		{ text = STRINGS.UI.SANDBOXMENU.SLIDENEVER, data = "never" },
+		{ text = STRINGS.UI.SANDBOXMENU.SLIDEDEFAULT, data = "default" },
+		-- { text = STRINGS.UI.SANDBOXMENU.SLIDEOFTEN, data = "often" },
+		-- { text = STRINGS.UI.SANDBOXMENU.SLIDEMOSTLY, data = "mostly" },
+		-- { text = STRINGS.UI.SANDBOXMENU.SLIDEALWAYS, data = "always" },
+		-- { text = STRINGS.UI.SANDBOXMENU.SLIDEINSANE, data = "insane" },
 	}
 end
 local ocean_worldgen_frequency_descriptions = {}
@@ -295,7 +312,7 @@ local WORLDGEN_GROUP = {
 			["merm"] = {value = "default", image = "mermhut.tex", world={"forest"}},
 			["tentacles"] = {value = "default", image = "tentacles.tex", world={"forest", "cave"}},
 			["chess"] = {value = "default", image = "chess_monsters.tex", world={"forest", "cave"}},
-			["walrus"] = {value = "default", image = "mactuskcamp.tex", world={"forest"}},
+			["walrus"] = {value = "default", image = "mactuskcamp.tex", desc = worldgen_frequency_nolittle_descriptions, world={"forest"}},
 			["bats"] = {value = "default", image = "batcave.tex", world={"cave"}},
 			["fissure"] = {value = "default", image = "fissure.tex", world={"cave"}},
 			["worms"] = {value = "default", image = "worms.tex", world={"cave"}},
@@ -422,8 +439,23 @@ local MOD_WORLDGEN_GROUP = {}
 local MOD_WORLDGEN_MISC = {}
 
 local WORLDSETTINGS_GROUP = {
+    ["portal_resources"] = {
+        order = 9,
+        text = STRINGS.UI.SANDBOXMENU.WORLDSETTINGS_PORTALRESOURCES,
+        desc = frequency_descriptions,
+        atlas = "images/worldsettings_customization.xml",
+        items = {
+            ["portal_spawnrate"] = {value = "default", image = "monkeyportal.tex", world = {"forest"}},
+
+            ["bananabush_portalrate"] = {value = "default", image = "bananabush.tex", world = {"forest"}},
+            ["lightcrab_portalrate"] = {value = "default", image = "lightcrab.tex", world = {"forest"}},
+            ["monkeytail_portalrate"] = {value = "default", image = "monkeytail.tex", world = {"forest"}},
+            ["palmcone_seed_portalrate"] = {value = "default", image = "palmcone_seed.tex", world = {"forest"}},
+            ["powder_monkey_portalrate"] = {value = "default", image = "powder_monkey.tex", world = {"forest"}},
+        },
+    },
 	["lunar_mutations"] = {
-		order = 9,
+		order = 8,
 		text = STRINGS.UI.SANDBOXMENU.CHOICELUNARMUTATIONS,
 		desc = yesno_descriptions,
 		atlas = "images/worldsettings_customization.xml",
@@ -445,7 +477,7 @@ local WORLDSETTINGS_GROUP = {
 		}
 	},
 	["giants"] = {
-		order = 8,
+		order = 7,
 		text = STRINGS.UI.SANDBOXMENU.CHOICEGIANTS,
 		desc = frequency_descriptions,
 		atlas = "images/worldsettings_customization.xml",
@@ -474,7 +506,7 @@ local WORLDSETTINGS_GROUP = {
 		}
 	},
 	["monsters"] = {
-		order = 7,
+		order = 6,
 		text = STRINGS.UI.SANDBOXMENU.WORLDSETTINGS_HOSTILE_CREATURES,
 		desc = frequency_descriptions,
 		atlas = "images/worldsettings_customization.xml",
@@ -494,10 +526,11 @@ local WORLDSETTINGS_GROUP = {
 			["spiders_setting"] = {value = "default", image = "spiders.tex", world={"forest", "cave"}},
 			["spider_warriors"] = {value = "default", desc = yesno_descriptions, image = "spider_warriors.tex", world={"forest", "cave"}},
 			["bats_setting"] = {value = "default", image = "bats.tex", world={"forest", "cave"}},
+			["ghosts"] = {value = "default", image = "ghosts.tex", world={"forest","cave"}},
+			["tallbirds_setting"] = {value = "default", image = "tallbirds.tex", world={"forest", "cave"}}, -- Tall birds can nest in the caves!
 
 			["bat_boss"] = {value = "default", image = "bat_boss.tex", world={"cave"}},
 			["rocky_boss"] = {value = "default", image = "rocky_boss.tex", world={"cave"}},
-
 			["nightmarecreatures"] = {value = "default", image = "nightmarecreatures.tex", world={"cave"}},
 			["spider_hider"] = {value = "default", image = "spider_hider.tex", world={"cave"}},
 			["spider_spitter"] = {value = "default", image = "spider_spitter.tex", world={"cave"}},
@@ -505,10 +538,13 @@ local WORLDSETTINGS_GROUP = {
 			["molebats"] = {value = "default", image = "molebats.tex", world={"cave"}},
 			["itemmimics"] = {value = "default", image = "itemmimics.tex", world={"cave"}},
 			["chest_mimics"] = {value = "default", image = "chest_mimics.tex", world={"cave"}},
+			["cave_vent_mite"] = {value = "default", image = "cave_vent_mite.tex", world={"cave"}},
+			["shadowthrall_parasites"] = {value = "default", image = "shadowthrall_parasite.tex", world={"cave"}},
+			["gelblobs"] = {value = "default", image = "gelblob.tex", world={"cave"}},
 		}
 	},
 	["animals"] = {
-		order= 6,
+		order= 5,
 		text = STRINGS.UI.SANDBOXMENU.WORLDSETTINGS_ANIMALS,
 		desc = frequency_descriptions,
 		atlas = "images/worldsettings_customization.xml",
@@ -519,16 +555,18 @@ local WORLDSETTINGS_GROUP = {
 			["penguins"] = {value = "default", image = "pengull.tex", world={"forest"}},
 			["bees_setting"] = {value = "default", image = "bees.tex", world={"forest"}},
 			["catcoons"] = {value = "default", image = "catcoons.tex", world={"forest"}},
-			["rabbits_setting"] = {value = "default", image = "rabbits.tex", world={"forest"}},
 			["wobsters"] = {value = "default", image = "wobsters.tex", world={"forest"}},
 			["gnarwail"] = {value = "default", image = "gnarwail.tex", world={"forest"}},
 			["fishschools"] = {value = "default", image = "fishschool.tex", world={"forest"}},
 			["otters_setting"] = {value = "default", image = "otter.tex", world={"forest"}},
+			["lightninggoat_setting"] = {value = "default", image = "lightning_goat.tex", world={"forest"}},
+			["buzzard_setting"] = {value = "default", image = "buzzard.tex", world={"forest"}},
 
 			["pigs_setting"] = {value ="default", image = "pigs.tex", world={"forest", "cave"}},
 			["bunnymen_setting"] = {value ="default", image = "bunnymen.tex", world={"forest", "cave"}},
 			["moles_setting"] = {value = "default", image = "moles.tex", world={"forest", "cave"}},
 			["grassgekkos"] = {value = "default", image = "grassgekkos.tex", world={"forest", "cave"}},
+			["rabbits_setting"] = {value = "default", image = "rabbits.tex", world={"forest", "cave"}}, -- rabbits are available in caves through earthquakes!
 
 			["slurtles_setting"] = {value ="default", image = "slurtles.tex", world={"cave"}},
 			["snurtles"] = {value ="default", image = "snurtles.tex", world={"cave"}},
@@ -537,6 +575,7 @@ local WORLDSETTINGS_GROUP = {
 			["dustmoths"] = {value ="default", image = "dustmoths.tex", world={"cave"}},
 			["lightfliers"] = {value ="default", image = "lightfliers.tex", world={"cave"}},
 			["mushgnome"] = {value = "default", image = "mushgnome.tex", world={"cave"}},
+			["shadowthrall_centipede"] = {value = "default", desc = yesno_descriptions, image = "shadowthrall_centipede.tex", world={"cave"}},
 		}
 	},
 	["resources"] = {
@@ -567,51 +606,39 @@ local WORLDSETTINGS_GROUP = {
 			["basicresource_regrowth"] = {value = "none", image = "basicresource_regrowth.tex", desc = enableddisabled_descriptions, masteroption = true, master_controlled = true, master_sync = true},
 		}
 	},
-    ["portal_resources"] = {
-        order = 5,
-        text = STRINGS.UI.SANDBOXMENU.WORLDSETTINGS_PORTALRESOURCES,
-        desc = frequency_descriptions,
-        atlas = "images/worldsettings_customization.xml",
-        items = {
-            ["portal_spawnrate"] = {value = "default", image = "monkeyportal.tex", world = {"forest"}},
-
-            ["bananabush_portalrate"] = {value = "default", image = "bananabush.tex", world = {"forest"}},
-            ["lightcrab_portalrate"] = {value = "default", image = "lightcrab.tex", world = {"forest"}},
-            ["monkeytail_portalrate"] = {value = "default", image = "monkeytail.tex", world = {"forest"}},
-            ["palmcone_seed_portalrate"] = {value = "default", image = "palmcone_seed.tex", world = {"forest"}},
-            ["powder_monkey_portalrate"] = {value = "default", image = "powder_monkey.tex", world = {"forest"}},
-        },
-    },
 	["misc"] = {
 		order= 3,
 		text = STRINGS.UI.SANDBOXMENU.CHOICEMISC,
 		desc = nil,
 		atlas = "images/worldsettings_customization.xml",
 		items={
-			["lightning"] = {value = "default", image = "lightning.tex", desc = frequency_descriptions, world={"forest"}},
-			["frograin"] = {value = "default", image = "frog_rain.tex", desc = frequency_descriptions, world={"forest"}},
-			["wildfires"] = {value = "default", image = "smoke.tex", desc = frequency_descriptions, world={"forest"}},
-			["petrification"] = {value = "default", image = "petrified_tree.tex", desc = petrification_descriptions, world={"forest"}},
-			["meteorshowers"] = {value = "default", image = "meteor.tex", desc = frequency_descriptions, world={"forest"}},
-			["hunt"] = {value = "default", image = "tracks.tex", desc = frequency_descriptions, world={"forest"}},
-			["alternatehunt"] = {value = "default", image = "alternatehunt.tex", desc = frequency_descriptions, world={"forest"}},
 			["hounds"] = {value = "default", image = "houndattacks.tex", desc = frequency_descriptions, world={"forest"}, order = 1},
 			["winterhounds"] = {value = "default", image = "winterhounds.tex", desc = yesno_descriptions, world={"forest"}, order = 2},
 			["summerhounds"] = {value = "default", image = "summerhounds.tex", desc = yesno_descriptions, world={"forest"}, order = 3},
-            ["rifts_frequency"] = {value = "default", image = "lunarrift_portal.tex", desc = frequency_descriptions, world={"forest"}},
-            ["rifts_enabled"] = {value = "default", image = "lunarrift_portal.tex", desc = riftsenabled_descriptions, world={"forest"}},
-            ["lunarhail_frequency"] = {value = "default", image = "lunar_hail.tex", desc = frequency_descriptions, world={"forest"}},
-			["wanderingtrader_enabled"] = {value = "always", image = "wanderingtrader.tex", desc = enableddisabled_descriptions, world={"forest"}},
+			-- weather is 4th.
+			["lightning"] = {value = "default", image = "lightning.tex", desc = frequency_descriptions, world={"forest"}, order = 5},
+			["frograin"] = {value = "default", image = "frog_rain.tex", desc = frequency_descriptions, world={"forest"}, order = 6},
+			["wildfires"] = {value = "default", image = "smoke.tex", desc = frequency_descriptions, world={"forest"}, order = 7},
+			["petrification"] = {value = "default", image = "petrified_tree.tex", desc = petrification_descriptions, world={"forest"}, order = 8},
+			["meteorshowers"] = {value = "default", image = "meteor.tex", desc = frequency_descriptions, world={"forest"}, order = 9},
+			["hunt"] = {value = "default", image = "tracks.tex", desc = frequency_descriptions, world={"forest"}, order = 10},
+			["alternatehunt"] = {value = "default", image = "alternatehunt.tex", desc = frequency_descriptions, world={"forest"}, order = 11},
+			["wanderingtrader_enabled"] = {value = "always", image = "wanderingtrader.tex", desc = enableddisabled_descriptions, world={"forest"}, order = 12},
+            ["rifts_enabled"] = {value = "default", image = "lunarrift_portal.tex", desc = riftsenabled_descriptions, world={"forest"}, order = 13},
+            ["rifts_frequency"] = {value = "default", image = "lunarrift_portal.tex", desc = frequency_descriptions, world={"forest"}, order = 14},
+            ["lunarhail_frequency"] = {value = "default", image = "lunar_hail.tex", desc = frequency_descriptions, world={"forest"}, order = 15},
+			["lunarthrall_plants"] = {value = "default", image = "lunarthrall_plant.tex", desc = frequency_descriptions, world={"forest"}, order = 16},
 
-			["weather"] = {value = "default", image = "rain.tex", desc = frequency_descriptions, world={"forest", "cave"}},
+			["weather"] = {value = "default", image = "rain.tex", desc = frequency_descriptions, world={"forest", "cave"}, order = 4},
 
-			["earthquakes"] = {value = "default", image = "earthquakes.tex", desc = frequency_descriptions, world={"cave"}},
-			["wormattacks"] = {value = "default", image = "wormattacks.tex", desc = frequency_descriptions, world={"cave"}},
-			["wormattacks_boss"] = {value = "default", image = "wormattacks_boss.tex", desc = loop_plus_descriptions, world={"cave"}},
-			["atriumgate"] = {value = "default", image = "atriumgate.tex", desc = atrium_descriptions, world={"cave"}},
-            ["rifts_frequency_cave"] = {value = "default", image = "shadowrift_portal.tex", desc = frequency_descriptions, world={"cave"}},
-            ["rifts_enabled_cave"] = {value = "default", image = "shadowrift_portal.tex", desc = riftsenabled_descriptions, world={"cave"}},
-			["acidrain_enabled"] = {value = "always", image = "acid_rain.tex", desc = enableddisabled_descriptions, world={"cave"}},
+			["wormattacks"] = {value = "default", image = "wormattacks.tex", desc = frequency_descriptions, world={"cave"}, order = 5},
+			["wormattacks_boss"] = {value = "default", image = "wormattacks_boss.tex", desc = loop_plus_descriptions, world={"cave"}, order = 6},
+			["earthquakes"] = {value = "default", image = "earthquakes.tex", desc = frequency_descriptions, world={"cave"}, order = 7},
+			["atriumgate"] = {value = "default", image = "atriumgate.tex", desc = atrium_descriptions, world={"cave"}, order = 8},
+           	["rifts_enabled_cave"] = {value = "default", image = "shadowrift_portal.tex", desc = riftsenabled_descriptions, world={"cave"}, order = 9},
+            ["rifts_frequency_cave"] = {value = "default", image = "shadowrift_portal.tex", desc = frequency_descriptions, world={"cave"}, order = 10},
+			["acidrain_enabled"] = {value = "always", image = "acid_rain.tex", desc = enableddisabled_descriptions, world={"cave"}, order = 11},
+			["ink_blights"] = {value = "default", image = "ink_blights.tex", desc = frequency_descriptions, world={"cave"}, order = 12},
 
 			--["disease_delay"] = {value = "default", image = "berrybush_diseased.tex", desc = disease_descriptions, world={"forest", "cave"}},
 		}

@@ -31,7 +31,10 @@ end)
 function Grogginess:OnRemoveFromEntity()
     if self.isgroggy then
         self.isgroggy = false
-        self.inst:RemoveTag("groggy")
+		if self.inst:HasTag("groggy") then
+			self.inst:RemoveTag("groggy")
+			self.inst:PushEvent("ms_stopgroggy")
+		end
         if self.onwearofffn ~= nil then
             self.onwearofffn(self.inst)
         end
@@ -129,12 +132,16 @@ function Grogginess:SetEnableSpeedMod(enable)
             end
             if self.isgroggy then
                 self.inst:AddTag("groggy")
+				self.inst:PushEvent("ms_startgroggy")
             end
         end
     elseif self.enablespeedmod then
         self.enablespeedmod = false
         self.inst.components.locomotor:RemoveExternalSpeedMultiplier(self.inst, "grogginess")
-        self.inst:RemoveTag("groggy")
+		if self.inst:HasTag("groggy") then
+			self.inst:RemoveTag("groggy")
+			self.inst:PushEvent("ms_stopgroggy")
+		end
     end
 end
 
@@ -172,6 +179,7 @@ function Grogginess:AddGrogginess(grogginess, knockoutduration)
         self.isgroggy = true
         if self.enablespeedmod then
             self.inst:AddTag("groggy")
+			self.inst:PushEvent("ms_startgroggy")
         end
         self.inst:StartUpdatingComponent(self)
         self.knockouttime = 0
@@ -283,7 +291,10 @@ function Grogginess:OnUpdate(dt)
         end
     elseif self.grog_amount <= 0 then
         self.isgroggy = false
-        self.inst:RemoveTag("groggy")
+		if self.inst:HasTag("groggy") then
+			self.inst:RemoveTag("groggy")
+			self.inst:PushEvent("ms_stopgroggy")
+		end
         self.wearofftime = math.min(self.wearoffduration, self.wearofftime + dt)
         if self.wearofftime >= self.wearoffduration then
             self.inst:StopUpdatingComponent(self)

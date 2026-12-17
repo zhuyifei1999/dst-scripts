@@ -10,7 +10,7 @@ local down_pos = -200
 local TIMEOUT = 1
 
 local ScrapbookToast = Class(Widget, function(self, owner, controls)
-    Widget._ctor(self, "SkillTreeToast")
+	Widget._ctor(self, "ScrapbookToast")
     self.controls = controls
     self.owner = owner
     self.root = self:AddChild(Widget("ROOT"))

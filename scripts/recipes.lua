@@ -158,7 +158,7 @@ Recipe2("ghostlyelixir_revive",			{Ingredient("forgetmelots", 1), Ingredient("gh
 Recipe2("ghostlyelixir_shadow",			{Ingredient("horrorfuel", 1), Ingredient("ghostflower", 3)},									TECH.NONE,				{builder_skill="wendy_shadow_2", override_numtogive_fn = elixir_numtogive, no_deconstruction=true})
 Recipe2("ghostlyelixir_lunar",			{Ingredient("purebrilliance", 1), Ingredient("ghostflower", 3)},								TECH.NONE,				{builder_skill="wendy_lunar_2", override_numtogive_fn = elixir_numtogive, no_deconstruction=true})
 Recipe2("graveurn",						{Ingredient("ash", 1), Ingredient("slurtle_shellpieces", 1)},									TECH.NONE,				{builder_skill="wendy_makegravemounds"})
-Recipe2("wendy_gravestone",				{Ingredient("cutstone", 1), Ingredient("petals_evil", 4)}, 										TECH.NONE,				{builder_skill="wendy_makegravemounds", product="wendy_recipe_gravestone", placer="wendy_recipe_gravestone_placer", min_spacing=0, no_deconstruction=true, image="dug_gravestone.tex"})
+Recipe2("wendy_gravestone",				{Ingredient("cutstone", 1), Ingredient("petals_evil", 4)}, 										TECH.NONE,				{builder_skill="wendy_makegravemounds", product="wendy_recipe_gravestone", placer="wendy_recipe_gravestone_placer", min_spacing=0, no_deconstruction=true, image="dug_gravestone.tex", testfn = NoBoats_testfn})
 Recipe2("elixir_container",				{Ingredient("twigs", 6), Ingredient("boards", 1), Ingredient("silk", 4)},						TECH.NONE,				{builder_skill="wendy_potion_container"})
 Recipe2("ghostflowerhat",				{Ingredient("ghostflower", 6)},																	TECH.NONE,				{builder_skill="wendy_ghostflower_hat"})
 Recipe2("wendy_butterfly",				{Ingredient("ghostflower", 2), Ingredient("butterflywings", 1)},								TECH.NONE,				{builder_skill="wendy_ghostflower_butterfly", product="butterfly",image="butterfly.tex"})
@@ -927,6 +927,7 @@ Recipe2("chesspiece_rockyboss_shadow_builder",	{Ingredient(TECH_INGREDIENT.SCULP
 Recipe2("chesspiece_wormboss_shadow_builder",	{Ingredient(TECH_INGREDIENT.SCULPTING, 2), Ingredient("rocks", 2)},									TECH.LOST,					{nounlock = true, actionstr="SCULPTING", image="chesspiece_wormboss_shadow.tex"})
 Recipe2("chesspiece_charlie_boss_builder",		{Ingredient(TECH_INGREDIENT.SCULPTING, 2), Ingredient("rocks", 2)},									TECH.LOST,					{nounlock = true, actionstr="SCULPTING", image="chesspiece_charlie_boss.tex"})
 Recipe2("chesspiece_shrouden_builder",			{Ingredient(TECH_INGREDIENT.SCULPTING, 2), Ingredient("rocks", 2)},									TECH.LOST,					{nounlock = true, actionstr="SCULPTING", image="chesspiece_shrouden.tex"})
+Recipe2("chesspiece_wintersfeastbug_builder",	{Ingredient(TECH_INGREDIENT.SCULPTING, 2), Ingredient("rocks", 2)},									TECH.LOST,					{nounlock = true, actionstr="SCULPTING", image="chesspiece_wintersfeastbug.tex"})
 
 -- Hermitcrab
 Recipe2("hermitshop_hermit_bundle_shells",				{Ingredient("messagebottleempty", 1)},														TECH.HERMITCRABSHOP_ONE,	{nounlock = true, sg_state="give", product="hermit_bundle_shells",		image="hermit_bundle.tex", actionstr="HERMITCRABSHOP"})
@@ -993,19 +994,22 @@ Recipe2("rabbitkingshop_rabbitkinghorn",				{Ingredient("carrot", 4), Ingredient
 Recipe2("rabbitkingshop_hat_rabbit",					{Ingredient("rabbit", 1), Ingredient("cutgrass", 6)},										TECH.RABBITKINGSHOP_TWO,	{nounlock = true, sg_state="give", actionstr="RABBITKINGSHOP", product="rabbithat"})
 
 -- Wandering Trader
-Recipe2("wanderingtradershop_gears",		{Ingredient("pigskin", 3)},			TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="gears"})
-Recipe2("wanderingtradershop_cutgrass",		{Ingredient("ash", 2)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="cutgrass"})
-Recipe2("wanderingtradershop_twigs",		{Ingredient("ash", 2)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="twigs"})
+Recipe2("wanderingtradershop_gears",		{Ingredient("pigskin", 1)},			TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="gears"})
+Recipe2("wanderingtradershop_goldnugget",	{Ingredient("ash", 1)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="goldnugget"})
+Recipe2("wanderingtradershop_cutgrass",		{Ingredient("ash", 1)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="cutgrass"})
+Recipe2("wanderingtradershop_twigs",		{Ingredient("ash", 1)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="twigs"})
 Recipe2("wanderingtradershop_flint",		{Ingredient("ash", 1)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="flint"})
-Recipe2("wanderingtradershop_cutreeds",		{Ingredient("ash", 4)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="cutreeds"})
+Recipe2("wanderingtradershop_cutreeds",		{Ingredient("ash", 1)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="cutreeds"})
 --  Uncommon
-Recipe2("wanderingtradershop_pigskin",		{Ingredient("beefalowool", 3)},		TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="pigskin"})
-Recipe2("wanderingtradershop_livinglog",	{Ingredient("beefalowool", 3)},		TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="livinglog", description = "wanderingtradershop_livinglog"})
+Recipe2("wanderingtradershop_pigskin",		{Ingredient("beefalowool", 1)},		TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="pigskin"})
+Recipe2("wanderingtradershop_livinglog",	{Ingredient("beefalowool", 1)},		TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="livinglog", description = "wanderingtradershop_livinglog"})
+Recipe2("wanderingtradershop_tallbirdegg",	{Ingredient("beefalowool", 1)},		TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="tallbirdegg"})
 --  Rare
-Recipe2("wanderingtradershop_redgem",		{Ingredient("pigskin", 3)},			TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="redgem"})
-Recipe2("wanderingtradershop_bluegem",		{Ingredient("pigskin", 3)},			TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="bluegem"})
+Recipe2("wanderingtradershop_redgem",		{Ingredient("pigskin", 1)},			TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="redgem"})
+Recipe2("wanderingtradershop_bluegem",		{Ingredient("pigskin", 1)},			TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="bluegem"})
+Recipe2("wanderingtradershop_mandrake",		{Ingredient("pigskin", 3)},			TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="mandrake"})
 --  Special
-Recipe2("wanderingtradershop_moonglass",	{Ingredient("ash", 4)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="moonglass"})
+Recipe2("wanderingtradershop_moonglass",	{Ingredient("ash", 1)},				TECH.LOST,	{limitedamount = true, nounlock = true, actionstr="WANDERINGTRADERSHOP", sg_state="give", product="moonglass"})
 
 -- wagpunk_workstation
 --  Moonstorm event blueprints.
@@ -1421,10 +1425,16 @@ Recipe2("halloween_experiment_moon", 	{Ingredient("moonbutterflywings", 1), Ingr
 Recipe2("halloween_experiment_root", 	{Ingredient("batwing", 1), Ingredient("livinglog", 1), Ingredient(CHARACTER_INGREDIENT.SANITY, 20)},					TECH.MADSCIENCE_ONE,			{nounlock = true, manufactured=true, actionstr="MADSCIENCE", image ="livingtree_root.tex"})
 
 -- WINTERSFEAST
-Recipe2("wintersfeastoven",				{Ingredient("cutstone", 1), Ingredient("marble", 1), Ingredient("log", 1)},												TECH.WINTERS_FEAST,				{placer="wintersfeastoven_placer", hint_msg = "NEEDSWINTERS_FEAST"})
-Recipe2("table_winters_feast",			{Ingredient("boards", 1), Ingredient("beefalowool", 1)},																TECH.WINTERS_FEAST,				{placer="table_winters_feast_placer", hint_msg = "NEEDSWINTERS_FEAST", min_spacing=2.8, testfn = NoBoats_testfn})
-Recipe2("winter_treestand",				{Ingredient("poop", 2), Ingredient("boards", 1)},																		TECH.WINTERS_FEAST,				{placer="winter_treestand_placer", min_spacing=2, hint_msg = "NEEDSWINTERS_FEAST" })
-Recipe2("giftwrap",						{Ingredient("papyrus", 1), Ingredient("petals", 1)},																	TECH.WINTERS_FEAST,				{numtogive=4, hint_msg = "NEEDSWINTERS_FEAST"})
+Recipe2("wintersfeastoven",						{Ingredient("cutstone", 1), Ingredient("marble", 1), Ingredient("log", 1)},												TECH.WINTERS_FEAST,				{placer="wintersfeastoven_placer", hint_msg = "NEEDSWINTERS_FEAST"})
+Recipe2("table_winters_feast",					{Ingredient("boards", 1), Ingredient("beefalowool", 1)},																TECH.WINTERS_FEAST,				{placer="table_winters_feast_placer", hint_msg = "NEEDSWINTERS_FEAST", min_spacing=2.8, testfn = NoBoats_testfn })
+Recipe2("winter_treestand",						{Ingredient("poop", 2), Ingredient("boards", 1)},																		TECH.WINTERS_FEAST,				{placer="winter_treestand_placer", min_spacing=2, hint_msg = "NEEDSWINTERS_FEAST" })
+Recipe2("wintersfeastcandle",					{Ingredient("cutstone", 1), Ingredient("beeswax", 1), Ingredient("wintersfeastfuel", 1)},								TECH.WINTERS_FEAST,				{placer="wintersfeastcandle_placer", min_spacing=2.2, hint_msg = "NEEDSWINTERS_FEAST", testfn = NoBoats_testfn, no_deconstruction=function(inst) return not inst.hascheer:value() end})
+Recipe2("giftwrap",								{Ingredient("papyrus", 1), Ingredient("petals", 1)},																	TECH.WINTERS_FEAST,				{numtogive=4, hint_msg = "NEEDSWINTERS_FEAST"})
+Recipe2("wintersfeaststocking",					{Ingredient("sewing_kit", 1), Ingredient("beefalowool", 4)},															TECH.LOST, 						{numtogive=4, hint_msg = "NEEDSWINTERS_FEAST"})
+Recipe2("wintersfeastbug_ornament",				{Ingredient("wintersfeastbug_shell", 1)},																								TECH.LOST, 						{hint_msg = "NEEDSWINTERS_FEAST"})
+Recipe2("wintersfeastbug_bugbell",				{Ingredient("goldnugget", 1), Ingredient("beefalowool", 2), Ingredient("wintersfeastbug_shell", 3)},																								TECH.LOST, 						{hint_msg = "NEEDSWINTERS_FEAST"})
+Recipe2("armor_wintersfeastbug",				{Ingredient("silk", 4), Ingredient("wintersfeastbug_shell", 4)},																				TECH.LOST, 						{hint_msg = "NEEDSWINTERS_FEAST"})
+Recipe2("singingshell_wintersfeastbug_item", 	{Ingredient("goldnugget", 1), Ingredient("silk", 1), Ingredient("wintersfeastbug_shell", 1)},							TECH.LOST, 						{hint_msg = "NEEDSWINTERS_FEAST"})
 
 -- WINTERSFEAST oven
 Recipe2("wintercooking_berrysauce",		{Ingredient("wintersfeastfuel", 1), Ingredient("mosquitosack", 2)},														TECH.WINTERSFEASTCOOKING_ONE,	{nounlock = true, manufactured=true, actionstr="COOK", image = "berrysauce.tex"})
@@ -1506,15 +1516,17 @@ local NUM_RARE_PETALS_FOR_TEASHOP_LEVEL = { 6, 4, 2 } -- weeds and succulents ar
 for i = 1, NUM_TEASHOP_LEVELS do
 	local num_common_petals = NUM_COMMON_PETALS_FOR_TEASHOP_LEVEL[i]
 	local num_rare_petals = NUM_RARE_PETALS_FOR_TEASHOP_LEVEL[i]
-	Recipe2("hermitcrabtea_petals_"..i,	 			{Ingredient("messagebottleempty", 1), Ingredient("petals_dried", num_common_petals)}, TECH.LOST,				{ product = "hermitcrabtea_petals", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
-	Recipe2("hermitcrabtea_petals_evil_"..i,		{Ingredient("messagebottleempty", 1), Ingredient("petals_evil_dried", num_common_petals)}, TECH.LOST,			{ product = "hermitcrabtea_petals_evil", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
-	Recipe2("hermitcrabtea_foliage_"..i,			{Ingredient("messagebottleempty", 1), Ingredient("foliage_dried", num_common_petals)}, TECH.LOST,				{ product = "hermitcrabtea_foliage", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP"})
-	Recipe2("hermitcrabtea_succulent_picked_"..i,	{Ingredient("messagebottleempty", 1), Ingredient("succulent_picked_dried", num_rare_petals)}, TECH.LOST,		{ product = "hermitcrabtea_succulent_picked", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
-	Recipe2("hermitcrabtea_moon_tree_blossom_"..i,	{Ingredient("messagebottleempty", 1), Ingredient("moon_tree_blossom_dried", num_common_petals)}, TECH.LOST,		{ product = "hermitcrabtea_moon_tree_blossom", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
-	Recipe2("hermitcrabtea_firenettles_"..i,		{Ingredient("messagebottleempty", 1), Ingredient("firenettles_dried", num_rare_petals)}, TECH.LOST,				{ product = "hermitcrabtea_firenettles", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
-	Recipe2("hermitcrabtea_tillweed_"..i,			{Ingredient("messagebottleempty", 1), Ingredient("tillweed_dried", num_rare_petals)}, TECH.LOST,				{ product = "hermitcrabtea_tillweed", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
-	Recipe2("hermitcrabtea_forgetmelots_"..i,		{Ingredient("messagebottleempty", 1), Ingredient("forgetmelots_dried", num_rare_petals)}, TECH.LOST,			{ product = "hermitcrabtea_forgetmelots", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
+	Recipe2("hermitcrabtea_petals_"..i,	 			{Ingredient("messagebottleempty", 1), Ingredient("petals_dried", num_common_petals)}, 					TECH.LOST,	{ product = "hermitcrabtea_petals", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
+	Recipe2("hermitcrabtea_petals_evil_"..i,		{Ingredient("messagebottleempty", 1), Ingredient("petals_evil_dried", num_common_petals)}, 				TECH.LOST,	{ product = "hermitcrabtea_petals_evil", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
+	Recipe2("hermitcrabtea_foliage_"..i,			{Ingredient("messagebottleempty", 1), Ingredient("foliage_dried", num_common_petals)}, 					TECH.LOST,	{ product = "hermitcrabtea_foliage", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP"})
+	Recipe2("hermitcrabtea_succulent_picked_"..i,	{Ingredient("messagebottleempty", 1), Ingredient("succulent_picked_dried", num_rare_petals)}, 			TECH.LOST,	{ product = "hermitcrabtea_succulent_picked", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
+	Recipe2("hermitcrabtea_moon_tree_blossom_"..i,	{Ingredient("messagebottleempty", 1), Ingredient("moon_tree_blossom_dried", num_common_petals)}, 		TECH.LOST,	{ product = "hermitcrabtea_moon_tree_blossom", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
+	Recipe2("hermitcrabtea_firenettles_"..i,		{Ingredient("messagebottleempty", 1), Ingredient("firenettles_dried", num_rare_petals)}, 				TECH.LOST,	{ product = "hermitcrabtea_firenettles", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
+	Recipe2("hermitcrabtea_tillweed_"..i,			{Ingredient("messagebottleempty", 1), Ingredient("tillweed_dried", num_rare_petals)}, 					TECH.LOST,	{ product = "hermitcrabtea_tillweed", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
+	Recipe2("hermitcrabtea_forgetmelots_"..i,		{Ingredient("messagebottleempty", 1), Ingredient("forgetmelots_dried", num_rare_petals)}, 				TECH.LOST,	{ product = "hermitcrabtea_forgetmelots", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSHERMITCRAB_TEASHOP" })
 end
+
+Recipe2("hermitcrabtea_wintersfeast",		{Ingredient("messagebottleempty", 1), Ingredient("wintersfeastfuel", 1)}, 				TECH.LOST,	{ product = "hermitcrabtea_wintersfeast", nounlock = true, sg_state="give", manufactured=true, actionstr="HERMITCRABSHOP", hint_msg = "NEEDSWINTERS_FEAST" })
 
 ----CONSTRUCTION PLANS----
 CONSTRUCTION_PLANS =
@@ -1687,6 +1699,8 @@ DeconstructRecipe("vault_pillar_guard_piece_2",		{Ingredient("thulecite_pieces",
 DeconstructRecipe("vault_pillar_guard_piece_3",		{Ingredient("thulecite_pieces", 1), Ingredient("moonrocknugget", 1)})
 DeconstructRecipe("bat_bosscorpsehat",              {Ingredient("batwing", 2), Ingredient("houndstooth", 4), Ingredient("monstermeat", 1) })
 DeconstructRecipe("armor_rocky",              		{Ingredient("rocks", 8), Ingredient("flint", 4) })
+DeconstructRecipe("iceskaterhat",					{Ingredient("beefalowool", 4), Ingredient("silk", 4)})
+DeconstructRecipe("iceskater_wfhat",				{Ingredient("beefalowool", 4), Ingredient("silk", 4), Ingredient("wintersfeastbug_shell", 1)})
 
 for k = 1, NUM_HALLOWEEN_PUMPKINCARVERS do
 	DeconstructRecipe("pumpkincarver"..tostring(k),	{Ingredient("pumpkin_seeds", 1), Ingredient("flint", 1)})
@@ -1743,6 +1757,11 @@ DeconstructRecipe("armor_yoth_knight",					{Ingredient("goldnugget", 6), Ingredi
 
 DeconstructRecipe("wx78_drone_delivery",				{Ingredient("transistor", 1), Ingredient("boards", 3)})
 DeconstructRecipe("wx78_drone_delivery_small",			{Ingredient("transistor", 1), Ingredient("boards", 3)})
+
+DeconstructRecipe("mapscroll_tricker", 					{Ingredient("featherpencil", 1), Ingredient("papyrus", 1)})
+DeconstructRecipe("mapscroll_sharkboi",					{Ingredient("featherpencil", 1), Ingredient("papyrus", 1), Ingredient("ice", 1)})
+DeconstructRecipe("mapscroll_crabking",					{Ingredient("featherpencil", 1), Ingredient("papyrus", 1), Ingredient("barnacles", 1)})
+DeconstructRecipe("mapscroll_pirate", 					{Ingredient("featherpencil", 1), Ingredient("papyrus", 1)})
 
 require("recipes_filter")
 -- verify that all recipes are placed in at least one filter group

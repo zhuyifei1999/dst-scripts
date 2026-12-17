@@ -31,16 +31,18 @@ local function triggertrap(inst, scenariorunner, data)
     local player = data.player
 
     -- Walk the circle trying to find a valid spawn point
-    for i = 1, steps do
-        local x1 = x + radius * math.cos(theta)
-        local z1 = z - radius * math.sin(theta)
+    if TUNING.GHOST_ENABLED then
+        for i = 1, steps do
+            local x1 = x + radius * math.cos(theta)
+            local z1 = z - radius * math.sin(theta)
 
-        if map:IsPassableAtPoint(x1, 0, z1) then
-            local ghost = SpawnPrefab("ghost")
-            ghost.Transform:SetPosition(x1, 0, z1)
-            ghost:DoTaskInTime(1, settarget, player)
+            if map:IsPassableAtPoint(x1, 0, z1) then
+                local ghost = SpawnPrefab("ghost")
+                ghost.Transform:SetPosition(x1, 0, z1)
+                ghost:DoTaskInTime(1, settarget, player)
+            end
+            theta = theta - (TWOPI / steps)
         end
-        theta = theta - (TWOPI / steps)
     end
 
     if player ~= nil and player.components.sanity ~= nil then

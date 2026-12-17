@@ -566,11 +566,6 @@ SGWX78Common.AddWX78SpinStates = function(states)
 								item.components.finiteuses:Use(TUNING.WX78_SPIN_PICK_EFFICIENCY)
 							end
 						end
-
-						if item.components.fumaroletool then
-							item.components.fumaroletool:OnUsed(inst)
-						end
-
 					end
                     inst:PushEvent("picksomethingfromaoe", {harvestedcount = harvestedcount,})
                 end

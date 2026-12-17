@@ -15,6 +15,29 @@ local icetrail_assets =
 
 --------------------------------------------------------------------------
 
+local function RecyleOrRemove_KeepListener(inst)
+	if inst.pool then
+		inst.pool:Recycle(inst)
+	else
+		inst:Remove()
+	end
+end
+
+local function RecyleOrRemove(inst)
+	if inst.pool then
+		inst:RemoveEventCallback("animover", RecyleOrRemove)
+		inst.pool:Recycle(inst)
+	else
+		inst:Remove()
+	end
+end
+
+--------------------------------------------------------------------------
+
+local function swipe_RestartFx(inst)
+	inst.AnimState:PlayAnimation("atk1")
+end
+
 local function swipe_Reverse(inst)
 	inst.AnimState:PlayAnimation("atk2")
 end
@@ -44,10 +67,11 @@ local function swipe_fn()
 		return inst
 	end
 
+	inst.RestartFx = swipe_RestartFx
 	inst.Reverse = swipe_Reverse
 
 	inst.persists = false
-	inst:ListenForEvent("animover", inst.Remove)
+	inst:ListenForEvent("animover", RecyleOrRemove_KeepListener)
 
 	return inst
 end
@@ -55,8 +79,23 @@ end
 --------------------------------------------------------------------------
 
 local function iceplow_KillFX(inst)
-	inst:ListenForEvent("animover", inst.Remove)
-	inst.AnimState:PlayAnimation("iceplow"..tostring(inst.variation).."_pst")
+	inst:ListenForEvent("animover", RecyleOrRemove)
+	inst.AnimState:PlayAnimation("iceplow"..inst.variation.."_pst")
+end
+
+local function iceplow_RestartFx(inst)
+	local var = math.random(2)
+	local skip_pre = inst.variation == nil and var == 1 --prisitine state already variation 1
+	var = tostring(var)
+	inst.variation = var --doesn't clear on recycle
+	if not skip_pre then
+		inst.AnimState:PlayAnimation("iceplow"..var.."_pre")
+	end
+	inst.AnimState:PushAnimation("iceplow"..var.."_idle", false)
+	local scale = 0.6 + math.random() * 0.4
+	inst.AnimState:SetScale(math.random() < 0.5 and -scale or scale, scale)
+
+	inst:DoTaskInTime(1.35 + math.random() * 0.3, iceplow_KillFX)
 end
 
 local function iceplow_fn()
@@ -68,6 +107,7 @@ local function iceplow_fn()
 
 	inst:AddTag("FX")
 	inst:AddTag("NOCLICK")
+	inst:AddTag("nointerpolate")
 
 	inst.AnimState:SetBank("sharkboi_iceplow_fx")
 	inst.AnimState:SetBuild("sharkboi_iceplow_fx")
@@ -80,21 +120,19 @@ local function iceplow_fn()
 		return inst
 	end
 
-	inst.variation = math.random(2)
-	if inst.variation ~= 1 then
-		inst.AnimState:PlayAnimation("iceplow"..tostring(inst.variation).."_pre")
-	end
-	inst.AnimState:PushAnimation("iceplow"..tostring(inst.variation).."_idle", false)
-	local scale = 0.6 + math.random() * 0.4
-	inst.AnimState:SetScale(math.random() < 0.5 and -scale or scale, scale)
+	inst.RestartFx = iceplow_RestartFx
+	inst:RestartFx()
 
 	inst.persists = false
-	inst:DoTaskInTime(1.35 + math.random() * 0.3, iceplow_KillFX)
 
 	return inst
 end
 
 --------------------------------------------------------------------------
+
+local function iceimpact_RestartFx(inst)
+	inst.AnimState:PlayAnimation("ice_impact")
+end
 
 local function iceimpact_fn()
 	local inst = CreateEntity()
@@ -105,6 +143,7 @@ local function iceimpact_fn()
 
 	inst:AddTag("FX")
 	inst:AddTag("NOCLICK")
+	inst:AddTag("nointerpolate")
 
 	inst.AnimState:SetBank("sharkboi_iceplow_fx")
 	inst.AnimState:SetBuild("sharkboi_iceplow_fx")
@@ -117,8 +156,10 @@ local function iceimpact_fn()
 		return inst
 	end
 
+	inst.RestartFx = iceimpact_RestartFx
+
 	inst.persists = false
-	inst:ListenForEvent("animover", inst.Remove)
+	inst:ListenForEvent("animover", RecyleOrRemove_KeepListener)
 
 	return inst
 end
@@ -126,8 +167,24 @@ end
 --------------------------------------------------------------------------
 
 local function icetrail_KillFX(inst)
-	inst:ListenForEvent("animover", inst.Remove)
-	inst.AnimState:PlayAnimation("crack"..tostring(inst.variation).."_pst")
+	inst:ListenForEvent("animover", RecyleOrRemove)
+	inst.AnimState:PlayAnimation("crack"..inst.variation.."_pst")
+end
+
+local function icetrail_RestartFx(inst)
+	local var = math.random(3)
+	local skip_pre = inst.variation == nil and var == 1 --prisitine state already variation 1
+	var = tostring(var)
+	inst.variation = var --doesn't clear on recycle
+	if not skip_pre then
+		inst.AnimState:PlayAnimation("crack"..var.."_pre")
+	end
+	inst.AnimState:PushAnimation("crack"..var.."_idle", false)
+	if math.random() < 0.5 then
+		inst.AnimState:SetScale(-1, 1)
+	end
+
+	inst:DoTaskInTime(2, icetrail_KillFX)
 end
 
 local function icetrail_fn()
@@ -139,6 +196,7 @@ local function icetrail_fn()
 
 	inst:AddTag("FX")
 	inst:AddTag("NOCLICK")
+	inst:AddTag("nointerpolate")
 
 	inst.AnimState:SetBank("sharkboi_trail")
 	inst.AnimState:SetBuild("sharkboi_trail")
@@ -153,22 +211,19 @@ local function icetrail_fn()
 		return inst
 	end
 
-	inst.variation = math.random(3)
-	if inst.variation ~= 1 then
-		inst.AnimState:PlayAnimation("crack"..tostring(inst.variation).."_pre")
-	end
-	inst.AnimState:PushAnimation("crack"..tostring(inst.variation).."_idle", false)
-	if math.random() < 0.5 then
-		inst.AnimState:SetScale(-1, 1)
-	end
+	inst.RestartFx = icetrail_RestartFx
+	inst:RestartFx()
 
 	inst.persists = false
-	inst:DoTaskInTime(2, icetrail_KillFX)
 
 	return inst
 end
 
 --------------------------------------------------------------------------
+
+local function icehole_RestartFx(inst)
+	inst.AnimState:PlayAnimation("icehole_pst")
+end
 
 local function icehole_fn()
 	local inst = CreateEntity()
@@ -179,6 +234,7 @@ local function icehole_fn()
 
 	inst:AddTag("FX")
 	inst:AddTag("NOCLICK")
+	inst:AddTag("nointerpolate")
 
 	inst.AnimState:SetBank("sharkboi_trail")
 	inst.AnimState:SetBuild("sharkboi_trail")
@@ -193,8 +249,10 @@ local function icehole_fn()
 		return inst
 	end
 
+	inst.RestartFx = icehole_RestartFx
+
 	inst.persists = false
-	inst:ListenForEvent("animover", inst.Remove)
+	inst:ListenForEvent("animover", RecyleOrRemove_KeepListener)
 
 	return inst
 end

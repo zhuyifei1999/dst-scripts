@@ -276,7 +276,9 @@ function WorldOverseer:GetWorldRecipeItems()
 
     local found = {}
     for k,ent in pairs(Ents) do
-        if ent.prefab ~= nil and (AllRecipes[ent.prefab] ~= nil or ent:HasTag("preparedfood")) then
+		if not dbg_IsInPool(ent) and
+			ent.prefab and (AllRecipes[ent.prefab] or ent:HasTag("preparedfood"))
+		then
             table.insert(found, ent)
         end
     end

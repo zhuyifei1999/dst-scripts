@@ -95,7 +95,7 @@ end
 local function UpdateFocus(dt, params, parent, dist_sq)
 	local offs = FocalPoint_CalcBaseOffset(dt, params, parent, dist_sq)
 	if params.offset ~= nil then
-		offs = offs + params.offset
+		offs = offs + FunctionOrValue(params.offset, dt, params, parent, dist_sq)
 	else
     	offs.y = offs.y + 1.5
 	end

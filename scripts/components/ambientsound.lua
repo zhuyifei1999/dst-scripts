@@ -130,8 +130,9 @@ local NO_BIRDS_DAYTIME_PARAMS =
 self.inst = inst
 
 --Private
+local _iscave = inst:HasTag("cave")
 local _map = inst.Map
-local _lightattenuation = inst.state.phase ~= "day"
+local _lightattenuation = _iscave or (inst.state.phase ~= "day")
 local _seasonmix = "autumn"
 local _rainmix = false
 local _heavyrainmix = false
@@ -140,11 +141,12 @@ local _daytimeparam = 1
 local _sanityparam = 0
 local _enlightparam = 0
 local _soundvolumes = {}
-local _wavesenabled = not inst:HasTag("cave")
+local _wavesenabled = not _iscave
 local _wavessound = WAVE_SOUNDS[_seasonmix]
 local _wavesvolume = 0
 local _ambientvolume = 1
 local _tileoverrides = {}
+local _activatedplayer = nil --cached for activation/deactivation only, NOT for logic use
 
 -- The param to use when we want birdless ambience
 local _nobirddaytimeparam = 0.5
@@ -217,8 +219,8 @@ local function OnSetAmbientSoundDaytime(src, daytime, nobirddaytime)
     end
 end
 
-local function OnPhaseChanged(src, phase)
-    _lightattenuation = phase ~= "day"
+local function OnPhaseChanged(src, phase) -- for phase and cavephase
+    _lightattenuation = _iscave or (phase ~= "day")
     OnSetAmbientSoundDaytime(src, DAYTIME_PARAMS[phase], NO_BIRDS_DAYTIME_PARAMS[phase])
 end
 
@@ -245,6 +247,44 @@ local function OnSeasonTick(src, data)
     end
 end
 
+
+local NIGHTMAREPHASE_TO_DAYPHASE = _iscave and
+{
+    ["calm"] = "day",
+    ["warn"] = "dusk",
+    ["wild"] = "night",
+    ["dawn"] = "dusk",
+} or nil
+local OnNightmarePhaseChange = _iscave and function(src, nightmarephase)
+    if ThePlayer and ThePlayer.components.areaaware and ThePlayer.components.areaaware:CurrentlyInTag("Nightmare") then
+        OnPhaseChange(src, NIGHTMAREPHASE_TO_DAYPHASE[nightmarephase])
+    end
+end or nil
+local OnChangeArea = _iscave and function(src, data)
+    if data ~= nil and data.tags ~= nil and table.contains(data.tags, "Nightmare") then
+        OnPhaseChange(src, NIGHTMAREPHASE_TO_DAYPHASE[TheWorld.state.nightmarephase])
+    else
+        OnPhaseChanged(src, inst.state.cavephase)
+    end
+end or nil
+
+local OnPlayerDeactivated = _iscave and function(inst, player)
+    inst:RemoveEventCallback("changearea", OnChangeArea, player)
+    if player == _activatedplayer then
+        _activatedplayer = nil
+    end
+end or nil
+
+local OnPlayerActivated = _iscave and function(inst, player)
+    if _activatedplayer == player then
+        return
+    elseif _activatedplayer ~= nil and _activatedplayer.entity:IsValid() then
+        OnPlayerDeactivated(_activatedplayer)
+    end
+    _activatedplayer = player
+    inst:ListenForEvent("changearea", OnChangeArea, player)
+end or nil
+
 --------------------------------------------------------------------------
 --[[ Public Methods ]]
 --------------------------------------------------------------------------
@@ -269,7 +309,14 @@ inst:ListenForEvent("weathertick", OnWeatherTick)
 inst:ListenForEvent("precipitationchanged", OnPrecipitationChanged)
 inst:ListenForEvent("updateambientsoundparams", OnUpdateAmbientSoundParams)
 
-inst:WatchWorldState("phase", OnPhaseChange)
+if _iscave then
+    inst:ListenForEvent("playeractivated", OnPlayerActivated)
+    inst:ListenForEvent("playerdeactivated", OnPlayerDeactivated)
+    inst:WatchWorldState("nightmarephase", OnNightmarePhaseChange)
+    inst:WatchWorldState("cavephase", OnPhaseChange)
+else
+    inst:WatchWorldState("phase", OnPhaseChange)
+end
 
 self:SetReverbPreset("default")
 
@@ -349,7 +396,8 @@ function self:OnUpdate(dt)
         for x1 = -HALF_TILES, HALF_TILES do
             for y1 = -HALF_TILES, HALF_TILES do
                 local tile = _map:GetTile(x + x1, y + y1)
-                if TileGroupManager:IsImpassableTile(tile) then
+                -- IMPASSABLE is allowed to be overriden
+                if TileGroupManager:IsImpassableTile(tile) and not _tileoverrides[tile] then
                     wavecount = wavecount + 1
                 elseif tile ~= nil then
                     tile = _tileoverrides[tile] or tile
@@ -362,7 +410,7 @@ function self:OnUpdate(dt)
                         local counter = soundmixcounters[sound]
                         local increment = 1
                         if sound == AMBIENT_SOUNDS.ABYSS.sound then
-                            increment = 0.5
+                            increment = 0.75
                         end
 
                         if counter == nil then

@@ -1,6 +1,6 @@
 
 --NOTE (Omar): Our sunkenchest capacity is 15 slots, watch out if our GenerateTreasure can generate a chest with more items.
--- Currently our potential max is 11
+-- Currently our potential max is 12
 
 local treasure_templates =
 {
@@ -229,6 +229,12 @@ local function GenerateTreasure(pt, overrideprefab, spawn_as_empty, postfn, doer
 				if TryLuckRoll(doer, TRINKET_CHANCE, LuckFormulas.LootDropperChance) and not _container:IsFull() then
 					local trinket = SpawnPrefab(trinkets[math.random(#trinkets)])
 					_container:GiveItem(trinket)
+				end
+
+				if TryLuckRoll(doer, TUNING.SUNKENCHEST_WHIRLPOOL_SCROLL_CHANCE, LuckFormulas.LootDropperChance) and not _container:IsFull() then
+					local scroll = SpawnPrefab("mapscroll_crabking")
+					scroll:MakeWhirlpoolScroll()
+					_container:GiveItem(scroll)
 				end
 			end
 		end

@@ -18,10 +18,10 @@ local TrueScrollArea = Class(Widget, function(self, context, scissor, scrollbar_
 
 --    self.bg = self:AddChild(Image("images/ui.xml", "white.tex")) --"blank.tex"))
 --	self.bg:SetTint(1,1,1,0.5)
-    self.bg = self:AddChild(Image("images/ui.xml", "blank.tex"))
+    self.bg = self:AddChild(Image("images/ui.xml", "white.tex"))
     self.bg:ScaleToSize(scissor.width, scissor.height)
 	self.bg:SetPosition(scissor.width/2 - scissor.x, scissor.y + scissor.height/2)
-	self.bg:SetTint(1,1,1,0.5)
+	self.bg:SetTint(1,1,1,0)
 
 	self.scissored_root = self:AddChild(Widget("scissored_root"))
     self.scissored_root:SetScissor(scissor.x, scissor.y, scissor.width, scissor.height)

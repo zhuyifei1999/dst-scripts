@@ -19,7 +19,6 @@ local function MakeLightRay(name)
         inst.AnimState:PlayAnimation("idle_loop", true)
         inst.AnimState:SetLightOverride(1)
 
-        inst:AddTag("lightrays")
         inst:AddTag("ignorewalkableplatforms")
         inst:AddTag("NOBLOCK")
         inst:AddTag("NOCLICK")

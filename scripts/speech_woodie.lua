@@ -177,7 +177,7 @@ return{
             DEAD = "I don't think they... um...",
             SLEEPING = "It's sleeping.",
             BUSY = "I'll try again in a mo'.",
-            ABIGAILHEART = "I'd never hear the end of it from 'Luce if I didn't try.",
+            ABIGAILHEART = "I'd never hear the end of it from Luce if I didn't try.",
             GHOSTHEART = "Not today.",
             NOTGEM = "That doesn't look like a magic rock to me.",
             WRONGGEM = "I don't think that one'll work here.",
@@ -207,6 +207,7 @@ return{
             QUEENBUSY = "I've gotta wait politely.",
             CARNIVALGAME_GOLFGAME_NOTREADY = "It needs a flaghole still.",
             KINGSTAFF_COOLDOWN = "It's stuck in there real good.", -- can't give it a new gem because it's on cooldown
+            WINTERSFEASTCANDLE_NOTIME = "Oh no, it's too late. We need to start earlier tomorrow night.", -- Keep in sync with SUSPENDED.
         },
         GIVE_TACKLESKETCH =
 		{
@@ -418,7 +419,7 @@ return{
         {
             --Recipes/Teacher
             KNOWN = "I know that already, eh?",
-            CANTLEARN = "Err... do you understand this one, 'Luce?",
+            CANTLEARN = "Err... do you understand this one, Luce?",
 
             --MapRecorder/MapExplorer
             WRONGWORLD = "I don't think I'm in the right place for this.",
@@ -427,6 +428,8 @@ return{
 			MESSAGEBOTTLEMANAGER_NOT_FOUND = "Can't make heads or tails of it in this light.",--Likely trying to read messagebottle treasure map in caves
 
             STASH_MAP_NOT_FOUND = "Those monkeys couldn't even leave us with a proper map, eh?",-- Likely trying to read stash map  in world without stash                  
+
+            WHIRLPOOL_NOT_FOUND = "This map makes no sense.", -- LIkely trying to read whirlpool scroll where the whirlpool doesn't exist.
         },
 		TELLSTORY =
 		{
@@ -1267,6 +1270,19 @@ return{
 
     ANNOUNCE_DREADSTONE_SPIKE_EXPLODING = "Look out, Luce! They don't like my disposition!", -- exploding because of enlightenment.
 
+    -- Winter's Feast 2026
+
+    ANNOUNCE_ATTACH_BUFF_FREEZEATTACK = "You feel that chill, Luce?", -- players attack builds up freeze on enemy slightly when attacking
+    ANNOUNCE_DETACH_BUFF_FREEZEATTACK = "That chill is gone.", -- it's worn off now.
+
+    ANNOUNCE_ARMOR_WINTERSFEASTBUG_RUNG = "Take that! Ring-ring!",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_TOOMANYBUGS = "Don't think anymore bugs will come.",
+    ANNOUNCE_WINTERSFEASTBUG_BUGBELL_UNDERGROUND = "Guess the hum bugs prefer to stay above ground.", -- can't summon them underground.
+
+    ANNOUNCE_WINTERSFEASTCANDLE_EVENT_BEGIN = "Incomin'!", -- the candle event is starting, the bugs are coming (they heard a bunch of jingling)
+
+	ANNOUNCE_CAN_ICESKATE = "What say we hit the pond, Luce?",
+
 	BATTLECRY =
 	{
 		GENERIC = "Get over here, eh!",
@@ -1332,7 +1348,7 @@ return{
         BERNIE_INACTIVE =
         {
             BROKEN = "Poor lil thing.",
-            GENERIC = "Cute, isn't it 'Luce?",
+            GENERIC = "Cute, isn't it Luce?",
         },
 
         BERNIE_ACTIVE = "I guess I should be used to weird stuff by now.",
@@ -1466,7 +1482,7 @@ return{
         {
             GENERIC = "%s! Hi little buddy!",
             ATTACKER = "Hey %s, can't we all just get a-log?",
-            MURDERER = "'Luce gave me the go-ahead! You're in trouble now, %s!",
+            MURDERER = "Luce gave me the go-ahead! You're in trouble now, %s!",
             REVIVER = "You're an alright spider, kiddo.",
             GHOST = "We better get you a heart, hey kiddo?",
             FIRESTARTER = "I better not see anymore fires, little buddy.",
@@ -2218,6 +2234,7 @@ return{
         CHESSPIECE_WORMBOSS_SHADOW = "The mouth on that one!",
         CHESSPIECE_CHARLIE_BOSS = "She went looking for trouble and she found it.",
         CHESSPIECE_SHROUDEN = "I don't wanna remember that thing.",
+        CHESSPIECE_WINTERSFEASTBUG = "Luckily these guys stays quiet.",
 
         CHESSJUNK1 = "Dead metal.",
         CHESSJUNK2 = "Dead metal.",
@@ -2979,7 +2996,7 @@ return{
 		SMALLMEAT_DRIED = "Just a bite.",
 		SPAT = "Reminds me of momma!",
 		SPEAR = "It lacks the heft of a good solid axe.",
-		SPEAR_WATHGRITHR = "Who needs a spear when you got ol'Luce?",
+		SPEAR_WATHGRITHR = "Who needs a spear when you got ol Luce?",
 		WATHGRITHRHAT = "Pretty snappy looking.",
 		SPIDER =
 		{
@@ -3460,6 +3477,7 @@ return{
         WINTER_FOOD7 = "Doesn't fall far from the cider tree.", --apple cider
         WINTER_FOOD8 = "Perfect for drinking next to a good fire, eh?", --hot cocoa
         WINTER_FOOD9 = "Psst, Lucy. Do I have a 'nog moustache?", --eggnog
+        WINTER_FOOD10 = "I suppose it's kinda healthy.", --chocolate orange
 
 		WINTERSFEASTOVEN =
 		{
@@ -6386,6 +6404,45 @@ return{
 		HALLOWEEN_ORNAMENT_8 = "I was just aboot to put it on the tree.", -- mummy merm
 		HALLOWEEN_ORNAMENT_9 = "It'll look good on a tree.", -- vampire bunnyman
 		HALLOWEEN_ORNAMENT_10 = "Better hang it up, eh?", -- hound batilisk
+
+        -- Winter's Feast 2026
+        WINTERSFEASTCANDLE =
+        {
+            GENERIC = "That nice warm glow is most welcome at night.",
+            UNLIT = "This candle sure could use some cheer, eh?",
+            SUSPENDED = "Oh no, it's too late. We need to start earlier tomorrow night.", -- Keep in sync with WINTERSFEASTCANDLE_NOTIME.
+            CAVE = "No luck lighting this thing down here.",
+        },
+
+        WINTERSFEASTBUG =
+        {
+            GENERIC = "You stay away from that candle!",
+            FRIENDLY = "At least you're not a bird... ugh.",
+        },
+
+        WINTERSFEASTBUG_SHELL = "Sheesh, I thought it was just me hearing that ringin'.",
+        WINTERSFEASTSTOCKING =
+        {
+            GENERIC = "It really pretties up a tree.", -- empty stock, can have a hint to put it on tree
+            FULL = "Oh boy!", -- full of something (could be nice, or could be bad)
+        },
+        WINTERSFEASTPOKER = "Had one like this at the cabin.",
+        WINTERSFEASTBUG_ORNAMENT = "Fine, I'll spare the tree it's hangin' on.",
+        WINTERSFEASTBUG_BUGBELL = "This'll attract more of those bugs.",
+        SINGINGSHELL_WINTERSFEASTBUG = "Reckon I could play 'Land of the Maple' on these?",
+        SINGINGSHELL_WINTERSFEASTBUG_ITEM = "Reckon I could play 'Land of the Maple' on these?",
+
+        HERMITCRABTEA_WINTERSFEAST = "A cold one always hits the spot.", -- winter exclusive tea that pearl sells, gives a buff to freeze enemies when attacking when drunk
+
+        ARMOR_WINTERSFEASTBUG = "The fur really brings it together.",
+		ICESKATERHAT =
+		{
+			GENERIC = "Hm, stylish.",
+			BROKEN = "Think it needs ice.",
+		},
+		ICESKATER_WFHAT = "What's wrong with me playing the elf, Lucy?",
+
+        MAPSCROLL_WHIRLPOOL = "Yup. There's the giant deadly whirlpool.",
     },
 
     DESCRIBE_GENERIC = "What's that, eh?",

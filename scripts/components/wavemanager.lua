@@ -1,3 +1,81 @@
+require("util/pool")
+
+local _wavepool
+_wavepool = ClientSleepableEntityPool(
+	function() --createfn
+		local fx = CreateEntity()
+
+		fx:AddTag("CLASSIFIED")
+		fx:AddTag("FX")
+		fx:AddTag("NOCLICK")
+		fx:AddTag("NOBLOCK")
+		fx:AddTag("ignorewalkableplatforms")
+		--[[Non-networked entity]]
+		--fx.entity:SetCanSleep(false) --uses ClientSleepableEntityPool
+		fx.persists = false
+
+		fx.entity:AddTransform()
+		fx.entity:AddAnimState()
+
+		fx.AnimState:SetBank("splash_weregoose_fx")
+		fx.AnimState:SetBuild("splash_water_drop")
+		fx.AnimState:SetOceanBlendParams(TUNING.OCEAN_SHADER.WAVE_TINT_AMOUNT)
+		fx.AnimState:SetLayer(LAYER_BACKGROUND)
+		fx.AnimState:SetSortOrder(ANIM_SORT_ORDER.OCEAN_WAVES)
+
+		fx:ListenForEvent("animover", _wavepool.RecycleByObjContext)
+
+		return fx
+	end
+)
+
+local function SpawnWaveShimmerAt(name, x, y, z)
+	local fx = _wavepool:Get()
+	fx.Transform:SetPosition(x, y, z)
+	fx.Transform:SetRotation(0)
+	fx.AnimState:SetOrientation(ANIM_ORIENTATION.BillBoard)
+	fx.AnimState:SetBuild(name)
+	fx.AnimState:SetBankAndPlayAnimation(name == "wave_shimmer_deep" and "shimmer_deep" or "shimmer", "idle")
+	return fx
+end
+
+local function SpawnWaveShoreAt(map, x, y, z, rot)
+	local fx = _wavepool:Get()
+	fx.Transform:SetRotation(rot)
+	fx.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
+	fx.AnimState:SetBuild("wave_shore")
+
+	rot = -(rot + 90) * DEGREES
+
+	local cos_rot_minus_halfpi = math.cos(rot - HALFPI)
+	local sin_rot_minus_halfpi = math.sin(rot - HALFPI)
+	local xr45, yr45 = map:GetTileXYAtPoint(x + math.cos(rot - QUARTERPI), y, z + math.sin(rot - QUARTERPI))
+	local xr90, yr90 = map:GetTileXYAtPoint(x + cos_rot_minus_halfpi, y, z + sin_rot_minus_halfpi)
+	local xl45, yl45 = map:GetTileXYAtPoint(x + math.cos(rot + QUARTERPI), y, z + math.sin(rot + QUARTERPI))
+	local xl90, yl90 = map:GetTileXYAtPoint(x + math.cos(rot + HALFPI), y, z + math.sin(rot + HALFPI))
+
+	local left = IsLandTile(map:GetTile(xl45, yl45)) and IsOceanTile(map:GetTile(xl90, yl90))
+	local right = IsLandTile(map:GetTile(xr45, yr45)) and IsOceanTile(map:GetTile(xr90, yr90))
+
+	if left and right then
+		fx.Transform:SetPosition(x, y, z)
+		fx.AnimState:SetBankAndPlayAnimation("wave_shore", "idle_big")
+	elseif left then
+		local half_tile_scale = 0.5 * TILE_SCALE
+		fx.Transform:SetPosition(x - half_tile_scale * cos_rot_minus_halfpi, y, z - half_tile_scale * sin_rot_minus_halfpi)
+		fx.AnimState:SetBankAndPlayAnimation("wave_shore", "idle_med")
+	elseif right then
+		local half_tile_scale = 0.5 * TILE_SCALE
+		fx.Transform:SetPosition(x + half_tile_scale * cos_rot_minus_halfpi, y, z + half_tile_scale * sin_rot_minus_halfpi)
+		fx.AnimState:SetBankAndPlayAnimation("wave_shore", "idle_med")
+	else
+		fx.Transform:SetPosition(x, y, z)
+		local rnd = math.random(4)
+		fx.AnimState:SetBankAndPlayAnimation("wave_shore", rnd == 1 and "idle_small" or ("idle_small"..tostring(rnd)))
+	end
+	return fx
+end
+
 local function GetWaveBearing(map, ex, ey, ez)
 	local radius = 3.5
 	local tx, tz = ex % TILE_SCALE, ez % TILE_SCALE
@@ -80,26 +158,21 @@ local function TrySpawnWavesOrShore(self, map, x, y, z)
 	if bearing == false then return end
 
 	if bearing == true then
-		SpawnPrefab("wave_shimmer").Transform:SetPosition(x, y, z)
+		SpawnWaveShimmerAt("wave_shimmer", x, y, z)
 	else
-		local wave = SpawnPrefab("wave_shore")
-		wave.Transform:SetPosition( x, y, z )
-		wave.Transform:SetRotation(bearing)
-		wave:SetAnim()
+		SpawnWaveShoreAt(map, x, y, z, bearing)
 	end
 end
 
 local function TrySpawnWaveShimmerMedium(self, map, x, y, z)
 	if map:IsSurroundedByWater(x, y, z, 4) then
-		local wave = SpawnPrefab( "wave_shimmer_med" )
-		wave.Transform:SetPosition( x, y, z )
+		SpawnWaveShimmerAt("wave_shimmer_med", x, y, z)
 	end
 end
 
 local function TrySpawnWaveShimmerDeep(self, map, x, y, z)
 	if map:IsSurroundedByWater(x, y, z, 5) then
-		local wave = SpawnPrefab( "wave_shimmer_deep" )
-		wave.Transform:SetPosition( x, y, z )
+		SpawnWaveShimmerAt("wave_shimmer_deep", x, y, z)
 	end
 end
 

@@ -113,7 +113,7 @@ local function fn()
 
     inst:AddComponent("repairable")
     inst.components.repairable.repairmaterial = MATERIALS.CARROT
-    inst.components.repairable.announcecanfix = false
+	inst.components.repairable.noannounce = true
 
     inst:AddComponent("inspectable")
 

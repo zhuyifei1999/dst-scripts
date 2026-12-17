@@ -325,7 +325,7 @@ local states=
 
         events =
         {
-            EventHandler("unfreeze", function(inst) inst.sg:GoToState(inst.sg.sg.states.hit ~= nil and "hit" or "idle") end),
+            EventHandler("unfreeze", function(inst) inst.sg:GoToState(inst.sg:HasState("hit") and "hit" or "idle") end),
 			EventHandler("onthaw", function(inst)
 				inst.sg.statemem.thawing = true
 				inst.sg:GoToState("thaw")
@@ -370,7 +370,7 @@ local states=
 
         events =
         {
-            EventHandler("unfreeze", function(inst) inst.sg:GoToState(inst.sg.sg.states.hit ~= nil and "hit" or "idle") end ),
+            EventHandler("unfreeze", function(inst) inst.sg:GoToState(inst.sg:HasState("hit") and "hit" or "idle") end ),
         },
 
         onexit = function(inst)

@@ -8,6 +8,10 @@ ACTION_FILTER_PRIORITIES =
 	default = -99,
 }
 
+local function BlockAllActionsFilter()--inst, action)
+	return false
+end
+
 local PlayerActionPicker = Class(function(self, inst)
     self.inst = inst
     self.map = TheWorld.Map
@@ -16,8 +20,23 @@ local PlayerActionPicker = Class(function(self, inst)
     self.rightclickoverride = nil
     self.pointspecialactionsfn = nil
     self.actionfilterstack = {} -- only the highest priority filter is active
+	self.blockallactionsstack = {} -- even higher priority than actionfilterstack
     self.actionfilter = nil
 end)
+
+function PlayerActionPicker:OnRemoveFromEntity()
+	for k, v in pairs(self.containers) do
+		self.inst:RemoveEventCallback("onremove", v, k)
+	end
+	for _, v in ipairs(self.blockallactionsstack) do
+		if v.onremovefn then
+			self.inst:RemoveEventCallback("onremove", v.onremovefn, v.source)
+		end
+	end
+	if self:IsBlockingAllActions() then
+		self.inst:PushEvent("blockallactions", false)
+	end
+end
 
 function PlayerActionPicker:RegisterContainer(container)
     if container ~= nil and self.containers[container] == nil then
@@ -40,18 +59,43 @@ function PlayerActionPicker:HasContainerWidgetAction()
 end
 
 function PlayerActionPicker:OnUpdateActionFilterStack()
-    local num = #self.actionfilterstack
-    if num > 0 then
-        local topfilter = self.actionfilterstack[num]
-        for i = num - 1, 1, -1 do
-            local filter = self.actionfilterstack[i]
-            if filter.priority > topfilter.priority then
-                topfilter = filter
-            end
-        end
-        self.actionfilter = topfilter.fn
-    else
-        self.actionfilter = nil
+	local newfilter
+
+	if #self.blockallactionsstack > 0 then
+		newfilter = BlockAllActionsFilter
+	else
+		local num = #self.actionfilterstack
+		if num > 0 then
+			local topfilter = self.actionfilterstack[num]
+			for i = num - 1, 1, -1 do
+				local filter = self.actionfilterstack[i]
+				if filter.priority > topfilter.priority then
+					topfilter = filter
+				end
+			end
+			newfilter = topfilter.fn
+		end
+	end
+
+	local old = self.actionfilter
+	if newfilter ~= old then
+		self.actionfilter = newfilter
+		if newfilter == BlockAllActionsFilter then
+			if self.inst.HUD then
+				if self.inst.HUD:IsSpellWheelOpen() then
+					self.inst.HUD:CloseSpellWheel()
+				end
+				self.inst.HUD.controls:BlockCraftingActions(true)
+				self.inst.components.playercontroller:CancelAOETargeting()
+				self.inst.components.playercontroller:CancelPlacement()
+			end
+			self.inst:PushEvent("blockallactions", true)
+		elseif old == BlockAllActionsFilter then
+			if self.inst.HUD then
+				self.inst.HUD.controls:BlockCraftingActions(false)
+			end
+			self.inst:PushEvent("blockallactions", false)
+		end
     end
 end
 
@@ -69,10 +113,39 @@ function PlayerActionPicker:PopActionFilter(filterfn)
                 return
             end
         end
-    else
+	elseif #self.actionfilterstack > 0 then
         table.remove(self.actionfilterstack, #self.actionfilterstack)
         self:OnUpdateActionFilterStack()
     end
+end
+
+function PlayerActionPicker:PushBlockAllActionsFilter(source, reason)
+	source = source or self.inst
+	local onremovefn = source ~= self.inst and function(source) self:PopBlockAllActionsFilter(source, reason) end or nil
+	if onremovefn then
+		self.inst:ListenForEvent("onremove", onremovefn, source)
+	end
+	table.insert(self.blockallactionsstack, { source = source, reason = reason, onremovefn = onremovefn })
+	self:OnUpdateActionFilterStack()
+end
+
+function PlayerActionPicker:PopBlockAllActionsFilter(source, reason)
+	source = source or self.inst
+	for i = #self.blockallactionsstack, 1, -1 do
+		local v = self.blockallactionsstack[i]
+		if v.source == source and v.reason == reason then
+			if v.onremovefn then
+				self.inst:RemoveEventCallback("onremove", v.onremovefn, source)
+			end
+			table.remove(self.blockallactionsstack, i)
+			self:OnUpdateActionFilterStack()
+			return
+		end
+	end
+end
+
+function PlayerActionPicker:IsBlockingAllActions()
+	return self.actionfilter == BlockAllActionsFilter
 end
 
 local function OrderByPriority(l, r)
@@ -256,6 +329,33 @@ end
 
 function PlayerActionPicker:GetInventoryActions(useitem, right)
     local actions = {}
+
+	if self:IsBlockingAllActions() then
+		local container = useitem.replica.container
+		if container == nil or useitem:HasTag("portablestorage") or TheNet:IsServerPaused() then
+			return actions
+		elseif container.type == "hand_inv" then
+			local equippable = useitem.replica.equippable
+			if not (equippable and equippable:IsEquipped()) then
+				return actions
+			end
+		end
+
+		useitem:CollectActions("INVENTORY", self.inst, actions, right)
+		local canrummage
+		for _, v in ipairs(actions) do
+			if v == ACTIONS.RUMMAGE then
+				canrummage = true
+				actions[1] = BufferedAction(self.inst, nil, v, useitem)
+				actions[1].options.instant = true
+				break
+			end
+		end
+		for i = canrummage and 2 or 1, #actions do
+			actions[i] = nil
+		end
+		return actions
+	end
 
 	local drop = false
 	local stack_mod = self.inst.components.playercontroller:IsControlPressed(CONTROL_FORCE_STACK)

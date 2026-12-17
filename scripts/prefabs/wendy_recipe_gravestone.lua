@@ -90,7 +90,12 @@ end
 local WENDY_PLACER_SNAP_TAGS = {"skeleton","skeleton_standin"}
 local function wendy_placer_onupdatetransform(inst)
     local ix, iy, iz = inst.Transform:GetWorldPosition()
-    local skeletons = TheSim:FindEntities(ix, 0, iz, WENDY_PLACER_SNAP_DISTANCE, nil, nil, WENDY_PLACER_SNAP_TAGS)
+    local skeletons = {}
+    for i, v in ipairs(TheSim:FindEntities(ix, 0, iz, WENDY_PLACER_SNAP_DISTANCE, nil, nil, WENDY_PLACER_SNAP_TAGS)) do
+        if v:GetCurrentPlatform() == nil then
+            table.insert(skeletons, v)
+        end
+    end
 
     if #skeletons == 0 then
         inst._accept_placement = false

@@ -342,6 +342,31 @@ function IsPackABundle(item_key)
     return (value > 0), value
 end
 
+function GetSurvivorsFromPacks(iap_defs)
+	local survivors = {}
+
+	for _,iap in ipairs(iap_defs) do
+		local sub_packs = _GetSubPacks(iap.item_type)
+		for sub_pack,_ in pairs(sub_packs) do
+			if string.sub(sub_pack, 1, 15) == "pack_character_" then
+				local survivor_id = string.sub(sub_pack, 16)
+				survivors[survivor_id] = true
+			end
+		end
+	end
+
+	local survivors_list = {}
+	for survivor_id,_ in pairs(survivors) do
+		table.insert(survivors_list, survivor_id)
+	end
+
+	return survivors_list
+end
+
+function DoesPackUnlockSurvivor(item_key, character)	
+	return DoesPackHaveItem( item_key, character .. "_none" )
+end
+
 function GetPriceFromIAPDef( iap_def, sale_active )
 	if iap_def.iap_type == IAP_TYPE_VIRTUAL then
 		if sale_active then
@@ -718,6 +743,35 @@ function GetSkinUsableOnString(item_type, popup_txt)
 	end
 
 	return usable_on_str or ""
+end
+
+function GetSkinUsableOnString_WithFallback(item)
+	local str = ""
+	local unlockable_character = item and item:match("^(.+)_none$")
+
+	if unlockable_character then -- Unlocks a playable character
+		str = subfmt(STRINGS.SKINTYPES["unlockable_survivor"], { survivor = STRINGS.CHARACTER_NAMES[unlockable_character] })
+	else -- Regular item skin
+		str = GetSkinUsableOnString(item, false)
+	end
+
+    if str == "" then -- Base skin (hands, body, etc)
+        str = GetSkinTypeString(item)
+    end
+
+    return str
+end
+
+function GetSkinTypeString(item)
+    local data = GetSkinData(item)
+	local skin_type = data and data.type or "FALLBACK"
+
+	-- Get a survivor-specific beard string
+	if data and data.type == "beard" then
+		skin_type = item:match("(.+beard)") -- webber_beard or wilson_beard
+	end
+
+    return STRINGS.SKINTYPES[skin_type]
 end
 
 function IsUserCommerceAllowedOnItemData(item_data)

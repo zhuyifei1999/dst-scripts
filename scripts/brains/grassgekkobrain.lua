@@ -19,12 +19,17 @@ local AVOID_PLAYER_STOP = 12
 local AVOID_DIST = 7
 local AVOID_STOP = 12
 
-
-local NO_TAGS = {"FX", "NOCLICK", "DECOR","INLIMBO", "stump", "burnt"}
-
 local function GetWanderDistFn(inst)
     return MAX_WANDER_DIST
 end
+
+local RUNAWAY_FROM_PLAYER_PARAMS =
+{
+	getfn = function(inst)
+		local x, y, z = inst.Transform:GetWorldPosition()
+		return FindClosestPlayer(x, y, z)
+	end,
+}
 
 local GrassgekkoBrain = Class(Brain, function(self, inst)
     Brain._ctor(self, inst)
@@ -36,8 +41,8 @@ function GrassgekkoBrain:OnStart()
     {
 		BrainCommon.PanicTrigger(self.inst),
         BrainCommon.ElectricFencePanicTrigger(self.inst),
-        RunAway(self.inst, "scarytoprey", AVOID_PLAYER_DIST, AVOID_PLAYER_STOP , function() return true end ),
-        RunAway(self.inst, "player", AVOID_DIST, AVOID_STOP, nil, nil, NO_TAGS),
+        RunAway(self.inst, "scarytoprey", AVOID_PLAYER_DIST, AVOID_PLAYER_STOP),
+        RunAway(self.inst, RUNAWAY_FROM_PLAYER_PARAMS, AVOID_DIST, AVOID_STOP),
         --Wander(self.inst, function() return self.inst:GetPosition() end, MAX_WANDER_DIST),
         Wander(self.inst, function() return self.inst.components.knownlocations:GetLocation("herd") end, GetWanderDistFn)
     }, .25)

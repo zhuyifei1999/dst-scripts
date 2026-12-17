@@ -105,7 +105,7 @@ local function fn()
     inst.AnimState:PlayAnimation("1_idle", true)
 
     local floater = MakeInventoryFloatable(inst, "med", 0.1, {1.1, 0.9, 1.1})
-    floater.bob_percent = 0
+    floater:SetIsObstacle()
     local float_delay_framecount = 1 + (POPULATING and 4*math.random() or 0)
     inst:DoTaskInTime(float_delay_framecount*FRAMES, CLIENT_ResolveFloater)
 
@@ -198,7 +198,7 @@ local function monkeyfn()
     inst.AnimState:PlayAnimation("1_idle", true)
 
     local floater = MakeInventoryFloatable(inst, "med", 0.1, {1.1, 0.9, 1.1})
-    floater.bob_percent = 0
+    floater:SetIsObstacle()
     local float_delay_framecount = 1 + (POPULATING and 4*math.random() or 0)
     inst:DoTaskInTime(float_delay_framecount*FRAMES, CLIENT_ResolveFloater)
 

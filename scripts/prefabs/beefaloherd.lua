@@ -91,10 +91,6 @@ local function OnSpawned(inst, newent)
     end
 end
 
---local function OnFull(inst)
-    --TODO: mark some beefalo for death
---end
-
 local function OnInit(inst)
     inst.components.mood:ValidateMood()
 end
@@ -119,7 +115,6 @@ local function fn()
     inst.components.herd:SetGatherRange(TUNING.BEEFALOHERD_RANGE)
     inst.components.herd:SetUpdateRange(20)
     inst.components.herd:SetOnEmptyFn(inst.Remove)
-    --inst.components.herd:SetOnFullFn(OnFull)
     inst.components.herd:SetAddMemberFn(AddMember)
 
     inst:AddComponent("mood")

@@ -22,9 +22,11 @@ local prefabs =
 	"chesspiece_sharkboi_sketch",
 	"sharkboi_water",
 	"winter_ornament_boss_sharkboi",
+	"iceskaterhat",
 }
 
 local brain = require("brains/sharkboibrain")
+require("util/pool")
 
 --[[SetSharedLootTable("sharkboi",
 {
@@ -44,6 +46,10 @@ local FIN_RADIUS = 0.5
 
 local STANDING_MASS = 1000
 local STANDING_RADIUS = 1
+
+local SPECIALREWARDS = {
+    SKATERHAT = "SKATERHAT",
+}
 
 local function OnFinModeDirty(inst)
 	inst:SetPhysicsRadiusOverride(inst.finmode:value() and FIN_RADIUS or STANDING_RADIUS)
@@ -288,16 +294,31 @@ end
 --------------------------------------------------------------------------
 
 local function AcceptTest(inst, item)
-	return inst.pendingreward == nil
-		and inst.stock > 0
-		and item:HasTag("oceanfish")
-		and item.components.weighable
-		and item.components.weighable:GetWeight() >= 150
+    if inst.pendingreward then
+        return false
+    end
+
+    -- Finish stock first.
+    if inst.stock > 0 then
+        return item:HasTag("oceanfish") and item.components.weighable and item.components.weighable:GetWeight() >= 150
+    end
+
+    -- Special items after the initial stock is over.
+    if inst.skaterhatgiven == nil then
+        -- Only heavy fish.
+        return item:HasTag("oceanfish") and item.components.weighable:GetWeightPercent() >= TUNING.WEIGHABLE_HEAVY_WEIGHT_PERCENT
+    end
+
+    return false -- Nothing left to give.
 end
 
 local function OnGivenItem(inst, giver, item)
 	if item.components.weighable and item.components.weighable:GetWeightPercent() >= TUNING.WEIGHABLE_HEAVY_WEIGHT_PERCENT then
-		inst.pendingreward = MAX_REWARDS
+        if inst.stock > 0 then
+            inst.pendingreward = MAX_REWARDS
+        else
+            inst.pendingreward = SPECIALREWARDS.SKATERHAT
+        end
 	else
 		inst.pendingreward = MIN_REWARDS
 	end
@@ -306,7 +327,12 @@ end
 local function OnRefuseItem(inst, giver, item)
 	local reason
 	if inst.stock <= 0 then
-		reason = "EMPTY"
+        -- Special items after the initial stock is over.
+        if inst.skaterhatgiven == nil then
+            reason = item:HasTag("oceanfish") and "TOO_SMALL" or "NOT_OCEANFISH"
+        else
+            reason = "EMPTY"
+        end
 	elseif item then
 		reason = item:HasTag("oceanfish") and "TOO_SMALL" or "NOT_OCEANFISH"
 	end
@@ -356,15 +382,24 @@ local function GiveReward(inst, target)
 		end
 		inst.stock = inst.stock - 1
 
-		-- If we got a good item, give them a picture of ourselves (or a gift), to remember.
-		if inst.sketchgiven == nil and inst.pendingreward == MAX_REWARDS then
-			GiveSpecialReward(inst, target)
-			inst.sketchgiven = true
-		end
+        if type(inst.pendingreward) == "number" then
+            if inst.pendingreward == MAX_REWARDS then
+                -- If we got a good item, give them a picture of ourselves (or a gift), to remember.
+                if inst.sketchgiven == nil then
+                    GiveSpecialReward(inst, target)
+                    inst.sketchgiven = true
+                end
+            end
 
-		for i = 1, inst.pendingreward do
-			LaunchAt(SpawnPrefab("bootleg"), inst, target, 1.35, 2, 1.25)
-		end
+            for i = 1, inst.pendingreward do
+                LaunchAt(SpawnPrefab("bootleg"), inst, target, 1.35, 2, 1.25)
+            end
+        else
+            if inst.pendingreward == SPECIALREWARDS.SKATERHAT then
+                LaunchAt(SpawnPrefab("iceskaterhat"), inst, target, 1.5, 2, 1.25)
+                inst.skaterhatgiven = true
+            end
+        end
 
 		inst.SoundEmitter:PlaySound("dontstarve/common/dropGeneric")
 		inst.pendingreward = nil
@@ -568,6 +603,7 @@ local function OnSave(inst, data)
 	data.aggro = inst:HasTag("hostile") or nil
 	data.reward = inst.pendingreward or nil
 	data.sketchgiven = inst.sketchgiven or nil
+    data.skaterhatgiven = inst.skaterhatgiven or nil
 	if inst.stock and inst.stock < MAX_TRADES then
 		data.stock = inst.stock
 	end
@@ -584,7 +620,11 @@ local function OnLoad(inst, data)
 		MakeTrader(inst)
 		if data then
 			if data.reward then
-				inst.pendingreward = math.clamp(data.reward, MIN_REWARDS, MAX_REWARDS)
+                if type(data.reward) == "number" then
+                    inst.pendingreward = math.clamp(data.reward, MIN_REWARDS, MAX_REWARDS)
+                else
+                    inst.pendingreward = data.reward
+                end
 			end
 			if data.stock and data.stock < MAX_TRADES then
 				inst.stock = data.stock
@@ -593,7 +633,10 @@ local function OnLoad(inst, data)
 			if data.sketchgiven then
 				inst.sketchgiven = data.sketchgiven
 			end
-		end
+            if data.skaterhatgiven then
+                inst.skaterhatgiven = data.skaterhatgiven
+			end
+        end
 	elseif data and data.aggro then
 		inst:StartAggro()
 	end
@@ -617,6 +660,50 @@ local function OnEntityWake(inst)
 		inst.sleeptask:Cancel()
 		inst.sleeptask = nil
 	end
+end
+
+local function OnRemoveEntity(inst)
+	for _, v in pairs(inst.pools) do
+		v:Clear()
+	end
+end
+
+local function _ongetfxfrompool(fx)
+	fx:RestartFx()
+end
+
+local function _addfxpool(inst, prefab, recyclefn)
+	inst.pools[prefab] = EntityPool(
+		function() --createfn
+			local fx = SpawnPrefab(prefab)
+			fx.pool = inst.pools[prefab]
+			return fx
+		end,
+		nil, --restartfn
+		_ongetfxfrompool,
+		recyclefn
+	)
+end
+
+local function InitFxPools(inst)
+	inst.pools = {}
+	_addfxpool(inst, "sharkboi_icetunnel_fx",
+		function(fx) --recyclefn
+			if inst.sg.statemem.fx == fx then
+				inst.sg.statemem.fx = nil
+			end
+			fx:StopFx()
+		end)
+	_addfxpool(inst, "sharkboi_swipe_fx",
+		function(fx) --recyclefn
+			if inst.sg.statemem.fx == fx then
+				inst.sg.statemem.fx = nil
+			end
+		end)
+	_addfxpool(inst, "sharkboi_iceplow_fx")
+	_addfxpool(inst, "sharkboi_iceimpact_fx")
+	_addfxpool(inst, "sharkboi_icetrail_fx")
+	_addfxpool(inst, "sharkboi_icehole_fx")
 end
 
 local function TrackFishingHole(inst, hole)
@@ -724,6 +811,8 @@ local function fn()
 	inst.components.named.possiblenames = STRINGS.SHARKBOINAMES
 	inst.components.named:PickNewName()
 
+	InitFxPools(inst)
+
 	SetHue(inst, 0)--math.random())
 	SetBrightness(inst, 1)--1 - math.random() * (1  - SKINTONE_MIN_BRIGHTNESS))
 	SetMane(inst, 0)--math.random(0, 2))
@@ -779,6 +868,7 @@ local function fn()
 	inst.components.freezable:SetResistance(4)
 	inst.components.freezable.diminishingreturns = true
 
+    inst.SPECIALREWARDS = SPECIALREWARDS -- For stategraph sync.
 	inst:SetStateGraph("SGsharkboi")
 	inst:SetBrain(brain)
 
@@ -796,6 +886,7 @@ local function fn()
 	inst.OnLoad = OnLoad
 	inst.OnEntitySleep = OnEntitySleep
 	inst.OnEntityWake = OnEntityWake
+	inst.OnRemoveEntity = OnRemoveEntity
 	inst.TrackFishingHole = TrackFishingHole
 
 	return inst

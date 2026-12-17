@@ -19,7 +19,7 @@ local prefabs =
 local NUM_PROGRESS_MARKERS = 4
 
 local function _dbg_print(...)
-	print("[vault_key_trial.lua]:", ...)
+	--print("[vault_key_trial.lua]:", ...)
 end
 
 local function KillSounds(inst)
