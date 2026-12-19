@@ -175,7 +175,7 @@ local function GetNearestPlayerDistSq(x, z)
 		end
 	else
 		for _, v in ipairs(AllPlayers) do
-			local x1, _, z1 = k.Transform:GetWorldPosition()
+			local x1, _, z1 = v.Transform:GetWorldPosition()
 			dsq = math.min(dsq, distsq(x, z, x1, z1))
 		end
 	end

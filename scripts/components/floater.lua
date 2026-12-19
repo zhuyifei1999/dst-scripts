@@ -1,3 +1,5 @@
+require("util/pool")
+
 local function OnLandedServer(inst)
     inst.components.floater:OnLandedServer()
 end
@@ -17,6 +19,7 @@ end
 
 local function OnErodeTimeDirty(inst)
     local self = inst.components.floater
+	self._eroding = true
     local erode_time = self._erode_time:value()
     if self.front_fx ~= nil then
         ErodeAway(self.front_fx, erode_time)
@@ -60,6 +63,9 @@ function Floater:OnRemoveEntity()
     if self.ismastersim then
         self:OnNoLongerLandedServer()
     end
+	if not self._eroding then
+		self:RecycleFloatFx()
+	end
 end
 
 function Floater:SetIsObstacle()
@@ -195,13 +201,13 @@ end
 function Floater:OnLandedClient()
     self.showing_effect = true
     if self.front_fx == nil then
-        self.front_fx = SpawnPrefab("float_fx_front")
+		self.front_fx = Floater.sSpawnPooledFloatFxFront()
         self:AttachEffect(self.front_fx)
         self.front_fx.AnimState:PlayAnimation("idle_front_" .. self.size, true)
     end
 
     if self.back_fx == nil then
-        self.back_fx = SpawnPrefab("float_fx_back")
+		self.back_fx = Floater.sSpawnPooledFloatFxBack()
         self:AttachEffect(self.back_fx)
         self.back_fx.AnimState:PlayAnimation("idle_back_" .. self.size, true)
     end
@@ -242,14 +248,99 @@ function Floater:OnNoLongerLandedClient()
     self.showing_effect = false
     self.inst.AnimState:SetFloatParams(0.0, 0.0, 0.0)
 
-    if self.front_fx ~= nil and self.front_fx:IsValid() then
-        self.front_fx:Remove()
-        self.front_fx = nil
-    end
-    if self.back_fx ~= nil and self.back_fx:IsValid() then
-        self.back_fx:Remove()
-        self.back_fx = nil
-    end
+	if not self._eroding then
+		self:RecycleFloatFx()
+	else
+		if self.front_fx then
+			if self.front_fx:IsValid() then
+				self.front_fx:Remove()
+			end
+			self.front_fx = nil
+		end
+		if self.back_fx then
+			if self.back_fx:IsValid() then
+				self.back_fx:Remove()
+			end
+			self.back_fx = nil
+		end
+	end
 end
+
+function Floater:RecycleFloatFx()
+	if self.front_fx then
+		if self.front_fx:IsValid() then
+			Floater.sRecycleFloatFx(self.front_fx)
+		end
+		self.front_fx = nil
+	end
+	if self.back_fx then
+		if self.back_fx:IsValid() then
+			Floater.sRecycleFloatFx(self.back_fx)
+		end
+		self.back_fx = nil
+	end
+end
+
+--------------------------------------------------------------------------
+--Using EntityPool instead of ClientSleepableEntityPool.
+--Server FX should sleep when pooled or off-screen.
+--Client FX should sleep when pooled.
+
+local _frontpool, _backpool
+
+local function _create_floatfxfront()
+	local fx = SpawnPrefab("float_fx_front")
+	if TheNet:GetIsClient() then
+		fx.entity:AddClientSleepable() --need to sleep when pooled
+	end
+	return fx
+end
+
+local function _create_floatfxback()
+	local fx = SpawnPrefab("float_fx_back")
+	if TheNet:GetIsClient() then
+		fx.entity:AddClientSleepable() --need to sleep when pooled
+	end
+	return fx
+end
+
+local function _floatfx_getfn(fx)
+	fx.Transform:SetScale(1, 1, 1)
+end
+
+Floater.sSpawnPooledFloatFxFront = function()
+	if _frontpool == nil then
+		_frontpool = EntityPool(
+			_create_floatfxfront,
+			nil, --restartfn
+			_floatfx_getfn
+		)
+	end
+	return _frontpool:Get()
+end
+
+Floater.sSpawnPooledFloatFxBack = function()
+	if _backpool == nil then
+		_backpool = EntityPool(
+			_create_floatfxback,
+			nil, --restartfn
+			_floatfx_getfn
+		)
+	end
+	return _backpool:Get()
+end
+
+Floater.sRecycleFloatFx = function(fx)
+	if fx.prefab == "float_fx_front" then
+		_frontpool:Recycle(fx)
+	elseif fx.prefab == "float_fx_back" then
+		_backpool:Recycle(fx)
+	else
+		assert(BRANCH ~= "dev")
+		fx:Remove()
+	end
+end
+
+--------------------------------------------------------------------------
 
 return Floater

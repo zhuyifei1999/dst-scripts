@@ -20,6 +20,8 @@ local EXPLOSION_KNOCKBACK_DATA =
 	strengthmult = 1,
 }
 
+local Floater = require("components/floater")
+
 local function ConfigureExplosive(inst, attacker, explodetarget) -- explodes immediately
 	if TryLuckRoll(inst, TUNING.PUMPKIN_BOMB_SEED_CHANCE, LuckFormulas.LootDropperChance) then
 		inst:AddComponent("lootdropper")
@@ -239,11 +241,13 @@ local function fx_TestChunkFloat(inst)
 		splash.Transform:SetPosition(inst.Transform:GetWorldPosition())
 		splash.SoundEmitter:PlaySound("turnoftides/common/together/water/splash/bird")
 
-    	inst.front_fx = SpawnPrefab("float_fx_front")
+		--Take fx from the pool, but don't bother recycling since we're eroding
+
+		inst.front_fx = Floater.sSpawnPooledFloatFxFront()
 		inst.front_fx.entity:SetParent(inst.entity)
     	inst.front_fx.AnimState:PlayAnimation("idle_front_small", true)
 
-    	inst.back_fx = SpawnPrefab("float_fx_back")
+		inst.back_fx = Floater.sSpawnPooledFloatFxBack()
 		inst.back_fx.entity:SetParent(inst.entity)
     	inst.back_fx.AnimState:PlayAnimation("idle_back_small", true)
 	end

@@ -129,7 +129,7 @@ local function OnInventoryFull(inst, leftovers)
         leftovers.components.inventoryitem:DoDropPhysics(x, 0, z, true)
 
     elseif leftovers.Physics ~= nil then
-        Launch(item, item, 1)
+        Launch(leftovers, leftovers, 1)
 
     else
         local x, y, z = inst.Transform:GetWorldPosition()

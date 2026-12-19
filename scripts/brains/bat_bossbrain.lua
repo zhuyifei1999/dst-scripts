@@ -7,6 +7,7 @@ local MAX_CHASE_TIME = 60
 local MAX_CHASE_DIST = 40
 local SEE_FOOD_DIST = 30
 local MAX_WANDER_DIST_FROM_CLONE = 8
+local MAX_WANDER_DIST = 40
 
 local BatBossBrain = Class(Brain, function(self, inst)
 	Brain._ctor(self, inst)
@@ -212,7 +213,7 @@ function BatBossBrain:OnStart()
 					IfNode(function() return IsTrackedAcidBat(self.inst) end, "Is tracked acid bat",
 						MinPeriod(self.inst, TUNING.BAT_ESCAPE_TIME, false,
 							DoAction(self.inst, GoHomeAction))),
-					Wander(self.inst, GetWanderPos),
+					Wander(self.inst, GetWanderPos, MAX_WANDER_DIST),
 				}, 0.25)),
 		}, 0.25)
 

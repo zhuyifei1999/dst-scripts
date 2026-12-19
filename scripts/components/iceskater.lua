@@ -25,6 +25,25 @@ local function ToggleEnabled(inst)
 	self:SetEnabled(self:ShouldEnable())
 end
 
+local function ToggleEnabledFalse(inst)
+	inst.components.iceskater:SetEnabled(false)
+end
+
+local function DoDeferredToggleEnabled(inst)
+	local self = inst.components.iceskater
+	self.deferredenabletask = nil
+	self:SetEnabled(self:ShouldEnable())
+end
+
+local function DeferredToggleEnabled(inst)
+	--defer for cases with special timing:
+	--e.g. "losephysicsmodifiedexternally" event fired before component is fully removed
+	local self = inst.components.iceskater
+	if self.deferredenabletask == nil then
+		self.deferredenabletask = inst:DoTaskInTime(0, DoDeferredToggleEnabled)
+	end
+end
+
 local function CheckHeavyLifting(inst, data)
 	if data and data.eslot == EQUIPSLOTS.BODY then
 		ToggleEnabled(inst)
@@ -40,6 +59,7 @@ local IceSkater = Class(function(self, inst)
 	self.minspeedsq = 9
 	self.fx = nil
 	--self.canenablefn = nil
+	--self.deferredenabletask = nil
 
 	inst:ListenForEvent("mounted", ToggleEnabled)
 	inst:ListenForEvent("dismounted", ToggleEnabled)
@@ -56,12 +76,23 @@ local IceSkater = Class(function(self, inst)
 	inst:ListenForEvent("carefulwalking", ToggleEnabled)
 	inst:ListenForEvent("equip", CheckHeavyLifting)
 	inst:ListenForEvent("unequip", CheckHeavyLifting)
+
+	--Timing issue with these events: checking inst.components.physicsmodifiedexternally
+	--is not valid at the time these events are fired during construction/removal, so we
+	--cannot use ShouldEnable() during these event handlers.
+	inst:ListenForEvent("gainphysicsmodifiedexternally", ToggleEnabledFalse)
+	inst:ListenForEvent("losephysicsmodifiedexternally", DeferredToggleEnabled)
+
 	if self:ShouldEnable() then
 		self:SetEnabled(true)
 	end
 end)
 
 function IceSkater:OnRemoveFromEntity()
+	if self.deferredenabletask then
+		self.deferredenabletask:Cancel()
+		self.deferredenabletask = nil
+	end
 	self.inst:RemoveEventCallback("mounted", ToggleEnabled)
 	self.inst:RemoveEventCallback("dismounted", ToggleEnabled)
 	self.inst:RemoveEventCallback("death", ToggleEnabled)
@@ -77,6 +108,8 @@ function IceSkater:OnRemoveFromEntity()
 	self.inst:RemoveEventCallback("carefulwalking", ToggleEnabled)
 	self.inst:RemoveEventCallback("equip", CheckHeavyLifting)
 	self.inst:RemoveEventCallback("unequip", CheckHeavyLifting)
+	self.inst:RemoveEventCallback("gainphysicsmodifiedexternally", ToggleEnabledFalse)
+	self.inst:RemoveEventCallback("losephysicsmodifiedexternally", DeferredToggleEnabled)
 	self:SetEnabled(false)
 end
 
@@ -102,7 +135,8 @@ function IceSkater:ShouldEnable()
 					(self.inst.components.carefulwalker and self.inst.components.carefulwalker:IsCarefulWalking()) or
 					self.inst:HasAnyTag("playerghost", "groggy") or
 					(self.inst.components.channelcaster and self.inst.components.channelcaster:IsChanneling()) or
-					(self.inst.isplayer and self.inst:IsInAnyStormOrCloud() and not self.inst.components.playervision:HasGoggleVision())
+					(self.inst.isplayer and self.inst:IsInAnyStormOrCloud() and not self.inst.components.playervision:HasGoggleVision()) or
+					self.inst.components.physicsmodifiedexternally
 				)
 		and (self.canenablefn == nil or self.canenablefn(self.inst))
 end

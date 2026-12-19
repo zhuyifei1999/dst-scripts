@@ -463,7 +463,6 @@ end
 
 inst:ListenForEvent("ms_playerjoined", function(src, player) OnPlayerJoined(src, player) end, TheWorld)
 inst:ListenForEvent("ms_playerleft", function(src, player) OnPlayerLeft(src,player) end, TheWorld)
-inst:ListenForEvent("ms_setpenguinnumboulders", function(src, val) OnSetNumBoulders(val) end, TheWorld)
 inst:ListenForEvent("seasontick", OnSeasonTick)
 
 if _spawnInterval > 0 then

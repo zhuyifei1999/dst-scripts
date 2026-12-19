@@ -142,8 +142,8 @@ end
 --------------------------------------------------------------------------
 
 --Initialize variables
-for i, v in ipairs(AllPlayers) do
-    ScheduleSpawn(player)
+for _, v in ipairs(AllPlayers) do
+    ScheduleSpawn(v)
 end
 
 --Register events

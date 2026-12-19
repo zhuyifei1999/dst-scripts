@@ -492,9 +492,9 @@ end
 
 function InspectaclesParticipant:LongUpdate(dt)
     if self.cooldowntask ~= nil then
-        local remaining = GetTaskRemaining(self.cooldowntask) - dt
+        local cooldowntime = GetTaskRemaining(self.cooldowntask) - dt
         self.cooldowntask:Cancel()
-        if remaining > 0 then
+        if cooldowntime > 0 then
             self.cooldowntask = self.inst:DoTaskInTime(cooldowntime, OnCooldownFinished_Bridge)
         else
             self.cooldowntask = nil

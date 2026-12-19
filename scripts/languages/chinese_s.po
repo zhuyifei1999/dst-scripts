@@ -435566,6 +435566,11 @@ msgctxt "STRINGS.UI.HUD.SPOILED_POWER"
 msgid "Decayed"
 msgstr "已衰减"
 
+#. STRINGS.UI.HUD.SPOILED_WATER
+msgctxt "STRINGS.UI.HUD.SPOILED_WATER"
+msgid "Parched"
+msgstr "口渴的"
+
 #. STRINGS.UI.HUD.STALE
 msgctxt "STRINGS.UI.HUD.STALE"
 msgid "Stale"
@@ -435580,6 +435585,11 @@ msgstr "正在融化"
 msgctxt "STRINGS.UI.HUD.STALE_POWER"
 msgid "Waning"
 msgstr "衰减中"
+
+#. STRINGS.UI.HUD.STALE_WATER
+msgctxt "STRINGS.UI.HUD.STALE_WATER"
+msgid "Thirsty"
+msgstr "快渴死的"
 
 #. STRINGS.UI.HUD.START
 msgctxt "STRINGS.UI.HUD.START"

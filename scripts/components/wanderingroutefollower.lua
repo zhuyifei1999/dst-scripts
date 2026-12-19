@@ -52,7 +52,7 @@ function self:InterpolateRoute(routename)
         local v1 = xzpositions[i]
         local v2
         if i == maxindex then
-            v2 = xzposition[1]
+            v2 = xzpositions[1]
         else
             v2 = xzpositions[i + 1]
         end

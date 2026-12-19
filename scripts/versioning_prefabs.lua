@@ -3,5 +3,5 @@
 
 return {
     LAST_BETA = "43",
-    VERSION = 27,
+    VERSION = 29,
 }

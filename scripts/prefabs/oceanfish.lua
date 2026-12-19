@@ -323,15 +323,18 @@ local function water_common(data)
     inst.AnimState:SetBuild(data.build)
     inst.AnimState:PlayAnimation("idle_loop")
 
-    inst.scrapbook_anim = "flop_pst"
-
     inst.AnimState:SetSortOrder(ANIM_SORT_ORDER_BELOW_GROUND.UNDERWATER)
 	inst.AnimState:SetLayer(LAYER_WIP_BELOW_OCEAN)
 
     inst.entity:SetPristine()
+
     if not TheWorld.ismastersim then
         return inst
     end
+
+	if CREATING_SCRAPBOOK_DATA then
+	    inst.scrapbook_anim = "flop_pst"
+	end
 
 	inst.fish_def = data
 
@@ -412,6 +415,12 @@ local function OnInvCommonAnimOver(inst)
     end
 end
 
+local function DisplayAdjectiveFn(inst)
+	return inst:HasTag("stale") and STRINGS.UI.HUD.STALE_WATER
+        or inst:HasTag("spoiled") and STRINGS.UI.HUD.SPOILED_WATER
+        or nil
+end
+
 local function inv_common(fish_def)
     local inst = CreateEntity()
 
@@ -439,8 +448,6 @@ local function inv_common(fish_def)
     inst.AnimState:SetBank(fish_def.bank)
     inst.AnimState:SetBuild(fish_def.build)
     inst.AnimState:PlayAnimation("flop_pst")
-
-    inst.scrapbook_anim = "flop_pst"
 
 	if fish_def.dynamic_shadow then
 	    inst.DynamicShadow:SetSize(fish_def.dynamic_shadow[1], fish_def.dynamic_shadow[2])
@@ -471,14 +478,19 @@ local function inv_common(fish_def)
 		inst:AddTag(fish_def.luckitem.luck > 0 and "luckyitem" or "unluckyitem")
 	end
 
+    inst.displayadjectivefn = DisplayAdjectiveFn
 	inst.no_wet_prefix = true
 
     inst.entity:SetPristine()
+
     if not TheWorld.ismastersim then
         return inst
     end
 
-	inst.scrapbook_adddeps = ArrayUnion(fish_def.loot, fish_def.heavy_loot)
+	if CREATING_SCRAPBOOK_DATA then
+		inst.scrapbook_adddeps = ArrayUnion(fish_def.loot, fish_def.heavy_loot)
+		inst.scrapbook_anim = "flop_pst"
+	end
 
 	inst.fish_def = fish_def
 

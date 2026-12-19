@@ -997,7 +997,7 @@ local function PostUpdate_PortalAnimSync(inst)
 			end
 			if inst.wind then
 				for i = #inst.wind, 1, -1 do
-					PortalWind_Recycle(inst, wind[i])
+					PortalWind_Recycle(inst, inst.wind[i])
 				end
 				assert(inst.wind == nil)
 			end

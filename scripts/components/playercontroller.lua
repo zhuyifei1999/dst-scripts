@@ -3974,12 +3974,12 @@ function PlayerController:RemotePredictWalking(x, z, isstart, overridemovetime, 
 		local platform, pos_x, pos_z = self:GetPlatformRelativePosition(x, z)
 		SendRPCToServer(RPC.PredictWalking, pos_x, pos_z, self.directwalking, isstart, platform, platform ~= nil, overridemovetime, isstop)
 		if self.locomotor then
-			local vx, vz
 			if self.locomotor.predict_drift then
-				local _
-				vx, _, vz = self.inst.Physics:GetVelocity()
+				local vx, _, vz = self.inst.Physics:GetVelocity()
+				SendRPCToServer(RPC.DriftFacing, self.inst.Transform:GetRotation(), vx, vz)
+			elseif self.inst.sg:HasStateTag("iceskating") then
+				SendRPCToServer(RPC.DriftFacing, self.inst.Transform:GetRotation())
 			end
-			SendRPCToServer(RPC.DriftFacing, self.inst.Transform:GetRotation(), vx, vz)
 		end
         self.remote_vector.x = x
         self.remote_vector.y = y

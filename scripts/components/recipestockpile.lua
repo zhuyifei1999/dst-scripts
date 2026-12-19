@@ -59,8 +59,8 @@ function RecipeStockpile:RemoveAllStock(allow_restock)
 				stock.timer:Cancel()
 				stock.timer = nil
 			end
-			if allow_restock and time.restocktime ~= nil then
-				stock.timer = self.inst:DoTaskInTime(stock.restocktime, OnRestock, self, recipe)
+			if allow_restock and stock.restocktime ~= nil then
+				stock.timer = self.inst:DoTaskInTime(stock.restocktime, OnRestock, self, stock.recipe)
 			end
 			if stock.onemptyfn ~= nil then
 				stock.onemptyfn(self.inst, stock.recipe)

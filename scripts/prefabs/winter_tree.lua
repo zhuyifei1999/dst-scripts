@@ -170,7 +170,12 @@ local function UpdateLights(inst, light)
     if light ~= nil then
         local slot = inst.components.container:GetItemSlot(light)
         if slot ~= nil then
-            inst.AnimState:OverrideSymbol("plain"..slot, light.winter_ornament_build or "winter_ornaments", light.winter_ornamentid..(light.ornamentlighton and "_on" or "_off"))
+            local skin_build = light:GetSkinBuild()
+            if skin_build then
+                inst.AnimState:OverrideSkinSymbol("plain"..slot, skin_build, light.winter_ornamentid..(light.ornamentlighton and "_on" or "_off"))
+            else
+                inst.AnimState:OverrideSymbol("plain"..slot, light.winter_ornament_build or "winter_ornaments", light.winter_ornamentid..(light.ornamentlighton and "_on" or "_off"))
+            end
         end
     end
 
@@ -268,8 +273,13 @@ local function AddDecor(inst, data)
 				if data.item.ornamentlighton ~= nil then
 					UpdateLights(inst, data.item)
 				else
-					inst.AnimState:OverrideSymbol("plain"..data.slot, data.item.winter_ornament_build or "winter_ornaments", data.item.winter_ornamentid)
-				end
+                    local skin_build = data.item:GetSkinBuild()
+                    if skin_build then
+                        inst.AnimState:OverrideSkinSymbol("plain"..data.slot, skin_build, data.item.winter_ornamentid)
+                    else
+                        inst.AnimState:OverrideSymbol("plain"..data.slot, data.item.winter_ornament_build or "winter_ornaments", data.item.winter_ornamentid)
+                    end
+                end
 				inst.SoundEmitter:PlaySound("hookline_2/characters/hermit/house/decor/stocking_place")
 			end
 		end
@@ -291,7 +301,12 @@ local function RefreshDecor(inst, item)
 		if item.ornamentlighton ~= nil then
 			UpdateLights(inst, item)
 		else
-			inst.AnimState:OverrideSymbol("plain"..slot, item.winter_ornament_build or "winter_ornaments", item.winter_ornamentid)
+            local skin_build = item:GetSkinBuild()
+            if skin_build then
+                inst.AnimState:OverrideSkinSymbol("plain"..slot, skin_build, item.winter_ornamentid)
+            else
+                inst.AnimState:OverrideSymbol("plain"..slot, item.winter_ornament_build or "winter_ornaments", item.winter_ornamentid)
+            end
 		end
     end
 end

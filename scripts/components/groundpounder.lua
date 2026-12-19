@@ -405,7 +405,7 @@ function GroundPounder:GroundPound_Offscreen(position)
 
     if self.platformPushingRings > 0 then
         local platformPushRadius = self.initialRadius + (self.platformPushingRings - 1) * self.radiusStepDistance
-        local platformEnts = TheSim:FindEntities(position.x, position.y, position.z, platformPushRadius + TUNING.MAX_WALKABLE_PLATFORM_RADIUS, WALKABLEPLATFORM_TAGS, self.noTags)
+        local platform_ents = TheSim:FindEntities(position.x, position.y, position.z, platformPushRadius + TUNING.MAX_WALKABLE_PLATFORM_RADIUS, WALKABLEPLATFORM_TAGS, self.noTags)
         for i, p_ent in ipairs(platform_ents) do
             if p_ent ~= self.inst and p_ent:IsValid() and p_ent.Transform and p_ent.components.boatphysics then
                 local v2x, v2y, v2z = p_ent.Transform:GetWorldPosition()
