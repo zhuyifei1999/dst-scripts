@@ -700,7 +700,7 @@ CommonStates.AddWalkStates(states,
             inst.SoundEmitter:PlaySound("ancientguardian_rework/minotaur2/walk")
         end),
         TimeEvent(20 * FRAMES, function(inst)
-            ShakeAllCameras(CAMERA.VERTICAL, .5, .05, .1, inst, 40)
+            ShakeAllCameras(CAMERASHAKE.VERTICAL, .5, .05, .1, inst, 40)
             inst.Physics:Stop()
         end),
     },

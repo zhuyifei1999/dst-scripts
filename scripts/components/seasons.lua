@@ -364,7 +364,8 @@ local OnSetSeason = _ismastersim and function(src, season)
     PushSeasonClockSegs()
 end or nil
 
-local OnSetSeasonClockSegs = _ismastershard and function(src, segs)
+local OnSetSeasonClockSegs -- Predeclare before use so the function can call itself.
+OnSetSeasonClockSegs = _ismastershard and function(src, segs)
     local default = nil
     for k, v in pairs(segs) do
         default = v

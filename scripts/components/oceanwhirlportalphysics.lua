@@ -26,7 +26,7 @@ return Class(function(self, inst)
 
 
 local _world = TheWorld
-assert(_world.ismastersim, "Wagpunk Arena Manager should not exist on the client!")
+assert(_world.ismastersim, "Ocean Whirl Portal Physics should not exist on the client!")
 local _map = _world.Map
 
 self.inst = inst

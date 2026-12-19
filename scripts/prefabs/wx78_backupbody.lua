@@ -48,6 +48,10 @@ local function OnWorked(inst, worker)
     inst:Remove()
 end
 
+local function OnDeconstructStructure(inst)
+    inst.wx78_backupbody_inventory.components.inventory:DropEverything()
+end
+
 local function OnHit(inst, worker, workleft)
     if workleft > 0 then
         inst.SoundEmitter:PlaySound("WX_rework/shock/big")
@@ -984,6 +988,7 @@ local function fn()
     inst.GetFreshStats = GetFreshStats
     inst.ApplySavedStatsToDoer = ApplySavedStatsToDoer
 
+    inst:ListenForEvent("ondeconstructstructure", OnDeconstructStructure)
     WX78Common.Initialize_Master(inst)
 
     return inst

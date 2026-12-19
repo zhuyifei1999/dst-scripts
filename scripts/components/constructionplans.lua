@@ -36,7 +36,7 @@ function ConstructionPlans:StartConstruction(target)
 end
 
 function ConstructionPlans:OnRemoveFromEntity()
-    for k, v in pairs(targetprefabs) do
+    for k, v in pairs(self.targetprefabs) do
         self.inst:RemoveTag(k.."_plans")
     end
 end

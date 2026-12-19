@@ -360046,6 +360046,11 @@ msgctxt "STRINGS.RECIPE_DESC.GOLDEN_FARM_HOE"
 msgid "Elegantly till soil for crop seeds."
 msgstr "작물 씨앗을 심을 토양을 우아하게 갚아 엎으세요."
 
+#. STRINGS.RECIPE_DESC.GOLDNUGGET
+msgctxt "STRINGS.RECIPE_DESC.GOLDNUGGET"
+msgid "Shiny and useful."
+msgstr ""
+
 #. STRINGS.RECIPE_DESC.GRASS_UMBRELLA
 msgctxt "STRINGS.RECIPE_DESC.GRASS_UMBRELLA"
 msgid "Posh & portable protection."
@@ -360385,6 +360390,11 @@ msgstr "소지품을 그림자의 소용돌이에 가둔다."
 msgctxt "STRINGS.RECIPE_DESC.MALBATROSS_FEATHERED_WEAVE"
 msgid "A fine feathered fabric."
 msgstr "깃털로 짠 고급 천."
+
+#. STRINGS.RECIPE_DESC.MANDRAKE
+msgctxt "STRINGS.RECIPE_DESC.MANDRAKE"
+msgid "It ran out of meeps."
+msgstr ""
 
 #. STRINGS.RECIPE_DESC.MAPSCROLL
 msgctxt "STRINGS.RECIPE_DESC.MAPSCROLL"
@@ -361865,6 +361875,11 @@ msgstr "낚시 도구를 요령 있게 보관한다."
 msgctxt "STRINGS.RECIPE_DESC.TACKLESTATION"
 msgid "The old bait-n-fish."
 msgstr "전통적인 미끼 낚시법."
+
+#. STRINGS.RECIPE_DESC.TALLBIRDEGG
+msgctxt "STRINGS.RECIPE_DESC.TALLBIRDEGG"
+msgid "Has the potential for short lived friendship."
+msgstr ""
 
 #. STRINGS.RECIPE_DESC.TELEBASE
 msgctxt "STRINGS.RECIPE_DESC.TELEBASE"
@@ -386839,7 +386854,7 @@ msgstr "이 아이템을 장착하면 캐릭터의 배경 초상화가 변경된
 #. STRINGS.SKIN_DESCRIPTIONS.playerportrait_bg_birdtrap_insect
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.playerportrait_bg_birdtrap_insect"
 msgid "Equip this item to change your character's background portrait."
-msgstr ""
+msgstr "이 아이템을 장착하면 캐릭터의 배경 초상화가 변경된다."
 
 #. STRINGS.SKIN_DESCRIPTIONS.playerportrait_bg_boarilla
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.playerportrait_bg_boarilla"
@@ -435551,6 +435566,11 @@ msgctxt "STRINGS.UI.HUD.SPOILED_POWER"
 msgid "Decayed"
 msgstr "枯渇した"
 
+#. STRINGS.UI.HUD.SPOILED_WATER
+msgctxt "STRINGS.UI.HUD.SPOILED_WATER"
+msgid "Parched"
+msgstr ""
+
 #. STRINGS.UI.HUD.STALE
 msgctxt "STRINGS.UI.HUD.STALE"
 msgid "Stale"
@@ -435565,6 +435585,11 @@ msgstr "녹고 있는"
 msgctxt "STRINGS.UI.HUD.STALE_POWER"
 msgid "Waning"
 msgstr "消耗中の"
+
+#. STRINGS.UI.HUD.STALE_WATER
+msgctxt "STRINGS.UI.HUD.STALE_WATER"
+msgid "Thirsty"
+msgstr "목 말라"
 
 #. STRINGS.UI.HUD.START
 msgctxt "STRINGS.UI.HUD.START"

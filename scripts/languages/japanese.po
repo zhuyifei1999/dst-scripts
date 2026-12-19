@@ -360046,6 +360046,11 @@ msgctxt "STRINGS.RECIPE_DESC.GOLDEN_FARM_HOE"
 msgid "Elegantly till soil for crop seeds."
 msgstr "作物の種を蒔くために優雅に土を耕そう。"
 
+#. STRINGS.RECIPE_DESC.GOLDNUGGET
+msgctxt "STRINGS.RECIPE_DESC.GOLDNUGGET"
+msgid "Shiny and useful."
+msgstr ""
+
 #. STRINGS.RECIPE_DESC.GRASS_UMBRELLA
 msgctxt "STRINGS.RECIPE_DESC.GRASS_UMBRELLA"
 msgid "Posh & portable protection."
@@ -360385,6 +360390,11 @@ msgstr "影の渦の中に所有物を閉じ込めておこう。"
 msgctxt "STRINGS.RECIPE_DESC.MALBATROSS_FEATHERED_WEAVE"
 msgid "A fine feathered fabric."
 msgstr "美しい羽のついた布地。"
+
+#. STRINGS.RECIPE_DESC.MANDRAKE
+msgctxt "STRINGS.RECIPE_DESC.MANDRAKE"
+msgid "It ran out of meeps."
+msgstr ""
 
 #. STRINGS.RECIPE_DESC.MAPSCROLL
 msgctxt "STRINGS.RECIPE_DESC.MAPSCROLL"
@@ -361865,6 +361875,11 @@ msgstr "釣り具を賢くしまおう。"
 msgctxt "STRINGS.RECIPE_DESC.TACKLESTATION"
 msgid "The old bait-n-fish."
 msgstr "昔ながらの餌で釣る。"
+
+#. STRINGS.RECIPE_DESC.TALLBIRDEGG
+msgctxt "STRINGS.RECIPE_DESC.TALLBIRDEGG"
+msgid "Has the potential for short lived friendship."
+msgstr ""
 
 #. STRINGS.RECIPE_DESC.TELEBASE
 msgctxt "STRINGS.RECIPE_DESC.TELEBASE"
@@ -386839,7 +386854,7 @@ msgstr "このアイテムを装備すると、キャラクターのプロフィ
 #. STRINGS.SKIN_DESCRIPTIONS.playerportrait_bg_birdtrap_insect
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.playerportrait_bg_birdtrap_insect"
 msgid "Equip this item to change your character's background portrait."
-msgstr ""
+msgstr "このアイテムを装備すると、キャラクターのプロフィール背景が変わる。"
 
 #. STRINGS.SKIN_DESCRIPTIONS.playerportrait_bg_boarilla
 msgctxt "STRINGS.SKIN_DESCRIPTIONS.playerportrait_bg_boarilla"
@@ -435551,6 +435566,11 @@ msgctxt "STRINGS.UI.HUD.SPOILED_POWER"
 msgid "Decayed"
 msgstr "枯渇した"
 
+#. STRINGS.UI.HUD.SPOILED_WATER
+msgctxt "STRINGS.UI.HUD.SPOILED_WATER"
+msgid "Parched"
+msgstr ""
+
 #. STRINGS.UI.HUD.STALE
 msgctxt "STRINGS.UI.HUD.STALE"
 msgid "Stale"
@@ -435565,6 +435585,11 @@ msgstr "解凍中"
 msgctxt "STRINGS.UI.HUD.STALE_POWER"
 msgid "Waning"
 msgstr "消耗中の"
+
+#. STRINGS.UI.HUD.STALE_WATER
+msgctxt "STRINGS.UI.HUD.STALE_WATER"
+msgid "Thirsty"
+msgstr "水が飲みたいんだね"
 
 #. STRINGS.UI.HUD.START
 msgctxt "STRINGS.UI.HUD.START"

@@ -64,6 +64,12 @@ local function onpickup(inst)
     end
 end
 
+local function displayadjectivefn(inst)
+	return inst:HasTag("stale") and STRINGS.UI.HUD.STALE_WATER
+        or inst:HasTag("spoiled") and STRINGS.UI.HUD.SPOILED_WATER
+        or nil
+end
+
 local function commonfn(bank, build, char_anim_build, data)
     local inst = CreateEntity()
 
@@ -81,7 +87,7 @@ local function commonfn(bank, build, char_anim_build, data)
     inst.AnimState:SetBank(bank)
     inst.AnimState:SetBuild(build)
     inst.AnimState:PlayAnimation("idle", false)
-    
+
 	if data.dynamic_shadow then
 	    inst.DynamicShadow:SetSize(data.dynamic_shadow[1], data.dynamic_shadow[2])
 	end
@@ -96,6 +102,8 @@ local function commonfn(bank, build, char_anim_build, data)
 		--weighable_fish (from weighable component) added to pristine state for optimization
 		inst:AddTag("weighable_fish")
 	end
+
+    inst.displayadjectivefn = displayadjectivefn
 
     inst.entity:SetPristine()
 

@@ -360046,6 +360046,11 @@ msgctxt "STRINGS.RECIPE_DESC.GOLDEN_FARM_HOE"
 msgid "Elegantly till soil for crop seeds."
 msgstr "Labra la tierra con elegancia para plantar semillas."
 
+#. STRINGS.RECIPE_DESC.GOLDNUGGET
+msgctxt "STRINGS.RECIPE_DESC.GOLDNUGGET"
+msgid "Shiny and useful."
+msgstr ""
+
 #. STRINGS.RECIPE_DESC.GRASS_UMBRELLA
 msgctxt "STRINGS.RECIPE_DESC.GRASS_UMBRELLA"
 msgid "Posh & portable protection."
@@ -360385,6 +360390,11 @@ msgstr "Encarcela a tus pertenencias en un vórtice sombrío."
 msgctxt "STRINGS.RECIPE_DESC.MALBATROSS_FEATHERED_WEAVE"
 msgid "A fine feathered fabric."
 msgstr "Una tela de lo más emplumada."
+
+#. STRINGS.RECIPE_DESC.MANDRAKE
+msgctxt "STRINGS.RECIPE_DESC.MANDRAKE"
+msgid "It ran out of meeps."
+msgstr ""
 
 #. STRINGS.RECIPE_DESC.MAPSCROLL
 msgctxt "STRINGS.RECIPE_DESC.MAPSCROLL"
@@ -361865,6 +361875,11 @@ msgstr "Almacena tus aparejos discretamente."
 msgctxt "STRINGS.RECIPE_DESC.TACKLESTATION"
 msgid "The old bait-n-fish."
 msgstr "Con buenos aparejos, bien se pesca."
+
+#. STRINGS.RECIPE_DESC.TALLBIRDEGG
+msgctxt "STRINGS.RECIPE_DESC.TALLBIRDEGG"
+msgid "Has the potential for short lived friendship."
+msgstr ""
 
 #. STRINGS.RECIPE_DESC.TELEBASE
 msgctxt "STRINGS.RECIPE_DESC.TELEBASE"
@@ -435551,6 +435566,11 @@ msgctxt "STRINGS.UI.HUD.SPOILED_POWER"
 msgid "Decayed"
 msgstr "Decadente"
 
+#. STRINGS.UI.HUD.SPOILED_WATER
+msgctxt "STRINGS.UI.HUD.SPOILED_WATER"
+msgid "Parched"
+msgstr ""
+
 #. STRINGS.UI.HUD.STALE
 msgctxt "STRINGS.UI.HUD.STALE"
 msgid "Stale"
@@ -435565,6 +435585,11 @@ msgstr "Derritiéndose"
 msgctxt "STRINGS.UI.HUD.STALE_POWER"
 msgid "Waning"
 msgstr "Menguante"
+
+#. STRINGS.UI.HUD.STALE_WATER
+msgctxt "STRINGS.UI.HUD.STALE_WATER"
+msgid "Thirsty"
+msgstr "Tiene sed"
 
 #. STRINGS.UI.HUD.START
 msgctxt "STRINGS.UI.HUD.START"

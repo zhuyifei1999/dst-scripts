@@ -717,6 +717,22 @@ local function destroystructure(staff, target)
             target.components.inventoryitemholder:TakeItem()
         end
 
+        if target.components.socketholder then
+            local items = target.components.socketholder:UnsocketEverything()
+            for _, item in ipairs(items) do
+                Launch2(item, target, 1, 1, 0.2, 0, 4)
+            end
+        end
+
+        if target.components.upgrademoduleowner then
+            target.components.upgrademoduleowner.is_swapping = true -- HACK so modules dont take durability, forgive me
+            local modules = target.components.upgrademoduleowner:PopAllModules()
+            for _, onemodule in ipairs(modules) do
+                Launch2(onemodule, target, 1, 1, 0.2, 0, 4)
+            end
+            target.components.upgrademoduleowner.is_swapping = nil -- HACK so modules dont take durability
+        end
+
         target:PushEvent("ondeconstructstructure", caster)
 
         if not target.no_delete_on_deconstruct then

@@ -296,6 +296,12 @@ local function enter_water(inst)
     inst:Remove()
 end
 
+local function display_adjective_fn(inst)
+	return inst:HasTag("stale") and STRINGS.UI.HUD.STALE_WATER
+        or inst:HasTag("spoiled") and STRINGS.UI.HUD.SPOILED_WATER
+        or nil
+end
+
 local function base_land_wobster(build_name, nameoverride, fish_def, fadeout, cook_product)
     local inst = CreateEntity()
 
@@ -341,6 +347,8 @@ local function base_land_wobster(build_name, nameoverride, fish_def, fadeout, co
     inst:SetPrefabNameOverride(nameoverride)
 
     MakeSmallPerishableCreaturePristine(inst)
+
+    inst.displayadjectivefn = display_adjective_fn
 
     inst.entity:SetPristine()
 

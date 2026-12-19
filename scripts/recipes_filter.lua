@@ -1159,6 +1159,7 @@ CRAFTING_FILTERS.RESTORATION.recipes =
 	"pocketwatch_revive",
 	"spider_healer_item",
     "wx78module_bee",
+	"mosquitomermsalve",
 
 	"bandage_butterflywings",
 	"healingsalve",
@@ -1207,6 +1208,10 @@ CRAFTING_FILTERS.COOKING.recipes =
 
 CRAFTING_FILTERS.GARDENING.recipes =
 {
+	"mosquitofertilizer",
+	"compostwrap",
+	"wx78module_music",
+
 	"farm_plow_item",
 	"farm_hoe",
 	"golden_farm_hoe",
@@ -1216,11 +1221,10 @@ CRAFTING_FILTERS.GARDENING.recipes =
 	"fertilizer",
 	"soil_amender",
 	"treegrowthsolution",
-	"compostwrap",
+
 	"compostingbin",
 	"plantregistryhat",
 	"onemanband",
-    "wx78module_music",
 	"seedpouch",
 	"mushroom_farm",
 	"beebox",

@@ -107,10 +107,15 @@ local function OnWrapped(inst)
     UpdateStocking(inst, true)
 end
 
-local function OnUnwrapped(inst, itemdata, doer)
-    UpdateStocking(inst, false)
-    if doer ~= nil and doer.SoundEmitter ~= nil then
-        doer.SoundEmitter:PlaySound("yotr_2023/common/pillow_hit_beefalowool", nil, 0.4)
+local function OnUnwrapped(inst, pos, doer)
+    if inst.burnt then
+        SpawnPrefab("ash").Transform:SetPosition(pos:Get())
+        inst:Remove()
+    else
+        UpdateStocking(inst, false)
+        if doer ~= nil and doer.SoundEmitter ~= nil then
+            doer.SoundEmitter:PlaySound("yotr_2023/common/pillow_hit_beefalowool", nil, 0.4)
+        end
     end
 end
 

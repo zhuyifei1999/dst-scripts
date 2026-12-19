@@ -85,10 +85,10 @@ local ForceResync = _ismastersim and function(netvar)
     netvar:set(netvar:value())
 end or nil
 
-local function CalculateVentingTemperature()
+--[[local function CalculateVentingTemperature()
     return _venting:value() and 100
         or 0
-end
+end]]
 
 local function CalculateSeasonTemperature(season, progress)
     return (season == "winter" and math.sin(PI * progress) * (MIN_TEMPERATURE - WINTER_CROSSOVER_TEMPERATURE) + WINTER_CROSSOVER_TEMPERATURE)

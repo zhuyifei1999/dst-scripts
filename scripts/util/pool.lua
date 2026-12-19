@@ -170,7 +170,11 @@ function EntityPool:Recycle(obj)
 	if obj.Follower then
 		obj.Follower:StopFollowing()
 	end
-	obj.entity:SetParent(nil)
+	if obj.parent then
+		obj.parent:RemoveChild(obj)
+	else
+		obj.entity:SetParent(nil)
+	end
 	obj.Transform:SetPosition(99999, 0, 99999) --force offscreen and/or sleep
 	if GetDebugEntity() == obj then
 		SetDebugEntity(nil)

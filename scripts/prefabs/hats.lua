@@ -8108,15 +8108,39 @@ fns2.iceskaterhat_fx_OnJiggleOneShotFn = function(inst)
 	end
 end
 
+fns2.iceskaterhat_fx_OnShowIceDirty = function(inst)
+	if inst.fx then
+		if inst.showice:value() then
+			for _, v in ipairs(inst.fx) do
+				v.AnimState:Show("ICE")
+			end
+		else
+			for _, v in ipairs(inst.fx) do
+				v.AnimState:Hide("ICE")
+			end
+		end
+	end
+end
+
+fns2.iceskaterhat_fx_common_postinit = function(inst)
+	inst.showice = net_bool(inst.GUID, "iceskaterhat_fx.showice", "showicedirty")
+	inst.showice:set(true)
+	if not TheWorld.ismastersim then
+		inst:ListenForEvent("showicedirty", fns2.iceskaterhat_fx_OnShowIceDirty)
+	end
+end
+
 fns2.iceskaterhat_fx_ShowIce = function(inst)
-	for i, v in ipairs(inst.fx) do
-		v.AnimState:Show("ICE")
+	if not inst.showice:value() then
+		inst.showice:set(true)
+		fns2.iceskaterhat_fx_OnShowIceDirty(inst)
 	end
 end
 
 fns2.iceskaterhat_fx_HideIce = function(inst)
-	for i, v in ipairs(inst.fx) do
-		v.AnimState:Hide("ICE")
+	if inst.showice:value() then
+		inst.showice:set(false)
+		fns2.iceskaterhat_fx_OnShowIceDirty(inst)
 	end
 end
 
@@ -8451,6 +8475,7 @@ return  MakeHat("straw"),
 		}),
 		MakeFollowFx("iceskaterhat_fx", {
 			createfn = fns2.iceskaterhat_CreateFxFollowFrame,
+			common_postinit = fns2.iceskaterhat_fx_common_postinit,
 			master_postinit = fns2.iceskaterhat_fx_master_postinit,
 			onfollowfxspawnedfn = fns2.iceskaterhat_OnFollowFxSpawned,
 			framebegin = 1,

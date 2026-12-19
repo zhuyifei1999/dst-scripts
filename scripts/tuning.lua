@@ -8399,7 +8399,7 @@ function Tune(overrides)
         MAX_GELBLOB_DIST_FROM_SPAWNER = 12,
         MIN_GELBLOB_SPAWN_DELAY = 0.25,
         VARIANCE_GELBLOB_SPAWN_DELAY = 1,
-        COOLDOWN_GELBLOB_SPAWNER_TIME = 5 * day_time,
+        COOLDOWN_GELBLOB_SPAWNER_TIME = 5 * total_day_time,
 		GELBLOB_HEALTH = 600,
 		GELBLOB_DAMAGE = 20,
 		GELBLOB_PLANAR_DAMAGE = 20,
@@ -9875,7 +9875,7 @@ function Tune(overrides)
             SUBTRACT_BUG_SECONDS_PER_WAVE = -0.80, -- 0.75 * 6 = 4.5, 15 - 4.5 = 11.5
         },
 
-        WINTERSFEASTBUG_HEALTH = 200,
+        WINTERSFEASTBUG_HEALTH = 250,
         WINTERSFEASTBUG_WALKSPEED = 1.75,
         WINTERSFEASTBUG_RUNSPEED = 6.25,
         WINTERSFEASTBUG_RUN_COOLDOWNTIME = 2, -- seconds to "run"(fly) again

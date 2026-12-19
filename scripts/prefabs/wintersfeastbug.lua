@@ -68,7 +68,7 @@ local function ValidShareTarget(v, inst, target)
 end
 
 local function OnAttacked(inst, data)
-	if not data.attacker:HasTag("wintersfeastbug") then
+	if data.attacker and not data.attacker:HasTag("wintersfeastbug") then
 		local maxtargets = 2
 		local numtargets = 1 -- counting ourself.
 		if not IsFriendly(inst) then

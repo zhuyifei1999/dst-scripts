@@ -435563,6 +435563,11 @@ msgctxt "STRINGS.UI.HUD.SPOILED_POWER"
 msgid "Decayed"
 msgstr ""
 
+#. STRINGS.UI.HUD.SPOILED_WATER
+msgctxt "STRINGS.UI.HUD.SPOILED_WATER"
+msgid "Parched"
+msgstr ""
+
 #. STRINGS.UI.HUD.STALE
 msgctxt "STRINGS.UI.HUD.STALE"
 msgid "Stale"
@@ -435576,6 +435581,11 @@ msgstr ""
 #. STRINGS.UI.HUD.STALE_POWER
 msgctxt "STRINGS.UI.HUD.STALE_POWER"
 msgid "Waning"
+msgstr ""
+
+#. STRINGS.UI.HUD.STALE_WATER
+msgctxt "STRINGS.UI.HUD.STALE_WATER"
+msgid "Thirsty"
 msgstr ""
 
 #. STRINGS.UI.HUD.START

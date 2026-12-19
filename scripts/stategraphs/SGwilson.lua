@@ -9562,7 +9562,12 @@ local states =
         onenter = function(inst)
             inst.components.locomotor:Stop()
             inst.AnimState:PlayAnimation("action_uniqueitem_pre")
-            inst.AnimState:PushAnimation("cowbell", false)
+            if inst.components.rider:IsRiding() then -- #FIXME DELETEME this needs a proper anim for riding
+                inst.sg.statemem.riding = true
+                inst.AnimState:PushAnimation("bell", false)
+            else
+                inst.AnimState:PushAnimation("cowbell", false)
+            end
 
             local item = inst.bufferedaction ~= nil and inst.bufferedaction.invobject or nil
 
@@ -9575,11 +9580,12 @@ local states =
 
                 local swap_build = item.AnimState:GetBuild() or "cowbell"
                 local skin_build = item:GetSkinBuild()
+                local symboltooverride = inst.sg.statemem.riding and "bell01" or "cbell"
 
                 if skin_build ~= nil then
-                    inst.AnimState:OverrideItemSkinSymbol("cbell", skin_build, "cbell", item.GUID, swap_build)
+                    inst.AnimState:OverrideItemSkinSymbol(symboltooverride, skin_build, "cbell", item.GUID, swap_build)
                 else
-                    inst.AnimState:OverrideSymbol("cbell", swap_build, "cbell")
+                    inst.AnimState:OverrideSymbol(symboltooverride, swap_build, "cbell")
                 end
             end
         end,
@@ -9608,6 +9614,9 @@ local states =
 
         onexit = function(inst)
             inst.AnimState:ClearOverrideSymbol("cbell")
+            if inst.sg.statemem.riding then -- #DELETEME
+                inst.AnimState:ClearOverrideSymbol("bell01")
+            end
         end
     },
 
@@ -12998,7 +13007,7 @@ local states =
 	            inst.sg.statemem.anchor = inst.bufferedaction.target
                 if inst.bufferedaction.action.actionmeter then
                     inst.sg.statemem.actionmeter = true
-                    StartActionMeter(inst, timeout)
+                    StartActionMeter(inst, 1)
                 end
                 if inst.bufferedaction.target ~= nil and inst.bufferedaction.target:IsValid() then
 					inst.bufferedaction.target:PushEvent("startlongaction", inst)

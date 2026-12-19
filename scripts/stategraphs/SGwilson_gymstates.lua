@@ -13,6 +13,13 @@ end
 local function exitgym(inst)
     local gym = inst.components.strongman.gym
     if gym then
+        gym.components.mightygym:CharacterExitGym(inst)
+    end
+end
+
+local function exitgymnostate(inst)
+    local gym = inst.components.strongman.gym
+    if gym then
         gym.components.mightygym:CharacterExitGym(inst, true)
     end
 end
@@ -82,7 +89,7 @@ GymStates.AddGymStates = function(states, actionhandlers, events)
                 inst.ResetBell(inst)
             end
             if not inst.sg.statemem.dontleavegym then
-                exitgym(inst)
+                exitgymnostate(inst)
             end
         end,
 
@@ -114,7 +121,7 @@ GymStates.AddGymStates = function(states, actionhandlers, events)
 
         onexit = function(inst)
             if not inst.sg.statemem.dontleavegym then
-               exitgym(inst)
+               exitgymnostate(inst)
             end
         end,
     })
@@ -164,7 +171,7 @@ GymStates.AddGymStates = function(states, actionhandlers, events)
 
         onexit = function(inst)
             if not inst.sg.statemem.dontleavegym then
-              exitgym(inst)
+                exitgymnostate(inst)
             end
         end,
     })
@@ -214,7 +221,7 @@ GymStates.AddGymStates = function(states, actionhandlers, events)
 
         onexit = function(inst)
             if not inst.sg.statemem.dontleavegym then
-              exitgym(inst)
+                exitgymnostate(inst)
             end
         end,
 
@@ -247,7 +254,7 @@ GymStates.AddGymStates = function(states, actionhandlers, events)
 
         onexit = function(inst)
             if not inst.sg.statemem.dontleavegym then
-                exitgym(inst)
+                exitgymnostate(inst)
             end
         end,
     })

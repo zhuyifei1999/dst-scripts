@@ -10918,6 +10918,10 @@ STRINGS.UI =
         -- Unique adjectives for Infused shards and moongleams
         STALE_POWER = "Waning",
         SPOILED_POWER = "Decayed",
+
+        -- Unique adjectives for things that are dying due to lack of water. (fish)
+        STALE_WATER = "Thirsty",
+        SPOILED_WATER = "Parched",
 	},
 
 	CRAFTING_FILTERS =

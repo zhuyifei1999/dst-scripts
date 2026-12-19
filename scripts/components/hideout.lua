@@ -184,7 +184,7 @@ function Hideout:GoHome( child )
     end
 
     if self.ongohome then
-        self.ongohome(self.inst, count)
+        self.ongohome(self.inst)
     end
 
     if self.numstoredcreatures == 1 and self.onoccupied then
