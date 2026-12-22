@@ -147,7 +147,7 @@ local function effectfn()
     inst.AnimState:SetBank("winters_feast_fx")
 	inst.AnimState:SetBloomEffectHandle("shaders/anim.ksh")
 	inst.AnimState:SetLightOverride(1)
-    inst.AnimState:PlayAnimation(math.random(1, 10))
+    inst.AnimState:PlayAnimation("1")
 
     inst:AddTag("FX")
 
@@ -155,6 +155,11 @@ local function effectfn()
 
     if not TheWorld.ismastersim then
         return inst
+    end
+
+    local rnd = math.random(10)
+    if rnd ~= 1 then
+        inst.AnimState:PlayAnimation(tostring(rnd))
     end
 
     inst.persists = false

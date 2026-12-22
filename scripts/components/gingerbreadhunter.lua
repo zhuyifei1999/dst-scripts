@@ -59,14 +59,14 @@ function GingerbreadHunter:OnPlayerLeft(player)
     for i,v in ipairs(self.activeplayers) do
         if v == player then
             table.remove(self.activeplayers, i)
-            return
+            break
         end
     end
 
     for i,v in ipairs(self.availableplayers) do
         if v == player then
             table.remove(self.availableplayers, i)
-            return
+            return -- NOTE: if adding more code below be sure to switch this to a break
         end
     end
 end
@@ -103,10 +103,11 @@ function GingerbreadHunter:StartNewHunt()
 
 	-- We select a random player and try to find a valid point to spawn the gingerbread near them
 	-- If we fail all attempts we select a different player until we succeed or the list is empty
+	local selected_player
 	while #_availableplayers > 0 and not succeeded do
 
 		selected_index = math.random(#_availableplayers)
-		local selected_player = table.remove(_availableplayers, selected_index)
+		selected_player = table.remove(_availableplayers, selected_index)
 
 		local origin_pt = selected_player:GetPosition()
 		local attempts = 0
@@ -131,14 +132,16 @@ function GingerbreadHunter:StartNewHunt()
 
 
 	if succeeded then
-		table.remove(self.availableplayers, selected_index)
+		table.removearrayvalue(self.availableplayers, selected_player)
 	else
 		print ("Hunt failed")
 	end
 
 	if #self.availableplayers == 0 or not succeeded then
 		for i,v in ipairs(self.activeplayers) do
-			table.insert(self.availableplayers, v)
+			if not table.contains(self.availableplayers, v) then
+				table.insert(self.availableplayers, v)
+			end
 		end
 	end
 end

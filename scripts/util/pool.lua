@@ -33,6 +33,14 @@ if DEBUG_MODE then
 
 	--Defer changing the meta table in case Recycle was triggered via event handling loop
 	local function _dbg_deferred_make_invalid(obj)
+		if obj.updatecomponents then
+			for cmp in pairs(obj.updatecomponents) do
+				if StopUpdatingComponents[cmp] then
+					obj._dbg_pending_invalid_in_pool = obj:DoStaticTaskInTime(0, _dbg_deferred_make_invalid)
+					return
+				end
+			end
+		end
 		obj._dbg_pending_invalid_in_pool = nil
 		setmetatable(obj, _recycled_mt)
 	end

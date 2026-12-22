@@ -19,7 +19,10 @@ local GingerBreadPigBrain = Class(Brain, function(self, inst)
 end)
 
 local function GetLeashTargetPosition(inst)
-	return inst.leash_target and inst.leash_target:GetPosition()
+    if inst.leash_target and inst.leash_target:IsValid() then
+        return inst.leash_target:GetPosition()
+    end
+	return nil
 end
 
 local function GetTarget(inst)

@@ -1,13 +1,5 @@
 require("util/pool")
 
-local function RecycleOrRemove(inst)
-	if inst.Follower then
-		inst:Remove()
-	else
-		inst._pool:Recycle(inst)
-	end
-end
-
 local function _recylefn(inst)
 	if inst._soundtask1 then
 		inst._soundtask1:Cancel()
@@ -21,8 +13,8 @@ local function _recylefn(inst)
 		inst._fntask:Cancel()
 		inst._fntask = nil
 	end
-	inst:RemoveEventCallback("animover", RecycleOrRemove)
-	inst:RemoveEventCallback("animqueueover", RecycleOrRemove)
+	inst:RemoveEventCallback("animover", inst._pool.RecycleByObjContext)
+	inst:RemoveEventCallback("animqueueover", inst._pool.RecycleByObjContext)
 
 	inst.SoundEmitter:KillAllSounds()
 
@@ -156,7 +148,7 @@ local function DoStartLocalFx(proxy, t)
 		inst.AnimState:ClearBloomEffectHandle()
 	end
 
-	inst:ListenForEvent(t.animqueue and "animqueueover" or "animover", RecycleOrRemove)
+	inst:ListenForEvent(t.animqueue and "animqueueover" or "animover", inst._pool.RecycleByObjContext)
 
 	if t.fn then
 		if t.fntime then

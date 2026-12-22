@@ -616,7 +616,7 @@ local function EmergeHead(inst, chunk, instant)
 
         testchunk.lastrun = true
 
-        if testchunk.dirt_start:IsValid() and not testchunk.dirt_start.AnimState:IsCurrentAnimation("dirt_pst") then
+        if testchunk.dirt_start and testchunk.dirt_start:IsValid() and not testchunk.dirt_start.AnimState:IsCurrentAnimation("dirt_pst") then
             testchunk.dirt_start.AnimState:PlayAnimation("dirt_pst")
         end
     end

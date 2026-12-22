@@ -1760,8 +1760,50 @@ DeconstructRecipe("wx78_drone_delivery_small",			{Ingredient("transistor", 1), I
 
 DeconstructRecipe("mapscroll_tricker", 					{Ingredient("featherpencil", 1), Ingredient("papyrus", 1)})
 DeconstructRecipe("mapscroll_sharkboi",					{Ingredient("featherpencil", 1), Ingredient("papyrus", 1), Ingredient("ice", 1)})
-DeconstructRecipe("mapscroll_crabking",					{Ingredient("featherpencil", 1), Ingredient("papyrus", 1), Ingredient("barnacles", 1)})
+DeconstructRecipe("mapscroll_crabking",					{Ingredient("featherpencil", 1), Ingredient("papyrus", 1), Ingredient("barnacle", 1)})
 DeconstructRecipe("mapscroll_pirate", 					{Ingredient("featherpencil", 1), Ingredient("papyrus", 1)})
+
+-- Teas
+DeconstructRecipe("hermitcrabtea_petals",				{Ingredient("messagebottleempty", 1), Ingredient("petals_dried", 4)})
+DeconstructRecipe("hermitcrabtea_petals_evil",			{Ingredient("messagebottleempty", 1), Ingredient("petals_evil_dried", 4)})
+DeconstructRecipe("hermitcrabtea_foliage",				{Ingredient("messagebottleempty", 1), Ingredient("foliage_dried", 4)})
+DeconstructRecipe("hermitcrabtea_succulent_picked",		{Ingredient("messagebottleempty", 1), Ingredient("succulent_picked_dried", 2)})
+DeconstructRecipe("hermitcrabtea_moon_tree_blossom",	{Ingredient("messagebottleempty", 1), Ingredient("moon_tree_blossom_dried", 4)})
+DeconstructRecipe("hermitcrabtea_firenettles",			{Ingredient("messagebottleempty", 1), Ingredient("firenettles_dried", 2)})
+DeconstructRecipe("hermitcrabtea_tillweed",				{Ingredient("messagebottleempty", 1), Ingredient("tillweed_dried", 2)})
+DeconstructRecipe("hermitcrabtea_forgetmelots",			{Ingredient("messagebottleempty", 1), Ingredient("forgetmelots_dried", 2)})
+
+-- Shellweaver
+
+DeconstructRecipe("messagebottleempty", 	{Ingredient("saltrock", 1), Ingredient("ash", 4), Ingredient("moonglass", 3)})
+DeconstructRecipe("icestaff2",				{Ingredient("saltrock", 1), Ingredient("icestaff", 1)})
+DeconstructRecipe("icestaff3", 				{Ingredient("saltrock", 1), Ingredient("icestaff2", 1)})
+DeconstructRecipe("nonslipgrit", 			{Ingredient("saltrock", 1), Ingredient("rocks", 1)})
+DeconstructRecipe("nonslipgritboosted", 	{Ingredient("saltrock", 1), Ingredient("nonslipgrit", 1)})
+DeconstructRecipe("desiccant", 				{Ingredient("saltrock", 1), Ingredient("papyrus", 1)})
+DeconstructRecipe("desiccantboosted", 		{Ingredient("saltrock", 1), Ingredient("desiccant", 1)})
+DeconstructRecipe("salty_doghat",			{Ingredient("saltrock", 5), Ingredient("polly_rogershat", 1)})
+DeconstructRecipe("hermitcrab_shell",		{Ingredient("saltrock", 3), Ingredient("townportaltalisman", 1), Ingredient("slurtle_shellpieces", 3)})
+
+-- WINTERSFEAST oven
+DeconstructRecipe("berrysauce",				{Ingredient("wintersfeastfuel", 1), Ingredient("mosquitosack", 2)})
+DeconstructRecipe("bibingka",				{Ingredient("wintersfeastfuel", 1), Ingredient("foliage", 2)})
+DeconstructRecipe("cabbagerolls",			{Ingredient("wintersfeastfuel", 1), Ingredient("cutreeds", 2)})
+DeconstructRecipe("festivefish",			{Ingredient("wintersfeastfuel", 1), Ingredient("spoiled_fish_small", 1), Ingredient("petals", 1)})
+DeconstructRecipe("gravy",					{Ingredient("wintersfeastfuel", 1), Ingredient("spoiled_food", 1), Ingredient("boneshard", 1)})
+DeconstructRecipe("latkes",					{Ingredient("wintersfeastfuel", 1), Ingredient("twigs", 1), Ingredient("cutgrass", 1)})
+DeconstructRecipe("lutefisk",				{Ingredient("wintersfeastfuel", 1), Ingredient("spoiled_fish", 1), Ingredient("driftwood_log", 1)})
+DeconstructRecipe("mulleddrink",			{Ingredient("wintersfeastfuel", 1), Ingredient("petals_evil", 1), Ingredient("ice", 1)})
+DeconstructRecipe("panettone",				{Ingredient("wintersfeastfuel", 1), Ingredient("rock_avocado_fruit", 2, nil, nil, "rock_avocado_fruit_rockhard.tex")})
+DeconstructRecipe("pavlova",				{Ingredient("wintersfeastfuel", 1), Ingredient("moon_tree_blossom", 2)})
+DeconstructRecipe("pickledherring",			{Ingredient("wintersfeastfuel", 1), Ingredient("flint", 1), Ingredient("saltrock", 1)})
+DeconstructRecipe("polishcookie",			{Ingredient("wintersfeastfuel", 1), Ingredient("butterflywings", 2)})
+DeconstructRecipe("pumpkinpie",				{Ingredient("wintersfeastfuel", 1), Ingredient("ash", 1), Ingredient("phlegm", 1)})
+DeconstructRecipe("roastturkey",			{Ingredient("wintersfeastfuel", 1), Ingredient("log", 1), Ingredient("charcoal", 1)})
+DeconstructRecipe("stuffing",				{Ingredient("wintersfeastfuel", 1), Ingredient("beardhair", 2)})
+DeconstructRecipe("sweetpotato",			{Ingredient("wintersfeastfuel", 1), Ingredient("rocks", 2)})
+DeconstructRecipe("tamales",				{Ingredient("wintersfeastfuel", 1), Ingredient("stinger", 2)})
+DeconstructRecipe("tourtiere",				{Ingredient("wintersfeastfuel", 1), Ingredient("acorn", 1), Ingredient("pinecone", 1)})
 
 require("recipes_filter")
 -- verify that all recipes are placed in at least one filter group

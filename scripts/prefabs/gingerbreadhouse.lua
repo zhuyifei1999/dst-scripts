@@ -116,10 +116,10 @@ local function fn()
         return inst
     end
 
-    inst.scrapbook_bank  = "gingerbread_house2"
-    inst.scrapbook_build = "gingerbread_house2"
-
-	if not POPULATING then
+    if CREATING_SCRAPBOOK_DATA then
+        inst.scrapbook_bank  = "gingerbread_house2"
+        inst.scrapbook_build = "gingerbread_house2"
+	elseif not POPULATING then
 		sethousetype(inst)
 	end
 

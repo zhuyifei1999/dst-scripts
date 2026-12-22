@@ -43,7 +43,8 @@ local function playfx(proxy, anim)
 
     local material = MATERIAL_NAMES[proxy.material:value()]
     if material ~= "none" then
-        inst.SoundEmitter:PlaySound("dontstarve/common/destroy_smoke")
+        local smokevol = (anim == "collapse_small") and 0.4 or nil
+        inst.SoundEmitter:PlaySound("dontstarve/common/destroy_smoke", nil, smokevol)
 
         if material ~= nil then
             inst.SoundEmitter:PlaySound(MATERIAL_SOUND_MAP[material] or ("dontstarve/common/destroy_"..material))

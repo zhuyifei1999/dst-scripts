@@ -6768,9 +6768,9 @@ local function MakeHat(name)
 		if inst._owner ~= owner then
 			if inst._owner then
 				inst._owner:RemoveComponent("iceskater")
-				inst:RemoveEventCallback("starticeskating", inst._onstarticeskating, inst._owner)
-				inst:RemoveEventCallback("stopiceskating", inst._onstopiceskating, inst._owner)
-				if inst._onstopiceskating then
+				if inst._onstarticeskating then
+					inst:RemoveEventCallback("starticeskating", inst._onstarticeskating, inst._owner)
+					inst:RemoveEventCallback("stopiceskating", inst._onstopiceskating, inst._owner)
 					inst._onstopiceskating(inst._owner)
 				end
 			end
