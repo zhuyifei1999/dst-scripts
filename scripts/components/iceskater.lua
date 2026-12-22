@@ -83,6 +83,17 @@ local IceSkater = Class(function(self, inst)
 	inst:ListenForEvent("gainphysicsmodifiedexternally", ToggleEnabledFalse)
 	inst:ListenForEvent("losephysicsmodifiedexternally", DeferredToggleEnabled)
 
+	if TheWorld.components.wagpunk_arena_manager then
+		self._worldtoggleenabled = function(world, player_or_bool)
+			if type(player_or_bool) == "boolean" or player_or_bool == inst then
+				self:SetEnabled(self:ShouldEnable())
+			end
+		end
+		inst:ListenForEvent("ms_wagpunk_barrier_playerentered", self._worldtoggleenabled, TheWorld)
+		inst:ListenForEvent("ms_wagpunk_barrier_playerleft", self._worldtoggleenabled, TheWorld)
+		inst:ListenForEvent("ms_wagpunk_barrier_isactive", self._worldtoggleenabled, TheWorld)
+	end
+
 	if self:ShouldEnable() then
 		self:SetEnabled(true)
 	end
@@ -110,6 +121,12 @@ function IceSkater:OnRemoveFromEntity()
 	self.inst:RemoveEventCallback("unequip", CheckHeavyLifting)
 	self.inst:RemoveEventCallback("gainphysicsmodifiedexternally", ToggleEnabledFalse)
 	self.inst:RemoveEventCallback("losephysicsmodifiedexternally", DeferredToggleEnabled)
+	if self._worldtoggleenabled then
+		self.inst:RemoveEventCallback("ms_wagpunk_barrier_playerentered", self._worldtoggleenabled, TheWorld)
+		self.inst:RemoveEventCallback("ms_wagpunk_barrier_playerleft", self._worldtoggleenabled, TheWorld)
+		self.inst:RemoveEventCallback("ms_wagpunk_barrier_isactive", self._worldtoggleenabled, TheWorld)
+		self._worldtoggleenabled = nil
+	end
 	self:SetEnabled(false)
 end
 
@@ -136,6 +153,7 @@ function IceSkater:ShouldEnable()
 					self.inst:HasAnyTag("playerghost", "groggy") or
 					(self.inst.components.channelcaster and self.inst.components.channelcaster:IsChanneling()) or
 					(self.inst.isplayer and self.inst:IsInAnyStormOrCloud() and not self.inst.components.playervision:HasGoggleVision()) or
+					TheWorld.Map:IsPointInWagPunkArenaAndBarrierIsUp(self.inst.Transform:GetWorldPosition()) or
 					self.inst.components.physicsmodifiedexternally
 				)
 		and (self.canenablefn == nil or self.canenablefn(self.inst))

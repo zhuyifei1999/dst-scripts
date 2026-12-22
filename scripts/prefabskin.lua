@@ -1098,6 +1098,11 @@ cartographydesk_init_fn = function(inst, build_name)
 end
 cartographydesk_clear_fn = function(inst)
     basic_clear_fn(inst, "cartography_desk")
+
+    if inst.glow_fx ~= nil then
+        inst.glow_fx:Remove()
+        inst.glow_fx = nil
+    end
 end
 
 townportal_init_fn = function(inst, build_name)

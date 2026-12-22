@@ -1,13 +1,5 @@
 require("stategraphs/commonstates")
 
--- TODO: instruments mess with bugs, forces them down if heard.
- -- instrument component (hermit shell, beef horn, hound whistle, pan flute, rabbit king horn, wolfgang whistle)
- -- singingshell inst._activatefn
- -- one man band, wx music circuit (leaderrollcall)
- -- wx sonic circuit
- -- phonograph
- -- strident trident
-
 local HitBox = require("util/hitbox")
 local _dbg_draw = BRANCH == "dev"
 
@@ -1081,7 +1073,9 @@ local function _stopwingflap(inst)
     inst.SoundEmitter:KillSound("wingflap_lp")
 end
 local function _knockbackgrounded(inst)
-    inst.sg.statemem.dspeed = inst.sg.statemem.dspeed + 0.4
+    if inst.sg.statemem.dspeed then
+        inst.sg.statemem.dspeed = inst.sg.statemem.dspeed + 0.4
+    end
     inst.sg.statemem.keepflying = true -- this is just to not run configureflying again, we're not really staying flying
     ConfigureFlying(inst, false)
 end

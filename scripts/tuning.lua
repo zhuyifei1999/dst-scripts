@@ -989,7 +989,6 @@ function Tune(overrides)
         BAT_ATTACK_PERIOD = 1,
         BAT_ATTACK_DIST = 1.5,
 		BAT_HIT_DIST = 1,
-		BAT_HIT_ARC = 120,
         BAT_WALK_SPEED = 8,
         BAT_TARGET_DIST = 8,
         BAT_ESCAPE_TIME = 60,
